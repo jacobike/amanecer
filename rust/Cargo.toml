@@ -20,5 +20,5 @@ amanecer-native = { package = "amanecer-kernels", path = "crates/amanecer-kernel
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["arbitrary_precision"] }
 sha2 = "0.11"
-zip = { version = "4", default-features = false, features = ["deflate"] }
+zip = { version = "9", default-features = false, features = ["deflate"] }
 pyo3 = { version = "0.27", features = ["abi3-py310", "extension-module"] }
