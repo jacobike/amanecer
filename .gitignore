@@ -1,0 +1,45 @@
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+*.egg-info/
+build/
+dist/
+# never commit disk images or test outputs
+*.raw
+*.img
+*.vhdx
+*.vhd
+*.vmdk
+*.pst
+*.ost
+
+# fuzzing output
+tests/fuzz/findings/
+native/fuzz/artifacts/
+native/fuzz/corpus/
+native/fuzz/target/
+native/target/
+
+# local tooling and scratch
+scratch/
+*.swp
+.idea/
+.vscode/
+
+# build and test artefacts
+*.whl
+*.tar.gz
+!tests/**/*.tar.gz
+wheels/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+out/
+
+# data copied into the package by setup.py
+amanecer/_data/

@@ -1,0 +1,9 @@
+﻿---- Commands Supported ----
+fixboot         Repair boot sectors
+leak            Leak Detection and Fixing
+salvage         Salvage operations for corrupt volume
+triage          Handle corruptions
+streamsnapshot  Stream snapshot management
+compression     Volume compression support
+dedup           Dedup equivalent clusters
+iometrics       Volume IO metrics tracking

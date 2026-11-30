@@ -1,0 +1,14 @@
+{
+ "api": "ecosystems",
+ "derived": {
+  "archived": false,
+  "latest_tag": null,
+  "latest_tag_at": null,
+  "licence": "lgpl-3.0",
+  "open_issues": 0,
+  "pushed_at": "2024-10-25T07:56:09.000Z"
+ },
+ "fetched_at": "2026-11-27",
+ "http_status": 200,
+ "key": "GitHub/alpine-sec/SPECTR3"
+}

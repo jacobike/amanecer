@@ -1,0 +1,47 @@
+{
+ "win-vhdx-dynamic-ntfs/host.raw": {
+  "ntfsundelete": 0,
+  "ntfsundelete_extracted": 0,
+  "tsk": 0,
+  "tsk_extracted": 0,
+  "photorec": 0,
+  "photorec_files_carved": 1,
+  "photorec_container": 0
+ },
+ "win-vhd-fixed-ntfs/host.raw": {
+  "ntfsundelete": 0,
+  "ntfsundelete_extracted": 0,
+  "tsk": 0,
+  "tsk_extracted": 0,
+  "photorec": 0,
+  "photorec_files_carved": 1,
+  "photorec_container": 0
+ },
+ "win-vhd-dynamic-ntfs/host.raw": {
+  "ntfsundelete": 0,
+  "ntfsundelete_extracted": 0,
+  "tsk": 0,
+  "tsk_extracted": 0,
+  "photorec": 0,
+  "photorec_files_carved": 1,
+  "photorec_container": 0
+ },
+ "win-vhdx-dynamic-refs/host.raw": {
+  "ntfsundelete": 0,
+  "ntfsundelete_extracted": 0,
+  "tsk": 0,
+  "tsk_extracted": 0,
+  "photorec": 0,
+  "photorec_files_carved": 1,
+  "photorec_container": 0
+ },
+ "win-vhdx-dynamic-devdrive/host.raw": {
+  "ntfsundelete": 0,
+  "ntfsundelete_extracted": 0,
+  "tsk": 0,
+  "tsk_extracted": 0,
+  "photorec": 0,
+  "photorec_files_carved": 0,
+  "photorec_container": 0
+ }
+}

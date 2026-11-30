@@ -1,0 +1,682 @@
+{
+ "commit": "e5b7dd48f7c0a4c4e81327fb2e008daaef7198d2",
+ "jobs": [
+  {
+   "binaries": [
+    "image_export"
+   ],
+   "evidence_input": [
+    "Directory",
+    "EwfDisk",
+    "GoogleCloudDisk",
+    "GoogleCloudDiskRawEmbedded",
+    "RawDisk"
+   ],
+   "evidence_output": [
+    "BinaryExtraction"
+   ],
+   "file": "turbinia/jobs/binary_extractor.py",
+   "name": "BinaryExtractorJob",
+   "workers": [
+    "binary_extractor"
+   ]
+  },
+  {
+   "binaries": [
+    "bulk_extractor"
+   ],
+   "evidence_input": [
+    "CompressedDirectory",
+    "Directory",
+    "EwfDisk",
+    "GoogleCloudDisk",
+    "GoogleCloudDiskRawEmbedded",
+    "RawDisk"
+   ],
+   "evidence_output": [
+    "BulkExtractorOutput"
+   ],
+   "file": "turbinia/jobs/bulk_extractor.py",
+   "name": "BulkExtractorJob",
+   "workers": [
+    "bulk_extractor"
+   ]
+  },
+  {
+   "binaries": [],
+   "evidence_input": [
+    "CompressedDirectory",
+    "ContainerdContainer",
+    "Directory",
+    "DockerContainer",
+    "EwfDisk",
+    "GoogleCloudDisk",
+    "GoogleCloudDiskRawEmbedded",
+    "RawDisk"
+   ],
+   "evidence_output": [
+    "ReportText"
+   ],
+   "file": "turbinia/jobs/chromecreds.py",
+   "name": "ChromeCredsAnalysisJob",
+   "workers": [
+    "analysis"
+   ]
+  },
+  {
+   "binaries": [],
+   "evidence_input": [
+    "DiskPartition"
+   ],
+   "evidence_output": [
+    "ContainerdContainer"
+   ],
+   "file": "turbinia/jobs/containerd.py",
+   "name": "ContainerdEnumerationJob",
+   "workers": [
+    "containerd"
+   ]
+  },
+  {
+   "binaries": [],
+   "evidence_input": [
+    "EwfDisk",
+    "GoogleCloudDisk",
+    "GoogleCloudDiskRawEmbedded",
+    "RawDisk"
+   ],
+   "evidence_output": [
+    "ReportText"
+   ],
+   "file": "turbinia/jobs/dfdewey.py",
+   "name": "DfdeweyJob",
+   "workers": [
+    "dfdewey"
+   ]
+  },
+  {
+   "binaries": [],
+   "evidence_input": [
+    "DiskPartition"
+   ],
+   "evidence_output": [
+    "DockerContainer"
+   ],
+   "file": "turbinia/jobs/docker.py",
+   "name": "DockerContainersEnumerationJob",
+   "workers": [
+    "docker"
+   ]
+  },
+  {
+   "binaries": [],
+   "evidence_input": [
+    "ElfExtraction"
+   ],
+   "evidence_output": [
+    "ReportText"
+   ],
+   "file": "turbinia/jobs/elf.py",
+   "name": "ElfAnalysisJob",
+   "workers": [
+    "analysis"
+   ]
+  },
+  {
+   "binaries": [],
+   "evidence_input": [
+    "EwfDisk",
+    "GoogleCloudDisk",
+    "GoogleCloudDiskRawEmbedded",
+    "RawDisk"
+   ],
+   "evidence_output": [
+    "BodyFile"
+   ],
+   "file": "turbinia/jobs/file_system_timeline.py",
+   "name": "FileSystemTimelineJob",
+   "workers": [
+    "file_system_timeline"
+   ]
+  },
+  {
+   "binaries": [],
+   "evidence_input": [],
+   "evidence_output": [
+    "FinalReport"
+   ],
+   "file": "turbinia/jobs/finalize_request.py",
+   "name": "FinalizeRequestJob",
+   "workers": [
+    "finalize_request"
+   ]
+  },
+  {
+   "binaries": [
+    "fsstat"
+   ],
+   "evidence_input": [
+    "DiskPartition"
+   ],
+   "evidence_output": [
+    "ReportText"
+   ],
+   "file": "turbinia/jobs/fsstat.py",
+   "name": "FsstatJob",
+   "workers": [
+    "fsstat"
+   ]
+  },
+  {
+   "binaries": [
+    "grep"
+   ],
+   "evidence_input": [
+    "PlasoCsvFile",
+    "TextFile"
+   ],
+   "evidence_output": [
+    "FilteredTextFile"
+   ],
+   "file": "turbinia/jobs/grep.py",
+   "name": "GrepJob",
+   "workers": [
+    "grep"
+   ]
+  },
+  {
+   "binaries": [],
+   "evidence_input": [
+    "ExportedFileArtifact"
+   ],
+   "evidence_output": [
+    "ReportText"
+   ],
+   "file": "turbinia/jobs/http_access_logs.py",
+   "name": "HTTPAccessLogAnalysisJob",
+   "workers": [
+    "analysis"
+   ]
+  },
+  {
+   "binaries": [],
+   "evidence_input": [
+    "ContainerdContainer",
+    "Directory",
+    "DockerContainer",
+    "EwfDisk",
+    "GoogleCloudDisk",
+    "GoogleCloudDiskRawEmbedded",
+    "RawDisk"
+   ],
+   "evidence_output": [
+    "ExportedFileArtifact"
+   ],
+   "file": "turbinia/jobs/http_access_logs.py",
+   "name": "HTTPAccessLogExtractionJob",
+   "workers": [
+    "analysis"
+   ]
+  },
+  {
+   "binaries": [
+    "hindsight.py"
+   ],
+   "evidence_input": [
+    "ChromiumProfile"
+   ],
+   "evidence_output": [
+    "TextFile"
+   ],
+   "file": "turbinia/jobs/hindsight.py",
+   "name": "HindsightJob",
+   "workers": [
+    "hindsight"
+   ]
+  },
+  {
+   "binaries": [],
+   "evidence_input": [
+    "ContainerdContainer",
+    "Directory",
+    "DockerContainer",
+    "EwfDisk",
+    "GoogleCloudDisk",
+    "GoogleCloudDiskRawEmbedded",
+    "RawDisk"
+   ],
+   "evidence_output": [
+    "ReportText"
+   ],
+   "file": "turbinia/jobs/jenkins.py",
+   "name": "JenkinsAnalysisJob",
+   "workers": [
+    "jenkins"
+   ]
+  },
+  {
+   "binaries": [],
+   "evidence_input": [
+    "ExportedFileArtifact"
+   ],
+   "evidence_output": [
+    "ReportText"
+   ],
+   "file": "turbinia/jobs/jupyter.py",
+   "name": "JupyterAnalysisJob",
+   "workers": [
+    "jupyter"
+   ]
+  },
+  {
+   "binaries": [],
+   "evidence_input": [
+    "ContainerdContainer",
+    "Directory",
+    "DockerContainer",
+    "EwfDisk",
+    "GoogleCloudDisk",
+    "GoogleCloudDiskRawEmbedded",
+    "RawDisk"
+   ],
+   "evidence_output": [
+    "ExportedFileArtifact"
+   ],
+   "file": "turbinia/jobs/jupyter.py",
+   "name": "JupyterExtractionJob",
+   "workers": [
+    "jupyter"
+   ]
+  },
+  {
+   "binaries": [],
+   "evidence_input": [
+    "evidence_module.ExportedFileArtifactLLM"
+   ],
+   "evidence_output": [
+    "evidence_module.ReportText"
+   ],
+   "file": "turbinia/jobs/llm_artifacts_analyzer.py",
+   "name": "LLMAnalysisJob",
+   "workers": [
+    "analysis"
+   ]
+  },
+  {
+   "binaries": [],
+   "evidence_input": [
+    "evidence_module.CompressedDirectory",
+    "evidence_module.ContainerdContainer",
+    "evidence_module.Directory",
+    "evidence_module.DockerContainer",
+    "evidence_module.EwfDisk",
+    "evidence_module.GoogleCloudDisk",
+    "evidence_module.GoogleCloudDiskRawEmbedded",
+    "evidence_module.RawDisk"
+   ],
+   "evidence_output": [
+    "evidence_module.ExportedFileArtifactLLM"
+   ],
+   "file": "turbinia/jobs/llm_artifacts_analyzer.py",
+   "name": "LLMArtifactsExtractionJob",
+   "workers": [
+    "analysis"
+   ]
+  },
+  {
+   "binaries": [],
+   "evidence_input": [
+    "CompressedDirectory",
+    "ContainerdContainer",
+    "Directory",
+    "DockerContainer",
+    "EwfDisk",
+    "GoogleCloudDisk",
+    "GoogleCloudDiskRawEmbedded",
+    "RawDisk"
+   ],
+   "evidence_output": [
+    "ReportText"
+   ],
+   "file": "turbinia/jobs/linux_acct.py",
+   "name": "LinuxAccountAnalysisJob",
+   "workers": [
+    "analysis"
+   ]
+  },
+  {
+   "binaries": [],
+   "evidence_input": [
+    "ContainerdContainer",
+    "Directory",
+    "DockerContainer",
+    "EwfDisk",
+    "GoogleCloudDisk",
+    "GoogleCloudDiskRawEmbedded",
+    "RawDisk"
+   ],
+   "evidence_output": [
+    "ReportText"
+   ],
+   "file": "turbinia/jobs/ssh_analyzer.py",
+   "name": "LinuxSSHAnalysisJob",
+   "workers": [
+    "ssh_analyzer"
+   ]
+  },
+  {
+   "binaries": [],
+   "evidence_input": [
+    "MachoExtraction"
+   ],
+   "evidence_output": [
+    "ReportText"
+   ],
+   "file": "turbinia/jobs/macho.py",
+   "name": "MachoAnalysisJob",
+   "workers": [
+    "analysis"
+   ]
+  },
+  {
+   "binaries": [],
+   "evidence_input": [
+    "EwfDisk",
+    "GoogleCloudDisk",
+    "GoogleCloudDiskRawEmbedded",
+    "RawDisk"
+   ],
+   "evidence_output": [
+    "DiskPartition"
+   ],
+   "file": "turbinia/jobs/partitions.py",
+   "name": "PartitionEnumerationJob",
+   "workers": [
+    "partitions"
+   ]
+  },
+  {
+   "binaries": [
+    "photorec"
+   ],
+   "evidence_input": [
+    "DiskPartition"
+   ],
+   "evidence_output": [
+    "PhotorecOutput"
+   ],
+   "file": "turbinia/jobs/photorec.py",
+   "name": "PhotorecJob",
+   "workers": [
+    "photorec"
+   ]
+  },
+  {
+   "binaries": [
+    "fraken"
+   ],
+   "evidence_input": [
+    "BodyFile",
+    "CompressedDirectory",
+    "ContainerdContainer",
+    "Directory",
+    "DockerContainer",
+    "EwfDisk",
+    "GoogleCloudDisk",
+    "GoogleCloudDiskRawEmbedded",
+    "RawDisk"
+   ],
+   "evidence_output": [
+    "PlasoFile"
+   ],
+   "file": "turbinia/jobs/plaso.py",
+   "name": "PlasoJob",
+   "workers": [
+    "plaso"
+   ]
+  },
+  {
+   "binaries": [],
+   "evidence_input": [
+    "CompressedDirectory",
+    "ContainerdContainer",
+    "Directory",
+    "DiskPartition",
+    "DockerContainer"
+   ],
+   "evidence_output": [
+    "ReportText"
+   ],
+   "file": "turbinia/jobs/postgres_acct.py",
+   "name": "PostgresAcctAnalysisJob",
+   "workers": [
+    "analysis"
+   ]
+  },
+  {
+   "binaries": [],
+   "evidence_input": [
+    "PlasoFile"
+   ],
+   "evidence_output": [
+    "PlasoCsvFile"
+   ],
+   "file": "turbinia/jobs/psort.py",
+   "name": "PsortJob",
+   "workers": [
+    "psort"
+   ]
+  },
+  {
+   "binaries": [],
+   "evidence_input": [
+    "ExportedFileArtifact"
+   ],
+   "evidence_output": [
+    "ReportText"
+   ],
+   "file": "turbinia/jobs/redis.py",
+   "name": "RedisAnalysisJob",
+   "workers": [
+    "analysis"
+   ]
+  },
+  {
+   "binaries": [],
+   "evidence_input": [
+    "ContainerdContainer",
+    "Directory",
+    "DockerContainer",
+    "EwfDisk",
+    "GoogleCloudDisk",
+    "GoogleCloudDiskRawEmbedded",
+    "RawDisk"
+   ],
+   "evidence_output": [
+    "ExportedFileArtifact"
+   ],
+   "file": "turbinia/jobs/redis.py",
+   "name": "RedisExtractionJob",
+   "workers": [
+    "analysis"
+   ]
+  },
+  {
+   "binaries": [],
+   "evidence_input": [
+    "ExportedFileArtifact"
+   ],
+   "evidence_output": [
+    "ReportText"
+   ],
+   "file": "turbinia/jobs/sshd.py",
+   "name": "SSHDAnalysisJob",
+   "workers": [
+    "analysis"
+   ]
+  },
+  {
+   "binaries": [],
+   "evidence_input": [
+    "ContainerdContainer",
+    "Directory",
+    "DockerContainer",
+    "EwfDisk",
+    "GoogleCloudDisk",
+    "GoogleCloudDiskRawEmbedded",
+    "RawDisk"
+   ],
+   "evidence_output": [
+    "ExportedFileArtifact"
+   ],
+   "file": "turbinia/jobs/sshd.py",
+   "name": "SSHDExtractionJob",
+   "workers": [
+    "analysis"
+   ]
+  },
+  {
+   "binaries": [],
+   "evidence_input": [
+    "Directory",
+    "EwfDisk",
+    "RawDisk"
+   ],
+   "evidence_output": [
+    "ReportText"
+   ],
+   "file": "turbinia/jobs/worker_stat.py",
+   "name": "StatJob",
+   "workers": [
+    "worker_stat"
+   ]
+  },
+  {
+   "binaries": [
+    "strings"
+   ],
+   "evidence_input": [
+    "DiskPartition"
+   ],
+   "evidence_output": [
+    "TextFile"
+   ],
+   "file": "turbinia/jobs/strings.py",
+   "name": "StringsJob",
+   "workers": [
+    "strings"
+   ]
+  },
+  {
+   "binaries": [],
+   "evidence_input": [
+    "ExportedFileArtifact"
+   ],
+   "evidence_output": [
+    "ReportText"
+   ],
+   "file": "turbinia/jobs/tomcat.py",
+   "name": "TomcatAnalysisJob",
+   "workers": [
+    "analysis"
+   ]
+  },
+  {
+   "binaries": [],
+   "evidence_input": [
+    "ContainerdContainer",
+    "Directory",
+    "DockerContainer",
+    "EwfDisk",
+    "GoogleCloudDisk",
+    "GoogleCloudDiskRawEmbedded",
+    "RawDisk"
+   ],
+   "evidence_output": [
+    "ExportedFileArtifact"
+   ],
+   "file": "turbinia/jobs/tomcat.py",
+   "name": "TomcatExtractionJob",
+   "workers": [
+    "analysis"
+   ]
+  },
+  {
+   "binaries": [],
+   "evidence_input": [
+    "RawMemory"
+   ],
+   "evidence_output": [
+    "VolatilityReport"
+   ],
+   "file": "turbinia/jobs/volatility.py",
+   "name": "VolatilityJob",
+   "workers": [
+    "volatility"
+   ]
+  },
+  {
+   "binaries": [],
+   "evidence_input": [
+    "CompressedDirectory",
+    "ContainerdContainer",
+    "Directory",
+    "DockerContainer",
+    "EwfDisk",
+    "GoogleCloudDisk",
+    "GoogleCloudDiskRawEmbedded",
+    "RawDisk"
+   ],
+   "evidence_output": [
+    "ReportText"
+   ],
+   "file": "turbinia/jobs/windows_acct.py",
+   "name": "WindowsAccountAnalysisJob",
+   "workers": [
+    "analysis"
+   ]
+  },
+  {
+   "binaries": [],
+   "evidence_input": [
+    "CompressedDirectory",
+    "ContainerdContainer",
+    "Directory",
+    "DockerContainer",
+    "EwfDisk",
+    "GoogleCloudDisk",
+    "GoogleCloudDiskRawEmbedded",
+    "RawDisk"
+   ],
+   "evidence_output": [
+    "ReportText"
+   ],
+   "file": "turbinia/jobs/wordpress_creds.py",
+   "name": "WordpressCredsAnalysisJob",
+   "workers": [
+    "analysis"
+   ]
+  },
+  {
+   "binaries": [],
+   "evidence_input": [
+    "CompressedDirectory",
+    "ContainerdContainer",
+    "Directory",
+    "DiskPartition",
+    "DockerContainer"
+   ],
+   "evidence_output": [
+    "ReportText"
+   ],
+   "file": "turbinia/jobs/yara.py",
+   "name": "YaraAnalysisJob",
+   "workers": [
+    "analysis"
+   ]
+  }
+ ],
+ "licence": "Apache-2.0",
+ "note": "Facts extracted from job class attributes (evidence_input/evidence_output) and worker command lists. Copyright Google; Apache-2.0.",
+ "upstream": "https://github.com/google/turbinia"
+}

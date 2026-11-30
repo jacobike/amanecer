@@ -1,0 +1,176 @@
+name: Rust engine parity
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '42 4 * * *'
+
+permissions:
+  contents: read
+
+jobs:
+  image-parity:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c # v6.0.0
+        with:
+          python-version: '3.12'
+      - run: cargo fmt --check
+        working-directory: rust
+      - run: cargo clippy --locked --workspace --all-targets -- -D warnings
+        working-directory: rust
+      - run: cargo test --locked --workspace
+        working-directory: rust
+      - run: cargo build --locked --workspace --bins --examples
+        working-directory: rust
+      - run: cargo xtask gen --check
+        working-directory: rust
+      - run: python oracle/parse_one --corpus
+      - name: Install the platform CLI wheel and oracle dependencies
+        env:
+          RUSTUP_TOOLCHAIN: 1.100.1
+        run: python -m pip install . zstandard==0.25.0
+      - name: Compare the installed executable with the Python reference
+        run: python oracle/run.py --installed
+      - run: python oracle/qcow2_views.py
+      - run: python oracle/differencing_views.py
+      - run: python oracle/vmdk_views.py
+      - run: python oracle/check_adapters.py --rust rust/target/debug/amanecer --host-fixture rust/target/debug/examples/oracle_adapter_fixture
+      - run: python oracle/tools_catalogue.py --rust rust/target/debug/amanecer
+
+  client-interop:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c # v6.0.0
+        with:
+          python-version: '3.12'
+      - name: Select the Rust toolchain for source installs
+        shell: bash
+        run: |
+          rustup toolchain install 1.100.1 --profile minimal
+          echo "RUSTUP_TOOLCHAIN=1.100.1" >> "$GITHUB_ENV"
+      - run: python -m pip install '.[crypto]' mcp==1.30.0 utcp==1.2.0 utcp-cli==1.1.5 utcp-text==1.1.0 zstandard==0.25.0
+      - run: python oracle/check_mcp.py
+      - run: python oracle/check_utcp.py
+      - name: Select the installed CLI for parity tests
+        run: echo "PACKAGED_CLI=$(command -v amanecer)" >> "$GITHUB_ENV"
+      - run: python oracle/check_utcp.py --rust "$PACKAGED_CLI"
+      - run: python oracle/check_mcp.py --rust "$PACKAGED_CLI"
+      - run: python oracle/replay.py --rust "$PACKAGED_CLI"
+      - run: python oracle/scan.py --rust "$PACKAGED_CLI"
+      - run: python oracle/probe.py --rust "$PACKAGED_CLI"
+      - run: python oracle/plan.py --rust "$PACKAGED_CLI"
+      - run: python oracle/jobs.py --rust "$PACKAGED_CLI"
+      - run: python oracle/approvals.py --rust "$PACKAGED_CLI"
+      - run: python -m pip install 'maturin>=1.5,<2'
+      - run: maturin build --manifest-path crates/amanecer-py/Cargo.toml --locked --interpreter python --out ../dist/engine-test
+        working-directory: rust
+      - run: python -m pip install dist/engine-test/*.whl
+      - run: cargo build --manifest-path rust/Cargo.toml --locked --example oracle_adapter_fixture
+      - run: python oracle/binding_writes.py --rust "$PACKAGED_CLI" --adapter-fixture rust/target/debug/examples/oracle_adapter_fixture
+      - run: python oracle/zip_checks.py
+      - run: python oracle/ntfs_mft.py
+      - run: python oracle/refs_host.py --rust "$PACKAGED_CLI"
+      - run: python oracle/recover_views.py
+      - run: python oracle/recover_placement.py --rust "$PACKAGED_CLI"
+      - run: python oracle/recover_vdi_chain.py --rust "$PACKAGED_CLI"
+      - run: python oracle/recover_vhd.py --rust "$PACKAGED_CLI"
+      - run: python oracle/recover_vhdx.py --rust "$PACKAGED_CLI"
+      - run: python oracle/recover_vhdx_seeding.py --rust "$PACKAGED_CLI"
+      - name: Install qemu-img for external disk fixtures
+        run: |
+          if ! command -v qemu-img; then
+            sudo apt-get update
+            sudo apt-get install --no-install-recommends -y qemu-utils
+          fi
+      - run: python oracle/recover_vmdk.py --rust "$PACKAGED_CLI" --qemu-img qemu-img
+      - run: python oracle/recover_vmdk_set.py --rust "$PACKAGED_CLI"
+      - run: python oracle/recover_vmdk_chain.py --rust "$PACKAGED_CLI"
+      - run: python oracle/recover_qcow2.py --rust "$PACKAGED_CLI" --guest
+      - run: python oracle/recover_qcow2_acquired.py --rust "$PACKAGED_CLI"
+      - run: python oracle/recover_qcow2_placement.py --rust "$PACKAGED_CLI"
+      - run: python oracle/recover_fat_guest.py --rust "$PACKAGED_CLI"
+      - run: python oracle/recover_ext_guest.py --rust "$PACKAGED_CLI"
+      - run: python oracle/recover_xfs_guest.py --rust "$PACKAGED_CLI"
+      - run: python oracle/recover_qcow2_backing_placement.py --rust "$PACKAGED_CLI"
+      - run: python oracle/recover_qcow2_snapshot_placement.py --rust "$PACKAGED_CLI"
+      - run: python oracle/recover_qcow2_compressed_placement.py --rust "$PACKAGED_CLI"
+      - run: python oracle/recover_qcow2_encrypted_placement.py --rust "$PACKAGED_CLI" --qemu-img qemu-img
+      - run: python oracle/recover_qcow2_luks_key_placement.py --rust "$PACKAGED_CLI" --qemu-img qemu-img
+      - run: python oracle/recover_headerless.py --rust "$PACKAGED_CLI"
+      - run: python oracle/recover_headerless_fat.py --rust "$PACKAGED_CLI"
+      - run: python oracle/recover_headerless_xfs.py --rust "$PACKAGED_CLI"
+      - run: python oracle/ntfs_anchors.py
+      - run: python oracle/repair.py --rust "$PACKAGED_CLI"
+      - run: python oracle/encrypted_volumes.py --rust "$PACKAGED_CLI"
+      - run: python oracle/qcow2_crypto.py --rust "$PACKAGED_CLI"
+      - run: python oracle/pst_export.py
+      - run: python oracle/pst_rebuild.py --rust "$PACKAGED_CLI"
+      - run: python oracle/pst_standalone_export.py --rust "$PACKAGED_CLI"
+      - run: python oracle/match_attachments.py --rust "$PACKAGED_CLI"
+      - run: python oracle/salvage.py
+      - run: python oracle/salvage_pdf.py
+      - run: python oracle/salvage_standalone.py --rust "$PACKAGED_CLI"
+      - run: python oracle/salvage_text_standalone.py --rust "$PACKAGED_CLI"
+      - run: python oracle/salvage_png_standalone.py --rust "$PACKAGED_CLI"
+      - run: python oracle/salvage_zip_standalone.py --rust "$PACKAGED_CLI"
+      - run: python oracle/salvage_pdf_standalone.py --rust "$PACKAGED_CLI"
+      - run: python oracle/salvage_sqlite_standalone.py --rust "$PACKAGED_CLI"
+      - run: python oracle/salvage_pst_standalone.py --rust "$PACKAGED_CLI"
+      - run: python oracle/carve.py --rust "$PACKAGED_CLI"
+      - run: python oracle/capacity.py --rust "$PACKAGED_CLI"
+      - run: python oracle/recover_capacity.py --rust "$PACKAGED_CLI"
+      - run: python oracle/vss_views.py --rust "$PACKAGED_CLI"
+      - run: python oracle/vss_formats.py --rust "$PACKAGED_CLI" --qemu-img qemu-img
+      - run: python oracle/undelete.py --rust "$PACKAGED_CLI"
+      - run: python oracle/recovered_content.py
+
+  recovery-corpus:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c # v6.0.0
+        with:
+          python-version: '3.12'
+      - run: python -m pip install '.[crypto]' zstandard==0.25.0
+      - run: cargo build --release --locked -p amanecer-cli
+        working-directory: rust
+      - name: Compare both CLIs on every synthetic recovery case
+        run: sudo env "PATH=$PATH" python oracle/corpus.py "$RUNNER_TEMP/corpus" --rust rust/target/release/amanecer
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: corpus-parity
+          path: ${{ runner.temp }}/corpus/corpus-parity.json
+
+  pinned-adapters:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c # v6.0.0
+        with:
+          python-version: '3.12'
+      - run: cargo build --release --locked -p amanecer-cli
+        working-directory: rust
+      - name: Build adapter image
+        run: docker build --platform linux/arm64 --pull=false -t amanecer-pinned-adapters:noble - < tests/forensic/Dockerfile.pinned-adapters
+      - name: Verify binary pins and compare adapter outputs
+        run: >-
+          python oracle/check_pinned_adapters.py --rust rust/target/release/amanecer
+          --image amanecer-pinned-adapters:noble --output pinned-adapter-conformance.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: pinned-adapter-conformance-linux-arm64
+          path: pinned-adapter-conformance.json
+          if-no-files-found: error

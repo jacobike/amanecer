@@ -1,0 +1,805 @@
+# NIST CFTC function -> amanecer coverage. Hand-reviewed; JSON-compatible YAML.
+# Source taxonomy: NIST Computer Forensics Tool Catalog (US Government work).
+{
+  "snapshot": "catalogue/sources/nist/snapshot.json",
+  "snapshot_sha256": "fe01f49582debdd20c97ab0c62cdf6e6ef2884e88f8bdde605523b66812ecd43",
+  "reviewed_at": "2026-11-27",
+  "rule": "Every NIST function must be mapped. When the snapshot hash changes, re-review this file and update snapshot_sha256.",
+  "statuses": {
+    "amanecer": "native command; tests name the test that proves it",
+    "adapter": "external open tool (see catalogue/tools/<id>.yaml for tier and licence)",
+    "reference": "closed-only, verified: every tool has closed: true and `evidence` records the search for maintained open-source tools and why candidates were rejected",
+    "out_of_scope": "with a reason"
+  },
+  "functions": [
+    {
+      "ff_id": 1,
+      "name": "Disk Imaging",
+      "status": "amanecer",
+      "commands": [
+        "image info",
+        "image verify",
+        "image convert"
+      ],
+      "tests": [
+        "tests/test_images.py::TestImages::test_fixtures_read_and_verify"
+      ],
+      "note": "amanecer reads and converts acquired images; device acquisition itself goes to an adapter.",
+      "adapters": [
+        "libewf"
+      ],
+      "parameters": {
+        "Supported image file formats": {
+          "raw (dd)": {
+            "status": "amanecer",
+            "commands": [
+              "image convert"
+            ],
+            "tests": [
+              "tests/test_images.py::TestImages::test_split_raw"
+            ]
+          },
+          "Expert Witness (.e01)": {
+            "status": "amanecer",
+            "commands": [
+              "image info",
+              "image verify"
+            ],
+            "tests": [
+              "tests/test_images.py::TestImages::test_fixtures_read_and_verify",
+              "tests/test_images.py::TestImages::test_damaged_ewf_chunk_is_reported"
+            ]
+          },
+          "EnCase Evidence File Format Version 2 (.ex01)": {
+            "status": "amanecer",
+            "commands": [
+              "image info"
+            ],
+            "tests": [
+              "tests/test_images.py::TestImages::test_fixtures_read_and_verify"
+            ]
+          },
+          "virtual disk format (e.g., .vdi, .vhd, .vmdk)": {
+            "status": "amanecer",
+            "commands": [
+              "scan",
+              "recover",
+              "repair"
+            ],
+            "tests": [
+              "tests/test_unit.py::TestContainerFormats::test_vhd_dynamic_layout",
+              "tests/test_unit.py::TestContainerFormats::test_vmdk_sparse_layout",
+              "tests/test_unit.py::TestContainerFormats::test_vdi_layout"
+            ]
+          },
+          "Expert Witness (.l01)": {
+            "status": "adapter",
+            "tools": [
+              "libewf"
+            ],
+            "note": "logical evidence files; libewf reads LEF"
+          },
+          "Advanced Forensic Format (.aff)": {
+            "status": "out_of_scope",
+            "reason": "AFF v1 and v3 are not read (amanecer reads AFF4) - gap"
+          },
+          "ILook file format (.asb)": {
+            "status": "out_of_scope",
+            "reason": "ILook format is proprietary and undocumented"
+          },
+          "Apple Disk Image (.dmg)": {
+            "status": "out_of_scope",
+            "reason": "not read - gap"
+          },
+          "N/A": {
+            "status": "out_of_scope",
+            "reason": "placeholder value"
+          }
+        }
+      }
+    },
+    {
+      "ff_id": 2,
+      "name": "Deleted File Recovery",
+      "status": "amanecer",
+      "commands": [
+        "undelete"
+      ],
+      "tests": [
+        "tests/test_undelete_carve.py::TestDeleted::test_ntfs_record_marked_free"
+      ],
+      "adapters": [
+        "sleuthkit"
+      ],
+      "parameters": {
+        "Supported file systems": {
+          "NTFS": {
+            "status": "amanecer",
+            "commands": [
+              "undelete"
+            ],
+            "tests": [
+              "tests/test_undelete_carve.py::TestDeleted::test_ntfs_record_marked_free"
+            ]
+          },
+          "FAT32": {
+            "status": "amanecer",
+            "commands": [
+              "undelete"
+            ],
+            "tests": [
+              "tests/test_undelete_carve.py::TestDeleted::test_fat32_deleted_entry_with_long_name"
+            ]
+          },
+          "FAT": {
+            "status": "amanecer",
+            "commands": [
+              "undelete"
+            ],
+            "tests": [
+              "tests/test_undelete_carve.py::TestDeleted::test_fat32_deleted_entry_with_long_name"
+            ],
+            "note": "FAT32 only"
+          },
+          "EXT2": {
+            "status": "adapter",
+            "tools": [
+              "sleuthkit"
+            ],
+            "note": "amanecer undelete finds no deleted entries on a real ext2 image (tests/test_undelete_fs.py::TestUndeleteFilesystems::test_ext2 is an expected failure) - gap"
+          },
+          "EXT3": {
+            "status": "amanecer",
+            "commands": [
+              "undelete"
+            ],
+            "tests": [
+              "tests/test_undelete_fs.py::TestUndeleteFilesystems::test_ext3"
+            ]
+          },
+          "EXT4": {
+            "status": "amanecer",
+            "commands": [
+              "undelete"
+            ],
+            "tests": [
+              "tests/test_undelete_fs.py::TestUndeleteFilesystems::test_ext4"
+            ]
+          },
+          "exFAT": {
+            "status": "amanecer",
+            "commands": [
+              "undelete"
+            ],
+            "tests": [
+              "tests/test_undelete_fs.py::TestUndeleteFilesystems::test_exfat"
+            ]
+          },
+          "FAT12": {
+            "status": "adapter",
+            "tools": [
+              "sleuthkit"
+            ]
+          },
+          "FAT16": {
+            "status": "adapter",
+            "tools": [
+              "sleuthkit"
+            ]
+          },
+          "CDFS": {
+            "status": "adapter",
+            "tools": [
+              "sleuthkit"
+            ]
+          },
+          "UDF": {
+            "status": "out_of_scope",
+            "reason": "no open recovery tool identified - gap"
+          },
+          "HFS+": {
+            "status": "adapter",
+            "tools": [
+              "sleuthkit"
+            ]
+          },
+          "ReFS": {
+            "status": "amanecer",
+            "commands": [
+              "undelete"
+            ],
+            "tests": [
+              "tests/test_refs.py::Cli::test_undelete_command"
+            ],
+            "note": "ReFS 3.x: files still listed in older directory pages that survive in the metadata bands",
+            "reference": [
+              "disk-drill",
+              "intella",
+              "detego-suite-ultimate"
+            ]
+          },
+          "N/A": {
+            "status": "out_of_scope",
+            "reason": "placeholder value"
+          }
+        },
+        "Overwritten file identification": {
+          "default": {
+            "status": "amanecer",
+            "commands": [
+              "undelete"
+            ],
+            "tests": [
+              "tests/test_undelete_carve.py::TestAllocation::test_overwritten_is_never_intact"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "ff_id": 3,
+      "name": "Hardware Write Block",
+      "status": "out_of_scope",
+      "reason": "hardware device; amanecer is software that reads images"
+    },
+    {
+      "ff_id": 4,
+      "name": "Media Sanitization/Drive Re-use",
+      "status": "out_of_scope",
+      "reason": "destructive; amanecer never writes to evidence"
+    },
+    {
+      "ff_id": 5,
+      "name": "Mobile Device Acquisition, Analysis and Triage",
+      "status": "adapter",
+      "tools": [
+        "aleapp",
+        "ileapp"
+      ],
+      "note": "analysis of existing extractions only; device acquisition is reference-only",
+      "reference": [
+        "cellebrite-physical-analyzer",
+        "oxygen-forensic-detective",
+        "elcomsoft-ios-forensic-toolkit"
+      ]
+    },
+    {
+      "ff_id": 6,
+      "name": "String Search",
+      "status": "adapter",
+      "tools": [
+        "bulk_extractor",
+        "yara"
+      ]
+    },
+    {
+      "ff_id": 7,
+      "name": "Memory Capture and Analysis",
+      "status": "adapter",
+      "tools": [
+        "volatility3",
+        "avml"
+      ],
+      "note": "capture: avml (Linux); analysis: volatility3. Windows capture is reference-only (magnet-ram-capture)"
+    },
+    {
+      "ff_id": 8,
+      "name": "Hash Analysis",
+      "status": "amanecer",
+      "commands": [
+        "image verify",
+        "verify-output"
+      ],
+      "tests": [
+        "tests/test_provenance.py::TestHashingAndManifest::test_hash_file_streaming_matches_hashlib",
+        "tests/test_images.py::TestImages::test_fixtures_read_and_verify"
+      ],
+      "note": "SHA-256 of every output and media hash verification; hash sets and fuzzy hashing go to adapters",
+      "adapters": [
+        "hashdeep",
+        "ssdeep"
+      ],
+      "parameters": {
+        "Supported hash algorithms": {
+          "SHA2-256": {
+            "status": "amanecer",
+            "commands": [
+              "verify-output"
+            ],
+            "tests": [
+              "tests/test_provenance.py::TestHashingAndManifest::test_hash_file_streaming_matches_hashlib"
+            ]
+          },
+          "MD5": {
+            "status": "amanecer",
+            "commands": [
+              "image verify"
+            ],
+            "tests": [
+              "tests/test_images.py::TestImages::test_fixtures_read_and_verify"
+            ],
+            "note": "stored EWF MD5 recomputed"
+          },
+          "SHA1": {
+            "status": "amanecer",
+            "commands": [
+              "image verify"
+            ],
+            "tests": [
+              "tests/test_images.py::TestImages::test_fixtures_read_and_verify"
+            ],
+            "note": "stored EWF SHA1 recomputed"
+          },
+          "fuzzy hashing - ssdeep": {
+            "status": "adapter",
+            "tools": [
+              "ssdeep"
+            ]
+          },
+          "default": {
+            "status": "adapter",
+            "tools": [
+              "hashdeep"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "ff_id": 9,
+      "name": "Software Write Block",
+      "status": "out_of_scope",
+      "reason": "amanecer opens evidence read-only and refuses outputs on the input device, but is not a write blocker"
+    },
+    {
+      "ff_id": 10,
+      "name": "Windows Registry Analysis",
+      "status": "adapter",
+      "tools": [
+        "regripper",
+        "libregf"
+      ]
+    },
+    {
+      "ff_id": 11,
+      "name": "Forensics Boot Environment",
+      "status": "out_of_scope",
+      "reason": "boot environments are distributions; amanecer can be packaged into them"
+    },
+    {
+      "ff_id": 12,
+      "name": "Remote Capabilities / Remote Forensics",
+      "status": "out_of_scope",
+      "reason": "design D5: no network API by default"
+    },
+    {
+      "ff_id": 13,
+      "name": "Steganalysis",
+      "status": "adapter",
+      "tools": [
+        "aletheia",
+        "stegseek"
+      ],
+      "note": "aletheia: image steganalysis (active); stegseek: steghide detection/cracking (quiet since 2023). zsteg has no licence and StegExpose is archived, so neither is used"
+    },
+    {
+      "ff_id": 14,
+      "name": "P2P Analysis",
+      "status": "reference",
+      "tools": [
+        "p2p-marshal",
+        "magnet-axiom"
+      ],
+      "evidence": {
+        "checked_at": "2026-11-27",
+        "conclusion": "no maintained open-source P2P client-artefact analyser found",
+        "searches": [
+          "GitHub search: p2p forensics",
+          "GitHub search: bittorrent forensic"
+        ],
+        "rejected": [
+          {
+            "repo": "https://github.com/CarlosLannister/P2PForensic",
+            "reason": "last push 2016"
+          },
+          {
+            "repo": "https://github.com/jholtmann/BitTorrent-Forensics",
+            "reason": "single script, 6 stars, last push 2024-05"
+          },
+          {
+            "repo": "https://github.com/ot2i7ba/METanalyzer",
+            "reason": "eMule known.met only, 2 stars"
+          }
+        ]
+      }
+    },
+    {
+      "ff_id": 15,
+      "name": "Email Parsing",
+      "status": "amanecer",
+      "commands": [
+        "pst rebuild",
+        "pst export",
+        "match-attachments"
+      ],
+      "tests": [
+        "tests/test_unit.py::TestPstRebuild::test_rebuild_from_surviving_structures",
+        "tests/test_pst4k.py::TestPst4k::test_4k_plain_and_compressed"
+      ],
+      "adapters": [
+        "libpff",
+        "libpst"
+      ],
+      "parameters": {
+        "Supported mail types": {
+          "Outlook PST": {
+            "status": "amanecer",
+            "commands": [
+              "pst rebuild",
+              "pst export"
+            ],
+            "tests": [
+              "tests/test_unit.py::TestPstRebuild::test_rebuild_from_surviving_structures"
+            ]
+          },
+          "Outlook OST": {
+            "status": "amanecer",
+            "commands": [
+              "pst rebuild",
+              "pst export"
+            ],
+            "tests": [
+              "tests/test_pst4k.py::TestPst4k::test_4k_plain_and_compressed"
+            ],
+            "note": "OST 4K pages"
+          },
+          "Outlook": {
+            "status": "amanecer",
+            "commands": [
+              "pst export"
+            ],
+            "tests": [
+              "tests/test_pst4k.py::TestPst4k::test_512_still_reads"
+            ]
+          },
+          "Webservices for IMAP access": {
+            "status": "out_of_scope",
+            "reason": "live service access; design D5"
+          },
+          "Webmail (e.g., GMail, Hotmail, Yahoo)": {
+            "status": "out_of_scope",
+            "reason": "live service access; design D5"
+          },
+          "Gmail API": {
+            "status": "out_of_scope",
+            "reason": "live service access; design D5"
+          },
+          "Microsoft Graph API": {
+            "status": "out_of_scope",
+            "reason": "live service access; design D5"
+          },
+          "Microsoft Exchange": {
+            "status": "out_of_scope",
+            "reason": "live service access; design D5"
+          },
+          "N/A": {
+            "status": "out_of_scope",
+            "reason": "placeholder value"
+          },
+          "default": {
+            "status": "out_of_scope",
+            "reason": "not evaluated - gap: open parsers exist for several of these formats (mbox, maildir, EML, MSG) and are not in the catalogue"
+          }
+        }
+      }
+    },
+    {
+      "ff_id": 16,
+      "name": "Forensic Tool Suite (Mac Investigations)",
+      "status": "out_of_scope",
+      "reason": "amanecer is not a forensic suite (design D6: small core, no GUI); output feeds Autopsy/Plaso/Timesketch"
+    },
+    {
+      "ff_id": 17,
+      "name": "Forensic Tool Suite (Windows Investigations)",
+      "status": "out_of_scope",
+      "reason": "amanecer is not a forensic suite (design D6: small core, no GUI); output feeds Autopsy/Plaso/Timesketch"
+    },
+    {
+      "ff_id": 18,
+      "name": "Social Media",
+      "status": "adapter",
+      "tools": [
+        "aleapp",
+        "ileapp"
+      ],
+      "note": "social-media app artefacts in Android/iOS extractions; platform-side (cloud) data stays out of scope"
+    },
+    {
+      "ff_id": 19,
+      "name": "Web Browser Forensics",
+      "status": "adapter",
+      "tools": [
+        "hindsight"
+      ],
+      "note": "Chromium profiles; others are reference-only (magnet-axiom)"
+    },
+    {
+      "ff_id": 20,
+      "name": "Cloud Services",
+      "status": "out_of_scope",
+      "reason": "cloud services need credentials and network access; design D5"
+    },
+    {
+      "ff_id": 21,
+      "name": "Instant Messenger",
+      "status": "adapter",
+      "tools": [
+        "aleapp",
+        "ileapp"
+      ],
+      "note": "messenger databases in Android/iOS extractions"
+    },
+    {
+      "ff_id": 22,
+      "name": "File Carving",
+      "status": "amanecer",
+      "commands": [
+        "carve",
+        "salvage"
+      ],
+      "tests": [
+        "tests/test_undelete_carve.py::TestCarver::test_contiguous_byte_exact"
+      ],
+      "adapters": [
+        "testdisk",
+        "bulk_extractor"
+      ],
+      "parameters": {
+        "Supported file carving methods": {
+          "Support for carving fragmented files - two or more fragments are reassembled to form the original file": {
+            "status": "amanecer",
+            "commands": [
+              "carve"
+            ],
+            "tests": [
+              "tests/test_undelete_carve.py::TestCarver::test_bifragment"
+            ]
+          },
+          "Support for carving with file type validation - carved files are validated using a file type specific validator": {
+            "status": "amanecer",
+            "commands": [
+              "carve"
+            ],
+            "tests": [
+              "tests/test_undelete_carve.py::TestValidators::test_checked_means_whole_content"
+            ]
+          },
+          "Support for file structure-based carving - carving files using a certain level of knowledge of the internal structure of file types": {
+            "status": "amanecer",
+            "commands": [
+              "carve"
+            ],
+            "tests": [
+              "tests/test_undelete_carve.py::TestValidators::test_every_sample_has_its_true_length"
+            ]
+          },
+          "default": {
+            "status": "amanecer",
+            "commands": [
+              "carve"
+            ],
+            "tests": [
+              "tests/test_undelete_carve.py::TestCarver::test_contiguous_byte_exact"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "ff_id": 23,
+      "name": "Image Analysis (Video & Graphics Files)",
+      "status": "adapter",
+      "tools": [
+        "exiftool"
+      ],
+      "note": "metadata only; authenticity, camera fingerprinting and content analysis are reference-only",
+      "reference": [
+        "amped-five",
+        "authenticate"
+      ]
+    },
+    {
+      "ff_id": 24,
+      "name": "GPS Forensics",
+      "status": "adapter",
+      "tools": [
+        "gpsbabel",
+        "ileapp",
+        "aleapp"
+      ],
+      "note": "gpsbabel reads GPS receiver and track formats; ileapp/aleapp parse phone location stores"
+    },
+    {
+      "ff_id": 25,
+      "name": "Infotainment & Vehicle Forensics",
+      "status": "adapter",
+      "tools": [
+        "qnxprobe"
+      ],
+      "note": "qnxprobe reads infotainment file systems (QNX, flash file systems) from raw dumps; vehicle-specific acquisition and decoding (iVe) remains closed-only"
+    },
+    {
+      "ff_id": 26,
+      "name": "Password Recovery",
+      "status": "adapter",
+      "tools": [
+        "hashcat",
+        "john"
+      ],
+      "note": "amanecer decrypts BitLocker/LUKS with a supplied key but does not recover passwords"
+    },
+    {
+      "ff_id": 27,
+      "name": "VoIP Forensics",
+      "status": "adapter",
+      "tools": [
+        "wireshark"
+      ],
+      "note": "SIP/RTP decoding and call reconstruction from captures (tshark)"
+    },
+    {
+      "ff_id": 28,
+      "name": "WiFi Forensics",
+      "status": "adapter",
+      "tools": [
+        "kismet",
+        "aircrack-ng",
+        "wireshark"
+      ],
+      "note": "capture-file analysis; host WiFi profile artefacts are covered by aleapp/ileapp and registry adapters"
+    },
+    {
+      "ff_id": 29,
+      "name": "Video Analytics",
+      "status": "reference",
+      "tools": [
+        "cellebrite-pathfinder",
+        "detego-suite-ultimate"
+      ],
+      "evidence": {
+        "checked_at": "2026-11-27",
+        "conclusion": "no maintained open-source forensic video-analytics tool found",
+        "searches": [
+          "GitHub search: video analytics forensic"
+        ],
+        "rejected": [
+          {
+            "repo": "https://github.com/puckowski/VideoTriagePersonal",
+            "reason": "1 star, last push 2025-05"
+          },
+          {
+            "repo": "https://github.com/SuhasKanwar/VigiTrace",
+            "reason": "no licence"
+          }
+        ]
+      }
+    },
+    {
+      "ff_id": 30,
+      "name": "Database Forensics",
+      "status": "amanecer",
+      "commands": [
+        "salvage"
+      ],
+      "tests": [
+        "tests/test_salvage.py::TestSqlite::test_patterns"
+      ],
+      "note": "SQLite under intermittent encryption only",
+      "parameters": {
+        "Supported database types": {
+          "SQLite": {
+            "status": "amanecer",
+            "commands": [
+              "salvage"
+            ],
+            "tests": [
+              "tests/test_salvage.py::TestSqlite::test_patterns"
+            ]
+          },
+          "N/A": {
+            "status": "out_of_scope",
+            "reason": "placeholder value"
+          },
+          "default": {
+            "status": "out_of_scope",
+            "reason": "not evaluated - gap: server database files need per-engine tools that are not in the catalogue"
+          }
+        }
+      }
+    },
+    {
+      "ff_id": 31,
+      "name": "Drone Forensics",
+      "status": "adapter",
+      "tools": [
+        "dji-log-parser",
+        "circl-drone-forensic"
+      ],
+      "note": "DJI flight logs (MIT, active); DIY/FPV artefacts (AGPL-3.0, run as a subprocess only)"
+    },
+    {
+      "ff_id": 32,
+      "name": "Video Format Conversion",
+      "status": "adapter",
+      "tools": [
+        "ffmpeg"
+      ]
+    },
+    {
+      "ff_id": 33,
+      "name": "Disk Cataloging",
+      "status": "adapter",
+      "tools": [
+        "sleuthkit"
+      ],
+      "note": "file listing (fls); amanecer lists guest files only inside recovered containers"
+    },
+    {
+      "ff_id": 34,
+      "name": "Forensic File Copy",
+      "status": "amanecer",
+      "commands": [
+        "undelete",
+        "verify-output"
+      ],
+      "tests": [
+        "tests/test_provenance.py::TestVerifyOutput::test_modified",
+        "tests/test_hardening.py::TestExtract::test_collisions_and_hostile_names"
+      ],
+      "note": "every copied file is hashed into the run manifest and re-checkable"
+    },
+    {
+      "ff_id": 35,
+      "name": "Data Analytics",
+      "status": "out_of_scope",
+      "reason": "analytics over case data is downstream (Timesketch etc.)"
+    },
+    {
+      "ff_id": 36,
+      "name": "Live Response",
+      "status": "out_of_scope",
+      "reason": "amanecer works on images, not live systems"
+    },
+    {
+      "ff_id": 37,
+      "name": "Incident Response Forensic Tracking & Reporting",
+      "status": "out_of_scope",
+      "reason": "case management is outside the tool"
+    },
+    {
+      "ff_id": 38,
+      "name": "Tool Validation",
+      "status": "out_of_scope",
+      "reason": "amanecer validates itself (oracle, synthetic cases) but is not a write-blocker test harness"
+    },
+    {
+      "ff_id": 39,
+      "name": "Open Source Intelligent Tool",
+      "status": "out_of_scope",
+      "reason": "category describes licensing, not a capability; amanecer is itself GPL-3.0-or-later"
+    },
+    {
+      "ff_id": 40,
+      "name": "Smartwatch Extraction/Analysis",
+      "status": "out_of_scope",
+      "reason": "no tools listed by NIST; no open format documentation identified"
+    },
+    {
+      "ff_id": 41,
+      "name": "Mobile Device Sanitization",
+      "status": "out_of_scope",
+      "reason": "destructive; amanecer never writes to evidence"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+ "api": "ecosystems",
+ "derived": {
+  "archived": false,
+  "latest_tag": null,
+  "latest_tag_at": null,
+  "licence": "gpl-3.0",
+  "open_issues": 24,
+  "pushed_at": "2026-07-16T11:39:56.000Z"
+ },
+ "fetched_at": "2026-11-27",
+ "http_status": 200,
+ "key": "GitHub/GuidoBartoli/sherloq"
+}

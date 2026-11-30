@@ -1,0 +1,967 @@
+{
+ "commit": "c5ee993e5cea1b2a3d6cad701de278d29e5428d6",
+ "entries": [
+  {
+   "name": "AccessData FTK Imager",
+   "section": "Disk Image Creation Tools",
+   "url": "http://accessdata.com/product-download/?/support/adownloads#FTKImager"
+  },
+  {
+   "name": "AChoir",
+   "section": "Windows Evidence Collection",
+   "url": "https://github.com/OMENScan/AChoir"
+  },
+  {
+   "name": "Acquire",
+   "section": "Evidence Collection",
+   "url": "https://github.com/fox-it/acquire"
+  },
+  {
+   "name": "Any Run",
+   "section": "Sandboxing/Reversing Tools",
+   "url": "https://app.any.run/"
+  },
+  {
+   "name": "AppCompatProcessor",
+   "section": "Log Analysis Tools",
+   "url": "https://github.com/mbevilacqua/appcompatprocessor"
+  },
+  {
+   "name": "APT Hunter",
+   "section": "Log Analysis Tools",
+   "url": "https://github.com/ahmedkhlief/APT-Hunter"
+  },
+  {
+   "name": "APTSimulator",
+   "section": "Adversary Emulation",
+   "url": "https://github.com/NextronSystems/APTSimulator"
+  },
+  {
+   "name": "artifactcollector",
+   "section": "Evidence Collection",
+   "url": "https://github.com/forensicanalysis/artifactcollector"
+  },
+  {
+   "name": "Atomic Red Team (ART)",
+   "section": "Adversary Emulation",
+   "url": "https://github.com/redcanaryco/atomic-red-team"
+  },
+  {
+   "name": "Aurora Incident Response",
+   "section": "Timeline Tools",
+   "url": "https://github.com/cyb3rfox/Aurora-Incident-Response"
+  },
+  {
+   "name": "AutoTTP",
+   "section": "Adversary Emulation",
+   "url": "https://github.com/jymcheong/AutoTTP"
+  },
+  {
+   "name": "AVML",
+   "section": "Memory Analysis Tools",
+   "url": "https://github.com/microsoft/avml"
+  },
+  {
+   "name": "Belkasoft Evidence Center",
+   "section": "All-In-One Tools",
+   "url": "https://belkasoft.com/ec"
+  },
+  {
+   "name": "Belkasoft Live RAM Capturer",
+   "section": "Memory Imaging Tools",
+   "url": "http://belkasoft.com/ram-capturer"
+  },
+  {
+   "name": "Bitscout",
+   "section": "Disk Image Creation Tools",
+   "url": "https://github.com/vitaly-kamluk/bitscout"
+  },
+  {
+   "name": "bulk_extractor",
+   "section": "Evidence Collection",
+   "url": "https://github.com/simsong/bulk_extractor"
+  },
+  {
+   "name": "Caldera",
+   "section": "Adversary Emulation",
+   "url": "https://github.com/mitre/caldera"
+  },
+  {
+   "name": "CAPA",
+   "section": "Sandboxing/Reversing Tools",
+   "url": "https://github.com/mandiant/capa"
+  },
+  {
+   "name": "CAPEv2",
+   "section": "Sandboxing/Reversing Tools",
+   "url": "https://github.com/kevoreilly/CAPEv2"
+  },
+  {
+   "name": "Catalyst",
+   "section": "Incident Management",
+   "url": "https://github.com/SecurityBrewery/catalyst"
+  },
+  {
+   "name": "CCF-VM",
+   "section": "Linux Distributions",
+   "url": "https://github.com/rough007/CCF-VM"
+  },
+  {
+   "name": "Chainsaw",
+   "section": "Log Analysis Tools",
+   "url": "https://github.com/countercept/chainsaw"
+  },
+  {
+   "name": "CimSweep",
+   "section": "All-In-One Tools",
+   "url": "https://github.com/PowerShellMafia/CimSweep"
+  },
+  {
+   "name": "CIRTkit",
+   "section": "All-In-One Tools",
+   "url": "https://github.com/byt3smith/CIRTKit"
+  },
+  {
+   "name": "Cold Disk Quick Response",
+   "section": "Evidence Collection",
+   "url": "https://github.com/rough007/CDQR"
+  },
+  {
+   "name": "Computer Aided Investigative Environment (CAINE)",
+   "section": "Linux Distributions",
+   "url": "http://www.caine-live.net/index.html"
+  },
+  {
+   "name": "Cortex",
+   "section": "Other Tools",
+   "url": "https://thehive-project.org"
+  },
+  {
+   "name": "CORTEX XSOAR",
+   "section": "Incident Management",
+   "url": "https://www.paloaltonetworks.com/cortex/xsoar"
+  },
+  {
+   "name": "Crits",
+   "section": "Other Tools",
+   "url": "https://crits.github.io/"
+  },
+  {
+   "name": "Crowd Response",
+   "section": "Windows Evidence Collection",
+   "url": "http://www.crowdstrike.com/community-tools/"
+  },
+  {
+   "name": "Cuckoo",
+   "section": "Sandboxing/Reversing Tools",
+   "url": "https://github.com/cuckoosandbox/cuckoo"
+  },
+  {
+   "name": "Cuckoo-modified",
+   "section": "Sandboxing/Reversing Tools",
+   "url": "https://github.com/spender-sandbox/cuckoo-modified"
+  },
+  {
+   "name": "Cuckoo-modified-api",
+   "section": "Sandboxing/Reversing Tools",
+   "url": "https://github.com/keithjjones/cuckoo-modified-api"
+  },
+  {
+   "name": "Cutter",
+   "section": "Sandboxing/Reversing Tools",
+   "url": "https://github.com/rizinorg/cutter"
+  },
+  {
+   "name": "Cyber Triage",
+   "section": "All-In-One Tools",
+   "url": "http://www.cybertriage.com"
+  },
+  {
+   "name": "CyberCPR",
+   "section": "Incident Management",
+   "url": "https://www.cybercpr.com"
+  },
+  {
+   "name": "CyLR",
+   "section": "Evidence Collection",
+   "url": "https://github.com/orlikoski/CyLR"
+  },
+  {
+   "name": "Cynative",
+   "section": "All-In-One Tools",
+   "url": "https://github.com/cynative/cynative"
+  },
+  {
+   "name": "Cyphon",
+   "section": "Incident Management",
+   "url": "https://medevel.com/cyphon/"
+  },
+  {
+   "name": "DFIR ORC",
+   "section": "Windows Evidence Collection",
+   "url": "https://dfir-orc.github.io/"
+  },
+  {
+   "name": "DFIRTrack",
+   "section": "Incident Management",
+   "url": "https://github.com/dfirtrack/dfirtrack"
+  },
+  {
+   "name": "DFTimewolf",
+   "section": "Incident Management",
+   "url": "https://github.com/log2timeline/dftimewolf"
+  },
+  {
+   "name": "Diffy",
+   "section": "Other Tools",
+   "url": "https://github.com/Netflix-Skunkworks/diffy"
+  },
+  {
+   "name": "Dissect",
+   "section": "All-In-One Tools",
+   "url": "https://github.com/fox-it/dissect"
+  },
+  {
+   "name": "domfind",
+   "section": "Other Tools",
+   "url": "https://github.com/diogo-fernan/domfind"
+  },
+  {
+   "name": "Doorman",
+   "section": "All-In-One Tools",
+   "url": "https://github.com/mwielgoszewski/doorman"
+  },
+  {
+   "name": "DumpsterFire",
+   "section": "Adversary Emulation",
+   "url": "https://github.com/TryCatchHCF/DumpsterFire"
+  },
+  {
+   "name": "Event Log Explorer",
+   "section": "Log Analysis Tools",
+   "url": "https://eventlogxp.com/"
+  },
+  {
+   "name": "Event Log Observer",
+   "section": "Log Analysis Tools",
+   "url": "https://lizard-labs.com/event_log_observer.aspx"
+  },
+  {
+   "name": "Evolve",
+   "section": "Memory Analysis Tools",
+   "url": "https://github.com/JamesHabben/evolve"
+  },
+  {
+   "name": "Fast Incident Response (FIR)",
+   "section": "Incident Management",
+   "url": "https://github.com/certsocietegenerale/FIR/"
+  },
+  {
+   "name": "FastIR Collector",
+   "section": "Windows Evidence Collection",
+   "url": "https://github.com/SekoiaLab/Fastir_Collector"
+  },
+  {
+   "name": "FastIR Collector Linux",
+   "section": "Linux Evidence Collection",
+   "url": "https://github.com/SekoiaLab/Fastir_Collector_Linux"
+  },
+  {
+   "name": "Fenrir",
+   "section": "Scanner Tools",
+   "url": "https://github.com/Neo23x0/Fenrir"
+  },
+  {
+   "name": "Fibratus",
+   "section": "Windows Evidence Collection",
+   "url": "https://github.com/rabbitstack/fibratus"
+  },
+  {
+   "name": "Fileintel",
+   "section": "Other Tools",
+   "url": "https://github.com/keithjjones/fileintel"
+  },
+  {
+   "name": "Flare",
+   "section": "All-In-One Tools",
+   "url": "https://github.com/fireeye/flare-vm"
+  },
+  {
+   "name": "Fleetdm",
+   "section": "All-In-One Tools",
+   "url": "https://github.com/fleetdm/fleet"
+  },
+  {
+   "name": "Forensic Artifacts",
+   "section": "Evidence Collection",
+   "url": "https://github.com/ForensicArtifacts/artifacts"
+  },
+  {
+   "name": "GetData Forensic Imager",
+   "section": "Disk Image Creation Tools",
+   "url": "http://www.forensicimager.com/"
+  },
+  {
+   "name": "Ghidra",
+   "section": "Sandboxing/Reversing Tools",
+   "url": "https://github.com/NationalSecurityAgency/ghidra"
+  },
+  {
+   "name": "GRR Rapid Response",
+   "section": "All-In-One Tools",
+   "url": "https://github.com/google/grr"
+  },
+  {
+   "name": "Guymager",
+   "section": "Disk Image Creation Tools",
+   "url": "http://guymager.sourceforge.net"
+  },
+  {
+   "name": "Hayabusa",
+   "section": "Log Analysis Tools",
+   "url": "https://github.com/Yamato-Security/hayabusa"
+  },
+  {
+   "name": "HELK",
+   "section": "Other Tools",
+   "url": "https://github.com/Cyb3rWard0g/HELK"
+  },
+  {
+   "name": "Highlighter",
+   "section": "Timeline Tools",
+   "url": "https://www.fireeye.com/services/freeware/highlighter.html"
+  },
+  {
+   "name": "Hindsight",
+   "section": "Other Tools",
+   "url": "https://github.com/obsidianforensics/hindsight"
+  },
+  {
+   "name": "Hoarder",
+   "section": "Windows Evidence Collection",
+   "url": "https://github.com/muteb/Hoarder"
+  },
+  {
+   "name": "Hostintel",
+   "section": "Other Tools",
+   "url": "https://github.com/keithjjones/hostintel"
+  },
+  {
+   "name": "Hybrid-Analysis",
+   "section": "Sandboxing/Reversing Tools",
+   "url": "https://www.hybrid-analysis.com/"
+  },
+  {
+   "name": "imagemounter",
+   "section": "Other Tools",
+   "url": "https://github.com/ralphje/imagemounter"
+  },
+  {
+   "name": "Intezer",
+   "section": "Sandboxing/Reversing Tools",
+   "url": "https://analyze.intezer.com/#/"
+  },
+  {
+   "name": "Invoke-LiveResponse",
+   "section": "Windows Evidence Collection",
+   "url": "https://github.com/mgreen27/Invoke-LiveResponse"
+  },
+  {
+   "name": "inVtero.net",
+   "section": "Memory Analysis Tools",
+   "url": "https://github.com/ShaneK2/inVtero.net"
+  },
+  {
+   "name": "IOC Finder",
+   "section": "Windows Evidence Collection",
+   "url": "https://www.fireeye.com/services/freeware/ioc-finder.html"
+  },
+  {
+   "name": "IPASIS",
+   "section": "Other Tools",
+   "url": "https://ipasis.com/"
+  },
+  {
+   "name": "ir-rescue",
+   "section": "Evidence Collection",
+   "url": "https://github.com/diogo-fernan/ir-rescue"
+  },
+  {
+   "name": "IREC",
+   "section": "Windows Evidence Collection",
+   "url": "https://binalyze.com/products/irec-free/"
+  },
+  {
+   "name": "IRIS",
+   "section": "All-In-One Tools",
+   "url": "https://github.com/dfir-iris/iris-web"
+  },
+  {
+   "name": "IRTriage",
+   "section": "Windows Evidence Collection",
+   "url": "https://github.com/AJMartel/IRTriage"
+  },
+  {
+   "name": "Joe Sandbox (Community)",
+   "section": "Sandboxing/Reversing Tools",
+   "url": "https://www.joesandbox.com/"
+  },
+  {
+   "name": "Kansa",
+   "section": "Other Tools",
+   "url": "https://github.com/davehull/Kansa/"
+  },
+  {
+   "name": "KAPE",
+   "section": "Windows Evidence Collection",
+   "url": "https://www.kroll.com/en/services/cyber-risk/incident-response-litigation-support/kroll-artifact-parser-extractor-kape"
+  },
+  {
+   "name": "Kaspersky CyberTrace",
+   "section": "Log Analysis Tools",
+   "url": "https://support.kaspersky.com/13850"
+  },
+  {
+   "name": "Kelora",
+   "section": "Log Analysis Tools",
+   "url": "https://github.com/dloss/kelora"
+  },
+  {
+   "name": "Knockknock",
+   "section": "OSX Evidence Collection",
+   "url": "https://objective-see.com/products/knockknock.html"
+  },
+  {
+   "name": "Kuiper",
+   "section": "All-In-One Tools",
+   "url": "https://github.com/DFIRKuiper/Kuiper"
+  },
+  {
+   "name": "Limacharlie",
+   "section": "All-In-One Tools",
+   "url": "https://www.limacharlie.io/"
+  },
+  {
+   "name": "LiME",
+   "section": "Memory Analysis Tools",
+   "url": "https://github.com/504ensicsLabs/LiME"
+  },
+  {
+   "name": "Linux Memory Grabber",
+   "section": "Memory Imaging Tools",
+   "url": "https://github.com/halpomeranz/lmg/"
+  },
+  {
+   "name": "Log Parser Lizard",
+   "section": "Log Analysis Tools",
+   "url": "https://lizard-labs.com/log_parser_lizard.aspx"
+  },
+  {
+   "name": "Logdissect",
+   "section": "Log Analysis Tools",
+   "url": "https://github.com/dogoncouch/logdissect"
+  },
+  {
+   "name": "LogonTracer",
+   "section": "Log Analysis Tools",
+   "url": "https://github.com/JPCERTCC/LogonTracer"
+  },
+  {
+   "name": "LOKI",
+   "section": "Scanner Tools",
+   "url": "https://github.com/Neo23x0/Loki"
+  },
+  {
+   "name": "Lorg",
+   "section": "Log Analysis Tools",
+   "url": "https://github.com/jensvoid/lorg"
+  },
+  {
+   "name": "macOS Artifact Parsing Tool (mac_apt)",
+   "section": "OSX Evidence Collection",
+   "url": "https://github.com/ydkhatri/mac_apt"
+  },
+  {
+   "name": "Magnet ACQUIRE",
+   "section": "Disk Image Creation Tools",
+   "url": "https://www.magnetforensics.com/magnet-acquire/"
+  },
+  {
+   "name": "MAGNET DumpIt",
+   "section": "Linux Evidence Collection",
+   "url": "https://github.com/MagnetForensics/dumpit-linux"
+  },
+  {
+   "name": "MAGNET DumpIt",
+   "section": "Memory Imaging Tools",
+   "url": "https://www.magnetforensics.com/resources/magnet-dumpit-for-windows"
+  },
+  {
+   "name": "Magnet RAM Capture",
+   "section": "Memory Imaging Tools",
+   "url": "https://www.magnetforensics.com/free-tool-magnet-ram-capture/"
+  },
+  {
+   "name": "MalConfScan",
+   "section": "Memory Analysis Tools",
+   "url": "https://github.com/JPCERTCC/MalConfScan"
+  },
+  {
+   "name": "Margarita Shotgun",
+   "section": "Evidence Collection",
+   "url": "https://github.com/ThreatResponse/margaritashotgun"
+  },
+  {
+   "name": "Mastiff",
+   "section": "Sandboxing/Reversing Tools",
+   "url": "https://github.com/KoreLogicSecurity/mastiff"
+  },
+  {
+   "name": "Matano",
+   "section": "All-In-One Tools",
+   "url": "https://github.com/matanolabs/matano"
+  },
+  {
+   "name": "MEERKAT",
+   "section": "Windows Evidence Collection",
+   "url": "https://github.com/TonyPhipps/Meerkat"
+  },
+  {
+   "name": "Memoryze",
+   "section": "Memory Analysis Tools",
+   "url": "https://www.fireeye.com/services/freeware/memoryze.html"
+  },
+  {
+   "name": "Memoryze for Mac",
+   "section": "Memory Analysis Tools",
+   "url": "https://www.fireeye.com/services/freeware/memoryze.html"
+  },
+  {
+   "name": "Metadefender Cloud",
+   "section": "Sandboxing/Reversing Tools",
+   "url": "https://www.metadefender.com"
+  },
+  {
+   "name": "Metta",
+   "section": "Adversary Emulation",
+   "url": "https://github.com/uber-common/metta"
+  },
+  {
+   "name": "MFT Browser",
+   "section": "Other Tools",
+   "url": "https://github.com/kacos2000/MFT_Browser"
+  },
+  {
+   "name": "Microsoft ProcDump",
+   "section": "Process Dump Tools",
+   "url": "https://docs.microsoft.com/en-us/sysinternals/downloads/procdump"
+  },
+  {
+   "name": "Morgue",
+   "section": "Timeline Tools",
+   "url": "https://github.com/etsy/morgue"
+  },
+  {
+   "name": "MozDef",
+   "section": "All-In-One Tools",
+   "url": "https://github.com/mozilla/MozDef"
+  },
+  {
+   "name": "Munin",
+   "section": "Other Tools",
+   "url": "https://github.com/Neo23x0/munin"
+  },
+  {
+   "name": "MutableSecurity",
+   "section": "All-In-One Tools",
+   "url": "https://github.com/MutableSecurity/mutablesecurity"
+  },
+  {
+   "name": "Network Flight Simulator",
+   "section": "Adversary Emulation",
+   "url": "https://github.com/alphasoc/flightsim"
+  },
+  {
+   "name": "nightHawk",
+   "section": "All-In-One Tools",
+   "url": "https://github.com/biggiesmallsAG/nightHawkResponse"
+  },
+  {
+   "name": "NST - Network Security Toolkit",
+   "section": "Linux Distributions",
+   "url": "https://sourceforge.net/projects/nst/files/latest/download?source=files"
+  },
+  {
+   "name": "NullSec Linux",
+   "section": "Linux Distributions",
+   "url": "https://github.com/bad-antics/nullsec-linux"
+  },
+  {
+   "name": "NullSec LogReaper",
+   "section": "Log Analysis Tools",
+   "url": "https://github.com/bad-antics/nullsec-logreaper"
+  },
+  {
+   "name": "Open Computer Forensics Architecture",
+   "section": "All-In-One Tools",
+   "url": "http://sourceforge.net/projects/ocfa/"
+  },
+  {
+   "name": "Orochi",
+   "section": "Memory Analysis Tools",
+   "url": "https://github.com/LDO-CERT/orochi"
+  },
+  {
+   "name": "OSForensics",
+   "section": "Memory Imaging Tools",
+   "url": "http://www.osforensics.com/"
+  },
+  {
+   "name": "osquery",
+   "section": "All-In-One Tools",
+   "url": "https://osquery.io/"
+  },
+  {
+   "name": "OSX Auditor",
+   "section": "OSX Evidence Collection",
+   "url": "https://github.com/jipegit/OSXAuditor"
+  },
+  {
+   "name": "OSX Collector",
+   "section": "OSX Evidence Collection",
+   "url": "https://github.com/yelp/osxcollector"
+  },
+  {
+   "name": "PALADIN",
+   "section": "Linux Distributions",
+   "url": "https://sumuri.com/software/paladin/"
+  },
+  {
+   "name": "Panorama",
+   "section": "Windows Evidence Collection",
+   "url": "https://github.com/AlmCo/Panorama"
+  },
+  {
+   "name": "Plaso",
+   "section": "Timeline Tools",
+   "url": "https://github.com/log2timeline/plaso"
+  },
+  {
+   "name": "PMDump",
+   "section": "Process Dump Tools",
+   "url": "http://www.ntsecurity.nu/toolbox/pmdump/"
+  },
+  {
+   "name": "PowerForensics",
+   "section": "Windows Evidence Collection",
+   "url": "https://github.com/Invoke-IR/PowerForensics"
+  },
+  {
+   "name": "PowerSponse",
+   "section": "Other Tools",
+   "url": "https://github.com/swisscom/PowerSponse"
+  },
+  {
+   "name": "PSRecon",
+   "section": "Windows Evidence Collection",
+   "url": "https://github.com/gfoss/PSRecon/"
+  },
+  {
+   "name": "PyaraScanner",
+   "section": "Other Tools",
+   "url": "https://github.com/nogoodconfig/pyarascanner"
+  },
+  {
+   "name": "Raccine",
+   "section": "Other Tools",
+   "url": "https://github.com/Neo23x0/Raccine"
+  },
+  {
+   "name": "Radare2",
+   "section": "Sandboxing/Reversing Tools",
+   "url": "https://github.com/radareorg/radare2"
+  },
+  {
+   "name": "RaQet",
+   "section": "Other Tools",
+   "url": "https://raqet.github.io/"
+  },
+  {
+   "name": "rastrea2r",
+   "section": "Other Tools",
+   "url": "https://github.com/rastrea2r/rastrea2r"
+  },
+  {
+   "name": "REA",
+   "section": "Sandboxing/Reversing Tools",
+   "url": "https://github.com/morluto/rea"
+  },
+  {
+   "name": "Red Team Automation (RTA)",
+   "section": "Adversary Emulation",
+   "url": "https://github.com/endgameinc/RTA"
+  },
+  {
+   "name": "RedHunt-OS",
+   "section": "Adversary Emulation",
+   "url": "https://github.com/redhuntlabs/RedHunt-OS"
+  },
+  {
+   "name": "Redline",
+   "section": "All-In-One Tools",
+   "url": "https://www.fireeye.com/services/freeware/redline.html"
+  },
+  {
+   "name": "RegRipper",
+   "section": "Windows Evidence Collection",
+   "url": "https://github.com/keydet89/RegRipper3.0"
+  },
+  {
+   "name": "Rekall",
+   "section": "Memory Analysis Tools",
+   "url": "http://www.rekall-forensic.com/"
+  },
+  {
+   "name": "Reverse.IT",
+   "section": "Sandboxing/Reversing Tools",
+   "url": "https://www.reverse.it/"
+  },
+  {
+   "name": "Rizin",
+   "section": "Sandboxing/Reversing Tools",
+   "url": "https://github.com/rizinorg/rizin"
+  },
+  {
+   "name": "RTIR",
+   "section": "Incident Management",
+   "url": "https://www.bestpractical.com/rtir/"
+  },
+  {
+   "name": "Sandia Cyber Omni Tracker (SCOT)",
+   "section": "Incident Management",
+   "url": "https://github.com/sandialabs/scot"
+  },
+  {
+   "name": "SANS Investigative Forensic Toolkit (SIFT) Workstation",
+   "section": "Linux Distributions",
+   "url": "http://digital-forensics.sans.org/community/downloads"
+  },
+  {
+   "name": "Scout2",
+   "section": "Other Tools",
+   "url": "https://nccgroup.github.io/Scout2/"
+  },
+  {
+   "name": "Security Onion",
+   "section": "Linux Distributions",
+   "url": "https://github.com/Security-Onion-Solutions/security-onion"
+  },
+  {
+   "name": "Shuffle",
+   "section": "Incident Management",
+   "url": "https://github.com/frikky/Shuffle"
+  },
+  {
+   "name": "Sigma",
+   "section": "Log Analysis Tools",
+   "url": "https://github.com/SigmaHQ/sigma"
+  },
+  {
+   "name": "SOC Multi-tool",
+   "section": "All-In-One Tools",
+   "url": "https://github.com/zdhenard42/SOC-Multitool"
+  },
+  {
+   "name": "SPECTR3",
+   "section": "Evidence Collection",
+   "url": "https://github.com/alpine-sec/SPECTR3"
+  },
+  {
+   "name": "Spyre",
+   "section": "Scanner Tools",
+   "url": "https://github.com/spyre-project/spyre"
+  },
+  {
+   "name": "sqhunter",
+   "section": "Other Tools",
+   "url": "https://github.com/0x4d31/sqhunter"
+  },
+  {
+   "name": "Stalk",
+   "section": "Other Tools",
+   "url": "https://www.percona.com/doc/percona-toolkit/2.2/pt-stalk.html"
+  },
+  {
+   "name": "Stenographer",
+   "section": "Other Tools",
+   "url": "https://github.com/google/stenographer"
+  },
+  {
+   "name": "StreamAlert",
+   "section": "Log Analysis Tools",
+   "url": "https://github.com/airbnb/streamalert"
+  },
+  {
+   "name": "StringSifter",
+   "section": "Sandboxing/Reversing Tools",
+   "url": "https://github.com/fireeye/stringsifter"
+  },
+  {
+   "name": "sysmon-config",
+   "section": "Other Tools",
+   "url": "https://github.com/SwiftOnSecurity/sysmon-config"
+  },
+  {
+   "name": "sysmon-modular",
+   "section": "Other Tools",
+   "url": "https://github.com/olafhartong/sysmon-modular"
+  },
+  {
+   "name": "SysmonSearch",
+   "section": "Log Analysis Tools",
+   "url": "https://github.com/JPCERTCC/SysmonSearch"
+  },
+  {
+   "name": "The Appliance for Digital Investigation and Analysis (ADIA)",
+   "section": "Linux Distributions",
+   "url": "https://forensics.cert.org/#ADIA"
+  },
+  {
+   "name": "The ESF Playground",
+   "section": "OSX Evidence Collection",
+   "url": "https://themittenmac.com/the-esf-playground/"
+  },
+  {
+   "name": "The Sleuth Kit & Autopsy",
+   "section": "All-In-One Tools",
+   "url": "http://www.sleuthkit.org"
+  },
+  {
+   "name": "TheHive",
+   "section": "All-In-One Tools",
+   "url": "https://thehive-project.org/"
+  },
+  {
+   "name": "Threat.Zone",
+   "section": "Sandboxing/Reversing Tools",
+   "url": "https://app.threat.zone"
+  },
+  {
+   "name": "threat_note",
+   "section": "Incident Management",
+   "url": "https://github.com/defpoint/threat_note"
+  },
+  {
+   "name": "Timesketch",
+   "section": "Timeline Tools",
+   "url": "https://github.com/google/timesketch"
+  },
+  {
+   "name": "traceroute-circl",
+   "section": "Other Tools",
+   "url": "https://github.com/CIRCL/traceroute-circl"
+  },
+  {
+   "name": "UAC",
+   "section": "Evidence Collection",
+   "url": "https://github.com/tclahr/uac"
+  },
+  {
+   "name": "Valkyrie Comodo",
+   "section": "Sandboxing/Reversing Tools",
+   "url": "https://valkyrie.comodo.com"
+  },
+  {
+   "name": "VanGuard",
+   "section": "All-In-One Tools",
+   "url": "https://github.com/ridgelinecyberdefence/vanguard"
+  },
+  {
+   "name": "Velociraptor",
+   "section": "All-In-One Tools",
+   "url": "https://github.com/Velocidex/velociraptor"
+  },
+  {
+   "name": "Viper",
+   "section": "Sandboxing/Reversing Tools",
+   "url": "https://github.com/viper-framework/viper"
+  },
+  {
+   "name": "Virustotal",
+   "section": "Sandboxing/Reversing Tools",
+   "url": "https://www.virustotal.com"
+  },
+  {
+   "name": "Visualize_Logs",
+   "section": "Sandboxing/Reversing Tools",
+   "url": "https://github.com/keithjjones/visualize_logs"
+  },
+  {
+   "name": "Volatility",
+   "section": "Memory Analysis Tools",
+   "url": "https://github.com/volatilityfoundation/volatility"
+  },
+  {
+   "name": "Volatility 3",
+   "section": "Memory Analysis Tools",
+   "url": "https://github.com/volatilityfoundation/volatility3"
+  },
+  {
+   "name": "VolatilityBot",
+   "section": "Memory Analysis Tools",
+   "url": "https://github.com/mkorman90/VolatilityBot"
+  },
+  {
+   "name": "VolDiff",
+   "section": "Memory Analysis Tools",
+   "url": "https://github.com/aim4r/VolDiff"
+  },
+  {
+   "name": "WELA",
+   "section": "Log Analysis Tools",
+   "url": "https://github.com/Yamato-Security/WELA"
+  },
+  {
+   "name": "WindowsSCOPE",
+   "section": "Memory Analysis Tools",
+   "url": "http://www.windowsscope.com/windowsscope-cyber-forensics/"
+  },
+  {
+   "name": "Wiretap",
+   "section": "Other Tools",
+   "url": "https://github.com/aixisstudio/Wiretap"
+  },
+  {
+   "name": "X-Ray 2.0",
+   "section": "Other Tools",
+   "url": "https://www.raymond.cc/blog/xray/"
+  },
+  {
+   "name": "X-Ways Forensics",
+   "section": "All-In-One Tools",
+   "url": "http://www.x-ways.net/forensics/"
+  },
+  {
+   "name": "Yomi",
+   "section": "Sandboxing/Reversing Tools",
+   "url": "https://yomi.yoroi.company"
+  },
+  {
+   "name": "Zenduty",
+   "section": "Incident Management",
+   "url": "https://www.zenduty.com"
+  },
+  {
+   "name": "Zentral",
+   "section": "All-In-One Tools",
+   "url": "https://github.com/zentralopensource/zentral"
+  },
+  {
+   "name": "Zircolite",
+   "section": "Log Analysis Tools",
+   "url": "https://github.com/wagga40/Zircolite"
+  }
+ ],
+ "licence": "Apache-2.0",
+ "upstream": "https://github.com/meirwah/awesome-incident-response"
+}

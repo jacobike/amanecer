@@ -1,0 +1,136 @@
+{
+  "target": "aarch64-apple-darwin",
+  "candidate_source_sha256": "d8d59bebf7b4c411449936b542eb6b08da4312ade1074c401529dbd7f6c58a67",
+  "release_archive_sha256": "cd90077fb5c90486f7dca5c99a9f71d4cf8af02aab000ae9943501341d129ec5",
+  "wheel_sha256": "bd019f29bab611193f9553aaee258dddecc58cfa4f669550972326eac806c92f",
+  "byte_identical_wheel_builds": 2,
+  "verified_files": {
+    "licenses/LICENSE": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+    "licenses/NOTICE": "45f811e833d6790248c9b42758c86021bafe08fb19084d162420deed32823ed5",
+    "licenses/zlib-third-party-license.txt": "dfa6a7467a83eee4d0ce8ba52b369043620966d8a5f91539db073f61d01616e2",
+    "sboms/amanecer-engine-wheel.cdx.json": "d9cfe58550460fda8758ad98aaf18f531c913c4f105b37537b12fdc00eab2d97"
+  },
+  "cli_provenance_sha256": "d98824c6be6c333b3c6586cf7f2257ff35684fd0b8444b3893871f5f9412b82b",
+  "binding_matrix": {
+    "installed engine wheel": {
+      "operations": [
+        "image.convert",
+        "undelete",
+        "recover",
+        "shadows.extract",
+        "salvage",
+        "carve",
+        "repair",
+        "pst.rebuild",
+        "pst.export",
+        "match-attachments",
+        "adapter.run"
+      ],
+      "large_write_approval": true,
+      "completed_and_missing_job_status": true
+    },
+    "packaged C dylib": {
+      "operations": [
+        "image.convert",
+        "undelete",
+        "recover",
+        "shadows.extract",
+        "salvage",
+        "carve",
+        "repair",
+        "pst.rebuild",
+        "pst.export",
+        "match-attachments",
+        "adapter.run"
+      ],
+      "large_write_approval": true,
+      "completed_and_missing_job_status": true
+    }
+  },
+  "reads": [
+    {
+      "op": "capacity",
+      "exit_code": 0,
+      "report_equal": true,
+      "manifest_fields_equal": true
+    },
+    {
+      "op": "scan",
+      "exit_code": 3,
+      "report_equal": true,
+      "manifest_fields_equal": true
+    },
+    {
+      "op": "probe",
+      "exit_code": 0,
+      "report_equal": true,
+      "manifest_fields_equal": true
+    },
+    {
+      "op": "image.info",
+      "exit_code": 0,
+      "report_equal": true,
+      "manifest_fields_equal": true
+    },
+    {
+      "op": "image.verify",
+      "exit_code": 0,
+      "report_equal": true,
+      "manifest_fields_equal": true
+    },
+    {
+      "op": "shadows.list",
+      "exit_code": 3,
+      "report_equal": true,
+      "manifest_fields_equal": true
+    }
+  ],
+  "oracle_sha256": "7fa052ff6826ea20e09bf2e26f33a06332305aaf2ed814a06d90ddf75ca0a3da",
+  "interpreter_checks": [
+    {
+      "python": "3.10.20",
+      "machine": "arm64",
+      "logged_raw_verified": true,
+      "ewf_stored_hashes": {
+        "md5": true,
+        "sha1": true
+      }
+    },
+    {
+      "python": "3.11.15",
+      "machine": "arm64",
+      "logged_raw_verified": true,
+      "ewf_stored_hashes": {
+        "md5": true,
+        "sha1": true
+      }
+    },
+    {
+      "python": "3.12.13",
+      "machine": "arm64",
+      "logged_raw_verified": true,
+      "ewf_stored_hashes": {
+        "md5": true,
+        "sha1": true
+      }
+    },
+    {
+      "python": "3.13.14",
+      "machine": "arm64",
+      "logged_raw_verified": true,
+      "ewf_stored_hashes": {
+        "md5": true,
+        "sha1": true
+      }
+    },
+    {
+      "python": "3.14.6",
+      "machine": "arm64",
+      "logged_raw_verified": true,
+      "ewf_stored_hashes": {
+        "md5": true,
+        "sha1": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+[package]
+name = "amanecer-native-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2021"
+license = "GPL-3.0-or-later"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+amanecer-native = { path = "..", default-features = false }
+
+[workspace]
+
+[[bin]]
+name = "pst_scan"
+path = "fuzz_targets/pst_scan.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "windows"
+path = "fuzz_targets/windows.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "find_all"
+path = "fuzz_targets/find_all.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "decompress"
+path = "fuzz_targets/decompress.rs"
+test = false
+doc = false

@@ -1,0 +1,16 @@
+[build-system]
+requires = ["maturin>=1.5,<2"]
+build-backend = "maturin"
+
+[project]
+name = "amanecer-native"
+version = "0.2.0a0"
+description = "Optional compiled kernels for amanecer: installs the amanecer_native module"
+license = "GPL-3.0-or-later"
+requires-python = ">=3.10"
+readme = "README.md"
+classifiers = ["Programming Language :: Rust", "Programming Language :: Python :: Implementation :: CPython", "Topic :: System :: Recovery Tools"]
+
+[tool.maturin]
+module-name = "amanecer_native"
+features = ["python"]

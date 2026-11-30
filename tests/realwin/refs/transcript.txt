@@ -1,0 +1,3108 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: [redacted]
+Username: WORKGROUP\SYSTEM
+RunAs User: WORKGROUP\SYSTEM
+Configuration Name: 
+Machine: WINDOWS-TEST-B (Microsoft Windows NT 10.0.26200.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.EXE -NoProfile -ExecutionPolicy Bypass -File C:\realwin\run.ps1
+Process ID: 2148
+PSVersion: 5.1.26100.6584
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.6584
+BuildVersion: 10.0.26100.6584
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is O:\transcript.txt
+=== phase 0
+host REFS4K : ReFS cluster 4096 partition at 16777216
+host REFS64K : ReFS cluster 65536 partition at 16777216
+host DEVDRV : ReFS cluster 4096 partition at 16777216
+New-Item : Access to the path 'pre' is denied.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : PermissionDenied: (D:\pre:String) [New-Item], UnauthorizedAccessException
+    + FullyQualifiedErrorId : CreateDirectoryUnauthorizedAccessError,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Access to the path 'pre' is denied.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : PermissionDenied: (D:\pre:String) [New-Item], UnauthorizedAccessException
+    + FullyQualifiedErrorId : CreateDirectoryUnauthorizedAccessError,Microsoft.PowerShell.Commands.NewItemCommand
+
+Exception calling "WriteAllBytes" with "2" argument(s): "Could not find a part of the path 'D:\pre\fill0_0017.bin'."
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : DirectoryNotFoundException
+Exception calling "WriteAllBytes" with "2" argument(s): "Could not find a part of the path 'D:\pre\fill0_0017.bin'."
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : DirectoryNotFoundException
+
+New-Item : Access to the path 'pre' is denied.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : PermissionDenied: (D:\pre:String) [New-Item], UnauthorizedAccessException
+    + FullyQualifiedErrorId : CreateDirectoryUnauthorizedAccessError,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Access to the path 'pre' is denied.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : PermissionDenied: (D:\pre:String) [New-Item], UnauthorizedAccessException
+    + FullyQualifiedErrorId : CreateDirectoryUnauthorizedAccessError,Microsoft.PowerShell.Commands.NewItemCommand
+
+Exception calling "WriteAllBytes" with "2" argument(s): "Could not find a part of the path 'D:\pre\fill0_0018.bin'."
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : DirectoryNotFoundException
+Exception calling "WriteAllBytes" with "2" argument(s): "Could not find a part of the path 'D:\pre\fill0_0018.bin'."
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : DirectoryNotFoundException
+
+New-Item : Access to the path 'pre' is denied.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : PermissionDenied: (D:\pre:String) [New-Item], UnauthorizedAccessException
+    + FullyQualifiedErrorId : CreateDirectoryUnauthorizedAccessError,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Access to the path 'pre' is denied.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : PermissionDenied: (D:\pre:String) [New-Item], UnauthorizedAccessException
+    + FullyQualifiedErrorId : CreateDirectoryUnauthorizedAccessError,Microsoft.PowerShell.Commands.NewItemCommand
+
+Exception calling "WriteAllBytes" with "2" argument(s): "Could not find a part of the path 'D:\pre\fill0_0019.bin'."
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : DirectoryNotFoundException
+Exception calling "WriteAllBytes" with "2" argument(s): "Could not find a part of the path 'D:\pre\fill0_0019.bin'."
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : DirectoryNotFoundException
+
+New-Item : Access to the path 'pre' is denied.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : PermissionDenied: (D:\pre:String) [New-Item], UnauthorizedAccessException
+    + FullyQualifiedErrorId : CreateDirectoryUnauthorizedAccessError,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Access to the path 'pre' is denied.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : PermissionDenied: (D:\pre:String) [New-Item], UnauthorizedAccessException
+    + FullyQualifiedErrorId : CreateDirectoryUnauthorizedAccessError,Microsoft.PowerShell.Commands.NewItemCommand
+
+Exception calling "WriteAllBytes" with "2" argument(s): "Could not find a part of the path 'D:\pre\fill0_0020.bin'."
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : DirectoryNotFoundException
+Exception calling "WriteAllBytes" with "2" argument(s): "Could not find a part of the path 'D:\pre\fill0_0020.bin'."
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : DirectoryNotFoundException
+
+New-Item : Access to the path 'pre' is denied.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : PermissionDenied: (D:\pre:String) [New-Item], UnauthorizedAccessException
+    + FullyQualifiedErrorId : CreateDirectoryUnauthorizedAccessError,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Access to the path 'pre' is denied.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : PermissionDenied: (D:\pre:String) [New-Item], UnauthorizedAccessException
+    + FullyQualifiedErrorId : CreateDirectoryUnauthorizedAccessError,Microsoft.PowerShell.Commands.NewItemCommand
+
+Exception calling "WriteAllBytes" with "2" argument(s): "Could not find a part of the path 'D:\pre\fill0_0021.bin'."
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : DirectoryNotFoundException
+Exception calling "WriteAllBytes" with "2" argument(s): "Could not find a part of the path 'D:\pre\fill0_0021.bin'."
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : DirectoryNotFoundException
+
+New-Item : Access to the path 'pre' is denied.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : PermissionDenied: (D:\pre:String) [New-Item], UnauthorizedAccessException
+    + FullyQualifiedErrorId : CreateDirectoryUnauthorizedAccessError,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Access to the path 'pre' is denied.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : PermissionDenied: (D:\pre:String) [New-Item], UnauthorizedAccessException
+    + FullyQualifiedErrorId : CreateDirectoryUnauthorizedAccessError,Microsoft.PowerShell.Commands.NewItemCommand
+
+Exception calling "WriteAllBytes" with "2" argument(s): "Could not find a part of the path 'D:\pre\fill0_0022.bin'."
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : DirectoryNotFoundException
+Exception calling "WriteAllBytes" with "2" argument(s): "Could not find a part of the path 'D:\pre\fill0_0022.bin'."
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : DirectoryNotFoundException
+
+New-Item : Access to the path 'pre' is denied.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : PermissionDenied: (D:\pre:String) [New-Item], UnauthorizedAccessException
+    + FullyQualifiedErrorId : CreateDirectoryUnauthorizedAccessError,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Access to the path 'pre' is denied.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : PermissionDenied: (D:\pre:String) [New-Item], UnauthorizedAccessException
+    + FullyQualifiedErrorId : CreateDirectoryUnauthorizedAccessError,Microsoft.PowerShell.Commands.NewItemCommand
+
+Exception calling "WriteAllBytes" with "2" argument(s): "Could not find a part of the path 'D:\pre\fill0_0023.bin'."
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : DirectoryNotFoundException
+Exception calling "WriteAllBytes" with "2" argument(s): "Could not find a part of the path 'D:\pre\fill0_0023.bin'."
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : DirectoryNotFoundException
+
+New-Item : Access to the path 'pre' is denied.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : PermissionDenied: (D:\pre:String) [New-Item], UnauthorizedAccessException
+    + FullyQualifiedErrorId : CreateDirectoryUnauthorizedAccessError,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Access to the path 'pre' is denied.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : PermissionDenied: (D:\pre:String) [New-Item], UnauthorizedAccessException
+    + FullyQualifiedErrorId : CreateDirectoryUnauthorizedAccessError,Microsoft.PowerShell.Commands.NewItemCommand
+
+Exception calling "WriteAllBytes" with "2" argument(s): "Could not find a part of the path 'D:\pre\fill0_0024.bin'."
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : DirectoryNotFoundException
+Exception calling "WriteAllBytes" with "2" argument(s): "Could not find a part of the path 'D:\pre\fill0_0024.bin'."
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : DirectoryNotFoundException
+
+New-Item : Access to the path 'pre' is denied.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : PermissionDenied: (D:\pre:String) [New-Item], UnauthorizedAccessException
+    + FullyQualifiedErrorId : CreateDirectoryUnauthorizedAccessError,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Access to the path 'pre' is denied.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : PermissionDenied: (D:\pre:String) [New-Item], UnauthorizedAccessException
+    + FullyQualifiedErrorId : CreateDirectoryUnauthorizedAccessError,Microsoft.PowerShell.Commands.NewItemCommand
+
+Exception calling "WriteAllBytes" with "2" argument(s): "Could not find a part of the path 'D:\pre\fill0_0025.bin'."
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : DirectoryNotFoundException
+Exception calling "WriteAllBytes" with "2" argument(s): "Could not find a part of the path 'D:\pre\fill0_0025.bin'."
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : DirectoryNotFoundException
+
+New-Item : Access to the path 'pre' is denied.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : PermissionDenied: (D:\pre:String) [New-Item], UnauthorizedAccessException
+    + FullyQualifiedErrorId : CreateDirectoryUnauthorizedAccessError,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Access to the path 'pre' is denied.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : PermissionDenied: (D:\pre:String) [New-Item], UnauthorizedAccessException
+    + FullyQualifiedErrorId : CreateDirectoryUnauthorizedAccessError,Microsoft.PowerShell.Commands.NewItemCommand
+
+Exception calling "WriteAllBytes" with "2" argument(s): "Could not find a part of the path 'D:\pre\fill0_0026.bin'."
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : DirectoryNotFoundException
+Exception calling "WriteAllBytes" with "2" argument(s): "Could not find a part of the path 'D:\pre\fill0_0026.bin'."
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : DirectoryNotFoundException
+
+New-Item : Access to the path 'pre' is denied.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : PermissionDenied: (D:\pre:String) [New-Item], UnauthorizedAccessException
+    + FullyQualifiedErrorId : CreateDirectoryUnauthorizedAccessError,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Access to the path 'pre' is denied.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : PermissionDenied: (D:\pre:String) [New-Item], UnauthorizedAccessException
+    + FullyQualifiedErrorId : CreateDirectoryUnauthorizedAccessError,Microsoft.PowerShell.Commands.NewItemCommand
+
+Exception calling "WriteAllBytes" with "2" argument(s): "Could not find a part of the path 'D:\pre\fill0_0027.bin'."
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : DirectoryNotFoundException
+Exception calling "WriteAllBytes" with "2" argument(s): "Could not find a part of the path 'D:\pre\fill0_0027.bin'."
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : DirectoryNotFoundException
+
+New-Item : Access to the path 'pre' is denied.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : PermissionDenied: (D:\pre:String) [New-Item], UnauthorizedAccessException
+    + FullyQualifiedErrorId : CreateDirectoryUnauthorizedAccessError,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Access to the path 'pre' is denied.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : PermissionDenied: (D:\pre:String) [New-Item], UnauthorizedAccessException
+    + FullyQualifiedErrorId : CreateDirectoryUnauthorizedAccessError,Microsoft.PowerShell.Commands.NewItemCommand
+
+Exception calling "WriteAllBytes" with "2" argument(s): "Could not find a part of the path 'D:\pre\fill0_0028.bin'."
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : DirectoryNotFoundException
+Exception calling "WriteAllBytes" with "2" argument(s): "Could not find a part of the path 'D:\pre\fill0_0028.bin'."
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : DirectoryNotFoundException
+
+New-Item : Access to the path 'pre' is denied.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : PermissionDenied: (D:\pre:String) [New-Item], UnauthorizedAccessException
+    + FullyQualifiedErrorId : CreateDirectoryUnauthorizedAccessError,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Access to the path 'pre' is denied.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : PermissionDenied: (D:\pre:String) [New-Item], UnauthorizedAccessException
+    + FullyQualifiedErrorId : CreateDirectoryUnauthorizedAccessError,Microsoft.PowerShell.Commands.NewItemCommand
+
+Exception calling "WriteAllBytes" with "2" argument(s): "Could not find a part of the path 'D:\pre\fill0_0029.bin'."
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : DirectoryNotFoundException
+Exception calling "WriteAllBytes" with "2" argument(s): "Could not find a part of the path 'D:\pre\fill0_0029.bin'."
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : DirectoryNotFoundException
+
+New-Item : Access to the path 'pre' is denied.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : PermissionDenied: (D:\pre:String) [New-Item], UnauthorizedAccessException
+    + FullyQualifiedErrorId : CreateDirectoryUnauthorizedAccessError,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Access to the path 'pre' is denied.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : PermissionDenied: (D:\pre:String) [New-Item], UnauthorizedAccessException
+    + FullyQualifiedErrorId : CreateDirectoryUnauthorizedAccessError,Microsoft.PowerShell.Commands.NewItemCommand
+
+Exception calling "WriteAllBytes" with "2" argument(s): "Could not find a part of the path 'D:\pre\fill0_0030.bin'."
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : DirectoryNotFoundException
+Exception calling "WriteAllBytes" with "2" argument(s): "Could not find a part of the path 'D:\pre\fill0_0030.bin'."
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : DirectoryNotFoundException
+
+New-Item : Access to the path 'pre' is denied.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : PermissionDenied: (D:\pre:String) [New-Item], UnauthorizedAccessException
+    + FullyQualifiedErrorId : CreateDirectoryUnauthorizedAccessError,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Access to the path 'pre' is denied.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : PermissionDenied: (D:\pre:String) [New-Item], UnauthorizedAccessException
+    + FullyQualifiedErrorId : CreateDirectoryUnauthorizedAccessError,Microsoft.PowerShell.Commands.NewItemCommand
+
+Exception calling "WriteAllBytes" with "2" argument(s): "Could not find a part of the path 'D:\pre\fill0_0031.bin'."
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : DirectoryNotFoundException
+Exception calling "WriteAllBytes" with "2" argument(s): "Could not find a part of the path 'D:\pre\fill0_0031.bin'."
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : DirectoryNotFoundException
+
+New-Item : Access to the path 'pre' is denied.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : PermissionDenied: (D:\pre:String) [New-Item], UnauthorizedAccessException
+    + FullyQualifiedErrorId : CreateDirectoryUnauthorizedAccessError,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Access to the path 'pre' is denied.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : PermissionDenied: (D:\pre:String) [New-Item], UnauthorizedAccessException
+    + FullyQualifiedErrorId : CreateDirectoryUnauthorizedAccessError,Microsoft.PowerShell.Commands.NewItemCommand
+
+Exception calling "WriteAllBytes" with "2" argument(s): "Could not find a part of the path 'D:\pre\fill0_0032.bin'."
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : DirectoryNotFoundException
+Exception calling "WriteAllBytes" with "2" argument(s): "Could not find a part of the path 'D:\pre\fill0_0032.bin'."
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : DirectoryNotFoundException
+
+Remove-Item : Cannot find path 'D:\pre\fill0_0017.bin' because it does not exist.
+At C:\realwin\run.ps1:216 char:44
++         for ($i = 0; $i -lt 16; $i += 2) { Remove-Item $pre[$i] }
++                                            ~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (D:\pre\fill0_0017.bin:String) [Remove-Item], ItemNotFoundException
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : Cannot find path 'D:\pre\fill0_0017.bin' because it does not exist.
+At C:\realwin\run.ps1:216 char:44
++         for ($i = 0; $i -lt 16; $i += 2) { Remove-Item $pre[$i] }
++                                            ~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (D:\pre\fill0_0017.bin:String) [Remove-Item], ItemNotFoundException
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.RemoveItemCommand
+
+Remove-Item : Cannot find path 'D:\pre\fill0_0019.bin' because it does not exist.
+At C:\realwin\run.ps1:216 char:44
++         for ($i = 0; $i -lt 16; $i += 2) { Remove-Item $pre[$i] }
++                                            ~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (D:\pre\fill0_0019.bin:String) [Remove-Item], ItemNotFoundException
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : Cannot find path 'D:\pre\fill0_0019.bin' because it does not exist.
+At C:\realwin\run.ps1:216 char:44
++         for ($i = 0; $i -lt 16; $i += 2) { Remove-Item $pre[$i] }
++                                            ~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (D:\pre\fill0_0019.bin:String) [Remove-Item], ItemNotFoundException
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.RemoveItemCommand
+
+Remove-Item : Cannot find path 'D:\pre\fill0_0021.bin' because it does not exist.
+At C:\realwin\run.ps1:216 char:44
++         for ($i = 0; $i -lt 16; $i += 2) { Remove-Item $pre[$i] }
++                                            ~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (D:\pre\fill0_0021.bin:String) [Remove-Item], ItemNotFoundException
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : Cannot find path 'D:\pre\fill0_0021.bin' because it does not exist.
+At C:\realwin\run.ps1:216 char:44
++         for ($i = 0; $i -lt 16; $i += 2) { Remove-Item $pre[$i] }
++                                            ~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (D:\pre\fill0_0021.bin:String) [Remove-Item], ItemNotFoundException
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.RemoveItemCommand
+
+Remove-Item : Cannot find path 'D:\pre\fill0_0023.bin' because it does not exist.
+At C:\realwin\run.ps1:216 char:44
++         for ($i = 0; $i -lt 16; $i += 2) { Remove-Item $pre[$i] }
++                                            ~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (D:\pre\fill0_0023.bin:String) [Remove-Item], ItemNotFoundException
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : Cannot find path 'D:\pre\fill0_0023.bin' because it does not exist.
+At C:\realwin\run.ps1:216 char:44
++         for ($i = 0; $i -lt 16; $i += 2) { Remove-Item $pre[$i] }
++                                            ~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (D:\pre\fill0_0023.bin:String) [Remove-Item], ItemNotFoundException
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.RemoveItemCommand
+
+Remove-Item : Cannot find path 'D:\pre\fill0_0025.bin' because it does not exist.
+At C:\realwin\run.ps1:216 char:44
++         for ($i = 0; $i -lt 16; $i += 2) { Remove-Item $pre[$i] }
++                                            ~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (D:\pre\fill0_0025.bin:String) [Remove-Item], ItemNotFoundException
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : Cannot find path 'D:\pre\fill0_0025.bin' because it does not exist.
+At C:\realwin\run.ps1:216 char:44
++         for ($i = 0; $i -lt 16; $i += 2) { Remove-Item $pre[$i] }
++                                            ~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (D:\pre\fill0_0025.bin:String) [Remove-Item], ItemNotFoundException
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.RemoveItemCommand
+
+Remove-Item : Cannot find path 'D:\pre\fill0_0027.bin' because it does not exist.
+At C:\realwin\run.ps1:216 char:44
++         for ($i = 0; $i -lt 16; $i += 2) { Remove-Item $pre[$i] }
++                                            ~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (D:\pre\fill0_0027.bin:String) [Remove-Item], ItemNotFoundException
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : Cannot find path 'D:\pre\fill0_0027.bin' because it does not exist.
+At C:\realwin\run.ps1:216 char:44
++         for ($i = 0; $i -lt 16; $i += 2) { Remove-Item $pre[$i] }
++                                            ~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (D:\pre\fill0_0027.bin:String) [Remove-Item], ItemNotFoundException
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.RemoveItemCommand
+
+Remove-Item : Cannot find path 'D:\pre\fill0_0029.bin' because it does not exist.
+At C:\realwin\run.ps1:216 char:44
++         for ($i = 0; $i -lt 16; $i += 2) { Remove-Item $pre[$i] }
++                                            ~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (D:\pre\fill0_0029.bin:String) [Remove-Item], ItemNotFoundException
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : Cannot find path 'D:\pre\fill0_0029.bin' because it does not exist.
+At C:\realwin\run.ps1:216 char:44
++         for ($i = 0; $i -lt 16; $i += 2) { Remove-Item $pre[$i] }
++                                            ~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (D:\pre\fill0_0029.bin:String) [Remove-Item], ItemNotFoundException
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.RemoveItemCommand
+
+Remove-Item : Cannot find path 'D:\pre\fill0_0031.bin' because it does not exist.
+At C:\realwin\run.ps1:216 char:44
++         for ($i = 0; $i -lt 16; $i += 2) { Remove-Item $pre[$i] }
++                                            ~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (D:\pre\fill0_0031.bin:String) [Remove-Item], ItemNotFoundException
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : Cannot find path 'D:\pre\fill0_0031.bin' because it does not exist.
+At C:\realwin\run.ps1:216 char:44
++         for ($i = 0; $i -lt 16; $i += 2) { Remove-Item $pre[$i] }
++                                            ~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (D:\pre\fill0_0031.bin:String) [Remove-Item], ItemNotFoundException
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.RemoveItemCommand
+
+New-Item : Cannot find drive. A drive with the name '50' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (50:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot find drive. A drive with the name '50' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (50:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+
+Join-Path : Cannot find drive. A drive with the name '50' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (50:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name '50' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (50:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+
+New-Item : Cannot find drive. A drive with the name '50' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (50:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot find drive. A drive with the name '50' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (50:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+
+Join-Path : Cannot find drive. A drive with the name '50' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (50:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name '50' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (50:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+
+New-Item : Cannot find drive. A drive with the name '50' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (50:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot find drive. A drive with the name '50' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (50:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+
+Join-Path : Cannot find drive. A drive with the name '50' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (50:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name '50' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (50:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+
+New-Item : Cannot find drive. A drive with the name '50' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (50:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot find drive. A drive with the name '50' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (50:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+
+Join-Path : Cannot find drive. A drive with the name '50' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (50:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name '50' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (50:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+
+New-Item : Cannot find drive. A drive with the name '50' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (50:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot find drive. A drive with the name '50' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (50:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+
+Join-Path : Cannot find drive. A drive with the name '50' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (50:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name '50' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (50:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+
+New-Item : Cannot find drive. A drive with the name '50' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (50:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot find drive. A drive with the name '50' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (50:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+
+Join-Path : Cannot find drive. A drive with the name '50' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (50:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name '50' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (50:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+
+New-Item : Cannot find drive. A drive with the name '50' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (50:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot find drive. A drive with the name '50' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (50:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+
+Join-Path : Cannot find drive. A drive with the name '50' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (50:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name '50' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (50:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+
+New-Item : Cannot find drive. A drive with the name '50' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (50:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot find drive. A drive with the name '50' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (50:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+
+Join-Path : Cannot find drive. A drive with the name '50' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (50:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name '50' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (50:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+
+New-Item : Cannot find drive. A drive with the name '50' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (50:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot find drive. A drive with the name '50' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (50:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+
+Join-Path : Cannot find drive. A drive with the name '50' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (50:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name '50' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (50:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+
+New-Item : Cannot find drive. A drive with the name '50' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (50:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot find drive. A drive with the name '50' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (50:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+
+Join-Path : Cannot find drive. A drive with the name '50' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (50:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name '50' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (50:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+
+New-Item : Cannot find drive. A drive with the name '50' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (50:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot find drive. A drive with the name '50' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (50:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+
+Join-Path : Cannot find drive. A drive with the name '50' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (50:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name '50' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (50:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+
+New-Item : Cannot find drive. A drive with the name '50' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (50:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot find drive. A drive with the name '50' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (50:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+
+Join-Path : Cannot find drive. A drive with the name '50' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (50:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name '50' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (50:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+
+New-Item : Cannot find drive. A drive with the name '50' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (50:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot find drive. A drive with the name '50' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (50:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+
+Join-Path : Cannot find drive. A drive with the name '50' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (50:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name '50' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (50:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+
+New-Item : Cannot find drive. A drive with the name '50' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (50:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot find drive. A drive with the name '50' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (50:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+
+Join-Path : Cannot find drive. A drive with the name '50' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (50:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name '50' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (50:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+
+New-Item : Cannot find drive. A drive with the name '50' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (50:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot find drive. A drive with the name '50' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (50:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+
+Join-Path : Cannot find drive. A drive with the name '50' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (50:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name '50' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (50:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+
+New-Item : Cannot find drive. A drive with the name '50' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (50:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot find drive. A drive with the name '50' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (50:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+
+Join-Path : Cannot find drive. A drive with the name '50' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (50:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name '50' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (50:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+
+PS>TerminatingError(Remove-Item): "Cannot bind argument to parameter 'Path' because it is null."
+Remove-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:216 char:56
++         for ($i = 0; $i -lt 16; $i += 2) { Remove-Item $pre[$i] }
++                                                        ~~~~~~~~
+    + CategoryInfo          : InvalidData: (:) [Remove-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:216 char:56
++         for ($i = 0; $i -lt 16; $i += 2) { Remove-Item $pre[$i] }
++                                                        ~~~~~~~~
+    + CategoryInfo          : InvalidData: (:) [Remove-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.RemoveItemC
+   ommand
+
+>> TerminatingError(Remove-Item): "Cannot bind argument to parameter 'Path' because it is null."
+Remove-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:216 char:56
++         for ($i = 0; $i -lt 16; $i += 2) { Remove-Item $pre[$i] }
++                                                        ~~~~~~~~
+    + CategoryInfo          : InvalidData: (:) [Remove-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:216 char:56
++         for ($i = 0; $i -lt 16; $i += 2) { Remove-Item $pre[$i] }
++                                                        ~~~~~~~~
+    + CategoryInfo          : InvalidData: (:) [Remove-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.RemoveItemC
+   ommand
+
+>> TerminatingError(Remove-Item): "Cannot bind argument to parameter 'Path' because it is null."
+Remove-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:216 char:56
++         for ($i = 0; $i -lt 16; $i += 2) { Remove-Item $pre[$i] }
++                                                        ~~~~~~~~
+    + CategoryInfo          : InvalidData: (:) [Remove-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:216 char:56
++         for ($i = 0; $i -lt 16; $i += 2) { Remove-Item $pre[$i] }
++                                                        ~~~~~~~~
+    + CategoryInfo          : InvalidData: (:) [Remove-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.RemoveItemC
+   ommand
+
+>> TerminatingError(Remove-Item): "Cannot bind argument to parameter 'Path' because it is null."
+Remove-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:216 char:56
++         for ($i = 0; $i -lt 16; $i += 2) { Remove-Item $pre[$i] }
++                                                        ~~~~~~~~
+    + CategoryInfo          : InvalidData: (:) [Remove-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:216 char:56
++         for ($i = 0; $i -lt 16; $i += 2) { Remove-Item $pre[$i] }
++                                                        ~~~~~~~~
+    + CategoryInfo          : InvalidData: (:) [Remove-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.RemoveItemC
+   ommand
+
+>> TerminatingError(Remove-Item): "Cannot bind argument to parameter 'Path' because it is null."
+Remove-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:216 char:56
++         for ($i = 0; $i -lt 16; $i += 2) { Remove-Item $pre[$i] }
++                                                        ~~~~~~~~
+    + CategoryInfo          : InvalidData: (:) [Remove-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:216 char:56
++         for ($i = 0; $i -lt 16; $i += 2) { Remove-Item $pre[$i] }
++                                                        ~~~~~~~~
+    + CategoryInfo          : InvalidData: (:) [Remove-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.RemoveItemC
+   ommand
+
+>> TerminatingError(Remove-Item): "Cannot bind argument to parameter 'Path' because it is null."
+Remove-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:216 char:56
++         for ($i = 0; $i -lt 16; $i += 2) { Remove-Item $pre[$i] }
++                                                        ~~~~~~~~
+    + CategoryInfo          : InvalidData: (:) [Remove-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:216 char:56
++         for ($i = 0; $i -lt 16; $i += 2) { Remove-Item $pre[$i] }
++                                                        ~~~~~~~~
+    + CategoryInfo          : InvalidData: (:) [Remove-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.RemoveItemC
+   ommand
+
+>> TerminatingError(Remove-Item): "Cannot bind argument to parameter 'Path' because it is null."
+Remove-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:216 char:56
++         for ($i = 0; $i -lt 16; $i += 2) { Remove-Item $pre[$i] }
++                                                        ~~~~~~~~
+    + CategoryInfo          : InvalidData: (:) [Remove-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:216 char:56
++         for ($i = 0; $i -lt 16; $i += 2) { Remove-Item $pre[$i] }
++                                                        ~~~~~~~~
+    + CategoryInfo          : InvalidData: (:) [Remove-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.RemoveItemC
+   ommand
+
+>> TerminatingError(Remove-Item): "Cannot bind argument to parameter 'Path' because it is null."
+Remove-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:216 char:56
++         for ($i = 0; $i -lt 16; $i += 2) { Remove-Item $pre[$i] }
++                                                        ~~~~~~~~
+    + CategoryInfo          : InvalidData: (:) [Remove-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:216 char:56
++         for ($i = 0; $i -lt 16; $i += 2) { Remove-Item $pre[$i] }
++                                                        ~~~~~~~~
+    + CategoryInfo          : InvalidData: (:) [Remove-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.RemoveItemC
+   ommand
+
+New-Item : Cannot find drive. A drive with the name '4096' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (4096:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot find drive. A drive with the name '4096' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (4096:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+
+Join-Path : Cannot find drive. A drive with the name '4096' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (4096:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name '4096' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (4096:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+
+New-Item : Cannot find drive. A drive with the name '4096' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (4096:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot find drive. A drive with the name '4096' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (4096:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+
+Join-Path : Cannot find drive. A drive with the name '4096' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (4096:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name '4096' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (4096:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+
+New-Item : Cannot find drive. A drive with the name '4096' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (4096:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot find drive. A drive with the name '4096' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (4096:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+
+Join-Path : Cannot find drive. A drive with the name '4096' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (4096:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name '4096' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (4096:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+
+New-Item : Cannot find drive. A drive with the name '4096' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (4096:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot find drive. A drive with the name '4096' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (4096:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+
+Join-Path : Cannot find drive. A drive with the name '4096' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (4096:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name '4096' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (4096:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+
+New-Item : Cannot find drive. A drive with the name '4096' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (4096:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot find drive. A drive with the name '4096' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (4096:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+
+Join-Path : Cannot find drive. A drive with the name '4096' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (4096:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name '4096' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (4096:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+
+New-Item : Cannot find drive. A drive with the name '4096' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (4096:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot find drive. A drive with the name '4096' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (4096:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+
+Join-Path : Cannot find drive. A drive with the name '4096' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (4096:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name '4096' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (4096:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+
+New-Item : Cannot find drive. A drive with the name '4096' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (4096:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot find drive. A drive with the name '4096' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (4096:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+
+Join-Path : Cannot find drive. A drive with the name '4096' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (4096:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name '4096' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (4096:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+
+New-Item : Cannot find drive. A drive with the name '4096' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (4096:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot find drive. A drive with the name '4096' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (4096:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+
+Join-Path : Cannot find drive. A drive with the name '4096' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (4096:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name '4096' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (4096:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+
+New-Item : Cannot find drive. A drive with the name '4096' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (4096:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot find drive. A drive with the name '4096' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (4096:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+
+Join-Path : Cannot find drive. A drive with the name '4096' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (4096:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name '4096' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (4096:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+
+New-Item : Cannot find drive. A drive with the name '4096' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (4096:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot find drive. A drive with the name '4096' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (4096:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+
+Join-Path : Cannot find drive. A drive with the name '4096' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (4096:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name '4096' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (4096:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+
+New-Item : Cannot find drive. A drive with the name '4096' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (4096:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot find drive. A drive with the name '4096' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (4096:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+
+Join-Path : Cannot find drive. A drive with the name '4096' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (4096:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name '4096' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (4096:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+
+New-Item : Cannot find drive. A drive with the name '4096' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (4096:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot find drive. A drive with the name '4096' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (4096:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+
+Join-Path : Cannot find drive. A drive with the name '4096' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (4096:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name '4096' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (4096:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+
+New-Item : Cannot find drive. A drive with the name '4096' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (4096:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot find drive. A drive with the name '4096' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (4096:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+
+Join-Path : Cannot find drive. A drive with the name '4096' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (4096:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name '4096' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (4096:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+
+New-Item : Cannot find drive. A drive with the name '4096' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (4096:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot find drive. A drive with the name '4096' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (4096:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+
+Join-Path : Cannot find drive. A drive with the name '4096' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (4096:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name '4096' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (4096:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+
+New-Item : Cannot find drive. A drive with the name '4096' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (4096:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot find drive. A drive with the name '4096' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (4096:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+
+Join-Path : Cannot find drive. A drive with the name '4096' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (4096:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name '4096' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (4096:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+
+New-Item : Cannot find drive. A drive with the name '4096' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (4096:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot find drive. A drive with the name '4096' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (4096:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+
+Join-Path : Cannot find drive. A drive with the name '4096' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (4096:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name '4096' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (4096:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+
+PS>TerminatingError(Remove-Item): "Cannot bind argument to parameter 'Path' because it is null."
+Remove-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:216 char:56
++         for ($i = 0; $i -lt 16; $i += 2) { Remove-Item $pre[$i] }
++                                                        ~~~~~~~~
+    + CategoryInfo          : InvalidData: (:) [Remove-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:216 char:56
++         for ($i = 0; $i -lt 16; $i += 2) { Remove-Item $pre[$i] }
++                                                        ~~~~~~~~
+    + CategoryInfo          : InvalidData: (:) [Remove-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.RemoveItemC
+   ommand
+
+>> TerminatingError(Remove-Item): "Cannot bind argument to parameter 'Path' because it is null."
+Remove-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:216 char:56
++         for ($i = 0; $i -lt 16; $i += 2) { Remove-Item $pre[$i] }
++                                                        ~~~~~~~~
+    + CategoryInfo          : InvalidData: (:) [Remove-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:216 char:56
++         for ($i = 0; $i -lt 16; $i += 2) { Remove-Item $pre[$i] }
++                                                        ~~~~~~~~
+    + CategoryInfo          : InvalidData: (:) [Remove-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.RemoveItemC
+   ommand
+
+>> TerminatingError(Remove-Item): "Cannot bind argument to parameter 'Path' because it is null."
+Remove-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:216 char:56
++         for ($i = 0; $i -lt 16; $i += 2) { Remove-Item $pre[$i] }
++                                                        ~~~~~~~~
+    + CategoryInfo          : InvalidData: (:) [Remove-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:216 char:56
++         for ($i = 0; $i -lt 16; $i += 2) { Remove-Item $pre[$i] }
++                                                        ~~~~~~~~
+    + CategoryInfo          : InvalidData: (:) [Remove-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.RemoveItemC
+   ommand
+
+>> TerminatingError(Remove-Item): "Cannot bind argument to parameter 'Path' because it is null."
+Remove-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:216 char:56
++         for ($i = 0; $i -lt 16; $i += 2) { Remove-Item $pre[$i] }
++                                                        ~~~~~~~~
+    + CategoryInfo          : InvalidData: (:) [Remove-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:216 char:56
++         for ($i = 0; $i -lt 16; $i += 2) { Remove-Item $pre[$i] }
++                                                        ~~~~~~~~
+    + CategoryInfo          : InvalidData: (:) [Remove-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.RemoveItemC
+   ommand
+
+>> TerminatingError(Remove-Item): "Cannot bind argument to parameter 'Path' because it is null."
+Remove-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:216 char:56
++         for ($i = 0; $i -lt 16; $i += 2) { Remove-Item $pre[$i] }
++                                                        ~~~~~~~~
+    + CategoryInfo          : InvalidData: (:) [Remove-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:216 char:56
++         for ($i = 0; $i -lt 16; $i += 2) { Remove-Item $pre[$i] }
++                                                        ~~~~~~~~
+    + CategoryInfo          : InvalidData: (:) [Remove-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.RemoveItemC
+   ommand
+
+>> TerminatingError(Remove-Item): "Cannot bind argument to parameter 'Path' because it is null."
+Remove-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:216 char:56
++         for ($i = 0; $i -lt 16; $i += 2) { Remove-Item $pre[$i] }
++                                                        ~~~~~~~~
+    + CategoryInfo          : InvalidData: (:) [Remove-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:216 char:56
++         for ($i = 0; $i -lt 16; $i += 2) { Remove-Item $pre[$i] }
++                                                        ~~~~~~~~
+    + CategoryInfo          : InvalidData: (:) [Remove-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.RemoveItemC
+   ommand
+
+>> TerminatingError(Remove-Item): "Cannot bind argument to parameter 'Path' because it is null."
+Remove-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:216 char:56
++         for ($i = 0; $i -lt 16; $i += 2) { Remove-Item $pre[$i] }
++                                                        ~~~~~~~~
+    + CategoryInfo          : InvalidData: (:) [Remove-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:216 char:56
++         for ($i = 0; $i -lt 16; $i += 2) { Remove-Item $pre[$i] }
++                                                        ~~~~~~~~
+    + CategoryInfo          : InvalidData: (:) [Remove-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.RemoveItemC
+   ommand
+
+>> TerminatingError(Remove-Item): "Cannot bind argument to parameter 'Path' because it is null."
+Remove-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:216 char:56
++         for ($i = 0; $i -lt 16; $i += 2) { Remove-Item $pre[$i] }
++                                                        ~~~~~~~~
+    + CategoryInfo          : InvalidData: (:) [Remove-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:216 char:56
++         for ($i = 0; $i -lt 16; $i += 2) { Remove-Item $pre[$i] }
++                                                        ~~~~~~~~
+    + CategoryInfo          : InvalidData: (:) [Remove-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.RemoveItemC
+   ommand
+
+Cannot convert value "True" to type "System.Char". Error: "Invalid cast from 'Boolean' to 'Char'."
+At C:\realwin\run.ps1:214 char:9
++         $r = [System.Random]::new([int][char]$h[0])
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastIConvertible
+Cannot convert value "True" to type "System.Char". Error: "Invalid cast from 'Boolean' to 'Char'."
+At C:\realwin\run.ps1:214 char:9
++         $r = [System.Random]::new([int][char]$h[0])
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastIConvertible
+
+New-Item : Cannot find drive. A drive with the name 'True' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (True:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot find drive. A drive with the name 'True' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (True:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+
+Join-Path : Cannot find drive. A drive with the name 'True' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (True:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name 'True' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (True:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+
+New-Item : Cannot find drive. A drive with the name 'True' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (True:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot find drive. A drive with the name 'True' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (True:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+
+Join-Path : Cannot find drive. A drive with the name 'True' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (True:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name 'True' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (True:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+
+New-Item : Cannot find drive. A drive with the name 'True' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (True:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot find drive. A drive with the name 'True' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (True:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+
+Join-Path : Cannot find drive. A drive with the name 'True' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (True:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name 'True' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (True:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+
+New-Item : Cannot find drive. A drive with the name 'True' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (True:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot find drive. A drive with the name 'True' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (True:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+
+Join-Path : Cannot find drive. A drive with the name 'True' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (True:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name 'True' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (True:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+
+New-Item : Cannot find drive. A drive with the name 'True' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (True:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot find drive. A drive with the name 'True' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (True:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+
+Join-Path : Cannot find drive. A drive with the name 'True' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (True:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name 'True' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (True:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+
+New-Item : Cannot find drive. A drive with the name 'True' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (True:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot find drive. A drive with the name 'True' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (True:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+
+Join-Path : Cannot find drive. A drive with the name 'True' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (True:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name 'True' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (True:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+
+New-Item : Cannot find drive. A drive with the name 'True' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (True:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot find drive. A drive with the name 'True' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (True:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+
+Join-Path : Cannot find drive. A drive with the name 'True' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (True:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name 'True' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (True:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+
+New-Item : Cannot find drive. A drive with the name 'True' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (True:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot find drive. A drive with the name 'True' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (True:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+
+Join-Path : Cannot find drive. A drive with the name 'True' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (True:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name 'True' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (True:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+
+New-Item : Cannot find drive. A drive with the name 'True' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (True:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot find drive. A drive with the name 'True' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (True:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+
+Join-Path : Cannot find drive. A drive with the name 'True' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (True:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name 'True' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (True:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+
+New-Item : Cannot find drive. A drive with the name 'True' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (True:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot find drive. A drive with the name 'True' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (True:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+
+Join-Path : Cannot find drive. A drive with the name 'True' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (True:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name 'True' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (True:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+
+New-Item : Cannot find drive. A drive with the name 'True' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (True:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot find drive. A drive with the name 'True' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (True:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+
+Join-Path : Cannot find drive. A drive with the name 'True' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (True:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name 'True' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (True:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+
+New-Item : Cannot find drive. A drive with the name 'True' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (True:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot find drive. A drive with the name 'True' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (True:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+
+Join-Path : Cannot find drive. A drive with the name 'True' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (True:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name 'True' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (True:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+
+New-Item : Cannot find drive. A drive with the name 'True' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (True:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot find drive. A drive with the name 'True' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (True:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+
+Join-Path : Cannot find drive. A drive with the name 'True' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (True:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name 'True' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (True:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+
+New-Item : Cannot find drive. A drive with the name 'True' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (True:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot find drive. A drive with the name 'True' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (True:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+
+Join-Path : Cannot find drive. A drive with the name 'True' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (True:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name 'True' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (True:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+
+New-Item : Cannot find drive. A drive with the name 'True' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (True:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot find drive. A drive with the name 'True' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (True:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+
+Join-Path : Cannot find drive. A drive with the name 'True' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (True:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name 'True' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (True:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+
+New-Item : Cannot find drive. A drive with the name 'True' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (True:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot find drive. A drive with the name 'True' does not exist.
+At C:\realwin\run.ps1:69 char:5
++     New-Item -ItemType Directory -Force $dir | Out-Null
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (True:String) [New-Item], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.NewItemCommand
+
+Join-Path : Cannot find drive. A drive with the name 'True' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (True:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name 'True' does not exist.
+At C:\realwin\run.ps1:70 char:10
++     $f = Join-Path $dir ("fill{0}_{1:d4}.bin" -f $phase, $script:fill ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (True:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+Exception calling "WriteAllBytes" with "2" argument(s): "Path cannot be null.
+Parameter name: path"
+At C:\realwin\run.ps1:71 char:68
++ ... nt]($mb * 1MB)); $rng.NextBytes($b); [IO.File]::WriteAllBytes($f, $b)
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+
+PS>TerminatingError(Remove-Item): "Cannot bind argument to parameter 'Path' because it is null."
+Remove-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:216 char:56
++         for ($i = 0; $i -lt 16; $i += 2) { Remove-Item $pre[$i] }
++                                                        ~~~~~~~~
+    + CategoryInfo          : InvalidData: (:) [Remove-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:216 char:56
++         for ($i = 0; $i -lt 16; $i += 2) { Remove-Item $pre[$i] }
++                                                        ~~~~~~~~
+    + CategoryInfo          : InvalidData: (:) [Remove-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.RemoveItemC
+   ommand
+
+>> TerminatingError(Remove-Item): "Cannot bind argument to parameter 'Path' because it is null."
+Remove-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:216 char:56
++         for ($i = 0; $i -lt 16; $i += 2) { Remove-Item $pre[$i] }
++                                                        ~~~~~~~~
+    + CategoryInfo          : InvalidData: (:) [Remove-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:216 char:56
++         for ($i = 0; $i -lt 16; $i += 2) { Remove-Item $pre[$i] }
++                                                        ~~~~~~~~
+    + CategoryInfo          : InvalidData: (:) [Remove-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.RemoveItemC
+   ommand
+
+>> TerminatingError(Remove-Item): "Cannot bind argument to parameter 'Path' because it is null."
+Remove-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:216 char:56
++         for ($i = 0; $i -lt 16; $i += 2) { Remove-Item $pre[$i] }
++                                                        ~~~~~~~~
+    + CategoryInfo          : InvalidData: (:) [Remove-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:216 char:56
++         for ($i = 0; $i -lt 16; $i += 2) { Remove-Item $pre[$i] }
++                                                        ~~~~~~~~
+    + CategoryInfo          : InvalidData: (:) [Remove-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.RemoveItemC
+   ommand
+
+>> TerminatingError(Remove-Item): "Cannot bind argument to parameter 'Path' because it is null."
+Remove-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:216 char:56
++         for ($i = 0; $i -lt 16; $i += 2) { Remove-Item $pre[$i] }
++                                                        ~~~~~~~~
+    + CategoryInfo          : InvalidData: (:) [Remove-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:216 char:56
++         for ($i = 0; $i -lt 16; $i += 2) { Remove-Item $pre[$i] }
++                                                        ~~~~~~~~
+    + CategoryInfo          : InvalidData: (:) [Remove-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.RemoveItemC
+   ommand
+
+>> TerminatingError(Remove-Item): "Cannot bind argument to parameter 'Path' because it is null."
+Remove-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:216 char:56
++         for ($i = 0; $i -lt 16; $i += 2) { Remove-Item $pre[$i] }
++                                                        ~~~~~~~~
+    + CategoryInfo          : InvalidData: (:) [Remove-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:216 char:56
++         for ($i = 0; $i -lt 16; $i += 2) { Remove-Item $pre[$i] }
++                                                        ~~~~~~~~
+    + CategoryInfo          : InvalidData: (:) [Remove-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.RemoveItemC
+   ommand
+
+>> TerminatingError(Remove-Item): "Cannot bind argument to parameter 'Path' because it is null."
+Remove-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:216 char:56
++         for ($i = 0; $i -lt 16; $i += 2) { Remove-Item $pre[$i] }
++                                                        ~~~~~~~~
+    + CategoryInfo          : InvalidData: (:) [Remove-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:216 char:56
++         for ($i = 0; $i -lt 16; $i += 2) { Remove-Item $pre[$i] }
++                                                        ~~~~~~~~
+    + CategoryInfo          : InvalidData: (:) [Remove-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.RemoveItemC
+   ommand
+
+>> TerminatingError(Remove-Item): "Cannot bind argument to parameter 'Path' because it is null."
+Remove-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:216 char:56
++         for ($i = 0; $i -lt 16; $i += 2) { Remove-Item $pre[$i] }
++                                                        ~~~~~~~~
+    + CategoryInfo          : InvalidData: (:) [Remove-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:216 char:56
++         for ($i = 0; $i -lt 16; $i += 2) { Remove-Item $pre[$i] }
++                                                        ~~~~~~~~
+    + CategoryInfo          : InvalidData: (:) [Remove-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.RemoveItemC
+   ommand
+
+>> TerminatingError(Remove-Item): "Cannot bind argument to parameter 'Path' because it is null."
+Remove-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:216 char:56
++         for ($i = 0; $i -lt 16; $i += 2) { Remove-Item $pre[$i] }
++                                                        ~~~~~~~~
+    + CategoryInfo          : InvalidData: (:) [Remove-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:216 char:56
++         for ($i = 0; $i -lt 16; $i += 2) { Remove-Item $pre[$i] }
++                                                        ~~~~~~~~
+    + CategoryInfo          : InvalidData: (:) [Remove-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.RemoveItemC
+   ommand
+
+**********************
+Windows PowerShell transcript end
+End time: [redacted]
+**********************
+**********************
+Windows PowerShell transcript start
+Start time: [redacted]
+Username: WORKGROUP\SYSTEM
+RunAs User: WORKGROUP\SYSTEM
+Configuration Name: 
+Machine: WINDOWS-TEST-B (Microsoft Windows NT 10.0.26200.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.EXE -NoProfile -ExecutionPolicy Bypass -File C:\realwin\run.ps1
+Process ID: 2308
+PSVersion: 5.1.26100.6584
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.6584
+BuildVersion: 10.0.26100.6584
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is O:\transcript.txt
+=== phase 1
+**********************
+Windows PowerShell transcript start
+Start time: [redacted]
+Username: WORKGROUP\SYSTEM
+RunAs User: WORKGROUP\SYSTEM
+Configuration Name: 
+Machine: WINDOWS-TEST-B (Microsoft Windows NT 10.0.26200.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.EXE -NoProfile -ExecutionPolicy Bypass -File C:\realwin\run.ps1
+Process ID: 2340
+PSVersion: 5.1.26100.6584
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.6584
+BuildVersion: 10.0.26100.6584
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is O:\transcript.txt
+=== phase 1
+case win-refs4k-vhdx-dynamic : 205520896 bytes, 120 files
+case win-refs4k-vhdx-live : 171966464 bytes, 20 files
+**********************
+Windows PowerShell transcript end
+End time: [redacted]
+**********************
+**********************
+Windows PowerShell transcript start
+Start time: [redacted]
+Username: WORKGROUP\SYSTEM
+RunAs User: WORKGROUP\SYSTEM
+Configuration Name: 
+Machine: WINDOWS-TEST-B (Microsoft Windows NT 10.0.26200.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.EXE -NoProfile -ExecutionPolicy Bypass -File C:\realwin\run.ps1
+Process ID: 2360
+PSVersion: 5.1.26100.6584
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.6584
+BuildVersion: 10.0.26100.6584
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is O:\transcript.txt
+=== phase 2
+case win-refs4k-vhd-fixed : 209715712 bytes, 70 files
+**********************
+Windows PowerShell transcript end
+End time: [redacted]
+**********************
+**********************
+Windows PowerShell transcript start
+Start time: [redacted]
+Username: WORKGROUP\SYSTEM
+RunAs User: WORKGROUP\SYSTEM
+Configuration Name: 
+Machine: WINDOWS-TEST-B (Microsoft Windows NT 10.0.26200.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.EXE -NoProfile -ExecutionPolicy Bypass -File C:\realwin\run.ps1
+Process ID: 2376
+PSVersion: 5.1.26100.6584
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.6584
+BuildVersion: 10.0.26100.6584
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is O:\transcript.txt
+=== phase 3
+case win-refs64k-vhdx-dynamic : 205520896 bytes, 120 files
+case win-refs64k-vhdx-live : 138412032 bytes, 20 files
+**********************
+Windows PowerShell transcript end
+End time: [redacted]
+**********************
+**********************
+Windows PowerShell transcript start
+Start time: [redacted]
+Username: WORKGROUP\SYSTEM
+RunAs User: WORKGROUP\SYSTEM
+Configuration Name: 
+Machine: WINDOWS-TEST-B (Microsoft Windows NT 10.0.26200.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.EXE -NoProfile -ExecutionPolicy Bypass -File C:\realwin\run.ps1
+Process ID: 2360
+PSVersion: 5.1.26100.6584
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.6584
+BuildVersion: 10.0.26100.6584
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is O:\transcript.txt
+=== phase 4
+case win-refs64k-vhd-dynamic : 77754368 bytes, 90 files
+**********************
+Windows PowerShell transcript end
+End time: [redacted]
+**********************
+**********************
+Windows PowerShell transcript start
+Start time: [redacted]
+Username: WORKGROUP\SYSTEM
+RunAs User: WORKGROUP\SYSTEM
+Configuration Name: 
+Machine: WINDOWS-TEST-B (Microsoft Windows NT 10.0.26200.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.EXE -NoProfile -ExecutionPolicy Bypass -File C:\realwin\run.ps1
+Process ID: 2344
+PSVersion: 5.1.26100.6584
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.6584
+BuildVersion: 10.0.26100.6584
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is O:\transcript.txt
+=== phase 5
+case win-devdrv-vhdx-dynamic : 205520896 bytes, 120 files
+case win-devdrv-vhdx-live : 138412032 bytes, 20 files
+**********************
+Windows PowerShell transcript end
+End time: [redacted]
+**********************
+**********************
+Windows PowerShell transcript start
+Start time: [redacted]
+Username: WORKGROUP\SYSTEM
+RunAs User: WORKGROUP\SYSTEM
+Configuration Name: 
+Machine: WINDOWS-TEST-B (Microsoft Windows NT 10.0.26200.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.EXE -NoProfile -ExecutionPolicy Bypass -File C:\realwin\run.ps1
+Process ID: 2312
+PSVersion: 5.1.26100.6584
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.6584
+BuildVersion: 10.0.26100.6584
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is O:\transcript.txt
+=== phase 6
+**********************
+Windows PowerShell transcript end
+End time: [redacted]
+**********************
+**********************
+Windows PowerShell transcript start
+Start time: [redacted]
+Username: WORKGROUP\SYSTEM
+RunAs User: WORKGROUP\SYSTEM
+Configuration Name: 
+Machine: WINDOWS-TEST-B (Microsoft Windows NT 10.0.26200.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.EXE -NoProfile -ExecutionPolicy Bypass -File C:\realwin\run.ps1
+Process ID: 2284
+PSVersion: 5.1.26100.6584
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.6584
+BuildVersion: 10.0.26100.6584
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is O:\transcript.txt
+=== phase 7
+**********************
+Windows PowerShell transcript end
+End time: [redacted]
+**********************

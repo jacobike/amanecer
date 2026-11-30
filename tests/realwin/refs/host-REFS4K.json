@@ -1,0 +1,9 @@
+﻿{
+    "dev_drive":  false,
+    "label":  "REFS4K",
+    "partition_offset":  16777216,
+    "disk_size":  4294967296,
+    "cluster":  4096,
+    "fs":  "ReFS",
+    "letter":  "R"
+}

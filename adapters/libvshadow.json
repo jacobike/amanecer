@@ -1,0 +1,56 @@
+{
+  "binaries": {
+    "vshadowinfo": {
+      "pinned": {
+        "note": "pinned for linux-aarch64 (linux-aarch64: Ubuntu 24.04 package binary, measured in a container); other platforms are unpinned",
+        "sha256": {
+          "linux-aarch64": "d5502fa599517f564a12c5dcc1becbe8e865b827c8738f7df0f312677a3d47cc"
+        },
+        "status": "pinned",
+        "version": {
+          "linux-aarch64": "20190323"
+        }
+      },
+      "version_cmd": [
+        "vshadowinfo",
+        "-V"
+      ],
+      "version_regex": "vshadowinfo (\\d+)"
+    }
+  },
+  "catalogue": null,
+  "id": "libvshadow",
+  "manifest_version": 1,
+  "operations": {
+    "list": {
+      "argv": [
+        "vshadowinfo",
+        "{input}"
+      ],
+      "input_types": [
+        "fs/ntfs"
+      ],
+      "output_types": [
+        "listing/vss-stores"
+      ],
+      "params": {
+        "offset": {
+          "argv": [
+            "-o",
+            "{offset}"
+          ],
+          "description": "byte offset of the NTFS volume",
+          "type": "integer"
+        }
+      },
+      "parser": "libyal-info-text-v1",
+      "stdout_to": "vshadowinfo.txt"
+    }
+  },
+  "sandbox": {
+    "container_image": null,
+    "max_runtime_s": 3600,
+    "network": false
+  },
+  "summary": "libvshadow: list Volume Shadow Copy stores (vshadowinfo)"
+}

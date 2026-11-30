@@ -1,0 +1,788 @@
+{
+ "_comment": "Hand-curated facts merged over the imported seed by tools/catalogue/build_tools.py. Licence SPDX values here are the maintainer's reading; licence.verified is upgraded to repo-licence-file only when catalogue/generated/enrichment.json (forge licence API) agrees.",
+ "adapters": {
+  "sleuthkit": {
+   "name": "The Sleuth Kit",
+   "repo": "https://github.com/sleuthkit/sleuthkit",
+   "spdx": "IPL-1.0 AND CPL-1.0 AND GPL-2.0-or-later",
+   "match": [
+    "the sleuth kit",
+    "sleuthkit",
+    "the sleuth kit (tsk)"
+   ],
+   "install": {
+    "apt": "sleuthkit",
+    "brew": "sleuthkit",
+    "source": "autogen+configure"
+   },
+   "caps": [
+    [
+     "fs/fat12",
+     "extract",
+     "deleted"
+    ],
+    [
+     "fs/fat16",
+     "extract",
+     "deleted"
+    ],
+    [
+     "fs/hfsplus",
+     "list",
+     "intact"
+    ],
+    [
+     "fs/iso9660",
+     "list",
+     "intact"
+    ],
+    [
+     "fs/ufs",
+     "list",
+     "intact"
+    ]
+   ],
+   "manifest": "sleuthkit"
+  },
+  "testdisk": {
+   "name": "TestDisk / PhotoRec",
+   "repo": "https://github.com/cgsecurity/testdisk",
+   "spdx": "GPL-2.0-or-later",
+   "match": [
+    "photorec",
+    "testdisk",
+    "testdisk/photorec"
+   ],
+   "install": {
+    "apt": "testdisk",
+    "brew": "testdisk"
+   },
+   "turbinia": [
+    "PhotorecJob"
+   ],
+   "caps": [
+    [
+     "image/raw",
+     "carve",
+     "deleted"
+    ]
+   ],
+   "manifest": "photorec"
+  },
+  "bulk_extractor": {
+   "name": "bulk_extractor",
+   "repo": "https://github.com/simsong/bulk_extractor",
+   "spdx": "LicenseRef-bulk_extractor-mixed",
+   "match": [
+    "bulk_extractor",
+    "bulk extractor"
+   ],
+   "install": {
+    "apt": "bulk-extractor",
+    "brew": "bulk_extractor"
+   },
+   "turbinia": [
+    "BulkExtractorJob"
+   ],
+   "caps": [
+    [
+     "image/raw",
+     "carve",
+     "fragmented"
+    ]
+   ],
+   "manifest": "bulk_extractor"
+  },
+  "libewf": {
+   "name": "libyal/libewf (ewfacquire, ewfexport)",
+   "repo": "https://github.com/libyal/libewf",
+   "spdx": "LGPL-3.0-or-later",
+   "match": [
+    "libewf",
+    "ewfacquire"
+   ],
+   "install": {
+    "apt": "ewf-tools",
+    "brew": "libewf"
+   },
+   "caps": [
+    [
+     "image/e01",
+     "convert",
+     "intact"
+    ]
+   ],
+   "manifest": "libewf"
+  },
+  "libpff": {
+   "name": "libyal/libpff (pffexport)",
+   "repo": "https://github.com/libyal/libpff",
+   "spdx": "LGPL-3.0-or-later",
+   "match": [
+    "libpff",
+    "pffexport"
+   ],
+   "install": {
+    "apt": "pff-tools",
+    "brew": "libpff"
+   },
+   "caps": [
+    [
+     "mail/pst",
+     "extract",
+     "intact"
+    ]
+   ],
+   "manifest": "libpff"
+  },
+  "libpst": {
+   "name": "libpst (readpst)",
+   "repo": "https://github.com/pst-format/libpst",
+   "spdx": "GPL-2.0-or-later",
+   "match": [
+    "libpst",
+    "readpst"
+   ],
+   "install": {
+    "apt": "pst-utils",
+    "brew": "libpst"
+   },
+   "caps": [
+    [
+     "mail/pst",
+     "convert",
+     "intact"
+    ]
+   ]
+  },
+  "libregf": {
+   "name": "libyal/libregf",
+   "repo": "https://github.com/libyal/libregf",
+   "spdx": "LGPL-3.0-or-later",
+   "match": [
+    "libregf"
+   ],
+   "install": {
+    "apt": "libregf-utils"
+   },
+   "caps": [
+    [
+     "registry/regf",
+     "read",
+     "intact"
+    ]
+   ]
+  },
+  "regripper": {
+   "name": "RegRipper 3.0",
+   "repo": "https://github.com/keydet89/RegRipper3.0",
+   "spdx": "LicenseRef-RegRipper-custom",
+   "match": [
+    "regripper",
+    "regripper3.0",
+    "regripper 3.0"
+   ],
+   "install": {
+    "source": "git clone; perl rip.pl"
+   },
+   "caps": [
+    [
+     "registry/regf",
+     "read",
+     "intact"
+    ]
+   ]
+  },
+  "volatility3": {
+   "name": "Volatility 3",
+   "repo": "https://github.com/volatilityfoundation/volatility3",
+   "spdx": "LicenseRef-Volatility-Software-License-1.0",
+   "match": [
+    "volatility",
+    "volatility 3",
+    "volatility3",
+    "volatility framework"
+   ],
+   "install": {
+    "pip": "volatility3"
+   },
+   "turbinia": [
+    "VolatilityJob"
+   ],
+   "caps": [
+    [
+     "memory/raw",
+     "read",
+     "intact"
+    ]
+   ]
+  },
+  "avml": {
+   "name": "AVML",
+   "repo": "https://github.com/microsoft/avml",
+   "spdx": "MIT",
+   "match": [
+    "avml"
+   ],
+   "install": {
+    "source": "cargo build --release"
+   },
+   "caps": [
+    [
+     "memory/raw",
+     "convert",
+     "intact"
+    ]
+   ]
+  },
+  "hashdeep": {
+   "name": "hashdeep",
+   "repo": "https://github.com/jessek/hashdeep",
+   "spdx": "LicenseRef-hashdeep-public-domain-and-GPL-2.0",
+   "match": [
+    "hashdeep",
+    "md5deep"
+   ],
+   "install": {
+    "apt": "hashdeep",
+    "brew": "hashdeep"
+   },
+   "caps": [
+    [
+     "file/any",
+     "verify",
+     "intact"
+    ]
+   ]
+  },
+  "ssdeep": {
+   "name": "ssdeep",
+   "repo": "https://github.com/ssdeep-project/ssdeep",
+   "spdx": "GPL-2.0-or-later",
+   "match": [
+    "ssdeep"
+   ],
+   "install": {
+    "apt": "ssdeep",
+    "brew": "ssdeep"
+   },
+   "caps": [
+    [
+     "file/any",
+     "verify",
+     "intact"
+    ]
+   ]
+  },
+  "yara": {
+   "name": "YARA",
+   "repo": "https://github.com/VirusTotal/yara",
+   "spdx": "BSD-3-Clause",
+   "match": [
+    "yara"
+   ],
+   "install": {
+    "apt": "yara",
+    "brew": "yara"
+   },
+   "turbinia": [
+    "YaraAnalysisJob"
+   ],
+   "caps": [
+    [
+     "file/any",
+     "detect",
+     "intact"
+    ]
+   ]
+  },
+  "hindsight": {
+   "name": "Hindsight",
+   "repo": "https://github.com/obsidianforensics/hindsight",
+   "spdx": "Apache-2.0",
+   "match": [
+    "hindsight"
+   ],
+   "install": {
+    "pip": "pyhindsight"
+   },
+   "turbinia": [
+    "HindsightJob"
+   ],
+   "caps": [
+    [
+     "browser/chromium-profile",
+     "read",
+     "intact"
+    ]
+   ]
+  },
+  "aleapp": {
+   "name": "ALEAPP",
+   "repo": "https://github.com/abrignoni/ALEAPP",
+   "spdx": "MIT",
+   "match": [
+    "aleapp"
+   ],
+   "install": {
+    "source": "git clone; pip install -r requirements.txt"
+   },
+   "caps": [
+    [
+     "mobile/android-extraction",
+     "read",
+     "intact"
+    ]
+   ],
+   "licence_checked": {
+    "verified": "repo-licence-file",
+    "at": "2026-11-27",
+    "how": "GitHub licence API"
+   }
+  },
+  "ileapp": {
+   "name": "iLEAPP",
+   "repo": "https://github.com/abrignoni/iLEAPP",
+   "spdx": "MIT",
+   "match": [
+    "ileapp"
+   ],
+   "install": {
+    "source": "git clone; pip install -r requirements.txt"
+   },
+   "caps": [
+    [
+     "mobile/ios-extraction",
+     "read",
+     "intact"
+    ]
+   ],
+   "licence_checked": {
+    "verified": "repo-licence-file",
+    "at": "2026-11-27",
+    "how": "GitHub licence API"
+   }
+  },
+  "exiftool": {
+   "name": "ExifTool",
+   "repo": "https://github.com/exiftool/exiftool",
+   "spdx": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+   "match": [
+    "exiftool"
+   ],
+   "install": {
+    "apt": "libimage-exiftool-perl",
+    "brew": "exiftool"
+   },
+   "caps": [
+    [
+     "media/any",
+     "read",
+     "intact"
+    ]
+   ]
+  },
+  "hashcat": {
+   "name": "hashcat",
+   "repo": "https://github.com/hashcat/hashcat",
+   "spdx": "MIT",
+   "match": [
+    "hashcat"
+   ],
+   "install": {
+    "apt": "hashcat",
+    "brew": "hashcat"
+   },
+   "caps": [
+    [
+     "volume/bitlocker",
+     "decrypt",
+     "intact"
+    ]
+   ]
+  },
+  "john": {
+   "name": "John the Ripper (jumbo)",
+   "repo": "https://github.com/openwall/john",
+   "spdx": "GPL-2.0-or-later",
+   "match": [
+    "john the ripper",
+    "john"
+   ],
+   "install": {
+    "apt": "john",
+    "brew": "john-jumbo"
+   },
+   "caps": [
+    [
+     "volume/luks",
+     "decrypt",
+     "intact"
+    ]
+   ]
+  },
+  "ffmpeg": {
+   "name": "FFmpeg",
+   "repo": "https://github.com/FFmpeg/FFmpeg",
+   "spdx": "LGPL-2.1-or-later AND GPL-2.0-or-later",
+   "match": [
+    "ffmpeg"
+   ],
+   "install": {
+    "apt": "ffmpeg",
+    "brew": "ffmpeg"
+   },
+   "caps": [
+    [
+     "media/any",
+     "convert",
+     "intact"
+    ]
+   ]
+  },
+  "plaso": {
+   "name": "Plaso (log2timeline)",
+   "repo": "https://github.com/log2timeline/plaso",
+   "spdx": "Apache-2.0",
+   "match": [
+    "plaso",
+    "log2timeline",
+    "plaso (log2timeline)"
+   ],
+   "install": {
+    "apt": "plaso-tools",
+    "pip": "plaso"
+   },
+   "turbinia": [
+    "PlasoJob"
+   ],
+   "caps": [
+    [
+     "image/raw",
+     "list",
+     "intact"
+    ]
+   ]
+  },
+  "aletheia": {
+   "name": "Aletheia",
+   "repo": "https://github.com/daniellerch/aletheia",
+   "spdx": "MIT",
+   "match": [
+    "aletheia"
+   ],
+   "install": {
+    "pip": "aletheia"
+   },
+   "caps": [
+    [
+     "media/image",
+     "detect",
+     "intact"
+    ]
+   ],
+   "licence_checked": {
+    "verified": "repo-licence-file",
+    "at": "2026-11-27",
+    "how": "GitHub licence API"
+   }
+  },
+  "stegseek": {
+   "name": "Stegseek",
+   "repo": "https://github.com/RickdeJager/stegseek",
+   "spdx": "GPL-2.0",
+   "match": [
+    "stegseek"
+   ],
+   "install": {
+    "source": "cmake build"
+   },
+   "caps": [
+    [
+     "media/image",
+     "detect",
+     "intact"
+    ]
+   ],
+   "licence_checked": {
+    "verified": "repo-licence-file",
+    "at": "2026-11-27",
+    "how": "GitHub licence API"
+   }
+  },
+  "gpsbabel": {
+   "name": "GPSBabel",
+   "repo": "https://github.com/GPSBabel/gpsbabel",
+   "spdx": "GPL-2.0",
+   "match": [
+    "gpsbabel"
+   ],
+   "install": {
+    "apt": "gpsbabel",
+    "brew": "gpsbabel"
+   },
+   "caps": [
+    [
+     "gps/any",
+     "convert",
+     "intact"
+    ]
+   ],
+   "licence_checked": {
+    "verified": "repo-licence-file",
+    "at": "2026-11-27",
+    "how": "GitHub licence API"
+   }
+  },
+  "qnxprobe": {
+   "name": "qnxprobe",
+   "repo": "https://github.com/abrignoni/qnxprobe",
+   "spdx": "MIT",
+   "match": [
+    "qnxprobe"
+   ],
+   "install": {
+    "source": "git clone"
+   },
+   "caps": [
+    [
+     "fs/qnx6",
+     "list",
+     "intact"
+    ],
+    [
+     "fs/qnx6",
+     "extract",
+     "intact"
+    ]
+   ],
+   "licence_checked": {
+    "verified": "repo-licence-file",
+    "at": "2026-11-27",
+    "how": "LICENSE file read"
+   }
+  },
+  "wireshark": {
+   "name": "Wireshark (tshark)",
+   "repo": "https://github.com/wireshark/wireshark",
+   "spdx": "GPL-2.0",
+   "match": [
+    "wireshark",
+    "tshark"
+   ],
+   "install": {
+    "apt": "tshark",
+    "brew": "wireshark"
+   },
+   "caps": [
+    [
+     "net/pcap",
+     "read",
+     "intact"
+    ]
+   ],
+   "licence_checked": {
+    "verified": "repo-licence-file",
+    "at": "2026-11-27",
+    "how": "GitHub licence API"
+   }
+  },
+  "kismet": {
+   "name": "Kismet",
+   "repo": "https://github.com/kismetwireless/kismet",
+   "spdx": "GPL-2.0",
+   "match": [
+    "kismet"
+   ],
+   "install": {
+    "apt": "kismet",
+    "brew": "kismet"
+   },
+   "caps": [
+    [
+     "net/wifi-capture",
+     "read",
+     "intact"
+    ]
+   ],
+   "licence_checked": {
+    "verified": "repo-licence-file",
+    "at": "2026-11-27",
+    "how": "LICENSE file read (GPL-2.0 unless noted per file; GitHub API reports NOASSERTION)"
+   }
+  },
+  "aircrack-ng": {
+   "name": "Aircrack-ng",
+   "repo": "https://github.com/aircrack-ng/aircrack-ng",
+   "spdx": "GPL-2.0",
+   "match": [
+    "aircrack-ng"
+   ],
+   "install": {
+    "apt": "aircrack-ng",
+    "brew": "aircrack-ng"
+   },
+   "caps": [
+    [
+     "net/wifi-capture",
+     "decrypt",
+     "intact"
+    ]
+   ],
+   "licence_checked": {
+    "verified": "repo-licence-file",
+    "at": "2026-11-27",
+    "how": "GitHub licence API"
+   }
+  },
+  "dji-log-parser": {
+   "name": "dji-log-parser",
+   "repo": "https://github.com/lvauvillier/dji-log-parser",
+   "spdx": "MIT",
+   "match": [
+    "dji-log-parser"
+   ],
+   "install": {
+    "source": "cargo install dji-log-parser"
+   },
+   "caps": [
+    [
+     "drone/dji-flightlog",
+     "read",
+     "intact"
+    ]
+   ],
+   "licence_checked": {
+    "verified": "repo-licence-file",
+    "at": "2026-11-27",
+    "how": "GitHub licence API"
+   }
+  },
+  "circl-drone-forensic": {
+   "name": "CIRCL Drone-Forensic",
+   "repo": "https://github.com/CIRCL/Drone-Forensic",
+   "spdx": "AGPL-3.0",
+   "match": [
+    "drone-forensic"
+   ],
+   "install": {
+    "source": "git clone"
+   },
+   "caps": [
+    [
+     "drone/fpv-artifacts",
+     "read",
+     "intact"
+    ]
+   ],
+   "licence_checked": {
+    "verified": "repo-licence-file",
+    "at": "2026-11-27",
+    "how": "LICENSE file read"
+   }
+  },
+  "libvshadow": {
+   "name": "libyal/libvshadow (vshadowinfo)",
+   "repo": "https://github.com/libyal/libvshadow",
+   "spdx": "LGPL-3.0-or-later",
+   "match": [
+    "libvshadow",
+    "vshadowinfo",
+    "vshadowmount"
+   ],
+   "manifest": "libvshadow",
+   "install": {
+    "apt": "libvshadow-utils",
+    "source": "autogen+configure"
+   },
+   "caps": [
+    [
+     "fs/vss",
+     "list",
+     "intact"
+    ],
+    [
+     "fs/vss",
+     "read",
+     "intact"
+    ]
+   ]
+  },
+  "qemu-img": {
+   "name": "QEMU disk image utility (qemu-img)",
+   "repo": "https://gitlab.com/qemu-project/qemu",
+   "spdx": "LicenseRef-QEMU-mixed",
+   "match": [
+    "qemu-img",
+    "qemu img",
+    "qemu"
+   ],
+   "manifest": "qemu-img",
+   "install": {
+    "apt": "qemu-utils",
+    "brew": "qemu"
+   },
+   "caps": [
+    [
+     "container/qcow2",
+     "convert",
+     "intact"
+    ],
+    [
+     "container/vmdk",
+     "convert",
+     "intact"
+    ],
+    [
+     "container/vhdx",
+     "convert",
+     "intact"
+    ],
+    [
+     "container/vhd",
+     "convert",
+     "intact"
+    ],
+    [
+     "container/vdi",
+     "convert",
+     "intact"
+    ]
+   ]
+  }
+ },
+ "closed": {
+  "_comment": "NIST-listed tools known to be closed source (vendor products). Used as reference tools in coverage/nist.yaml.",
+  "names": [
+   "Cellebrite Physical Analyzer",
+   "Cellebrite Inspector",
+   "Cellebrite Premium",
+   "Magnet AXIOM",
+   "Internet Evidence Finder (IEF)",
+   "Detego Suite Ultimate",
+   "Intella",
+   "Disk Drill",
+   "X-Ways Forensics",
+   "Oxygen Forensic Detective",
+   "iVe",
+   "E3:DS",
+   "E3:Universal",
+   "Amped FIVE",
+   "Amped Authenticate",
+   "Authenticate",
+   "Elcomsoft Wireless Security Auditor",
+   "ElcomSoft Distributed Password Recovery",
+   "P2P Marshal",
+   "Steganography Analyzer Artifact Scanner (StegAlyzerAS)",
+   "Cellebrite Pathfinder",
+   "OSForensics",
+   "Registry Recon",
+   "Aid4Mail",
+   "Detego Analyze AI+",
+   "Elcomsoft Forensic Disk Decryptor",
+   "Magnet RAM Capture",
+   "Elcomsoft iOS Forensic Toolkit",
+   "Cellebrite UFED Cloud"
+  ]
+ }
+}

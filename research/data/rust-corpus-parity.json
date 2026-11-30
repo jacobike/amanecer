@@ -1,0 +1,6002 @@
+{
+ "basic-2frag/host.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 1.365,
+   "peak_mib": 310.8,
+   "truth_files_exact": 80,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 0.752,
+   "peak_mib": 57.5,
+   "truth_files_exact": 80,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "basic-2frag/host-nomft.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 1.668,
+   "peak_mib": 312.9,
+   "truth_files_exact": 80,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 0.631,
+   "peak_mib": 57.3,
+   "truth_files_exact": 80,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "basic-2frag/host-discard.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 0.945,
+   "peak_mib": 304.8,
+   "truth_files_exact": 12,
+   "outputs": 20,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 0.472,
+   "peak_mib": 53.8,
+   "truth_files_exact": 12,
+   "outputs": 20,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "basic-2frag/host-wrap.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 2.005,
+   "peak_mib": 270.8,
+   "truth_files_exact": 79,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 0.668,
+   "peak_mib": 57.6,
+   "truth_files_exact": 79,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "gpt-4frag/host.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 1.617,
+   "peak_mib": 356.5,
+   "truth_files_exact": 80,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 0.631,
+   "peak_mib": 57.5,
+   "truth_files_exact": 80,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "gpt-4frag/host-nomft.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 2.063,
+   "peak_mib": 356.8,
+   "truth_files_exact": 80,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 0.677,
+   "peak_mib": 57.5,
+   "truth_files_exact": 80,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "gpt-4frag/host-discard.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 1.046,
+   "peak_mib": 344.9,
+   "truth_files_exact": 28,
+   "outputs": 36,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 0.505,
+   "peak_mib": 55.8,
+   "truth_files_exact": 28,
+   "outputs": 36,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "gpt-4frag/host-wrap.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 28.234,
+   "peak_mib": 367.3,
+   "truth_files_exact": 68,
+   "outputs": 158,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 8.717,
+   "peak_mib": 62.8,
+   "truth_files_exact": 68,
+   "outputs": 158,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "8frag-32M-blocks/host.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 4.995,
+   "peak_mib": 1346.0,
+   "truth_files_exact": 80,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 1.906,
+   "peak_mib": 56.9,
+   "truth_files_exact": 80,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "8frag-32M-blocks/host-nomft.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 7.291,
+   "peak_mib": 1348.9,
+   "truth_files_exact": 80,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 2.808,
+   "peak_mib": 57.0,
+   "truth_files_exact": 80,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "8frag-32M-blocks/host-discard.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 3,
+   "seconds": 2.933,
+   "peak_mib": 820.8,
+   "truth_files_exact": 0,
+   "outputs": 2,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 3,
+   "seconds": 0.932,
+   "peak_mib": 40.0,
+   "truth_files_exact": 0,
+   "outputs": 2,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "8frag-32M-blocks/host-wrap.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 3,
+   "seconds": 9.385,
+   "peak_mib": 709.5,
+   "truth_files_exact": 0,
+   "outputs": 2,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 3,
+   "seconds": 1.903,
+   "peak_mib": 39.0,
+   "truth_files_exact": 0,
+   "outputs": 2,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "6frag-overwritten/host.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 3.376,
+   "peak_mib": 344.5,
+   "truth_files_exact": 49,
+   "outputs": 56,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 1.034,
+   "peak_mib": 55.8,
+   "truth_files_exact": 49,
+   "outputs": 56,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "6frag-overwritten/host-nomft.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 3.078,
+   "peak_mib": 341.6,
+   "truth_files_exact": 49,
+   "outputs": 56,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 1.024,
+   "peak_mib": 56.0,
+   "truth_files_exact": 49,
+   "outputs": 56,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "6frag-overwritten/host-discard.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 3,
+   "seconds": 1.251,
+   "peak_mib": 291.1,
+   "truth_files_exact": 0,
+   "outputs": 2,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 3,
+   "seconds": 0.338,
+   "peak_mib": 39.6,
+   "truth_files_exact": 0,
+   "outputs": 2,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "6frag-overwritten/host-wrap.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 2.063,
+   "peak_mib": 231.9,
+   "truth_files_exact": 0,
+   "outputs": 3,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 0.316,
+   "peak_mib": 40.2,
+   "truth_files_exact": 0,
+   "outputs": 3,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "hyperv-10frag/host.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 8.82,
+   "peak_mib": 1306.8,
+   "truth_files_exact": 80,
+   "outputs": 91,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 3.544,
+   "peak_mib": 52.7,
+   "truth_files_exact": 80,
+   "outputs": 91,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "hyperv-10frag/host-nomft.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 13.916,
+   "peak_mib": 1309.3,
+   "truth_files_exact": 80,
+   "outputs": 91,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 4.418,
+   "peak_mib": 52.1,
+   "truth_files_exact": 80,
+   "outputs": 91,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "hyperv-10frag/host-discard.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 3,
+   "seconds": 4.621,
+   "peak_mib": 830.7,
+   "truth_files_exact": 0,
+   "outputs": 2,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 3,
+   "seconds": 1.431,
+   "peak_mib": 40.0,
+   "truth_files_exact": 0,
+   "outputs": 2,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "hyperv-10frag/host-wrap.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 10.85,
+   "peak_mib": 772.1,
+   "truth_files_exact": 0,
+   "outputs": 5,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 2.707,
+   "peak_mib": 49.0,
+   "truth_files_exact": 0,
+   "outputs": 5,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "hyperv-overwritten/host.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 5.918,
+   "peak_mib": 1310.4,
+   "truth_files_exact": 76,
+   "outputs": 91,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 2.089,
+   "peak_mib": 57.0,
+   "truth_files_exact": 76,
+   "outputs": 91,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "hyperv-overwritten/host-nomft.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 10.357,
+   "peak_mib": 1301.7,
+   "truth_files_exact": 76,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 3.284,
+   "peak_mib": 57.5,
+   "truth_files_exact": 76,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "hyperv-overwritten/host-discard.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 3,
+   "seconds": 3.28,
+   "peak_mib": 833.2,
+   "truth_files_exact": 0,
+   "outputs": 2,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 3,
+   "seconds": 0.738,
+   "peak_mib": 39.7,
+   "truth_files_exact": 0,
+   "outputs": 2,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "hyperv-overwritten/host-wrap.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 155.539,
+   "peak_mib": 962.7,
+   "truth_files_exact": 58,
+   "outputs": 259,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 40.907,
+   "peak_mib": 52.0,
+   "truth_files_exact": 58,
+   "outputs": 259,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "vhd-dynamic-4frag/host.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 2.806,
+   "peak_mib": 463.4,
+   "truth_files_exact": 80,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 1.015,
+   "peak_mib": 52.2,
+   "truth_files_exact": 80,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "vhd-dynamic-4frag/host-nomft.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 3.894,
+   "peak_mib": 463.6,
+   "truth_files_exact": 80,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 1.105,
+   "peak_mib": 52.1,
+   "truth_files_exact": 80,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "vhd-dynamic-4frag/host-discard.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 3,
+   "seconds": 1.331,
+   "peak_mib": 371.3,
+   "truth_files_exact": 0,
+   "outputs": 2,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 3,
+   "seconds": 0.332,
+   "peak_mib": 39.6,
+   "truth_files_exact": 0,
+   "outputs": 2,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "vhd-dynamic-4frag/host-wrap.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 3,
+   "seconds": 3.324,
+   "peak_mib": 278.9,
+   "truth_files_exact": 0,
+   "outputs": 2,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 3,
+   "seconds": 0.494,
+   "peak_mib": 38.8,
+   "truth_files_exact": 0,
+   "outputs": 2,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "vhd-fixed-3frag/host.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 4.337,
+   "peak_mib": 766.8,
+   "truth_files_exact": 80,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 1.363,
+   "peak_mib": 51.8,
+   "truth_files_exact": 80,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "vhd-fixed-3frag/host-nomft.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 4.971,
+   "peak_mib": 766.7,
+   "truth_files_exact": 80,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 1.713,
+   "peak_mib": 51.8,
+   "truth_files_exact": 80,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "vhd-fixed-3frag/host-discard.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 3,
+   "seconds": 2.955,
+   "peak_mib": 548.9,
+   "truth_files_exact": 0,
+   "outputs": 2,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 3,
+   "seconds": 0.831,
+   "peak_mib": 40.0,
+   "truth_files_exact": 0,
+   "outputs": 2,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "vhd-fixed-3frag/host-wrap.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 17.543,
+   "peak_mib": 539.1,
+   "truth_files_exact": 64,
+   "outputs": 233,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 5.985,
+   "peak_mib": 53.3,
+   "truth_files_exact": 64,
+   "outputs": 233,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "vmdk-5frag/host.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 3.634,
+   "peak_mib": 285.9,
+   "truth_files_exact": 80,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 1.761,
+   "peak_mib": 58.9,
+   "truth_files_exact": 80,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "vmdk-5frag/host-nomft.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 3.396,
+   "peak_mib": 281.9,
+   "truth_files_exact": 80,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 1.304,
+   "peak_mib": 57.1,
+   "truth_files_exact": 80,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "vmdk-5frag/host-discard.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 3,
+   "seconds": 1.721,
+   "peak_mib": 220.7,
+   "truth_files_exact": 0,
+   "outputs": 2,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 3,
+   "seconds": 0.413,
+   "peak_mib": 39.6,
+   "truth_files_exact": 0,
+   "outputs": 2,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "vmdk-5frag/host-wrap.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 6.608,
+   "peak_mib": 327.0,
+   "truth_files_exact": 76,
+   "outputs": 172,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 2.755,
+   "peak_mib": 62.9,
+   "truth_files_exact": 76,
+   "outputs": 172,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "vmdk-contiguous/host.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 3.391,
+   "peak_mib": 291.1,
+   "truth_files_exact": 80,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 1.123,
+   "peak_mib": 57.0,
+   "truth_files_exact": 80,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "vmdk-contiguous/host-nomft.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 2.312,
+   "peak_mib": 292.8,
+   "truth_files_exact": 80,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 0.974,
+   "peak_mib": 56.7,
+   "truth_files_exact": 80,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "vmdk-contiguous/host-discard.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 2.713,
+   "peak_mib": 292.0,
+   "truth_files_exact": 26,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 1.911,
+   "peak_mib": 58.0,
+   "truth_files_exact": 26,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "vmdk-contiguous/host-wrap.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 4.405,
+   "peak_mib": 275.7,
+   "truth_files_exact": 80,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 1.715,
+   "peak_mib": 58.1,
+   "truth_files_exact": 80,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "vhdx-contiguous/host.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 3.798,
+   "peak_mib": 299.0,
+   "truth_files_exact": 80,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 1.563,
+   "peak_mib": 57.4,
+   "truth_files_exact": 80,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "vhdx-contiguous/host-nomft.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 4.753,
+   "peak_mib": 300.0,
+   "truth_files_exact": 80,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 1.792,
+   "peak_mib": 57.3,
+   "truth_files_exact": 80,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "vhdx-contiguous/host-discard.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 4.009,
+   "peak_mib": 296.4,
+   "truth_files_exact": 0,
+   "outputs": 5,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 1.613,
+   "peak_mib": 49.5,
+   "truth_files_exact": 0,
+   "outputs": 5,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "vhdx-contiguous/host-wrap.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 3.438,
+   "peak_mib": 268.7,
+   "truth_files_exact": 80,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 1.243,
+   "peak_mib": 57.0,
+   "truth_files_exact": 80,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "real-1/host.raw": {
+  "match": true,
+  "truth_total": 168,
+  "python": {
+   "exit": 0,
+   "seconds": 10.438,
+   "peak_mib": 2733.0,
+   "truth_files_exact": 153,
+   "outputs": 170,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 3.716,
+   "peak_mib": 56.0,
+   "truth_files_exact": 153,
+   "outputs": 170,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "real-1/host-nomft.raw": {
+  "match": true,
+  "truth_total": 168,
+  "python": {
+   "exit": 0,
+   "seconds": 17.848,
+   "peak_mib": 2711.2,
+   "truth_files_exact": 144,
+   "outputs": 159,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 5.685,
+   "peak_mib": 56.6,
+   "truth_files_exact": 144,
+   "outputs": 159,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "real-1/host-discard.raw": {
+  "match": true,
+  "truth_total": 168,
+  "python": {
+   "exit": 0,
+   "seconds": 5.369,
+   "peak_mib": 1535.9,
+   "truth_files_exact": 0,
+   "outputs": 5,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 2.787,
+   "peak_mib": 49.4,
+   "truth_files_exact": 0,
+   "outputs": 5,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "real-1/host-wrap.raw": {
+  "match": true,
+  "truth_total": 168,
+  "python": {
+   "exit": 0,
+   "seconds": 39.506,
+   "peak_mib": 1405.3,
+   "truth_files_exact": 0,
+   "outputs": 142,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 10.99,
+   "peak_mib": 56.8,
+   "truth_files_exact": 0,
+   "outputs": 142,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "real-2-heavy-aging/host.raw": {
+  "match": true,
+  "truth_total": 168,
+  "python": {
+   "exit": 0,
+   "seconds": 183.188,
+   "peak_mib": 2726.4,
+   "truth_files_exact": 143,
+   "outputs": 165,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 59.457,
+   "peak_mib": 45.5,
+   "truth_files_exact": 143,
+   "outputs": 165,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "real-2-heavy-aging/host-nomft.raw": {
+  "match": true,
+  "truth_total": 168,
+  "python": {
+   "exit": 0,
+   "seconds": 173.26,
+   "peak_mib": 2726.6,
+   "truth_files_exact": 143,
+   "outputs": 165,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 56.485,
+   "peak_mib": 44.5,
+   "truth_files_exact": 143,
+   "outputs": 165,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "real-2-heavy-aging/host-discard.raw": {
+  "match": true,
+  "truth_total": 168,
+  "python": {
+   "exit": 3,
+   "seconds": 4.472,
+   "peak_mib": 1460.2,
+   "truth_files_exact": 0,
+   "outputs": 2,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 3,
+   "seconds": 1.538,
+   "peak_mib": 39.7,
+   "truth_files_exact": 0,
+   "outputs": 2,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "real-2-heavy-aging/host-wrap.raw": {
+  "match": true,
+  "truth_total": 168,
+  "python": {
+   "exit": 0,
+   "seconds": 26.737,
+   "peak_mib": 1400.6,
+   "truth_files_exact": 97,
+   "outputs": 145,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 6.412,
+   "peak_mib": 58.0,
+   "truth_files_exact": 97,
+   "outputs": 145,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "real-3-no-decoys/host.raw": {
+  "match": true,
+  "truth_total": 168,
+  "python": {
+   "exit": 0,
+   "seconds": 8.915,
+   "peak_mib": 2703.8,
+   "truth_files_exact": 165,
+   "outputs": 175,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 3.344,
+   "peak_mib": 56.0,
+   "truth_files_exact": 165,
+   "outputs": 175,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "real-3-no-decoys/host-nomft.raw": {
+  "match": true,
+  "truth_total": 168,
+  "python": {
+   "exit": 0,
+   "seconds": 19.258,
+   "peak_mib": 2709.7,
+   "truth_files_exact": 155,
+   "outputs": 166,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 5.454,
+   "peak_mib": 56.7,
+   "truth_files_exact": 155,
+   "outputs": 166,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "real-3-no-decoys/host-discard.raw": {
+  "match": true,
+  "truth_total": 168,
+  "python": {
+   "exit": 3,
+   "seconds": 5.033,
+   "peak_mib": 1458.5,
+   "truth_files_exact": 0,
+   "outputs": 2,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 3,
+   "seconds": 1.8,
+   "peak_mib": 39.7,
+   "truth_files_exact": 0,
+   "outputs": 2,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "real-3-no-decoys/host-wrap.raw": {
+  "match": true,
+  "truth_total": 168,
+  "python": {
+   "exit": 0,
+   "seconds": 21.447,
+   "peak_mib": 1401.2,
+   "truth_files_exact": 141,
+   "outputs": 164,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 5.397,
+   "peak_mib": 56.4,
+   "truth_files_exact": 141,
+   "outputs": 164,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "ext4-gpt-4frag/host.raw": {
+  "match": true,
+  "truth_total": 1584,
+  "python": {
+   "exit": 0,
+   "seconds": 2.589,
+   "peak_mib": 455.4,
+   "truth_files_exact": 1584,
+   "outputs": 1591,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 0.956,
+   "peak_mib": 61.3,
+   "truth_files_exact": 1584,
+   "outputs": 1591,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "ext4-gpt-4frag/host-nomft.raw": {
+  "match": true,
+  "truth_total": 1584,
+  "python": {
+   "exit": 0,
+   "seconds": 4.641,
+   "peak_mib": 455.8,
+   "truth_files_exact": 1584,
+   "outputs": 1591,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 1.156,
+   "peak_mib": 61.0,
+   "truth_files_exact": 1584,
+   "outputs": 1591,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "ext4-gpt-4frag/host-discard.raw": {
+  "match": true,
+  "truth_total": 1584,
+  "python": {
+   "exit": 3,
+   "seconds": 0.871,
+   "peak_mib": 373.9,
+   "truth_files_exact": 0,
+   "outputs": 2,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 3,
+   "seconds": 0.234,
+   "peak_mib": 39.6,
+   "truth_files_exact": 0,
+   "outputs": 2,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "ext4-gpt-4frag/host-wrap.raw": {
+  "match": true,
+  "truth_total": 1584,
+  "python": {
+   "exit": 3,
+   "seconds": 2.601,
+   "peak_mib": 277.0,
+   "truth_files_exact": 0,
+   "outputs": 2,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 3,
+   "seconds": 0.354,
+   "peak_mib": 38.7,
+   "truth_files_exact": 0,
+   "outputs": 2,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "ext4-vmdk-overwritten/host.raw": {
+  "match": true,
+  "truth_total": 1584,
+  "python": {
+   "exit": 0,
+   "seconds": 3.126,
+   "peak_mib": 353.5,
+   "truth_files_exact": 1566,
+   "outputs": 1575,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 1.049,
+   "peak_mib": 65.4,
+   "truth_files_exact": 1566,
+   "outputs": 1575,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "ext4-vmdk-overwritten/host-nomft.raw": {
+  "match": true,
+  "truth_total": 1584,
+  "python": {
+   "exit": 0,
+   "seconds": 3.177,
+   "peak_mib": 353.4,
+   "truth_files_exact": 1566,
+   "outputs": 1575,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 1.032,
+   "peak_mib": 65.3,
+   "truth_files_exact": 1566,
+   "outputs": 1575,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "ext4-vmdk-overwritten/host-discard.raw": {
+  "match": true,
+  "truth_total": 1584,
+  "python": {
+   "exit": 3,
+   "seconds": 0.785,
+   "peak_mib": 286.9,
+   "truth_files_exact": 0,
+   "outputs": 2,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 3,
+   "seconds": 0.182,
+   "peak_mib": 39.7,
+   "truth_files_exact": 0,
+   "outputs": 2,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "ext4-vmdk-overwritten/host-wrap.raw": {
+  "match": true,
+  "truth_total": 1584,
+  "python": {
+   "exit": 0,
+   "seconds": 11.715,
+   "peak_mib": 332.6,
+   "truth_files_exact": 1541,
+   "outputs": 3120,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 2.871,
+   "peak_mib": 76.2,
+   "truth_files_exact": 1541,
+   "outputs": 3120,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "xfs-5frag/host.raw": {
+  "match": true,
+  "truth_total": 1584,
+  "python": {
+   "exit": 0,
+   "seconds": 2.19,
+   "peak_mib": 400.5,
+   "truth_files_exact": 1584,
+   "outputs": 1591,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 0.99,
+   "peak_mib": 66.0,
+   "truth_files_exact": 1584,
+   "outputs": 1591,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "xfs-5frag/host-nomft.raw": {
+  "match": true,
+  "truth_total": 1584,
+  "python": {
+   "exit": 0,
+   "seconds": 2.941,
+   "peak_mib": 399.4,
+   "truth_files_exact": 1584,
+   "outputs": 1591,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 1.158,
+   "peak_mib": 64.6,
+   "truth_files_exact": 1584,
+   "outputs": 1591,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "xfs-5frag/host-discard.raw": {
+  "match": true,
+  "truth_total": 1584,
+  "python": {
+   "exit": 0,
+   "seconds": 1.11,
+   "peak_mib": 358.9,
+   "truth_files_exact": 15,
+   "outputs": 23,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 0.562,
+   "peak_mib": 51.4,
+   "truth_files_exact": 15,
+   "outputs": 23,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "xfs-5frag/host-wrap.raw": {
+  "match": true,
+  "truth_total": 1584,
+  "python": {
+   "exit": 3,
+   "seconds": 2.209,
+   "peak_mib": 254.4,
+   "truth_files_exact": 0,
+   "outputs": 2,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 3,
+   "seconds": 0.305,
+   "peak_mib": 38.6,
+   "truth_files_exact": 0,
+   "outputs": 2,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "xfs-vhd-gpt-6frag/host.raw": {
+  "match": true,
+  "truth_total": 1584,
+  "python": {
+   "exit": 0,
+   "seconds": 2.348,
+   "peak_mib": 417.2,
+   "truth_files_exact": 1584,
+   "outputs": 1591,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 1.06,
+   "peak_mib": 66.7,
+   "truth_files_exact": 1584,
+   "outputs": 1591,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "xfs-vhd-gpt-6frag/host-nomft.raw": {
+  "match": true,
+  "truth_total": 1584,
+  "python": {
+   "exit": 0,
+   "seconds": 3.448,
+   "peak_mib": 414.6,
+   "truth_files_exact": 1584,
+   "outputs": 1591,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 1.261,
+   "peak_mib": 66.1,
+   "truth_files_exact": 1584,
+   "outputs": 1591,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "xfs-vhd-gpt-6frag/host-discard.raw": {
+  "match": true,
+  "truth_total": 1584,
+  "python": {
+   "exit": 0,
+   "seconds": 1.147,
+   "peak_mib": 387.2,
+   "truth_files_exact": 2,
+   "outputs": 12,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 0.579,
+   "peak_mib": 51.3,
+   "truth_files_exact": 2,
+   "outputs": 12,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "xfs-vhd-gpt-6frag/host-wrap.raw": {
+  "match": true,
+  "truth_total": 1584,
+  "python": {
+   "exit": 0,
+   "seconds": 7.269,
+   "peak_mib": 403.3,
+   "truth_files_exact": 1582,
+   "outputs": 3180,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 2.895,
+   "peak_mib": 72.9,
+   "truth_files_exact": 1582,
+   "outputs": 3180,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "ext4-shuffled-gpt/host.raw": {
+  "match": true,
+  "truth_total": 1584,
+  "python": {
+   "exit": 0,
+   "seconds": 2.438,
+   "peak_mib": 389.1,
+   "truth_files_exact": 1584,
+   "outputs": 1591,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 0.933,
+   "peak_mib": 65.5,
+   "truth_files_exact": 1584,
+   "outputs": 1591,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "ext4-shuffled-gpt/host-nomft.raw": {
+  "match": true,
+  "truth_total": 1584,
+  "python": {
+   "exit": 0,
+   "seconds": 3.584,
+   "peak_mib": 395.2,
+   "truth_files_exact": 1584,
+   "outputs": 1591,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 1.112,
+   "peak_mib": 64.0,
+   "truth_files_exact": 1584,
+   "outputs": 1591,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "ext4-shuffled-gpt/host-discard.raw": {
+  "match": true,
+  "truth_total": 1584,
+  "python": {
+   "exit": 0,
+   "seconds": 1.221,
+   "peak_mib": 369.2,
+   "truth_files_exact": 0,
+   "outputs": 5,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 0.534,
+   "peak_mib": 49.3,
+   "truth_files_exact": 0,
+   "outputs": 5,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "ext4-shuffled-gpt/host-wrap.raw": {
+  "match": true,
+  "truth_total": 1584,
+  "python": {
+   "exit": 0,
+   "seconds": 54.611,
+   "peak_mib": 323.3,
+   "truth_files_exact": 0,
+   "outputs": 10,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 4.945,
+   "peak_mib": 50.6,
+   "truth_files_exact": 0,
+   "outputs": 10,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "xfs-shuffled-gpt/host.raw": {
+  "match": true,
+  "truth_total": 1584,
+  "python": {
+   "exit": 0,
+   "seconds": 2.268,
+   "peak_mib": 428.5,
+   "truth_files_exact": 1584,
+   "outputs": 1591,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 1.018,
+   "peak_mib": 61.5,
+   "truth_files_exact": 1584,
+   "outputs": 1591,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "xfs-shuffled-gpt/host-nomft.raw": {
+  "match": true,
+  "truth_total": 1584,
+  "python": {
+   "exit": 0,
+   "seconds": 3.885,
+   "peak_mib": 432.8,
+   "truth_files_exact": 1584,
+   "outputs": 1591,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 1.445,
+   "peak_mib": 60.4,
+   "truth_files_exact": 1584,
+   "outputs": 1591,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "xfs-shuffled-gpt/host-discard.raw": {
+  "match": true,
+  "truth_total": 1584,
+  "python": {
+   "exit": 3,
+   "seconds": 0.872,
+   "peak_mib": 356.9,
+   "truth_files_exact": 0,
+   "outputs": 2,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 3,
+   "seconds": 0.223,
+   "peak_mib": 39.7,
+   "truth_files_exact": 0,
+   "outputs": 2,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "xfs-shuffled-gpt/host-wrap.raw": {
+  "match": true,
+  "truth_total": 1584,
+  "python": {
+   "exit": 0,
+   "seconds": 114.517,
+   "peak_mib": 416.2,
+   "truth_files_exact": 214,
+   "outputs": 988,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 25.447,
+   "peak_mib": 63.4,
+   "truth_files_exact": 214,
+   "outputs": 988,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "fat32-gpt-4frag/host.raw": {
+  "match": true,
+  "truth_total": 1584,
+  "python": {
+   "exit": 0,
+   "seconds": 2.315,
+   "peak_mib": 411.9,
+   "truth_files_exact": 1584,
+   "outputs": 1591,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 1.001,
+   "peak_mib": 65.5,
+   "truth_files_exact": 1584,
+   "outputs": 1591,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "fat32-gpt-4frag/host-nomft.raw": {
+  "match": true,
+  "truth_total": 1584,
+  "python": {
+   "exit": 0,
+   "seconds": 2.611,
+   "peak_mib": 412.0,
+   "truth_files_exact": 1584,
+   "outputs": 1591,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 1.106,
+   "peak_mib": 64.8,
+   "truth_files_exact": 1584,
+   "outputs": 1591,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "fat32-gpt-4frag/host-discard.raw": {
+  "match": true,
+  "truth_total": 1584,
+  "python": {
+   "exit": 0,
+   "seconds": 1.185,
+   "peak_mib": 372.2,
+   "truth_files_exact": 28,
+   "outputs": 36,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 0.575,
+   "peak_mib": 54.3,
+   "truth_files_exact": 28,
+   "outputs": 36,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "fat32-gpt-4frag/host-wrap.raw": {
+  "match": true,
+  "truth_total": 1584,
+  "python": {
+   "exit": 3,
+   "seconds": 2.6,
+   "peak_mib": 267.4,
+   "truth_files_exact": 0,
+   "outputs": 2,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 3,
+   "seconds": 0.364,
+   "peak_mib": 38.7,
+   "truth_files_exact": 0,
+   "outputs": 2,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "fat32-shuffled/host.raw": {
+  "match": true,
+  "truth_total": 1584,
+  "python": {
+   "exit": 0,
+   "seconds": 2.228,
+   "peak_mib": 416.6,
+   "truth_files_exact": 1584,
+   "outputs": 1591,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 1.037,
+   "peak_mib": 65.1,
+   "truth_files_exact": 1584,
+   "outputs": 1591,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "fat32-shuffled/host-nomft.raw": {
+  "match": true,
+  "truth_total": 1584,
+  "python": {
+   "exit": 0,
+   "seconds": 3.502,
+   "peak_mib": 411.6,
+   "truth_files_exact": 1584,
+   "outputs": 1591,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 1.353,
+   "peak_mib": 64.7,
+   "truth_files_exact": 1584,
+   "outputs": 1591,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "fat32-shuffled/host-discard.raw": {
+  "match": true,
+  "truth_total": 1584,
+  "python": {
+   "exit": 0,
+   "seconds": 1.224,
+   "peak_mib": 372.7,
+   "truth_files_exact": 0,
+   "outputs": 5,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 0.563,
+   "peak_mib": 49.4,
+   "truth_files_exact": 0,
+   "outputs": 5,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "fat32-shuffled/host-wrap.raw": {
+  "match": true,
+  "truth_total": 1584,
+  "python": {
+   "exit": 0,
+   "seconds": 4.01,
+   "peak_mib": 297.7,
+   "truth_files_exact": 0,
+   "outputs": 10,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 0.926,
+   "peak_mib": 48.8,
+   "truth_files_exact": 0,
+   "outputs": 10,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "exfat-vmdk-5frag/host.raw": {
+  "match": true,
+  "truth_total": 1584,
+  "python": {
+   "exit": 0,
+   "seconds": 2.587,
+   "peak_mib": 494.1,
+   "truth_files_exact": 1584,
+   "outputs": 1591,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 1.144,
+   "peak_mib": 63.9,
+   "truth_files_exact": 1584,
+   "outputs": 1591,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "exfat-vmdk-5frag/host-nomft.raw": {
+  "match": true,
+  "truth_total": 1584,
+  "python": {
+   "exit": 0,
+   "seconds": 2.972,
+   "peak_mib": 494.3,
+   "truth_files_exact": 1584,
+   "outputs": 1591,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 1.187,
+   "peak_mib": 63.7,
+   "truth_files_exact": 1584,
+   "outputs": 1591,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "exfat-vmdk-5frag/host-discard.raw": {
+  "match": true,
+  "truth_total": 1584,
+  "python": {
+   "exit": 0,
+   "seconds": 1.68,
+   "peak_mib": 442.9,
+   "truth_files_exact": 53,
+   "outputs": 61,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 0.693,
+   "peak_mib": 52.4,
+   "truth_files_exact": 53,
+   "outputs": 61,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "exfat-vmdk-5frag/host-wrap.raw": {
+  "match": true,
+  "truth_total": 1584,
+  "python": {
+   "exit": 0,
+   "seconds": 2.945,
+   "peak_mib": 429.3,
+   "truth_files_exact": 584,
+   "outputs": 593,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 1.019,
+   "peak_mib": 59.4,
+   "truth_files_exact": 584,
+   "outputs": 593,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "exfat-shuffled-gpt/host.raw": {
+  "match": true,
+  "truth_total": 1584,
+  "python": {
+   "exit": 0,
+   "seconds": 3.0,
+   "peak_mib": 550.2,
+   "truth_files_exact": 1584,
+   "outputs": 1591,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 1.253,
+   "peak_mib": 64.3,
+   "truth_files_exact": 1584,
+   "outputs": 1591,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "exfat-shuffled-gpt/host-nomft.raw": {
+  "match": true,
+  "truth_total": 1584,
+  "python": {
+   "exit": 0,
+   "seconds": 6.895,
+   "peak_mib": 545.3,
+   "truth_files_exact": 1584,
+   "outputs": 1591,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 1.62,
+   "peak_mib": 65.4,
+   "truth_files_exact": 1584,
+   "outputs": 1591,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "exfat-shuffled-gpt/host-discard.raw": {
+  "match": true,
+  "truth_total": 1584,
+  "python": {
+   "exit": 0,
+   "seconds": 9.642,
+   "peak_mib": 492.9,
+   "truth_files_exact": 0,
+   "outputs": 6,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 1.964,
+   "peak_mib": 50.4,
+   "truth_files_exact": 0,
+   "outputs": 6,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "exfat-shuffled-gpt/host-wrap.raw": {
+  "match": true,
+  "truth_total": 1584,
+  "python": {
+   "exit": 0,
+   "seconds": 24.451,
+   "peak_mib": 457.2,
+   "truth_files_exact": 55,
+   "outputs": 116,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 4.244,
+   "peak_mib": 60.3,
+   "truth_files_exact": 55,
+   "outputs": 116,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "xfs4-5frag/host.raw": {
+  "match": true,
+  "truth_total": 1584,
+  "python": {
+   "exit": 0,
+   "seconds": 2.44,
+   "peak_mib": 357.4,
+   "truth_files_exact": 1584,
+   "outputs": 1591,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 1.239,
+   "peak_mib": 62.4,
+   "truth_files_exact": 1584,
+   "outputs": 1591,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "xfs4-5frag/host-nomft.raw": {
+  "match": true,
+  "truth_total": 1584,
+  "python": {
+   "exit": 0,
+   "seconds": 2.986,
+   "peak_mib": 359.0,
+   "truth_files_exact": 1584,
+   "outputs": 1591,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 1.078,
+   "peak_mib": 61.5,
+   "truth_files_exact": 1584,
+   "outputs": 1591,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "xfs4-5frag/host-discard.raw": {
+  "match": true,
+  "truth_total": 1584,
+  "python": {
+   "exit": 0,
+   "seconds": 1.674,
+   "peak_mib": 335.7,
+   "truth_files_exact": 1513,
+   "outputs": 1521,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 0.898,
+   "peak_mib": 61.2,
+   "truth_files_exact": 1513,
+   "outputs": 1521,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "xfs4-5frag/host-wrap.raw": {
+  "match": true,
+  "truth_total": 1584,
+  "python": {
+   "exit": 0,
+   "seconds": 3.489,
+   "peak_mib": 307.4,
+   "truth_files_exact": 1570,
+   "outputs": 1582,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 1.386,
+   "peak_mib": 61.6,
+   "truth_files_exact": 1570,
+   "outputs": 1582,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "ext3-vmdk-5frag/host.raw": {
+  "match": true,
+  "truth_total": 1584,
+  "python": {
+   "exit": 0,
+   "seconds": 2.303,
+   "peak_mib": 369.3,
+   "truth_files_exact": 1584,
+   "outputs": 1591,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 1.021,
+   "peak_mib": 65.6,
+   "truth_files_exact": 1584,
+   "outputs": 1591,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "ext3-vmdk-5frag/host-nomft.raw": {
+  "match": true,
+  "truth_total": 1584,
+  "python": {
+   "exit": 0,
+   "seconds": 3.002,
+   "peak_mib": 371.1,
+   "truth_files_exact": 1584,
+   "outputs": 1591,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 1.183,
+   "peak_mib": 64.5,
+   "truth_files_exact": 1584,
+   "outputs": 1591,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "ext3-vmdk-5frag/host-discard.raw": {
+  "match": true,
+  "truth_total": 1584,
+  "python": {
+   "exit": 0,
+   "seconds": 1.259,
+   "peak_mib": 351.6,
+   "truth_files_exact": 0,
+   "outputs": 12,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 0.532,
+   "peak_mib": 54.0,
+   "truth_files_exact": 0,
+   "outputs": 12,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "ext3-vmdk-5frag/host-wrap.raw": {
+  "match": true,
+  "truth_total": 1584,
+  "python": {
+   "exit": 0,
+   "seconds": 9.034,
+   "peak_mib": 354.1,
+   "truth_files_exact": 773,
+   "outputs": 2188,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 3.775,
+   "peak_mib": 70.8,
+   "truth_files_exact": 773,
+   "outputs": 2188,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "ext2-gpt-4frag/host.raw": {
+  "match": true,
+  "truth_total": 1584,
+  "python": {
+   "exit": 0,
+   "seconds": 2.501,
+   "peak_mib": 447.4,
+   "truth_files_exact": 1584,
+   "outputs": 1591,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 1.056,
+   "peak_mib": 64.8,
+   "truth_files_exact": 1584,
+   "outputs": 1591,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "ext2-gpt-4frag/host-nomft.raw": {
+  "match": true,
+  "truth_total": 1584,
+  "python": {
+   "exit": 0,
+   "seconds": 3.106,
+   "peak_mib": 450.4,
+   "truth_files_exact": 1584,
+   "outputs": 1591,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 1.168,
+   "peak_mib": 64.9,
+   "truth_files_exact": 1584,
+   "outputs": 1591,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "ext2-gpt-4frag/host-discard.raw": {
+  "match": true,
+  "truth_total": 1584,
+  "python": {
+   "exit": 3,
+   "seconds": 0.935,
+   "peak_mib": 365.3,
+   "truth_files_exact": 0,
+   "outputs": 2,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 3,
+   "seconds": 0.258,
+   "peak_mib": 39.6,
+   "truth_files_exact": 0,
+   "outputs": 2,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "ext2-gpt-4frag/host-wrap.raw": {
+  "match": true,
+  "truth_total": 1584,
+  "python": {
+   "exit": 3,
+   "seconds": 2.624,
+   "peak_mib": 283.3,
+   "truth_files_exact": 0,
+   "outputs": 2,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 3,
+   "seconds": 0.382,
+   "peak_mib": 38.7,
+   "truth_files_exact": 0,
+   "outputs": 2,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "ext4-nocsum-shuffled/host.raw": {
+  "match": true,
+  "truth_total": 1584,
+  "python": {
+   "exit": 0,
+   "seconds": 2.367,
+   "peak_mib": 423.6,
+   "truth_files_exact": 1584,
+   "outputs": 1591,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 1.02,
+   "peak_mib": 66.1,
+   "truth_files_exact": 1584,
+   "outputs": 1591,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "ext4-nocsum-shuffled/host-nomft.raw": {
+  "match": true,
+  "truth_total": 1584,
+  "python": {
+   "exit": 0,
+   "seconds": 3.503,
+   "peak_mib": 429.2,
+   "truth_files_exact": 1584,
+   "outputs": 1591,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 1.303,
+   "peak_mib": 67.0,
+   "truth_files_exact": 1584,
+   "outputs": 1591,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "ext4-nocsum-shuffled/host-discard.raw": {
+  "match": true,
+  "truth_total": 1584,
+  "python": {
+   "exit": 3,
+   "seconds": 0.903,
+   "peak_mib": 357.0,
+   "truth_files_exact": 0,
+   "outputs": 2,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 3,
+   "seconds": 0.272,
+   "peak_mib": 39.8,
+   "truth_files_exact": 0,
+   "outputs": 2,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "ext4-nocsum-shuffled/host-wrap.raw": {
+  "match": true,
+  "truth_total": 1584,
+  "python": {
+   "exit": 0,
+   "seconds": 16.976,
+   "peak_mib": 309.3,
+   "truth_files_exact": 0,
+   "outputs": 10,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 2.002,
+   "peak_mib": 335.2,
+   "truth_files_exact": 0,
+   "outputs": 10,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "qcow2-v3-4frag/host.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 1.313,
+   "peak_mib": 291.3,
+   "truth_files_exact": 80,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 0.545,
+   "peak_mib": 52.1,
+   "truth_files_exact": 80,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "qcow2-v3-4frag/host-nomft.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 1.764,
+   "peak_mib": 291.8,
+   "truth_files_exact": 80,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 0.629,
+   "peak_mib": 51.8,
+   "truth_files_exact": 80,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "qcow2-v3-4frag/host-discard.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 1.025,
+   "peak_mib": 281.1,
+   "truth_files_exact": 32,
+   "outputs": 41,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 0.458,
+   "peak_mib": 56.9,
+   "truth_files_exact": 32,
+   "outputs": 41,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "qcow2-v3-4frag/host-wrap.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 2.088,
+   "peak_mib": 276.5,
+   "truth_files_exact": 76,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 0.702,
+   "peak_mib": 51.9,
+   "truth_files_exact": 76,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "qcow2-v2-compressed/host.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 1.479,
+   "peak_mib": 298.1,
+   "truth_files_exact": 80,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 0.615,
+   "peak_mib": 57.8,
+   "truth_files_exact": 80,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "qcow2-v2-compressed/host-nomft.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 1.504,
+   "peak_mib": 298.1,
+   "truth_files_exact": 80,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 0.591,
+   "peak_mib": 57.7,
+   "truth_files_exact": 80,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "qcow2-v2-compressed/host-discard.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 1.104,
+   "peak_mib": 287.3,
+   "truth_files_exact": 62,
+   "outputs": 70,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 0.513,
+   "peak_mib": 57.7,
+   "truth_files_exact": 62,
+   "outputs": 70,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "qcow2-v2-compressed/host-wrap.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 2.403,
+   "peak_mib": 281.5,
+   "truth_files_exact": 78,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 1.163,
+   "peak_mib": 58.1,
+   "truth_files_exact": 78,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "qcow2-extl2-3frag/host.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 1.252,
+   "peak_mib": 276.2,
+   "truth_files_exact": 80,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 0.519,
+   "peak_mib": 56.8,
+   "truth_files_exact": 80,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "qcow2-extl2-3frag/host-nomft.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 1.459,
+   "peak_mib": 276.5,
+   "truth_files_exact": 80,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 0.56,
+   "peak_mib": 56.6,
+   "truth_files_exact": 80,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "qcow2-extl2-3frag/host-discard.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 1.025,
+   "peak_mib": 254.5,
+   "truth_files_exact": 58,
+   "outputs": 66,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 0.477,
+   "peak_mib": 56.9,
+   "truth_files_exact": 58,
+   "outputs": 66,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "qcow2-extl2-3frag/host-wrap.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 1.677,
+   "peak_mib": 274.2,
+   "truth_files_exact": 78,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 0.6,
+   "peak_mib": 56.7,
+   "truth_files_exact": 78,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "qcow2-zstd-3frag/host.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 1.256,
+   "peak_mib": 271.2,
+   "truth_files_exact": 80,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 0.523,
+   "peak_mib": 58.0,
+   "truth_files_exact": 80,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "qcow2-zstd-3frag/host-nomft.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 1.376,
+   "peak_mib": 271.2,
+   "truth_files_exact": 80,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 0.515,
+   "peak_mib": 58.3,
+   "truth_files_exact": 80,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "qcow2-zstd-3frag/host-discard.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 1.073,
+   "peak_mib": 271.2,
+   "truth_files_exact": 80,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 0.5,
+   "peak_mib": 58.0,
+   "truth_files_exact": 80,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "qcow2-zstd-3frag/host-wrap.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 1.986,
+   "peak_mib": 266.5,
+   "truth_files_exact": 78,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 1.12,
+   "peak_mib": 58.2,
+   "truth_files_exact": 78,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "vdi-4frag/host.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 1.338,
+   "peak_mib": 301.5,
+   "truth_files_exact": 80,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 0.552,
+   "peak_mib": 57.9,
+   "truth_files_exact": 80,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "vdi-4frag/host-nomft.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 1.607,
+   "peak_mib": 301.9,
+   "truth_files_exact": 80,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 0.622,
+   "peak_mib": 57.0,
+   "truth_files_exact": 80,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "vdi-4frag/host-discard.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 1.062,
+   "peak_mib": 300.3,
+   "truth_files_exact": 64,
+   "outputs": 72,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 0.521,
+   "peak_mib": 52.3,
+   "truth_files_exact": 64,
+   "outputs": 72,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "vdi-4frag/host-wrap.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 2.446,
+   "peak_mib": 321.3,
+   "truth_files_exact": 79,
+   "outputs": 172,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 0.984,
+   "peak_mib": 57.0,
+   "truth_files_exact": 79,
+   "outputs": 172,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "vmdk-stream-4frag/host.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 1.714,
+   "peak_mib": 271.9,
+   "truth_files_exact": 80,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 0.57,
+   "peak_mib": 56.7,
+   "truth_files_exact": 80,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "vmdk-stream-4frag/host-nomft.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 1.751,
+   "peak_mib": 273.8,
+   "truth_files_exact": 80,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 0.54,
+   "peak_mib": 56.4,
+   "truth_files_exact": 80,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "vmdk-stream-4frag/host-discard.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 3,
+   "seconds": 0.559,
+   "peak_mib": 193.0,
+   "truth_files_exact": 0,
+   "outputs": 2,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 3,
+   "seconds": 0.153,
+   "peak_mib": 39.6,
+   "truth_files_exact": 0,
+   "outputs": 2,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "vmdk-stream-4frag/host-wrap.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 2.84,
+   "peak_mib": 270.2,
+   "truth_files_exact": 80,
+   "outputs": 172,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 0.875,
+   "peak_mib": 61.4,
+   "truth_files_exact": 80,
+   "outputs": 172,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "vmdk-stream-vmware/host.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 2.67,
+   "peak_mib": 307.7,
+   "truth_files_exact": 80,
+   "outputs": 172,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 0.882,
+   "peak_mib": 57.0,
+   "truth_files_exact": 80,
+   "outputs": 172,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "vmdk-stream-vmware/host-nomft.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 2.684,
+   "peak_mib": 303.8,
+   "truth_files_exact": 80,
+   "outputs": 172,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 0.888,
+   "peak_mib": 56.4,
+   "truth_files_exact": 80,
+   "outputs": 172,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "vmdk-stream-vmware/host-discard.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 0.825,
+   "peak_mib": 260.8,
+   "truth_files_exact": 0,
+   "outputs": 5,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 0.373,
+   "peak_mib": 48.6,
+   "truth_files_exact": 0,
+   "outputs": 5,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "vmdk-stream-vmware/host-wrap.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 5.046,
+   "peak_mib": 333.3,
+   "truth_files_exact": 80,
+   "outputs": 342,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 1.579,
+   "peak_mib": 58.2,
+   "truth_files_exact": 80,
+   "outputs": 342,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "ova-3frag-overwritten/host.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 1.883,
+   "peak_mib": 286.4,
+   "truth_files_exact": 80,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 0.545,
+   "peak_mib": 57.0,
+   "truth_files_exact": 80,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "ova-3frag-overwritten/host-nomft.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 1.832,
+   "peak_mib": 277.0,
+   "truth_files_exact": 80,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 0.542,
+   "peak_mib": 56.4,
+   "truth_files_exact": 80,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "ova-3frag-overwritten/host-discard.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 0.899,
+   "peak_mib": 264.6,
+   "truth_files_exact": 20,
+   "outputs": 28,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 0.398,
+   "peak_mib": 51.3,
+   "truth_files_exact": 20,
+   "outputs": 28,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "ova-3frag-overwritten/host-wrap.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 5.167,
+   "peak_mib": 326.9,
+   "truth_files_exact": 80,
+   "outputs": 342,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 1.652,
+   "peak_mib": 71.4,
+   "truth_files_exact": 80,
+   "outputs": 342,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "avhdx-chain/host.raw": {
+  "match": true,
+  "truth_total": 92,
+  "python": {
+   "exit": 0,
+   "seconds": 2.203,
+   "peak_mib": 376.9,
+   "truth_files_exact": 92,
+   "outputs": 186,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 1.023,
+   "peak_mib": 58.1,
+   "truth_files_exact": 92,
+   "outputs": 186,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "avhdx-chain/host-nomft.raw": {
+  "match": true,
+  "truth_total": 92,
+  "python": {
+   "exit": 0,
+   "seconds": 2.9,
+   "peak_mib": 377.1,
+   "truth_files_exact": 92,
+   "outputs": 186,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 1.181,
+   "peak_mib": 57.3,
+   "truth_files_exact": 92,
+   "outputs": 186,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "avhdx-chain/host-discard.raw": {
+  "match": true,
+  "truth_total": 92,
+  "python": {
+   "exit": 0,
+   "seconds": 1.094,
+   "peak_mib": 345.9,
+   "truth_files_exact": 38,
+   "outputs": 53,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 0.452,
+   "peak_mib": 52.5,
+   "truth_files_exact": 38,
+   "outputs": 53,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "avhdx-chain/host-wrap.raw": {
+  "match": true,
+  "truth_total": 92,
+  "python": {
+   "exit": 0,
+   "seconds": 5.783,
+   "peak_mib": 306.3,
+   "truth_files_exact": 45,
+   "outputs": 83,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 1.361,
+   "peak_mib": 57.8,
+   "truth_files_exact": 45,
+   "outputs": 83,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "vhd-diff-chain/host.raw": {
+  "match": true,
+  "truth_total": 92,
+  "python": {
+   "exit": 0,
+   "seconds": 2.791,
+   "peak_mib": 481.8,
+   "truth_files_exact": 92,
+   "outputs": 186,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 1.167,
+   "peak_mib": 58.1,
+   "truth_files_exact": 92,
+   "outputs": 186,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "vhd-diff-chain/host-nomft.raw": {
+  "match": true,
+  "truth_total": 92,
+  "python": {
+   "exit": 0,
+   "seconds": 3.344,
+   "peak_mib": 477.5,
+   "truth_files_exact": 92,
+   "outputs": 186,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 1.415,
+   "peak_mib": 57.6,
+   "truth_files_exact": 92,
+   "outputs": 186,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "vhd-diff-chain/host-discard.raw": {
+  "match": true,
+  "truth_total": 92,
+  "python": {
+   "exit": 3,
+   "seconds": 0.913,
+   "peak_mib": 371.5,
+   "truth_files_exact": 0,
+   "outputs": 2,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 3,
+   "seconds": 0.269,
+   "peak_mib": 39.7,
+   "truth_files_exact": 0,
+   "outputs": 2,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "vhd-diff-chain/host-wrap.raw": {
+  "match": true,
+  "truth_total": 92,
+  "python": {
+   "exit": 0,
+   "seconds": 3.212,
+   "peak_mib": 316.4,
+   "truth_files_exact": 0,
+   "outputs": 12,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 1.253,
+   "peak_mib": 49.1,
+   "truth_files_exact": 0,
+   "outputs": 12,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "vmdk-delta-chain/host.raw": {
+  "match": true,
+  "truth_total": 92,
+  "python": {
+   "exit": 0,
+   "seconds": 3.556,
+   "peak_mib": 807.2,
+   "truth_files_exact": 92,
+   "outputs": 186,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 1.512,
+   "peak_mib": 63.1,
+   "truth_files_exact": 92,
+   "outputs": 186,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "vmdk-delta-chain/host-nomft.raw": {
+  "match": true,
+  "truth_total": 92,
+  "python": {
+   "exit": 0,
+   "seconds": 5.6,
+   "peak_mib": 807.8,
+   "truth_files_exact": 92,
+   "outputs": 186,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 1.9,
+   "peak_mib": 62.9,
+   "truth_files_exact": 92,
+   "outputs": 186,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "vmdk-delta-chain/host-discard.raw": {
+  "match": true,
+  "truth_total": 92,
+  "python": {
+   "exit": 3,
+   "seconds": 1.424,
+   "peak_mib": 545.5,
+   "truth_files_exact": 0,
+   "outputs": 2,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 3,
+   "seconds": 0.495,
+   "peak_mib": 39.7,
+   "truth_files_exact": 0,
+   "outputs": 2,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "vmdk-delta-chain/host-wrap.raw": {
+  "match": true,
+  "truth_total": 92,
+  "python": {
+   "exit": 3,
+   "seconds": 4.528,
+   "peak_mib": 423.2,
+   "truth_files_exact": 0,
+   "outputs": 2,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 3,
+   "seconds": 0.848,
+   "peak_mib": 38.8,
+   "truth_files_exact": 0,
+   "outputs": 2,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "qcow2-backing-chain/host.raw": {
+  "match": true,
+  "truth_total": 92,
+  "python": {
+   "exit": 0,
+   "seconds": 2.633,
+   "peak_mib": 538.2,
+   "truth_files_exact": 92,
+   "outputs": 186,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 1.126,
+   "peak_mib": 57.7,
+   "truth_files_exact": 92,
+   "outputs": 186,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "qcow2-backing-chain/host-nomft.raw": {
+  "match": true,
+  "truth_total": 92,
+  "python": {
+   "exit": 0,
+   "seconds": 4.335,
+   "peak_mib": 537.9,
+   "truth_files_exact": 92,
+   "outputs": 186,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 1.502,
+   "peak_mib": 57.7,
+   "truth_files_exact": 92,
+   "outputs": 186,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "qcow2-backing-chain/host-discard.raw": {
+  "match": true,
+  "truth_total": 92,
+  "python": {
+   "exit": 3,
+   "seconds": 1.623,
+   "peak_mib": 407.2,
+   "truth_files_exact": 0,
+   "outputs": 2,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 3,
+   "seconds": 0.373,
+   "peak_mib": 39.7,
+   "truth_files_exact": 0,
+   "outputs": 2,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "qcow2-backing-chain/host-wrap.raw": {
+  "match": true,
+  "truth_total": 92,
+  "python": {
+   "exit": 0,
+   "seconds": 7.497,
+   "peak_mib": 488.8,
+   "truth_files_exact": 90,
+   "outputs": 197,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 2.331,
+   "peak_mib": 57.5,
+   "truth_files_exact": 90,
+   "outputs": 197,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "vhdx-log-replay/host.raw": {
+  "match": true,
+  "truth_total": 92,
+  "python": {
+   "exit": 0,
+   "seconds": 2.569,
+   "peak_mib": 442.0,
+   "truth_files_exact": 92,
+   "outputs": 100,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 0.769,
+   "peak_mib": 76.7,
+   "truth_files_exact": 92,
+   "outputs": 100,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "vhdx-log-replay/host-nomft.raw": {
+  "match": true,
+  "truth_total": 92,
+  "python": {
+   "exit": 0,
+   "seconds": 2.647,
+   "peak_mib": 435.1,
+   "truth_files_exact": 92,
+   "outputs": 100,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 0.851,
+   "peak_mib": 68.0,
+   "truth_files_exact": 92,
+   "outputs": 100,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "vhdx-log-replay/host-discard.raw": {
+  "match": true,
+  "truth_total": 92,
+  "python": {
+   "exit": 3,
+   "seconds": 0.942,
+   "peak_mib": 348.9,
+   "truth_files_exact": 0,
+   "outputs": 2,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 3,
+   "seconds": 0.27,
+   "peak_mib": 39.6,
+   "truth_files_exact": 0,
+   "outputs": 2,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "vhdx-log-replay/host-wrap.raw": {
+  "match": true,
+  "truth_total": 92,
+  "python": {
+   "exit": 0,
+   "seconds": 3.57,
+   "peak_mib": 365.1,
+   "truth_files_exact": 91,
+   "outputs": 100,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 0.965,
+   "peak_mib": 76.9,
+   "truth_files_exact": 91,
+   "outputs": 100,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "qcow2-snapshot-4frag/host.raw": {
+  "match": true,
+  "truth_total": 92,
+  "python": {
+   "exit": 0,
+   "seconds": 1.254,
+   "peak_mib": 286.9,
+   "truth_files_exact": 92,
+   "outputs": 99,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 0.511,
+   "peak_mib": 58.9,
+   "truth_files_exact": 92,
+   "outputs": 99,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "qcow2-snapshot-4frag/host-nomft.raw": {
+  "match": true,
+  "truth_total": 92,
+  "python": {
+   "exit": 0,
+   "seconds": 1.308,
+   "peak_mib": 281.4,
+   "truth_files_exact": 92,
+   "outputs": 99,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 0.57,
+   "peak_mib": 57.3,
+   "truth_files_exact": 92,
+   "outputs": 99,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "qcow2-snapshot-4frag/host-discard.raw": {
+  "match": true,
+  "truth_total": 92,
+  "python": {
+   "exit": 0,
+   "seconds": 0.95,
+   "peak_mib": 265.3,
+   "truth_files_exact": 0,
+   "outputs": 5,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 0.423,
+   "peak_mib": 49.1,
+   "truth_files_exact": 0,
+   "outputs": 5,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "qcow2-snapshot-4frag/host-wrap.raw": {
+  "match": true,
+  "truth_total": 92,
+  "python": {
+   "exit": 0,
+   "seconds": 1.782,
+   "peak_mib": 268.2,
+   "truth_files_exact": 91,
+   "outputs": 99,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 0.639,
+   "peak_mib": 57.4,
+   "truth_files_exact": 91,
+   "outputs": 99,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "qcow2-aes-3frag/host.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 2.034,
+   "peak_mib": 320.9,
+   "truth_files_exact": 80,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 0.578,
+   "peak_mib": 62.3,
+   "truth_files_exact": 80,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "qcow2-aes-3frag/host-nomft.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 2.368,
+   "peak_mib": 322.6,
+   "truth_files_exact": 80,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 0.572,
+   "peak_mib": 57.4,
+   "truth_files_exact": 80,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "qcow2-aes-3frag/host-discard.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 1.621,
+   "peak_mib": 318.9,
+   "truth_files_exact": 67,
+   "outputs": 75,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 0.521,
+   "peak_mib": 58.3,
+   "truth_files_exact": 67,
+   "outputs": 75,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "qcow2-aes-3frag/host-wrap.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 5.613,
+   "peak_mib": 341.5,
+   "truth_files_exact": 78,
+   "outputs": 172,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 1.416,
+   "peak_mib": 75.7,
+   "truth_files_exact": 78,
+   "outputs": 172,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "qcow2-luks-4frag/host.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 1.823,
+   "peak_mib": 279.5,
+   "truth_files_exact": 80,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 0.63,
+   "peak_mib": 58.3,
+   "truth_files_exact": 80,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "qcow2-luks-4frag/host-nomft.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 2.093,
+   "peak_mib": 277.5,
+   "truth_files_exact": 80,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 0.569,
+   "peak_mib": 57.0,
+   "truth_files_exact": 80,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "qcow2-luks-4frag/host-discard.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 1.556,
+   "peak_mib": 275.7,
+   "truth_files_exact": 61,
+   "outputs": 70,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 0.576,
+   "peak_mib": 58.3,
+   "truth_files_exact": 61,
+   "outputs": 70,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "qcow2-luks-4frag/host-wrap.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 3.5,
+   "peak_mib": 265.1,
+   "truth_files_exact": 77,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 0.957,
+   "peak_mib": 57.0,
+   "truth_files_exact": 77,
+   "outputs": 87,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "vmdk-flat-4frag/host.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 3.322,
+   "peak_mib": 586.0,
+   "truth_files_exact": 80,
+   "outputs": 88,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 1.099,
+   "peak_mib": 57.1,
+   "truth_files_exact": 80,
+   "outputs": 88,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "vmdk-flat-4frag/host-nomft.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 3.324,
+   "peak_mib": 585.8,
+   "truth_files_exact": 80,
+   "outputs": 88,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 1.088,
+   "peak_mib": 57.3,
+   "truth_files_exact": 80,
+   "outputs": 88,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "vmdk-flat-4frag/host-discard.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 1.737,
+   "peak_mib": 497.6,
+   "truth_files_exact": 0,
+   "outputs": 6,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 0.724,
+   "peak_mib": 48.8,
+   "truth_files_exact": 0,
+   "outputs": 6,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "vmdk-flat-4frag/host-wrap.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 39.494,
+   "peak_mib": 489.2,
+   "truth_files_exact": 70,
+   "outputs": 164,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 10.776,
+   "peak_mib": 57.4,
+   "truth_files_exact": 70,
+   "outputs": 164,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "vmdk-split-flat/host.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 3.532,
+   "peak_mib": 617.8,
+   "truth_files_exact": 80,
+   "outputs": 90,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 1.144,
+   "peak_mib": 56.9,
+   "truth_files_exact": 80,
+   "outputs": 90,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "vmdk-split-flat/host-nomft.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 3.519,
+   "peak_mib": 617.9,
+   "truth_files_exact": 80,
+   "outputs": 90,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 1.106,
+   "peak_mib": 57.5,
+   "truth_files_exact": 80,
+   "outputs": 90,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "vmdk-split-flat/host-discard.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 1.691,
+   "peak_mib": 520.9,
+   "truth_files_exact": 0,
+   "outputs": 8,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 0.719,
+   "peak_mib": 48.8,
+   "truth_files_exact": 0,
+   "outputs": 8,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "vmdk-split-flat/host-wrap.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 45.837,
+   "peak_mib": 520.5,
+   "truth_files_exact": 75,
+   "outputs": 168,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 12.138,
+   "peak_mib": 62.8,
+   "truth_files_exact": 75,
+   "outputs": 168,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "vmdk-split-sparse/host.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 2.167,
+   "peak_mib": 268.5,
+   "truth_files_exact": 80,
+   "outputs": 105,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 0.831,
+   "peak_mib": 68.7,
+   "truth_files_exact": 80,
+   "outputs": 105,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "vmdk-split-sparse/host-nomft.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 2.3,
+   "peak_mib": 268.4,
+   "truth_files_exact": 80,
+   "outputs": 105,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 0.825,
+   "peak_mib": 68.5,
+   "truth_files_exact": 80,
+   "outputs": 105,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "vmdk-split-sparse/host-discard.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 0.769,
+   "peak_mib": 225.0,
+   "truth_files_exact": 0,
+   "outputs": 11,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 0.394,
+   "peak_mib": 49.7,
+   "truth_files_exact": 0,
+   "outputs": 11,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "vmdk-split-sparse/host-wrap.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 1.873,
+   "peak_mib": 215.2,
+   "truth_files_exact": 4,
+   "outputs": 35,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 0.625,
+   "peak_mib": 68.4,
+   "truth_files_exact": 4,
+   "outputs": 35,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "vmdk-vmfs/host.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 3.704,
+   "peak_mib": 612.1,
+   "truth_files_exact": 80,
+   "outputs": 88,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 1.155,
+   "peak_mib": 57.5,
+   "truth_files_exact": 80,
+   "outputs": 88,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "vmdk-vmfs/host-nomft.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 3.717,
+   "peak_mib": 618.1,
+   "truth_files_exact": 80,
+   "outputs": 88,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 1.116,
+   "peak_mib": 57.6,
+   "truth_files_exact": 80,
+   "outputs": 88,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "vmdk-vmfs/host-discard.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 1.697,
+   "peak_mib": 522.1,
+   "truth_files_exact": 0,
+   "outputs": 6,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 0.716,
+   "peak_mib": 48.8,
+   "truth_files_exact": 0,
+   "outputs": 6,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "vmdk-vmfs/host-wrap.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 49.552,
+   "peak_mib": 522.2,
+   "truth_files_exact": 66,
+   "outputs": 158,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 13.133,
+   "peak_mib": 50.3,
+   "truth_files_exact": 66,
+   "outputs": 158,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "vmdk-vmfsthin/host.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 3.421,
+   "peak_mib": 622.6,
+   "truth_files_exact": 80,
+   "outputs": 88,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 1.116,
+   "peak_mib": 58.1,
+   "truth_files_exact": 80,
+   "outputs": 88,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "vmdk-vmfsthin/host-nomft.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 3.365,
+   "peak_mib": 621.7,
+   "truth_files_exact": 80,
+   "outputs": 88,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 1.087,
+   "peak_mib": 58.3,
+   "truth_files_exact": 80,
+   "outputs": 88,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "vmdk-vmfsthin/host-discard.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 1.71,
+   "peak_mib": 525.0,
+   "truth_files_exact": 0,
+   "outputs": 6,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 0.727,
+   "peak_mib": 48.8,
+   "truth_files_exact": 0,
+   "outputs": 6,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "vmdk-vmfsthin/host-wrap.raw": {
+  "match": true,
+  "truth_total": 80,
+  "python": {
+   "exit": 0,
+   "seconds": 51.784,
+   "peak_mib": 521.2,
+   "truth_files_exact": 69,
+   "outputs": 163,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 15.303,
+   "peak_mib": 63.7,
+   "truth_files_exact": 69,
+   "outputs": 163,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "vmdk-split-delta/host.raw": {
+  "match": true,
+  "truth_total": 92,
+  "python": {
+   "exit": 0,
+   "seconds": 8.061,
+   "peak_mib": 773.2,
+   "truth_files_exact": 92,
+   "outputs": 199,
+   "wrong_verdicts": 10
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 2.614,
+   "peak_mib": 61.4,
+   "truth_files_exact": 92,
+   "outputs": 199,
+   "wrong_verdicts": 10
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "vmdk-split-delta/host-nomft.raw": {
+  "match": true,
+  "truth_total": 92,
+  "python": {
+   "exit": 0,
+   "seconds": 8.552,
+   "peak_mib": 768.4,
+   "truth_files_exact": 92,
+   "outputs": 199,
+   "wrong_verdicts": 10
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 2.631,
+   "peak_mib": 61.4,
+   "truth_files_exact": 92,
+   "outputs": 199,
+   "wrong_verdicts": 10
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "vmdk-split-delta/host-discard.raw": {
+  "match": true,
+  "truth_total": 92,
+  "python": {
+   "exit": 0,
+   "seconds": 2.697,
+   "peak_mib": 553.5,
+   "truth_files_exact": 0,
+   "outputs": 14,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 1.087,
+   "peak_mib": 49.4,
+   "truth_files_exact": 0,
+   "outputs": 14,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ },
+ "vmdk-split-delta/host-wrap.raw": {
+  "match": true,
+  "truth_total": 92,
+  "python": {
+   "exit": 0,
+   "seconds": 10.391,
+   "peak_mib": 468.3,
+   "truth_files_exact": 0,
+   "outputs": 20,
+   "wrong_verdicts": 0
+  },
+  "rust": {
+   "exit": 0,
+   "seconds": 2.121,
+   "peak_mib": 56.5,
+   "truth_files_exact": 0,
+   "outputs": 20,
+   "wrong_verdicts": 0
+  },
+  "difference": {
+   "only_python": [],
+   "only_rust": [],
+   "changed": []
+  },
+  "difference_counts": {
+   "only_python": 0,
+   "only_rust": 0,
+   "changed": 0
+  }
+ }
+}

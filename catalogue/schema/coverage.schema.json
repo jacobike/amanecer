@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://amanecer.invalid/schemas/catalogue-coverage-entry.json",
+  "title": "One coverage mapping entry (function or parameter value) in catalogue/coverage/*.yaml",
+  "description": "Mapping statuses are separate from tool tiers. A tool entry's tier `reference` only means 'catalogued, not integrated' (open or closed, see `closed`). A mapping status `reference` means 'closed-only, verified': all listed tools are closed and `evidence` records the search for maintained open-source tools.",
+  "type": "object",
+  "required": ["status"],
+  "properties": {
+    "status": { "enum": ["amanecer", "adapter", "reference", "out_of_scope"] },
+    "commands": { "type": "array", "items": { "type": "string" } },
+    "tests": { "type": "array", "items": { "type": "string", "pattern": "^tests/[A-Za-z0-9_]+\\.py::" } },
+    "adapters": { "type": "array", "items": { "type": "string" } },
+    "tools": { "type": "array", "items": { "type": "string" } },
+    "reference": { "type": "array", "items": { "type": "string" } },
+    "reason": { "type": "string" },
+    "note": { "type": "string" },
+    "evidence": {
+      "type": "object",
+      "required": ["checked_at", "conclusion", "searches", "rejected"],
+      "additionalProperties": false,
+      "properties": {
+        "checked_at": { "type": "string", "format": "date" },
+        "conclusion": { "type": "string" },
+        "searches": { "type": "array", "items": { "type": "string" } },
+        "rejected": {
+          "type": "array",
+          "items": {
+            "type": "object", "required": ["repo", "reason"], "additionalProperties": false,
+            "properties": { "repo": { "type": "string", "format": "uri" }, "reason": { "type": "string" } }
+          }
+        }
+      }
+    },
+    "ff_id": { "type": "integer" },
+    "name": { "type": "string" },
+    "parameters": { "type": "object" }
+  },
+  "additionalProperties": false
+}

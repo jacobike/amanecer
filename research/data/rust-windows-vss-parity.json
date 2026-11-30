@@ -1,0 +1,122 @@
+{
+  "windows": {
+    "Caption": "Microsoft Windows 11 Enterprise Evaluation",
+    "Version": "10.0.26200",
+    "BuildNumber": "26200",
+    "OSArchitecture": "64-bit"
+  },
+  "python": "3.12.13 (main, Jul 23 2026, 14:33:47) [Clang 22.1.3 ]",
+  "input_sha256": "54fc654f69e2b9d4a6c992e6ad2c987c2e36c6d94c88a77f2a6f23b1939a30d1",
+  "rust_sha256": "b0b7476d660732661520a8e5815f73bb055c5924851f59785bf7f2f8d601e1de",
+  "windows_shadow_id": "4c8e3dbf-b610-4a43-93a1-215fbaddf9b1",
+  "pairs": 3,
+  "windows_file_sha256": {
+    "win-vhd-dynamic-ntfs": "e6f01e8517b7a8d73396a35df8a5f510cd5768572d26dd37b505a432439d49d6",
+    "win-vhd-fixed-ntfs": "7eda8923d0e967adadba6d517eb4fe355561dc87c3f845bf230e9d280435cc9a",
+    "win-vhdx-dynamic-ntfs": "e4e54fdf640bdfc23ec1479175911ade9c3d376000464a40a79892e359c4aeed"
+  },
+  "listings": {
+    "python": [
+      {
+        "volume_offset": 16777216,
+        "volume_size": 6424624640,
+        "volume_id": "2444fef5-ec85-11f1-8093-806e6f6e6963",
+        "catalog_offset": 194314240,
+        "notes": [],
+        "shadow_copies": [
+          {
+            "index": 0,
+            "creation": "2026-11-30T06:17:33.579879+00:00",
+            "shadow_copy_id": "4c8e3dbf-b610-4a43-93a1-215fbaddf9b1",
+            "shadow_copy_set_id": "2286f163-ad89-4bd9-86b3-cc4b2939fb3a",
+            "store_id": "2444ff9f-ec85-11f1-8093-907f9a86de34",
+            "volume_size": 6424625152,
+            "stored_blocks": 31,
+            "stored_bytes": 507904,
+            "overlays": 0,
+            "attributes": "0x2001d",
+            "machine": "WINDOWS-TEST-B",
+            "notes": []
+          }
+        ]
+      }
+    ],
+    "rust": [
+      {
+        "volume_offset": 16777216,
+        "volume_size": 6424624640,
+        "volume_id": "2444fef5-ec85-11f1-8093-806e6f6e6963",
+        "catalog_offset": 194314240,
+        "notes": [],
+        "shadow_copies": [
+          {
+            "index": 0,
+            "creation": "2026-11-30T06:17:33.579879+00:00",
+            "shadow_copy_id": "4c8e3dbf-b610-4a43-93a1-215fbaddf9b1",
+            "shadow_copy_set_id": "2286f163-ad89-4bd9-86b3-cc4b2939fb3a",
+            "store_id": "2444ff9f-ec85-11f1-8093-907f9a86de34",
+            "volume_size": 6424625152,
+            "stored_blocks": 31,
+            "stored_bytes": 507904,
+            "overlays": 0,
+            "attributes": "0x2001d",
+            "machine": "WINDOWS-TEST-B",
+            "notes": []
+          }
+        ]
+      }
+    ]
+  },
+  "extraction": {
+    "job": "Windows VSS snapshot",
+    "operation": "shadows extract",
+    "options": [
+      "--volume-offset",
+      "16777216",
+      "--index",
+      "0"
+    ],
+    "modes": {
+      "python": {
+        "wall_seconds": 4.2871,
+        "exit_code": 0,
+        "volume_sha256": "a67a1eaaec8ad25485bc7d5cd935837644246e75cca3beeaec05cd6cd2b35f74",
+        "volume_size": 6424625152,
+        "recovered_file_sha256": {
+          "win-vhd-dynamic-ntfs": "e6f01e8517b7a8d73396a35df8a5f510cd5768572d26dd37b505a432439d49d6",
+          "win-vhd-fixed-ntfs": "7eda8923d0e967adadba6d517eb4fe355561dc87c3f845bf230e9d280435cc9a",
+          "win-vhdx-dynamic-ntfs": "e4e54fdf640bdfc23ec1479175911ade9c3d376000464a40a79892e359c4aeed"
+        },
+        "wrong_files": [],
+        "samples_seconds": [
+          4.7168,
+          4.2871,
+          3.9881
+        ]
+      },
+      "rust": {
+        "wall_seconds": 3.1181,
+        "exit_code": 0,
+        "volume_sha256": "a67a1eaaec8ad25485bc7d5cd935837644246e75cca3beeaec05cd6cd2b35f74",
+        "volume_size": 6424625152,
+        "recovered_file_sha256": {
+          "win-vhd-dynamic-ntfs": "e6f01e8517b7a8d73396a35df8a5f510cd5768572d26dd37b505a432439d49d6",
+          "win-vhd-fixed-ntfs": "7eda8923d0e967adadba6d517eb4fe355561dc87c3f845bf230e9d280435cc9a",
+          "win-vhdx-dynamic-ntfs": "e4e54fdf640bdfc23ec1479175911ade9c3d376000464a40a79892e359c4aeed"
+        },
+        "wrong_files": [],
+        "samples_seconds": [
+          3.1069,
+          3.1181,
+          3.1869
+        ]
+      }
+    },
+    "recorded_minimum": null,
+    "different_artifacts": [],
+    "parity": true,
+    "problems": []
+  },
+  "ok": true,
+  "problems": []
+}

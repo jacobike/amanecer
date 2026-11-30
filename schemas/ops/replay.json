@@ -1,0 +1,256 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "approval": [],
+  "capabilities": [],
+  "cli": {
+    "options": {
+      "into": {
+        "flag": "--into",
+        "kind": "value"
+      },
+      "timeout": {
+        "flag": "--timeout",
+        "kind": "value"
+      }
+    },
+    "path": [
+      "replay"
+    ],
+    "positional": [
+      "log_file"
+    ]
+  },
+  "effects": {
+    "destructive": false,
+    "long_running": true,
+    "needs_secret": "never",
+    "network": false,
+    "reads_evidence": true,
+    "writes": "output_dir"
+  },
+  "evidence_params": [],
+  "expose": {
+    "mcp": false,
+    "utcp": false
+  },
+  "id": "replay",
+  "input": {
+    "additionalProperties": false,
+    "properties": {
+      "into": {
+        "description": "new or empty folder for the re-run outputs",
+        "type": "string"
+      },
+      "log_file": {
+        "description": "amanecer-steps.jsonl",
+        "type": "string"
+      },
+      "timeout": {
+        "description": "seconds per step",
+        "type": "number"
+      }
+    },
+    "required": [
+      "log_file",
+      "into"
+    ],
+    "type": "object"
+  },
+  "manifest": false,
+  "output": {
+    "additionalProperties": false,
+    "properties": {
+      "amanecer_version": {
+        "type": "string"
+      },
+      "error": {
+        "anyOf": [
+          {
+            "type": "null"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "class": {
+                "enum": [
+                  "check_failed",
+                  "usage",
+                  "nothing_found",
+                  "interrupted",
+                  "failed",
+                  "timeout"
+                ]
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "class",
+              "message"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "exit_code": {
+        "minimum": 0,
+        "type": "integer"
+      },
+      "manifest": {
+        "anyOf": [
+          {
+            "type": "null"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "deterministic_sha256": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "output_root": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "outputs": {
+                "items": {
+                  "properties": {
+                    "path": {
+                      "type": "string"
+                    },
+                    "sha256": {
+                      "pattern": "^[0-9a-f]{64}$",
+                      "type": "string"
+                    },
+                    "size": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "path",
+                    "size",
+                    "sha256"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "path": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "path",
+              "deterministic_sha256",
+              "output_root",
+              "outputs"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "ok": {
+        "type": "boolean"
+      },
+      "op": {
+        "const": "replay"
+      },
+      "result": {
+        "anyOf": [
+          {
+            "type": "null"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "lines": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "lines"
+            ],
+            "type": "object"
+          },
+          {
+            "properties": {
+              "chain_errors": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "entries": {
+                "type": "integer"
+              },
+              "log": {
+                "type": "string"
+              },
+              "steps": {
+                "items": {
+                  "properties": {
+                    "differences": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    "match": {
+                      "type": "boolean"
+                    },
+                    "op": {
+                      "type": "string"
+                    },
+                    "seq": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "seq",
+                    "op",
+                    "match",
+                    "differences"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "verified": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "log",
+              "entries",
+              "chain_errors",
+              "steps",
+              "verified"
+            ],
+            "type": "object"
+          }
+        ]
+      }
+    },
+    "required": [
+      "op",
+      "amanecer_version",
+      "ok",
+      "exit_code",
+      "error",
+      "result",
+      "manifest"
+    ],
+    "type": "object"
+  },
+  "result_from": "native",
+  "steppable": false,
+  "summary": "check a step log's hash chain, re-run every step and compare"
+}

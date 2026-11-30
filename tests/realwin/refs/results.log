@@ -1,0 +1,46 @@
+# after (this branch)
+win-refs4k-vhdx-dynamic ORACLE           files 120/120 mounted, 120/120 extracted  (perfect mapping)
+win-refs4k-vhdx-dynamic ORACLE-discard   files 120/120 extracted, 2048 MiB discard medium
+win-refs4k-vhdx-dynamic ORACLE-wrap      files 120/120 extracted, 2048 MiB wrap medium
+win-refs4k-vhdx-dynamic host.raw         files 120/120 mounted, 120/120 extracted  identical=True  fragments 66/23  false-intact 0  complete-unchecked 44 (wrong 0)  4.2s
+win-refs4k-vhd-fixed ORACLE           files 70/70 mounted, 70/70 extracted  (perfect mapping)
+win-refs4k-vhd-fixed ORACLE-discard   files 70/70 extracted, 2048 MiB discard medium
+win-refs4k-vhd-fixed ORACLE-wrap      files 70/70 extracted, 2048 MiB wrap medium
+win-refs64k-vhdx-dynamic ORACLE           files 120/120 mounted, 120/120 extracted  (perfect mapping)
+win-refs64k-vhdx-dynamic ORACLE-discard   files 120/120 extracted, 8192 MiB discard medium
+win-refs64k-vhdx-dynamic ORACLE-wrap      files 120/120 extracted, 8192 MiB wrap medium
+win-refs64k-vhdx-dynamic host.raw         files 0/120 mounted, 0/120 extracted  identical=False  fragments 0/21  false-intact 0  complete-unchecked 0 (wrong 0)  9.4s
+win-refs64k-vhd-dynamic ORACLE           files 90/90 mounted, 90/90 extracted  (perfect mapping)
+win-refs64k-vhd-dynamic ORACLE-discard   files 90/90 extracted, 8192 MiB discard medium
+win-refs64k-vhd-dynamic ORACLE-wrap      files 90/90 extracted, 8192 MiB wrap medium
+win-refs64k-vhd-dynamic host.raw         files 90/90 mounted, 90/90 extracted  identical=False  fragments 396/25  false-intact 0  complete-unchecked 0 (wrong 0)  6.2s
+win-devdrv-vhdx-dynamic ORACLE           files 120/120 mounted, 120/120 extracted  (perfect mapping)
+win-devdrv-vhdx-dynamic ORACLE-discard   files 120/120 extracted, 32768 MiB discard medium
+win-devdrv-vhdx-dynamic ORACLE-wrap      files 120/120 extracted, 32768 MiB wrap medium
+win-devdrv-vhdx-dynamic host.raw         files 120/120 mounted, 120/120 extracted  identical=False  fragments 86/23  false-intact 0  complete-unchecked 40 (wrong 0)  108.5s
+win-refs4k-vhdx-live LIVE             header found True  skipped as live True
+win-refs64k-vhdx-live LIVE             header found True  skipped as live True
+win-devdrv-vhdx-live LIVE             header found True  skipped as live True
+win-refs4k-vhd-fixed host.raw (rerun after the footer hint)  files 70/70 mounted, 70/70 extracted  identical=False  fragments 45/33  false-intact 0  complete-unchecked 18 (wrong 0)  2.4s
+
+# before (ship)
+win-refs4k-vhdx-dynamic ORACLE           files 120/120 mounted, 120/120 extracted  (perfect mapping)
+win-refs4k-vhdx-dynamic ORACLE-discard   files 120/120 extracted, 2048 MiB discard medium
+win-refs4k-vhdx-dynamic ORACLE-wrap      files 120/120 extracted, 2048 MiB wrap medium
+win-refs4k-vhdx-dynamic host.raw         files 0/120 mounted, 0/120 extracted  identical=False  fragments 3/23  false-intact 0  complete-unchecked 0 (wrong 0)  6.3s
+win-refs4k-vhd-fixed ORACLE           files 70/70 mounted, 70/70 extracted  (perfect mapping)
+win-refs4k-vhd-fixed ORACLE-discard   files 70/70 extracted, 2048 MiB discard medium
+win-refs4k-vhd-fixed ORACLE-wrap      files 70/70 extracted, 2048 MiB wrap medium
+win-refs4k-vhd-fixed host.raw         files 0/70 mounted, 0/70 extracted  identical=False  fragments 1/33  false-intact 0  complete-unchecked 0 (wrong 0)  2.1s
+win-refs64k-vhdx-dynamic ORACLE           files 120/120 mounted, 120/120 extracted  (perfect mapping)
+win-refs64k-vhdx-dynamic ORACLE-discard   files 120/120 extracted, 8192 MiB discard medium
+win-refs64k-vhdx-dynamic ORACLE-wrap      files 120/120 extracted, 8192 MiB wrap medium
+win-refs64k-vhdx-dynamic host.raw         files 0/120 mounted, 0/120 extracted  identical=False  fragments 0/21  false-intact 0  complete-unchecked 0 (wrong 0)  9.5s
+win-refs64k-vhd-dynamic ORACLE           files 90/90 mounted, 90/90 extracted  (perfect mapping)
+win-refs64k-vhd-dynamic ORACLE-discard   files 90/90 extracted, 8192 MiB discard medium
+win-refs64k-vhd-dynamic ORACLE-wrap      files 90/90 extracted, 8192 MiB wrap medium
+win-refs64k-vhd-dynamic host.raw         files 28/90 mounted, 28/90 extracted  identical=False  fragments 8/25  false-intact 0  complete-unchecked 30 (wrong 2)  23.8s
+win-devdrv-vhdx-dynamic ORACLE           files 120/120 mounted, 120/120 extracted  (perfect mapping)
+win-devdrv-vhdx-dynamic ORACLE-discard   files 120/120 extracted, 32768 MiB discard medium
+win-devdrv-vhdx-dynamic ORACLE-wrap      files 120/120 extracted, 32768 MiB wrap medium
+win-devdrv-vhdx-dynamic host.raw         files 0/120 mounted, 0/120 extracted  identical=False  fragments 1/23  false-intact 0  complete-unchecked 0 (wrong 0)  240.9s

@@ -1,0 +1,490 @@
+{
+ "win-vhdx-dynamic-ntfs/oracle": {
+  "mounted": true,
+  "total": 160,
+  "correct": 160,
+  "wrong": 0,
+  "missing": 0,
+  "wrong_examples": [],
+  "missing_examples": [],
+  "extracted_correct": 160
+ },
+ "win-vhdx-dynamic-ntfs/oracle-discard": {
+  "correct": 160,
+  "total": 160,
+  "real_capacity": 4294967296
+ },
+ "win-vhdx-dynamic-ntfs/oracle-wrap": {
+  "correct": 160,
+  "total": 160,
+  "real_capacity": 4294967296
+ },
+ "win-vhdx-dynamic-ntfs/host.raw": {
+  "mounted": true,
+  "total": 160,
+  "correct": 160,
+  "wrong": 0,
+  "missing": 0,
+  "wrong_examples": [],
+  "missing_examples": [],
+  "extracted_correct": 160,
+  "false_intact": 0,
+  "older_version_intact": 0,
+  "older_version_labelled": 0,
+  "older_version_unlabelled": 0,
+  "older_version_other": 0,
+  "complete_unchecked": 147,
+  "complete_unchecked_wrong": 0,
+  "container_identical": true,
+  "fragments_true": 4,
+  "fragments_found": 7,
+  "seconds": 17.4,
+  "notes": [
+   "guest file system located by host-wide search (blocks out of virtual order)",
+   "97.5 MiB of the container lie at fragment edges that no anchor or free-space boundary fixes; files there are marked 'unconfirmed'"
+  ]
+ },
+ "win-vhdx-dynamic-ntfs/host-nomft.raw": {
+  "mounted": true,
+  "total": 160,
+  "correct": 160,
+  "wrong": 0,
+  "missing": 0,
+  "wrong_examples": [],
+  "missing_examples": [],
+  "extracted_correct": 160,
+  "false_intact": 0,
+  "older_version_intact": 0,
+  "older_version_labelled": 0,
+  "older_version_unlabelled": 0,
+  "older_version_other": 0,
+  "complete_unchecked": 147,
+  "complete_unchecked_wrong": 0,
+  "container_identical": true,
+  "fragments_true": 4,
+  "fragments_found": 7,
+  "seconds": 18.2,
+  "notes": [
+   "guest file system located by host-wide search (blocks out of virtual order)",
+   "97.5 MiB of the container lie at fragment edges that no anchor or free-space boundary fixes; files there are marked 'unconfirmed'"
+  ]
+ },
+ "win-vhdx-dynamic-ntfs/headerless": {
+  "oracle": 160,
+  "extracted_correct": 11,
+  "false_intact": 0,
+  "false_intact_any_candidate": 0,
+  "candidates": 6,
+  "total": 160,
+  "how": "container metadata [0, 4.00 MiB) overwritten with random bytes",
+  "block_size": [
+   null,
+   null,
+   1048576,
+   1048576,
+   null,
+   null
+  ],
+  "true_block_size": 33554432,
+  "seconds": 71.2,
+  "complete_unchecked": 7,
+  "complete_unchecked_wrong": 0,
+  "older_version_intact": 0,
+  "older_version_labelled": 0,
+  "older_version_unlabelled": 0,
+  "older_version_other": 0,
+  "mounted": 0
+ },
+ "win-vhd-fixed-ntfs/oracle": {
+  "mounted": true,
+  "total": 90,
+  "correct": 90,
+  "wrong": 0,
+  "missing": 0,
+  "wrong_examples": [],
+  "missing_examples": [],
+  "extracted_correct": 90
+ },
+ "win-vhd-fixed-ntfs/oracle-discard": {
+  "correct": 90,
+  "total": 90,
+  "real_capacity": 4294967296
+ },
+ "win-vhd-fixed-ntfs/oracle-wrap": {
+  "correct": 90,
+  "total": 90,
+  "real_capacity": 4294967296
+ },
+ "win-vhd-fixed-ntfs/host.raw": {
+  "mounted": true,
+  "total": 90,
+  "correct": 90,
+  "wrong": 0,
+  "missing": 0,
+  "wrong_examples": [],
+  "missing_examples": [],
+  "extracted_correct": 90,
+  "false_intact": 0,
+  "older_version_intact": 0,
+  "older_version_labelled": 0,
+  "older_version_unlabelled": 0,
+  "older_version_other": 0,
+  "complete_unchecked": 93,
+  "complete_unchecked_wrong": 0,
+  "container_identical": true,
+  "fragments_true": 1,
+  "fragments_found": 1,
+  "seconds": 10.2,
+  "notes": []
+ },
+ "win-vhd-fixed-ntfs/host-nomft.raw": {
+  "mounted": true,
+  "total": 90,
+  "correct": 90,
+  "wrong": 0,
+  "missing": 0,
+  "wrong_examples": [],
+  "missing_examples": [],
+  "extracted_correct": 90,
+  "false_intact": 0,
+  "older_version_intact": 0,
+  "older_version_labelled": 0,
+  "older_version_unlabelled": 0,
+  "older_version_other": 0,
+  "complete_unchecked": 93,
+  "complete_unchecked_wrong": 0,
+  "container_identical": true,
+  "fragments_true": 1,
+  "fragments_found": 1,
+  "seconds": 9.6,
+  "notes": []
+ },
+ "win-vhd-fixed-ntfs/headerless": {
+  "oracle": 90,
+  "extracted_correct": 90,
+  "false_intact": 0,
+  "false_intact_any_candidate": 0,
+  "candidates": 6,
+  "total": 90,
+  "how": "container metadata [0, 1.00 MiB) overwritten with random bytes",
+  "block_size": [
+   null,
+   null,
+   1048576,
+   1048576,
+   null,
+   null
+  ],
+  "true_block_size": 2097152,
+  "seconds": 67.4,
+  "complete_unchecked": 32,
+  "complete_unchecked_wrong": 0,
+  "older_version_intact": 0,
+  "older_version_labelled": 0,
+  "older_version_unlabelled": 0,
+  "older_version_other": 0,
+  "mounted": 90
+ },
+ "win-vhd-dynamic-ntfs/oracle": {
+  "mounted": true,
+  "total": 110,
+  "correct": 110,
+  "wrong": 0,
+  "missing": 0,
+  "wrong_examples": [],
+  "missing_examples": [],
+  "extracted_correct": 110
+ },
+ "win-vhd-dynamic-ntfs/oracle-discard": {
+  "correct": 110,
+  "total": 110,
+  "real_capacity": 4294967296
+ },
+ "win-vhd-dynamic-ntfs/oracle-wrap": {
+  "correct": 110,
+  "total": 110,
+  "real_capacity": 4294967296
+ },
+ "win-vhd-dynamic-ntfs/host.raw": {
+  "mounted": true,
+  "total": 110,
+  "correct": 110,
+  "wrong": 0,
+  "missing": 0,
+  "wrong_examples": [],
+  "missing_examples": [],
+  "extracted_correct": 110,
+  "false_intact": 0,
+  "older_version_intact": 0,
+  "older_version_labelled": 0,
+  "older_version_unlabelled": 0,
+  "older_version_other": 0,
+  "complete_unchecked": 77,
+  "complete_unchecked_wrong": 0,
+  "container_identical": false,
+  "fragments_true": 3,
+  "fragments_found": 9,
+  "seconds": 9.2,
+  "notes": [
+   "guest file system located by host-wide search (blocks out of virtual order)",
+   "36.7 MiB of the container lie at fragment edges that no anchor or free-space boundary fixes; files there are marked 'unconfirmed'"
+  ]
+ },
+ "win-vhd-dynamic-ntfs/host-nomft.raw": {
+  "mounted": true,
+  "total": 110,
+  "correct": 110,
+  "wrong": 0,
+  "missing": 0,
+  "wrong_examples": [],
+  "missing_examples": [],
+  "extracted_correct": 110,
+  "false_intact": 0,
+  "older_version_intact": 0,
+  "older_version_labelled": 0,
+  "older_version_unlabelled": 0,
+  "older_version_other": 0,
+  "complete_unchecked": 77,
+  "complete_unchecked_wrong": 0,
+  "container_identical": false,
+  "fragments_true": 3,
+  "fragments_found": 9,
+  "seconds": 9.9,
+  "notes": [
+   "guest file system located by host-wide search (blocks out of virtual order)",
+   "36.7 MiB of the container lie at fragment edges that no anchor or free-space boundary fixes; files there are marked 'unconfirmed'"
+  ]
+ },
+ "win-vhd-dynamic-ntfs/headerless": {
+  "oracle": 110,
+  "extracted_correct": 0,
+  "false_intact": 0,
+  "false_intact_any_candidate": 0,
+  "candidates": 6,
+  "total": 110,
+  "how": "container metadata [0, 0.00 MiB) overwritten with random bytes",
+  "block_size": [
+   null,
+   null,
+   1048576,
+   1048576,
+   null,
+   null
+  ],
+  "true_block_size": 2097152,
+  "seconds": 65.3,
+  "complete_unchecked": 1,
+  "complete_unchecked_wrong": 0,
+  "older_version_intact": 0,
+  "older_version_labelled": 0,
+  "older_version_unlabelled": 0,
+  "older_version_other": 0,
+  "mounted": 0
+ },
+ "win-vhdx-diff-chain-ntfs/oracle": {
+  "mounted": true,
+  "total": 120,
+  "correct": 120,
+  "wrong": 0,
+  "missing": 0,
+  "wrong_examples": [],
+  "missing_examples": [],
+  "extracted_correct": 120
+ },
+ "win-vhdx-diff-chain-ntfs/oracle-discard": {
+  "correct": 120,
+  "total": 120,
+  "real_capacity": 1073741824
+ },
+ "win-vhdx-diff-chain-ntfs/oracle-wrap": {
+  "correct": 120,
+  "total": 120,
+  "real_capacity": 1073741824
+ },
+ "win-vhdx-diff-chain-ntfs/host.raw": {
+  "mounted": true,
+  "total": 120,
+  "correct": 112,
+  "wrong": 8,
+  "missing": 0,
+  "wrong_examples": [
+   "docs/f14_0016.bin",
+   "docs/f14_0004.bin",
+   "docs/f14_0024.txt",
+   "docs/f14_0012.txt",
+   "docs/f14_0000.txt"
+  ],
+  "missing_examples": [],
+  "extracted_correct": 112,
+  "false_intact": 0,
+  "older_version_intact": 0,
+  "older_version_labelled": 0,
+  "older_version_unlabelled": 0,
+  "older_version_other": 0,
+  "complete_unchecked": 88,
+  "complete_unchecked_wrong": 0,
+  "container_identical": false,
+  "fragments_true": 2,
+  "fragments_found": 2,
+  "seconds": 6.2,
+  "notes": [
+   "no placement found for file range [48.527, 49.000) MiB",
+   "12.5 MiB of the container lie at fragment edges that no anchor or free-space boundary fixes; files there are marked 'unconfirmed'"
+  ],
+  "chain": [
+   [
+    "child",
+    "top"
+   ],
+   [
+    "parent",
+    "vhdx_data_write_guid"
+   ]
+  ]
+ },
+ "win-vhdx-diff-chain-ntfs/host-nomft.raw": {
+  "mounted": true,
+  "total": 120,
+  "correct": 112,
+  "wrong": 8,
+  "missing": 0,
+  "wrong_examples": [
+   "docs/f14_0016.bin",
+   "docs/f14_0004.bin",
+   "docs/f14_0024.txt",
+   "docs/f14_0012.txt",
+   "docs/f14_0000.txt"
+  ],
+  "missing_examples": [],
+  "extracted_correct": 112,
+  "false_intact": 0,
+  "older_version_intact": 0,
+  "older_version_labelled": 0,
+  "older_version_unlabelled": 0,
+  "older_version_other": 0,
+  "complete_unchecked": 88,
+  "complete_unchecked_wrong": 0,
+  "container_identical": false,
+  "fragments_true": 2,
+  "fragments_found": 2,
+  "seconds": 6.1,
+  "notes": [
+   "no placement found for file range [48.527, 49.000) MiB",
+   "12.5 MiB of the container lie at fragment edges that no anchor or free-space boundary fixes; files there are marked 'unconfirmed'"
+  ],
+  "chain": [
+   [
+    "child",
+    "top"
+   ],
+   [
+    "parent",
+    "vhdx_data_write_guid"
+   ]
+  ]
+ },
+ "win-vhdx-dynamic-refs/oracle": {
+  "mounted": true,
+  "total": 120,
+  "correct": 120,
+  "wrong": 0,
+  "missing": 0,
+  "wrong_examples": [],
+  "missing_examples": [],
+  "extracted_correct": 120
+ },
+ "win-vhdx-dynamic-refs/oracle-discard": {
+  "correct": 120,
+  "total": 120,
+  "real_capacity": 2147483648
+ },
+ "win-vhdx-dynamic-refs/oracle-wrap": {
+  "correct": 120,
+  "total": 120,
+  "real_capacity": 2147483648
+ },
+ "win-vhdx-dynamic-refs/host.raw": {
+  "mounted": true,
+  "total": 120,
+  "correct": 0,
+  "wrong": 0,
+  "missing": 120,
+  "wrong_examples": [],
+  "missing_examples": [
+   "photos/2024/f21_0002.dat",
+   "photos/2024/f21_0082.bin",
+   "data/f21_0097.bin",
+   "photos/2024/f21_0014.dat",
+   "photos/2024/f21_0062.dat"
+  ],
+  "extracted_correct": 12,
+  "false_intact": 0,
+  "older_version_intact": 0,
+  "older_version_labelled": 0,
+  "older_version_unlabelled": 0,
+  "older_version_other": 0,
+  "complete_unchecked": 15,
+  "complete_unchecked_wrong": 0,
+  "container_identical": false,
+  "fragments_true": 24,
+  "fragments_found": 4,
+  "seconds": 8.9,
+  "notes": [
+   "guest file system located by host-wide search (blocks out of virtual order)",
+   "no placement found for file range [100.000, 196.000) MiB",
+   "62.6 MiB of the container lie at fragment edges that no anchor or free-space boundary fixes; files there are marked 'unconfirmed'"
+  ]
+ },
+ "win-vhdx-dynamic-devdrive/oracle": {
+  "mounted": true,
+  "total": 120,
+  "correct": 120,
+  "wrong": 0,
+  "missing": 0,
+  "wrong_examples": [],
+  "missing_examples": [],
+  "extracted_correct": 120
+ },
+ "win-vhdx-dynamic-devdrive/oracle-discard": {
+  "correct": 120,
+  "total": 120,
+  "real_capacity": 34359738368
+ },
+ "win-vhdx-dynamic-devdrive/oracle-wrap": {
+  "correct": 120,
+  "total": 120,
+  "real_capacity": 34359738368
+ },
+ "win-vhdx-dynamic-devdrive/host.raw": {
+  "mounted": true,
+  "total": 120,
+  "correct": 0,
+  "wrong": 0,
+  "missing": 120,
+  "wrong_examples": [],
+  "missing_examples": [
+   "data/f22_0025.bin",
+   "photos/2024/f22_0070.bin",
+   "archive/old/f22_0039.txt",
+   "photos/2024/f22_0030.txt",
+   "archive/old/f22_0111.txt"
+  ],
+  "extracted_correct": 11,
+  "false_intact": 0,
+  "older_version_intact": 0,
+  "older_version_labelled": 0,
+  "older_version_unlabelled": 0,
+  "older_version_other": 0,
+  "complete_unchecked": 12,
+  "complete_unchecked_wrong": 0,
+  "container_identical": false,
+  "fragments_true": 23,
+  "fragments_found": 5,
+  "seconds": 217.5,
+  "notes": [
+   "guest file system located by host-wide search (blocks out of virtual order)",
+   "no placement found for file range [100.598, 196.000) MiB",
+   "86.1 MiB of the container lie at fragment edges that no anchor or free-space boundary fixes; files there are marked 'unconfirmed'"
+  ]
+ }
+}

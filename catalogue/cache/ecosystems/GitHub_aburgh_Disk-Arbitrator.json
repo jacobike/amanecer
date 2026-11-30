@@ -1,0 +1,14 @@
+{
+ "api": "ecosystems",
+ "derived": {
+  "archived": false,
+  "latest_tag": null,
+  "latest_tag_at": null,
+  "licence": "bsd-3-clause",
+  "open_issues": 31,
+  "pushed_at": "2025-08-25T05:12:28.000Z"
+ },
+ "fetched_at": "2026-11-27",
+ "http_status": 200,
+ "key": "GitHub/aburgh/Disk-Arbitrator"
+}

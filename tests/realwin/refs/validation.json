@@ -1,0 +1,848 @@
+[
+ {
+  "label": "DEVDRV",
+  "version": "3.14",
+  "cluster": 4096,
+  "dev_drive": true,
+  "volume_bytes": 53619982336,
+  "containers": 799,
+  "checkpoint_clock": 551,
+  "free_map": {
+   "clusters_windows": 13090816,
+   "clusters_amanecer": 13090816,
+   "used_windows": 436370,
+   "used_amanecer": 436370,
+   "amanecer_free_windows_used": 24,
+   "amanecer_used_windows_free": 24,
+   "first_differences": [
+    2564,
+    2565,
+    2566,
+    2567,
+    3592,
+    3593,
+    3594,
+    3595,
+    5132,
+    5133
+   ],
+   "consistency_check": true
+  },
+  "live_files": {
+   "windows": 136,
+   "runlist_equal": 133,
+   "different": 0,
+   "not_found": 0,
+   "no_extents_in_windows": 3,
+   "examples": []
+  },
+  "older_copies": 22,
+  "files_with_truth": [
+   {
+    "name": "win-devdrv-vhdx-dynamic",
+    "live": false,
+    "size": 205520896,
+    "fragments": 5,
+    "older_copy_exact": true,
+    "versions_seen": 5,
+    "is_live_says": false,
+    "undelete_status": "complete (unchecked)",
+    "undelete_sha256_ok": false
+   },
+   {
+    "name": "win-devdrv-vhdx-live",
+    "live": true,
+    "size": 138412032,
+    "fragments": 2,
+    "older_copy_exact": true,
+    "versions_seen": 0
+   },
+   {
+    "name": "V:/keep/p53_00.dat",
+    "live": true,
+    "size": 1306556,
+    "fragments": 1,
+    "older_copy_exact": true,
+    "versions_seen": 1
+   },
+   {
+    "name": "V:/keep/p53_01.dat",
+    "live": true,
+    "size": 799119,
+    "fragments": 1,
+    "older_copy_exact": true,
+    "versions_seen": 1
+   },
+   {
+    "name": "V:/keep/p53_02.dat",
+    "live": true,
+    "size": 2298893,
+    "fragments": 1,
+    "older_copy_exact": true,
+    "versions_seen": 2
+   },
+   {
+    "name": "V:/keep/p53_03.dat",
+    "live": true,
+    "size": 698711,
+    "fragments": 2,
+    "older_copy_exact": true,
+    "versions_seen": 1
+   },
+   {
+    "name": "V:/keep/p53_04.dat",
+    "live": true,
+    "size": 1741589,
+    "fragments": 1,
+    "older_copy_exact": true,
+    "versions_seen": 1
+   },
+   {
+    "name": "V:/keep/p53_05.dat",
+    "live": true,
+    "size": 955241,
+    "fragments": 1,
+    "older_copy_exact": true,
+    "versions_seen": 1
+   },
+   {
+    "name": "V:/keep/p53_06.dat",
+    "live": true,
+    "size": 1874580,
+    "fragments": 1,
+    "older_copy_exact": true,
+    "versions_seen": 0
+   },
+   {
+    "name": "V:/keep/p53_07.dat",
+    "live": true,
+    "size": 1634368,
+    "fragments": 2,
+    "older_copy_exact": true,
+    "versions_seen": 0
+   },
+   {
+    "name": "V:/keep/p53_08.dat",
+    "live": true,
+    "size": 1671859,
+    "fragments": 1,
+    "older_copy_exact": true,
+    "versions_seen": 0
+   },
+   {
+    "name": "V:/keep/p53_09.dat",
+    "live": true,
+    "size": 707827,
+    "fragments": 1,
+    "older_copy_exact": true,
+    "versions_seen": 0
+   },
+   {
+    "name": "V:/keep/p53_10.dat",
+    "live": true,
+    "size": 799840,
+    "fragments": 1,
+    "older_copy_exact": true,
+    "versions_seen": 0
+   },
+   {
+    "name": "V:/keep/p53_11.dat",
+    "live": true,
+    "size": 1704994,
+    "fragments": 2,
+    "older_copy_exact": true,
+    "versions_seen": 0
+   },
+   {
+    "name": "V:/del/p53_00.dat",
+    "live": false,
+    "size": 396531,
+    "fragments": 2,
+    "older_copy_exact": true,
+    "versions_seen": 1,
+    "is_live_says": false,
+    "undelete_status": "complete (unchecked)",
+    "undelete_sha256_ok": true
+   },
+   {
+    "name": "V:/del/p53_01.dat",
+    "live": false,
+    "size": 2124859,
+    "fragments": 1,
+    "older_copy_exact": true,
+    "versions_seen": 1,
+    "is_live_says": false,
+    "undelete_status": "complete (unchecked)",
+    "undelete_sha256_ok": true
+   },
+   {
+    "name": "V:/del/p53_02.dat",
+    "live": false,
+    "size": 485318,
+    "fragments": 1,
+    "older_copy_exact": true,
+    "versions_seen": 2,
+    "is_live_says": false,
+    "undelete_status": "complete (unchecked)",
+    "undelete_sha256_ok": true
+   },
+   {
+    "name": "V:/del/p53_03.dat",
+    "live": false,
+    "size": 2320624,
+    "fragments": 2,
+    "older_copy_exact": true,
+    "versions_seen": 1,
+    "is_live_says": false,
+    "undelete_status": "complete (unchecked)",
+    "undelete_sha256_ok": true
+   },
+   {
+    "name": "V:/del/p53_04.dat",
+    "live": false,
+    "size": 183097,
+    "fragments": 2,
+    "older_copy_exact": true,
+    "versions_seen": 1,
+    "is_live_says": false,
+    "undelete_status": "complete (unchecked)",
+    "undelete_sha256_ok": true
+   },
+   {
+    "name": "V:/del/p53_05.dat",
+    "live": false,
+    "size": 2974495,
+    "fragments": 1,
+    "older_copy_exact": true,
+    "versions_seen": 1,
+    "is_live_says": false,
+    "undelete_status": "complete (unchecked)",
+    "undelete_sha256_ok": true
+   },
+   {
+    "name": "V:/del/p53_06.dat",
+    "live": false,
+    "size": 2351206,
+    "fragments": 2,
+    "older_copy_exact": false,
+    "versions_seen": 0,
+    "is_live_says": false
+   },
+   {
+    "name": "V:/del/p53_07.dat",
+    "live": false,
+    "size": 333321,
+    "fragments": 2,
+    "older_copy_exact": false,
+    "versions_seen": 0,
+    "is_live_says": false
+   },
+   {
+    "name": "V:/del/p53_08.dat",
+    "live": false,
+    "size": 46014,
+    "fragments": 1,
+    "older_copy_exact": false,
+    "versions_seen": 0,
+    "is_live_says": false
+   },
+   {
+    "name": "V:/del/p53_09.dat",
+    "live": false,
+    "size": 1603538,
+    "fragments": 1,
+    "older_copy_exact": false,
+    "versions_seen": 0,
+    "is_live_says": false
+   },
+   {
+    "name": "V:/del/p53_10.dat",
+    "live": false,
+    "size": 1102826,
+    "fragments": 1,
+    "older_copy_exact": false,
+    "versions_seen": 0,
+    "is_live_says": false
+   },
+   {
+    "name": "V:/del/p53_11.dat",
+    "live": false,
+    "size": 2875874,
+    "fragments": 2,
+    "older_copy_exact": false,
+    "versions_seen": 0,
+    "is_live_says": false
+   }
+  ]
+ },
+ {
+  "label": "REFS4K",
+  "version": "3.14",
+  "cluster": 4096,
+  "dev_drive": false,
+  "volume_bytes": 4227858432,
+  "containers": 63,
+  "checkpoint_clock": 550,
+  "free_map": {
+   "clusters_windows": 1032192,
+   "clusters_amanecer": 1032192,
+   "used_windows": 339849,
+   "used_amanecer": 339849,
+   "amanecer_free_windows_used": 12,
+   "amanecer_used_windows_free": 12,
+   "first_differences": [
+    2056,
+    2057,
+    2058,
+    2059,
+    5636,
+    5637,
+    5638,
+    5639,
+    8196,
+    8197
+   ],
+   "consistency_check": true
+  },
+  "live_files": {
+   "windows": 151,
+   "runlist_equal": 148,
+   "different": 0,
+   "not_found": 0,
+   "no_extents_in_windows": 3,
+   "examples": []
+  },
+  "older_copies": 17,
+  "files_with_truth": [
+   {
+    "name": "win-refs4k-vhd-fixed",
+    "live": false,
+    "size": 209715712,
+    "fragments": 18,
+    "older_copy_exact": true,
+    "versions_seen": 7,
+    "is_live_says": false,
+    "undelete_status": "partial",
+    "undelete_sha256_ok": false
+   },
+   {
+    "name": "win-refs4k-vhdx-dynamic",
+    "live": false,
+    "size": 205520896,
+    "fragments": 5,
+    "older_copy_exact": true,
+    "versions_seen": 2,
+    "is_live_says": false,
+    "undelete_status": "complete (unchecked)",
+    "undelete_sha256_ok": true
+   },
+   {
+    "name": "win-refs4k-vhdx-live",
+    "live": true,
+    "size": 171966464,
+    "fragments": 2,
+    "older_copy_exact": true,
+    "versions_seen": 0
+   },
+   {
+    "name": "R:/keep/p51_00.dat",
+    "live": true,
+    "size": 1165602,
+    "fragments": 1,
+    "older_copy_exact": true,
+    "versions_seen": 0
+   },
+   {
+    "name": "R:/keep/p51_01.dat",
+    "live": true,
+    "size": 937914,
+    "fragments": 1,
+    "older_copy_exact": true,
+    "versions_seen": 0
+   },
+   {
+    "name": "R:/keep/p51_02.dat",
+    "live": true,
+    "size": 941445,
+    "fragments": 2,
+    "older_copy_exact": true,
+    "versions_seen": 0
+   },
+   {
+    "name": "R:/keep/p51_03.dat",
+    "live": true,
+    "size": 754039,
+    "fragments": 2,
+    "older_copy_exact": true,
+    "versions_seen": 0
+   },
+   {
+    "name": "R:/keep/p51_04.dat",
+    "live": true,
+    "size": 2296485,
+    "fragments": 1,
+    "older_copy_exact": true,
+    "versions_seen": 0
+   },
+   {
+    "name": "R:/keep/p51_05.dat",
+    "live": true,
+    "size": 2043107,
+    "fragments": 1,
+    "older_copy_exact": true,
+    "versions_seen": 0
+   },
+   {
+    "name": "R:/keep/p51_06.dat",
+    "live": true,
+    "size": 1260347,
+    "fragments": 2,
+    "older_copy_exact": true,
+    "versions_seen": 0
+   },
+   {
+    "name": "R:/keep/p51_07.dat",
+    "live": true,
+    "size": 65962,
+    "fragments": 1,
+    "older_copy_exact": true,
+    "versions_seen": 0
+   },
+   {
+    "name": "R:/keep/p51_08.dat",
+    "live": true,
+    "size": 2598308,
+    "fragments": 1,
+    "older_copy_exact": true,
+    "versions_seen": 0
+   },
+   {
+    "name": "R:/keep/p51_09.dat",
+    "live": true,
+    "size": 3030574,
+    "fragments": 1,
+    "older_copy_exact": true,
+    "versions_seen": 0
+   },
+   {
+    "name": "R:/keep/p51_10.dat",
+    "live": true,
+    "size": 1041006,
+    "fragments": 1,
+    "older_copy_exact": true,
+    "versions_seen": 0
+   },
+   {
+    "name": "R:/keep/p51_11.dat",
+    "live": true,
+    "size": 2061470,
+    "fragments": 2,
+    "older_copy_exact": true,
+    "versions_seen": 0
+   },
+   {
+    "name": "R:/del/p51_00.dat",
+    "live": false,
+    "size": 2683721,
+    "fragments": 1,
+    "older_copy_exact": false,
+    "versions_seen": 0,
+    "is_live_says": false
+   },
+   {
+    "name": "R:/del/p51_01.dat",
+    "live": false,
+    "size": 815535,
+    "fragments": 1,
+    "older_copy_exact": false,
+    "versions_seen": 0,
+    "is_live_says": false
+   },
+   {
+    "name": "R:/del/p51_02.dat",
+    "live": false,
+    "size": 1369554,
+    "fragments": 1,
+    "older_copy_exact": false,
+    "versions_seen": 0,
+    "is_live_says": false
+   },
+   {
+    "name": "R:/del/p51_03.dat",
+    "live": false,
+    "size": 1517942,
+    "fragments": 2,
+    "older_copy_exact": false,
+    "versions_seen": 0,
+    "is_live_says": false
+   },
+   {
+    "name": "R:/del/p51_04.dat",
+    "live": false,
+    "size": 1285571,
+    "fragments": 1,
+    "older_copy_exact": false,
+    "versions_seen": 0,
+    "is_live_says": false
+   },
+   {
+    "name": "R:/del/p51_05.dat",
+    "live": false,
+    "size": 1822561,
+    "fragments": 1,
+    "older_copy_exact": false,
+    "versions_seen": 0,
+    "is_live_says": false
+   },
+   {
+    "name": "R:/del/p51_06.dat",
+    "live": false,
+    "size": 2211301,
+    "fragments": 2,
+    "older_copy_exact": false,
+    "versions_seen": 0,
+    "is_live_says": false
+   },
+   {
+    "name": "R:/del/p51_07.dat",
+    "live": false,
+    "size": 374009,
+    "fragments": 2,
+    "older_copy_exact": false,
+    "versions_seen": 0,
+    "is_live_says": false
+   },
+   {
+    "name": "R:/del/p51_08.dat",
+    "live": false,
+    "size": 2692234,
+    "fragments": 1,
+    "older_copy_exact": false,
+    "versions_seen": 0,
+    "is_live_says": false
+   },
+   {
+    "name": "R:/del/p51_09.dat",
+    "live": false,
+    "size": 1221129,
+    "fragments": 1,
+    "older_copy_exact": false,
+    "versions_seen": 0,
+    "is_live_says": false
+   },
+   {
+    "name": "R:/del/p51_10.dat",
+    "live": false,
+    "size": 1303513,
+    "fragments": 1,
+    "older_copy_exact": false,
+    "versions_seen": 0,
+    "is_live_says": false
+   },
+   {
+    "name": "R:/del/p51_11.dat",
+    "live": false,
+    "size": 2503623,
+    "fragments": 2,
+    "older_copy_exact": false,
+    "versions_seen": 0,
+    "is_live_says": false
+   }
+  ]
+ },
+ {
+  "label": "REFS64K",
+  "version": "3.14",
+  "cluster": 65536,
+  "dev_drive": false,
+  "volume_bytes": 12817793024,
+  "containers": 191,
+  "checkpoint_clock": 543,
+  "free_map": {
+   "clusters_windows": 195584,
+   "clusters_amanecer": 195584,
+   "used_windows": 25473,
+   "used_amanecer": 25473,
+   "amanecer_free_windows_used": 3,
+   "amanecer_used_windows_free": 3,
+   "first_differences": [
+    42,
+    43,
+    47,
+    48,
+    520,
+    523
+   ],
+   "consistency_check": true
+  },
+  "live_files": {
+   "windows": 158,
+   "runlist_equal": 155,
+   "different": 0,
+   "not_found": 0,
+   "no_extents_in_windows": 3,
+   "examples": []
+  },
+  "older_copies": 20,
+  "files_with_truth": [
+   {
+    "name": "win-refs64k-vhd-dynamic",
+    "live": false,
+    "size": 77754368,
+    "fragments": 7,
+    "older_copy_exact": true,
+    "versions_seen": 4,
+    "is_live_says": false,
+    "undelete_status": "complete (unchecked)",
+    "undelete_sha256_ok": false
+   },
+   {
+    "name": "win-refs64k-vhdx-dynamic",
+    "live": false,
+    "size": 205520896,
+    "fragments": 7,
+    "older_copy_exact": true,
+    "versions_seen": 2,
+    "is_live_says": false,
+    "undelete_status": "complete (unchecked)",
+    "undelete_sha256_ok": true
+   },
+   {
+    "name": "win-refs64k-vhdx-live",
+    "live": true,
+    "size": 138412032,
+    "fragments": 1,
+    "older_copy_exact": true,
+    "versions_seen": 0
+   },
+   {
+    "name": "S:/keep/p52_00.dat",
+    "live": true,
+    "size": 2807443,
+    "fragments": 1,
+    "older_copy_exact": true,
+    "versions_seen": 1
+   },
+   {
+    "name": "S:/keep/p52_01.dat",
+    "live": true,
+    "size": 2203381,
+    "fragments": 1,
+    "older_copy_exact": true,
+    "versions_seen": 1
+   },
+   {
+    "name": "S:/keep/p52_02.dat",
+    "live": true,
+    "size": 1296930,
+    "fragments": 1,
+    "older_copy_exact": true,
+    "versions_seen": 1
+   },
+   {
+    "name": "S:/keep/p52_03.dat",
+    "live": true,
+    "size": 1923913,
+    "fragments": 2,
+    "older_copy_exact": true,
+    "versions_seen": 1
+   },
+   {
+    "name": "S:/keep/p52_04.dat",
+    "live": true,
+    "size": 2062311,
+    "fragments": 1,
+    "older_copy_exact": true,
+    "versions_seen": 1
+   },
+   {
+    "name": "S:/keep/p52_05.dat",
+    "live": true,
+    "size": 2426554,
+    "fragments": 1,
+    "older_copy_exact": true,
+    "versions_seen": 1
+   },
+   {
+    "name": "S:/keep/p52_06.dat",
+    "live": true,
+    "size": 2915979,
+    "fragments": 1,
+    "older_copy_exact": true,
+    "versions_seen": 1
+   },
+   {
+    "name": "S:/keep/p52_07.dat",
+    "live": true,
+    "size": 1766838,
+    "fragments": 2,
+    "older_copy_exact": true,
+    "versions_seen": 1
+   },
+   {
+    "name": "S:/keep/p52_08.dat",
+    "live": true,
+    "size": 1181895,
+    "fragments": 1,
+    "older_copy_exact": true,
+    "versions_seen": 1
+   },
+   {
+    "name": "S:/keep/p52_09.dat",
+    "live": true,
+    "size": 439000,
+    "fragments": 1,
+    "older_copy_exact": true,
+    "versions_seen": 1
+   },
+   {
+    "name": "S:/keep/p52_10.dat",
+    "live": true,
+    "size": 2275189,
+    "fragments": 1,
+    "older_copy_exact": true,
+    "versions_seen": 1
+   },
+   {
+    "name": "S:/keep/p52_11.dat",
+    "live": true,
+    "size": 1474713,
+    "fragments": 1,
+    "older_copy_exact": true,
+    "versions_seen": 1
+   },
+   {
+    "name": "S:/del/p52_00.dat",
+    "live": false,
+    "size": 2796374,
+    "fragments": 1,
+    "older_copy_exact": true,
+    "versions_seen": 1,
+    "is_live_says": false,
+    "undelete_status": "complete (unchecked)",
+    "undelete_sha256_ok": true
+   },
+   {
+    "name": "S:/del/p52_01.dat",
+    "live": false,
+    "size": 232650,
+    "fragments": 2,
+    "older_copy_exact": true,
+    "versions_seen": 1,
+    "is_live_says": false,
+    "undelete_status": "complete (unchecked)",
+    "undelete_sha256_ok": true
+   },
+   {
+    "name": "S:/del/p52_02.dat",
+    "live": false,
+    "size": 2438056,
+    "fragments": 1,
+    "older_copy_exact": true,
+    "versions_seen": 1,
+    "is_live_says": false,
+    "undelete_status": "complete (unchecked)",
+    "undelete_sha256_ok": true
+   },
+   {
+    "name": "S:/del/p52_03.dat",
+    "live": false,
+    "size": 3145181,
+    "fragments": 1,
+    "older_copy_exact": true,
+    "versions_seen": 1,
+    "is_live_says": false,
+    "undelete_status": "complete (unchecked)",
+    "undelete_sha256_ok": true
+   },
+   {
+    "name": "S:/del/p52_04.dat",
+    "live": false,
+    "size": 1069228,
+    "fragments": 1,
+    "older_copy_exact": true,
+    "versions_seen": 1,
+    "is_live_says": false,
+    "undelete_status": "complete (unchecked)",
+    "undelete_sha256_ok": true
+   },
+   {
+    "name": "S:/del/p52_05.dat",
+    "live": false,
+    "size": 2154205,
+    "fragments": 1,
+    "older_copy_exact": true,
+    "versions_seen": 1,
+    "is_live_says": false,
+    "undelete_status": "complete (unchecked)",
+    "undelete_sha256_ok": true
+   },
+   {
+    "name": "S:/del/p52_06.dat",
+    "live": false,
+    "size": 804911,
+    "fragments": 2,
+    "older_copy_exact": true,
+    "versions_seen": 1,
+    "is_live_says": false,
+    "undelete_status": "complete (unchecked)",
+    "undelete_sha256_ok": true
+   },
+   {
+    "name": "S:/del/p52_07.dat",
+    "live": false,
+    "size": 644947,
+    "fragments": 2,
+    "older_copy_exact": true,
+    "versions_seen": 1,
+    "is_live_says": false,
+    "undelete_status": "complete (unchecked)",
+    "undelete_sha256_ok": true
+   },
+   {
+    "name": "S:/del/p52_08.dat",
+    "live": false,
+    "size": 2346592,
+    "fragments": 1,
+    "older_copy_exact": true,
+    "versions_seen": 1,
+    "is_live_says": false,
+    "undelete_status": "complete (unchecked)",
+    "undelete_sha256_ok": true
+   },
+   {
+    "name": "S:/del/p52_09.dat",
+    "live": false,
+    "size": 1567581,
+    "fragments": 1,
+    "older_copy_exact": true,
+    "versions_seen": 1,
+    "is_live_says": false,
+    "undelete_status": "complete (unchecked)",
+    "undelete_sha256_ok": true
+   },
+   {
+    "name": "S:/del/p52_10.dat",
+    "live": false,
+    "size": 1093284,
+    "fragments": 1,
+    "older_copy_exact": true,
+    "versions_seen": 1,
+    "is_live_says": false,
+    "undelete_status": "complete (unchecked)",
+    "undelete_sha256_ok": true
+   },
+   {
+    "name": "S:/del/p52_11.dat",
+    "live": false,
+    "size": 949340,
+    "fragments": 1,
+    "older_copy_exact": true,
+    "versions_seen": 1,
+    "is_live_says": false,
+    "undelete_status": "complete (unchecked)",
+    "undelete_sha256_ok": true
+   }
+  ]
+ }
+]

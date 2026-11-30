@@ -1,0 +1,65 @@
+{
+  "binaries": {
+    "pffexport": {
+      "pinned": {
+        "note": "pinned for linux-aarch64 (linux-aarch64: Ubuntu 24.04 package binary, measured in a container); other platforms are unpinned",
+        "sha256": {
+          "linux-aarch64": "ae92a6b100a382956df1659573f66fed8ad3eafbedadb2e6de1b89a22bc76309"
+        },
+        "status": "pinned",
+        "version": {
+          "linux-aarch64": "20180714"
+        }
+      },
+      "version_cmd": [
+        "pffexport",
+        "-V"
+      ],
+      "version_regex": "pffexport (\\d+)"
+    }
+  },
+  "catalogue": "libpff",
+  "id": "libpff",
+  "manifest_version": 1,
+  "operations": {
+    "export": {
+      "argv": [
+        "pffexport",
+        "-q",
+        "-t",
+        "{output}/export",
+        "{input}"
+      ],
+      "input_types": [
+        "mail/pst",
+        "mail/ost"
+      ],
+      "output_types": [
+        "mail/items"
+      ],
+      "params": {
+        "mode": {
+          "argv": [
+            "-m",
+            "{mode}"
+          ],
+          "type": "enum",
+          "values": [
+            "all",
+            "debug",
+            "items",
+            "recovered"
+          ]
+        }
+      },
+      "parser": "pffexport-dir-v1",
+      "stdout_to": null
+    }
+  },
+  "sandbox": {
+    "container_image": null,
+    "max_runtime_s": 86400,
+    "network": false
+  },
+  "summary": "libpff: export the items of a PST/OST (pffexport)"
+}

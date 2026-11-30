@@ -1,0 +1,108 @@
+﻿BitLocker Drive Encryption: Configuration Tool version 10.0.26100
+Copyright (C) 2013 Microsoft Corporation. All rights reserved.
+
+Disk volumes that can be protected with
+BitLocker Drive Encryption:
+Volume C: []
+[OS Volume]
+
+    Size:                 38.86 GB
+    BitLocker Version:    None
+    Conversion Status:    Fully Decrypted
+    Percentage Encrypted: 0.0%
+    Encryption Method:    None
+    Protection Status:    Protection Off
+    Lock Status:          Unlocked
+    Identification Field: None
+    Key Protectors:       None Found
+
+Volume X: [BLXTS]
+[Data Volume]
+
+    Size:                 0.43 GB
+    BitLocker Version:    2.0
+    Conversion Status:    Fully Encrypted
+    Percentage Encrypted: 100.0%
+    Encryption Method:    XTS-AES 128
+    Protection Status:    Protection On
+    Lock Status:          Unlocked
+    Identification Field: Unknown
+    Automatic Unlock:     Disabled
+    Key Protectors:
+        Numerical Password
+        External Key
+
+Volume Y: [BLCBC]
+[Data Volume]
+
+    Size:                 0.55 GB
+    BitLocker Version:    2.0
+    Conversion Status:    Fully Encrypted
+    Percentage Encrypted: 100.0%
+    Encryption Method:    AES 256
+    Protection Status:    Protection On
+    Lock Status:          Unlocked
+    Identification Field: Unknown
+    Automatic Unlock:     Disabled
+    Key Protectors:
+        Password
+        Numerical Password
+
+Volume K: [HOSTCHAIN]
+[Data Volume]
+
+    Size:                 1.98 GB
+    BitLocker Version:    None
+    Conversion Status:    Fully Decrypted
+    Percentage Encrypted: 0.0%
+    Encryption Method:    None
+    Protection Status:    Protection Off
+    Lock Status:          Unlocked
+    Identification Field: None
+    Automatic Unlock:     Disabled
+    Key Protectors:       None Found
+
+Volume O: [OUT]
+[Data Volume]
+
+    Size:                 0.50 GB
+    BitLocker Version:    None
+    Conversion Status:    Fully Decrypted
+    Percentage Encrypted: 0.0%
+    Encryption Method:    None
+    Protection Status:    Protection Off
+    Lock Status:          Unlocked
+    Identification Field: None
+    Automatic Unlock:     Disabled
+    Key Protectors:       None Found
+
+BitLocker Drive Encryption: Configuration Tool version 10.0.26100
+Copyright (C) 2013 Microsoft Corporation. All rights reserved.
+
+Volume X: [BLXTS]
+All Key Protectors
+
+    Numerical Password:
+      ID: {7D686018-6179-437B-A597-A6604F99EA8B}
+      Password:
+        383130-466158-207152-115852-281699-108933-159390-316789
+
+    External Key:
+      ID: {807D8F9B-BA33-4AC6-B330-3E52118F84C0}
+      External Key File Name:
+        807D8F9B-BA33-4AC6-B330-3E52118F84C0.BEK
+
+BitLocker Drive Encryption: Configuration Tool version 10.0.26100
+Copyright (C) 2013 Microsoft Corporation. All rights reserved.
+
+Volume Y: [BLCBC]
+All Key Protectors
+
+    Password:
+      ID: {A8C1FA5D-0169-4CB0-A8BE-D00F084C2637}
+
+    Numerical Password:
+      ID: {D5762200-0271-4C71-AC8C-40D6FACF6EBD}
+      Password:
+        253638-240669-204919-551221-259842-410839-261866-549483
+

@@ -1,0 +1,4667 @@
+{
+  "manual_version": "0.2.0-alpha.0",
+  "tools": [
+    {
+      "description": "installed binaries, versions, SHA-256, pins, sandbox. Does not read evidence. Writes nothing.",
+      "inputs": {
+        "additionalProperties": false,
+        "properties": {
+          "case": {
+            "description": "case folder for the step log, outside the evidence",
+            "type": "string"
+          },
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "ids": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            },
+            "required": [],
+            "type": "object"
+          }
+        },
+        "required": [
+          "params",
+          "case"
+        ],
+        "type": "object"
+      },
+      "name": "adapter.check",
+      "outputs": {
+        "properties": {
+          "result": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "lines": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "lines"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "adapters": {
+                    "items": {
+                      "properties": {
+                        "binaries": {
+                          "items": {
+                            "properties": {
+                              "installed": {
+                                "type": "boolean"
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "path": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "pin": {
+                                "enum": [
+                                  "unpinned",
+                                  "match",
+                                  "mismatch"
+                                ]
+                              },
+                              "sha256": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "version": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "name",
+                              "installed"
+                            ],
+                            "type": "object"
+                          },
+                          "type": "array"
+                        },
+                        "installed": {
+                          "type": "boolean"
+                        },
+                        "sandbox": {
+                          "enum": [
+                            "docker",
+                            "podman",
+                            "bwrap",
+                            "none"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "binaries",
+                        "installed",
+                        "sandbox"
+                      ],
+                      "type": "object"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "adapters"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "step": {
+            "type": [
+              "object",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "step",
+          "result"
+        ],
+        "type": "object"
+      },
+      "tags": [
+        "amanecer",
+        "forensics",
+        "read-only"
+      ],
+      "tool_call_template": {
+        "call_template_type": "cli",
+        "commands": [
+          {
+            "append_to_final_output": true,
+            "command": "amanecer call adapter.check UTCP_ARG_params_UTCP_END --case UTCP_ARG_case_UTCP_END --json"
+          }
+        ],
+        "name": "amanecer"
+      }
+    },
+    {
+      "description": "adapter manifests (adapters/*.json). Does not read evidence. Writes nothing.",
+      "inputs": {
+        "additionalProperties": false,
+        "properties": {
+          "case": {
+            "description": "case folder for the step log, outside the evidence",
+            "type": "string"
+          },
+          "params": {
+            "additionalProperties": false,
+            "properties": {},
+            "required": [],
+            "type": "object"
+          }
+        },
+        "required": [
+          "params",
+          "case"
+        ],
+        "type": "object"
+      },
+      "name": "adapter.list",
+      "outputs": {
+        "properties": {
+          "result": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "lines": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "lines"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "adapters": {
+                    "items": {
+                      "type": "object"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "adapters"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "step": {
+            "type": [
+              "object",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "step",
+          "result"
+        ],
+        "type": "object"
+      },
+      "tags": [
+        "amanecer",
+        "forensics",
+        "read-only"
+      ],
+      "tool_call_template": {
+        "call_template_type": "cli",
+        "commands": [
+          {
+            "append_to_final_output": true,
+            "command": "amanecer call adapter.list UTCP_ARG_params_UTCP_END --case UTCP_ARG_case_UTCP_END --json"
+          }
+        ],
+        "name": "amanecer"
+      }
+    },
+    {
+      "description": "run one adapter operation on an input into a new or empty folder. Reads evidence (read-only). Writes into a new or empty output folder. May need a human approval (large-write) given at a terminal. Can be long-running.",
+      "inputs": {
+        "additionalProperties": false,
+        "properties": {
+          "case": {
+            "description": "case folder for the step log, outside the evidence",
+            "type": "string"
+          },
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "extra_hashes": {
+                "description": "also record MD5 and SHA-1 of inputs and outputs",
+                "type": "boolean"
+              },
+              "id": {
+                "type": "string"
+              },
+              "input": {
+                "type": "string"
+              },
+              "no_hash_inputs": {
+                "description": "do not hash the inputs (huge inputs); the manifest records that it was skipped",
+                "type": "boolean"
+              },
+              "no_run_summary": {
+                "description": "do not write the human-readable amanecer-run.txt next to the manifest",
+                "type": "boolean"
+              },
+              "operation": {
+                "type": "string"
+              },
+              "output": {
+                "type": "string"
+              },
+              "param": {
+                "description": "a declared, typed parameter",
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "quarantine_archive": {
+                "description": "move recovered files into QUARANTINE-untrusted-recovered-files-DO-NOT-OPEN-ON-A-WORKSTATION.zip (no password; the name is the warning)",
+                "type": "boolean"
+              },
+              "read_only_outputs": {
+                "description": "outputs mode 0444 instead of 0644",
+                "type": "boolean"
+              },
+              "scan": {
+                "description": "scan every output with ClamAV (clamscan/clamdscan, if installed) and record the result in output-safety.json",
+                "type": "boolean"
+              },
+              "strict": {
+                "description": "refuse (instead of warning) when the output is on the same file system or disk as an input",
+                "type": "boolean"
+              },
+              "timeout": {
+                "description": "seconds before the tool is stopped",
+                "type": "number"
+              },
+              "unsandboxed": {
+                "description": "run without a sandbox when none is available (recorded in the manifest)",
+                "type": "boolean"
+              },
+              "verify_stored_hash": {
+                "description": "recompute an E01/AFF4 image's stored hash before running and record the result",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "id",
+              "operation",
+              "input",
+              "output"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "params",
+          "case"
+        ],
+        "type": "object"
+      },
+      "name": "adapter.run",
+      "outputs": {
+        "properties": {
+          "result": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "lines": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "lines"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "adapter": {
+                    "type": "string"
+                  },
+                  "argv": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "exit_code": {
+                    "type": "integer"
+                  },
+                  "files": {
+                    "items": {
+                      "properties": {
+                        "status": {
+                          "enum": [
+                            "complete (unchecked)",
+                            "lost"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "path",
+                        "size",
+                        "sha256",
+                        "status"
+                      ],
+                      "type": "object"
+                    },
+                    "type": "array"
+                  },
+                  "operation": {
+                    "type": "string"
+                  },
+                  "records": {
+                    "items": {
+                      "type": "object"
+                    },
+                    "type": "array"
+                  },
+                  "sandbox": {
+                    "type": "string"
+                  },
+                  "summary": {
+                    "type": "object"
+                  },
+                  "unsandboxed": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "adapter",
+                  "operation",
+                  "argv",
+                  "sandbox",
+                  "exit_code",
+                  "records",
+                  "files",
+                  "summary"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "step": {
+            "type": [
+              "object",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "step",
+          "result"
+        ],
+        "type": "object"
+      },
+      "tags": [
+        "amanecer",
+        "forensics",
+        "writes-output_dir",
+        "reads-evidence",
+        "may-need-approval"
+      ],
+      "tool_call_template": {
+        "call_template_type": "cli",
+        "commands": [
+          {
+            "append_to_final_output": true,
+            "command": "amanecer call adapter.run UTCP_ARG_params_UTCP_END --case UTCP_ARG_case_UTCP_END --json"
+          }
+        ],
+        "name": "amanecer"
+      }
+    },
+    {
+      "description": "what amanecer and the catalogued tools can do, optionally for one input. Reads evidence (read-only). Writes nothing.",
+      "inputs": {
+        "additionalProperties": false,
+        "properties": {
+          "case": {
+            "description": "case folder for the step log, outside the evidence",
+            "type": "string"
+          },
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "image": {
+                "description": "narrow to the layers found in this input (probed read-only)",
+                "type": "string"
+              },
+              "image_format": {
+                "default": "auto",
+                "description": "force the input image format",
+                "enum": [
+                  "auto",
+                  "raw",
+                  "split",
+                  "ewf",
+                  "aff4",
+                  "vdisk"
+                ]
+              },
+              "include_reference": {
+                "description": "also list catalogued tools that are not integrated",
+                "type": "boolean"
+              }
+            },
+            "required": [],
+            "type": "object"
+          }
+        },
+        "required": [
+          "params",
+          "case"
+        ],
+        "type": "object"
+      },
+      "name": "capabilities",
+      "outputs": {
+        "properties": {
+          "result": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "lines": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "lines"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "adapters": {
+                    "items": {
+                      "properties": {},
+                      "required": [
+                        "id",
+                        "installed",
+                        "operations"
+                      ],
+                      "type": "object"
+                    },
+                    "type": "array"
+                  },
+                  "external": {
+                    "items": {
+                      "properties": {},
+                      "required": [
+                        "tool",
+                        "format",
+                        "operation",
+                        "tier"
+                      ],
+                      "type": "object"
+                    },
+                    "type": "array"
+                  },
+                  "formats": {
+                    "type": [
+                      "array",
+                      "null"
+                    ]
+                  },
+                  "input": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "native": {
+                    "items": {
+                      "properties": {},
+                      "required": [
+                        "op",
+                        "format",
+                        "operation"
+                      ],
+                      "type": "object"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "native",
+                  "external",
+                  "adapters"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "step": {
+            "type": [
+              "object",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "step",
+          "result"
+        ],
+        "type": "object"
+      },
+      "tags": [
+        "amanecer",
+        "forensics",
+        "read-only",
+        "reads-evidence"
+      ],
+      "tool_call_template": {
+        "call_template_type": "cli",
+        "commands": [
+          {
+            "append_to_final_output": true,
+            "command": "amanecer call capabilities UTCP_ARG_params_UTCP_END --case UTCP_ARG_case_UTCP_END --json"
+          }
+        ],
+        "name": "amanecer"
+      }
+    },
+    {
+      "description": "test an image for counterfeit (fake) capacity. Reads evidence (read-only). Writes nothing. Can be long-running.",
+      "inputs": {
+        "additionalProperties": false,
+        "properties": {
+          "case": {
+            "description": "case folder for the step log, outside the evidence",
+            "type": "string"
+          },
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "extra_hashes": {
+                "description": "also record MD5 and SHA-1 of inputs and outputs",
+                "type": "boolean"
+              },
+              "host_offset": {
+                "description": "byte offset of the host NTFS volume",
+                "type": "integer"
+              },
+              "image": {
+                "description": "disk image: raw, split raw (.001), E01/Ex01, AFF4, or a VMDK/VHD/VHDX used as the input disk",
+                "type": "string"
+              },
+              "image_format": {
+                "default": "auto",
+                "description": "force the input image format (default: detect from its signature)",
+                "enum": [
+                  "auto",
+                  "raw",
+                  "split",
+                  "ewf",
+                  "aff4",
+                  "vdisk"
+                ]
+              },
+              "key_file": {
+                "description": "read the key from this file",
+                "type": "string"
+              },
+              "key_prompt": {
+                "description": "ask for the key on the terminal (not echoed)",
+                "type": "boolean"
+              },
+              "key_stdin": {
+                "description": "read the key from standard input",
+                "type": "boolean"
+              },
+              "key_type": {
+                "description": "what the key is: recovery-password, password, bek, fvek, vmk, passphrase, keyfile, master-key (BitLocker without a key: clear-key only)",
+                "enum": [
+                  "recovery-password",
+                  "password",
+                  "bek",
+                  "fvek",
+                  "vmk",
+                  "passphrase",
+                  "keyfile",
+                  "master-key"
+                ]
+              },
+              "no_hash_inputs": {
+                "description": "do not hash the inputs (huge inputs); the manifest records that it was skipped",
+                "type": "boolean"
+              },
+              "no_run_summary": {
+                "description": "do not write the human-readable amanecer-run.txt next to the manifest",
+                "type": "boolean"
+              },
+              "unlock": {
+                "description": "open a BitLocker or LUKS volume on the input with the key given below, and read its plaintext (read-only, nothing written)",
+                "enum": [
+                  "auto",
+                  "bitlocker",
+                  "luks"
+                ]
+              },
+              "unlock_offset": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "pattern": "^(0x[0-9a-fA-F]+|[0-9]+)$",
+                    "type": "string"
+                  }
+                ],
+                "description": "byte offset of the encrypted volume (default: the whole image or a partition)"
+              },
+              "verify_stored_hash": {
+                "description": "recompute an E01/AFF4 image's stored hash before running and record the result",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "image"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "params",
+          "case"
+        ],
+        "type": "object"
+      },
+      "name": "capacity",
+      "outputs": {
+        "properties": {
+          "result": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "lines": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "lines"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "real_capacity": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "reported_size": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "reported_size",
+                  "real_capacity",
+                  "mode",
+                  "evidence"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "step": {
+            "type": [
+              "object",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "step",
+          "result"
+        ],
+        "type": "object"
+      },
+      "tags": [
+        "amanecer",
+        "forensics",
+        "read-only",
+        "reads-evidence"
+      ],
+      "tool_call_template": {
+        "call_template_type": "cli",
+        "commands": [
+          {
+            "append_to_final_output": true,
+            "command": "amanecer call capacity UTCP_ARG_params_UTCP_END --case UTCP_ARG_case_UTCP_END --json"
+          }
+        ],
+        "name": "amanecer"
+      }
+    },
+    {
+      "description": "signature carving (unallocated space when a file system is recognised). Reads evidence (read-only). Writes into a new or empty output folder. May need a human approval (needs-secret, large-write) given at a terminal. Can be long-running.",
+      "inputs": {
+        "additionalProperties": false,
+        "properties": {
+          "case": {
+            "description": "case folder for the step log, outside the evidence",
+            "type": "string"
+          },
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "all_space": {
+                "description": "carve allocated space too",
+                "type": "boolean"
+              },
+              "cluster": {
+                "description": "fragment granularity for gap carving (default: the volume's cluster, or 4096)",
+                "type": "integer"
+              },
+              "engine": {
+                "default": "amanecer",
+                "description": "photorec: run an installed PhotoRec (GPL, external) and re-check its output",
+                "enum": [
+                  "amanecer",
+                  "photorec"
+                ]
+              },
+              "extra_hashes": {
+                "description": "also record MD5 and SHA-1 of inputs and outputs",
+                "type": "boolean"
+              },
+              "image": {
+                "description": "disk image: raw, split raw (.001), E01/Ex01, AFF4, or a VMDK/VHD/VHDX used as the input disk",
+                "type": "string"
+              },
+              "image_format": {
+                "default": "auto",
+                "description": "force the input image format (default: detect from its signature)",
+                "enum": [
+                  "auto",
+                  "raw",
+                  "split",
+                  "ewf",
+                  "aff4",
+                  "vdisk"
+                ]
+              },
+              "keep_small_text": {
+                "description": "keep plain-text runs shorter than 1024 bytes (dropped by default as noise)",
+                "type": "boolean"
+              },
+              "key_file": {
+                "description": "read the key from this file",
+                "type": "string"
+              },
+              "key_prompt": {
+                "description": "ask for the key on the terminal (not echoed)",
+                "type": "boolean"
+              },
+              "key_stdin": {
+                "description": "read the key from standard input",
+                "type": "boolean"
+              },
+              "key_type": {
+                "description": "what the key is: recovery-password, password, bek, fvek, vmk, passphrase, keyfile, master-key (BitLocker without a key: clear-key only)",
+                "enum": [
+                  "recovery-password",
+                  "password",
+                  "bek",
+                  "fvek",
+                  "vmk",
+                  "passphrase",
+                  "keyfile",
+                  "master-key"
+                ]
+              },
+              "max_gap": {
+                "default": 256,
+                "description": "largest gap, in clusters, bifragment carving tries",
+                "type": "integer"
+              },
+              "no_fragments": {
+                "description": "no bifragment gap carving",
+                "type": "boolean"
+              },
+              "no_hash_inputs": {
+                "description": "do not hash the inputs (huge inputs); the manifest records that it was skipped",
+                "type": "boolean"
+              },
+              "no_run_summary": {
+                "description": "do not write the human-readable amanecer-run.txt next to the manifest",
+                "type": "boolean"
+              },
+              "no_text": {
+                "description": "do not carve plain-text runs that no signature claims",
+                "type": "boolean"
+              },
+              "output": {
+                "type": "string"
+              },
+              "quarantine_archive": {
+                "description": "move recovered files into QUARANTINE-untrusted-recovered-files-DO-NOT-OPEN-ON-A-WORKSTATION.zip (no password; the name is the warning)",
+                "type": "boolean"
+              },
+              "read_only_outputs": {
+                "description": "outputs mode 0444 instead of 0644",
+                "type": "boolean"
+              },
+              "scan": {
+                "description": "scan every output with ClamAV (clamscan/clamdscan, if installed) and record the result in output-safety.json",
+                "type": "boolean"
+              },
+              "strict": {
+                "description": "refuse (instead of warning) when the output is on the same file system or disk as an input",
+                "type": "boolean"
+              },
+              "types": {
+                "description": "comma-separated families or extensions (default: all)",
+                "type": "string"
+              },
+              "unlock": {
+                "description": "open a BitLocker or LUKS volume on the input with the key given below, and read its plaintext (read-only, nothing written)",
+                "enum": [
+                  "auto",
+                  "bitlocker",
+                  "luks"
+                ]
+              },
+              "unlock_offset": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "pattern": "^(0x[0-9a-fA-F]+|[0-9]+)$",
+                    "type": "string"
+                  }
+                ],
+                "description": "byte offset of the encrypted volume (default: the whole image or a partition)"
+              },
+              "verify_stored_hash": {
+                "description": "recompute an E01/AFF4 image's stored hash before running and record the result",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "image",
+              "output"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "params",
+          "case"
+        ],
+        "type": "object"
+      },
+      "name": "carve",
+      "outputs": {
+        "properties": {
+          "result": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "lines": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "lines"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "step": {
+            "type": [
+              "object",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "step",
+          "result"
+        ],
+        "type": "object"
+      },
+      "tags": [
+        "amanecer",
+        "forensics",
+        "writes-output_dir",
+        "reads-evidence",
+        "may-need-approval"
+      ],
+      "tool_call_template": {
+        "call_template_type": "cli",
+        "commands": [
+          {
+            "append_to_final_output": true,
+            "command": "amanecer call carve UTCP_ARG_params_UTCP_END --case UTCP_ARG_case_UTCP_END --json"
+          }
+        ],
+        "name": "amanecer"
+      }
+    },
+    {
+      "description": "hash an input and give it an id. Reads evidence (read-only). Writes only to the case folder.",
+      "inputs": {
+        "additionalProperties": false,
+        "properties": {
+          "case": {
+            "description": "case folder for the step log, outside the evidence",
+            "type": "string"
+          },
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "path": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "path"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "params",
+          "case"
+        ],
+        "type": "object"
+      },
+      "name": "evidence.register",
+      "outputs": {
+        "properties": {
+          "result": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "lines": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "lines"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "already_registered": {
+                    "type": "boolean"
+                  },
+                  "id": {
+                    "pattern": "^ev-[0-9a-f]{16}$",
+                    "type": "string"
+                  },
+                  "path": {
+                    "type": "string"
+                  },
+                  "sha256": {
+                    "type": "string"
+                  },
+                  "size": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "id",
+                  "path",
+                  "sha256",
+                  "size"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "step": {
+            "type": [
+              "object",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "step",
+          "result"
+        ],
+        "type": "object"
+      },
+      "tags": [
+        "amanecer",
+        "forensics",
+        "writes-case_dir",
+        "reads-evidence"
+      ],
+      "tool_call_template": {
+        "call_template_type": "cli",
+        "commands": [
+          {
+            "append_to_final_output": true,
+            "command": "amanecer call evidence.register UTCP_ARG_params_UTCP_END --case UTCP_ARG_case_UTCP_END --json"
+          }
+        ],
+        "name": "amanecer"
+      }
+    },
+    {
+      "description": "write the media as a raw image. Reads evidence (read-only). Writes one new output file. May need a human approval (needs-secret, large-write) given at a terminal. Can be long-running.",
+      "inputs": {
+        "additionalProperties": false,
+        "properties": {
+          "case": {
+            "description": "case folder for the step log, outside the evidence",
+            "type": "string"
+          },
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "extra_hashes": {
+                "description": "also record MD5 and SHA-1 of inputs and outputs",
+                "type": "boolean"
+              },
+              "image": {
+                "description": "disk image: raw, split raw (.001), E01/Ex01, AFF4, or a VMDK/VHD/VHDX used as the input disk",
+                "type": "string"
+              },
+              "image_format": {
+                "default": "auto",
+                "description": "force the input image format (default: detect from its signature)",
+                "enum": [
+                  "auto",
+                  "raw",
+                  "split",
+                  "ewf",
+                  "aff4",
+                  "vdisk"
+                ]
+              },
+              "key_file": {
+                "description": "read the key from this file",
+                "type": "string"
+              },
+              "key_prompt": {
+                "description": "ask for the key on the terminal (not echoed)",
+                "type": "boolean"
+              },
+              "key_stdin": {
+                "description": "read the key from standard input",
+                "type": "boolean"
+              },
+              "key_type": {
+                "description": "what the key is: recovery-password, password, bek, fvek, vmk, passphrase, keyfile, master-key (BitLocker without a key: clear-key only)",
+                "enum": [
+                  "recovery-password",
+                  "password",
+                  "bek",
+                  "fvek",
+                  "vmk",
+                  "passphrase",
+                  "keyfile",
+                  "master-key"
+                ]
+              },
+              "no_hash_inputs": {
+                "description": "do not hash the inputs (huge inputs); the manifest records that it was skipped",
+                "type": "boolean"
+              },
+              "no_run_summary": {
+                "description": "do not write the human-readable amanecer-run.txt next to the manifest",
+                "type": "boolean"
+              },
+              "output": {
+                "type": "string"
+              },
+              "quarantine_archive": {
+                "description": "move recovered files into QUARANTINE-untrusted-recovered-files-DO-NOT-OPEN-ON-A-WORKSTATION.zip (no password; the name is the warning)",
+                "type": "boolean"
+              },
+              "read_only_outputs": {
+                "description": "outputs mode 0444 instead of 0644",
+                "type": "boolean"
+              },
+              "scan": {
+                "description": "scan every output with ClamAV (clamscan/clamdscan, if installed) and record the result in output-safety.json",
+                "type": "boolean"
+              },
+              "strict": {
+                "description": "refuse (instead of warning) when the output is on the same file system or disk as an input",
+                "type": "boolean"
+              },
+              "unlock": {
+                "description": "open a BitLocker or LUKS volume on the input with the key given below, and read its plaintext (read-only, nothing written)",
+                "enum": [
+                  "auto",
+                  "bitlocker",
+                  "luks"
+                ]
+              },
+              "unlock_offset": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "pattern": "^(0x[0-9a-fA-F]+|[0-9]+)$",
+                    "type": "string"
+                  }
+                ],
+                "description": "byte offset of the encrypted volume (default: the whole image or a partition)"
+              },
+              "verify_stored_hash": {
+                "description": "recompute an E01/AFF4 image's stored hash before running and record the result",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "image",
+              "output"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "params",
+          "case"
+        ],
+        "type": "object"
+      },
+      "name": "image.convert",
+      "outputs": {
+        "properties": {
+          "result": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "lines": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "lines"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "step": {
+            "type": [
+              "object",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "step",
+          "result"
+        ],
+        "type": "object"
+      },
+      "tags": [
+        "amanecer",
+        "forensics",
+        "writes-output_file",
+        "reads-evidence",
+        "may-need-approval"
+      ],
+      "tool_call_template": {
+        "call_template_type": "cli",
+        "commands": [
+          {
+            "append_to_final_output": true,
+            "command": "amanecer call image.convert UTCP_ARG_params_UTCP_END --case UTCP_ARG_case_UTCP_END --json"
+          }
+        ],
+        "name": "amanecer"
+      }
+    },
+    {
+      "description": "format, size, segments, stored hashes, acquisition notes. Reads evidence (read-only). Writes nothing.",
+      "inputs": {
+        "additionalProperties": false,
+        "properties": {
+          "case": {
+            "description": "case folder for the step log, outside the evidence",
+            "type": "string"
+          },
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "extra_hashes": {
+                "description": "also record MD5 and SHA-1 of inputs and outputs",
+                "type": "boolean"
+              },
+              "image": {
+                "description": "disk image: raw, split raw (.001), E01/Ex01, AFF4, or a VMDK/VHD/VHDX used as the input disk",
+                "type": "string"
+              },
+              "image_format": {
+                "default": "auto",
+                "description": "force the input image format (default: detect from its signature)",
+                "enum": [
+                  "auto",
+                  "raw",
+                  "split",
+                  "ewf",
+                  "aff4",
+                  "vdisk"
+                ]
+              },
+              "key_file": {
+                "description": "read the key from this file",
+                "type": "string"
+              },
+              "key_prompt": {
+                "description": "ask for the key on the terminal (not echoed)",
+                "type": "boolean"
+              },
+              "key_stdin": {
+                "description": "read the key from standard input",
+                "type": "boolean"
+              },
+              "key_type": {
+                "description": "what the key is: recovery-password, password, bek, fvek, vmk, passphrase, keyfile, master-key (BitLocker without a key: clear-key only)",
+                "enum": [
+                  "recovery-password",
+                  "password",
+                  "bek",
+                  "fvek",
+                  "vmk",
+                  "passphrase",
+                  "keyfile",
+                  "master-key"
+                ]
+              },
+              "no_hash_inputs": {
+                "description": "do not hash the inputs (huge inputs); the manifest records that it was skipped",
+                "type": "boolean"
+              },
+              "no_run_summary": {
+                "description": "do not write the human-readable amanecer-run.txt next to the manifest",
+                "type": "boolean"
+              },
+              "unlock": {
+                "description": "open a BitLocker or LUKS volume on the input with the key given below, and read its plaintext (read-only, nothing written)",
+                "enum": [
+                  "auto",
+                  "bitlocker",
+                  "luks"
+                ]
+              },
+              "unlock_offset": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "pattern": "^(0x[0-9a-fA-F]+|[0-9]+)$",
+                    "type": "string"
+                  }
+                ],
+                "description": "byte offset of the encrypted volume (default: the whole image or a partition)"
+              },
+              "verify_stored_hash": {
+                "description": "recompute an E01/AFF4 image's stored hash before running and record the result",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "image"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "params",
+          "case"
+        ],
+        "type": "object"
+      },
+      "name": "image.info",
+      "outputs": {
+        "properties": {
+          "result": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "lines": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "lines"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "kind": {
+                    "type": "string"
+                  },
+                  "size": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "size"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "step": {
+            "type": [
+              "object",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "step",
+          "result"
+        ],
+        "type": "object"
+      },
+      "tags": [
+        "amanecer",
+        "forensics",
+        "read-only",
+        "reads-evidence"
+      ],
+      "tool_call_template": {
+        "call_template_type": "cli",
+        "commands": [
+          {
+            "append_to_final_output": true,
+            "command": "amanecer call image.info UTCP_ARG_params_UTCP_END --case UTCP_ARG_case_UTCP_END --json"
+          }
+        ],
+        "name": "amanecer"
+      }
+    },
+    {
+      "description": "recompute the media hash and compare it with the stored one. Reads evidence (read-only). Writes nothing. Can be long-running.",
+      "inputs": {
+        "additionalProperties": false,
+        "properties": {
+          "case": {
+            "description": "case folder for the step log, outside the evidence",
+            "type": "string"
+          },
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "extra_hashes": {
+                "description": "also record MD5 and SHA-1 of inputs and outputs",
+                "type": "boolean"
+              },
+              "image": {
+                "description": "disk image: raw, split raw (.001), E01/Ex01, AFF4, or a VMDK/VHD/VHDX used as the input disk",
+                "type": "string"
+              },
+              "image_format": {
+                "default": "auto",
+                "description": "force the input image format (default: detect from its signature)",
+                "enum": [
+                  "auto",
+                  "raw",
+                  "split",
+                  "ewf",
+                  "aff4",
+                  "vdisk"
+                ]
+              },
+              "key_file": {
+                "description": "read the key from this file",
+                "type": "string"
+              },
+              "key_prompt": {
+                "description": "ask for the key on the terminal (not echoed)",
+                "type": "boolean"
+              },
+              "key_stdin": {
+                "description": "read the key from standard input",
+                "type": "boolean"
+              },
+              "key_type": {
+                "description": "what the key is: recovery-password, password, bek, fvek, vmk, passphrase, keyfile, master-key (BitLocker without a key: clear-key only)",
+                "enum": [
+                  "recovery-password",
+                  "password",
+                  "bek",
+                  "fvek",
+                  "vmk",
+                  "passphrase",
+                  "keyfile",
+                  "master-key"
+                ]
+              },
+              "no_hash_inputs": {
+                "description": "do not hash the inputs (huge inputs); the manifest records that it was skipped",
+                "type": "boolean"
+              },
+              "no_run_summary": {
+                "description": "do not write the human-readable amanecer-run.txt next to the manifest",
+                "type": "boolean"
+              },
+              "unlock": {
+                "description": "open a BitLocker or LUKS volume on the input with the key given below, and read its plaintext (read-only, nothing written)",
+                "enum": [
+                  "auto",
+                  "bitlocker",
+                  "luks"
+                ]
+              },
+              "unlock_offset": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "pattern": "^(0x[0-9a-fA-F]+|[0-9]+)$",
+                    "type": "string"
+                  }
+                ],
+                "description": "byte offset of the encrypted volume (default: the whole image or a partition)"
+              },
+              "verify_stored_hash": {
+                "description": "recompute an E01/AFF4 image's stored hash before running and record the result",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "image"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "params",
+          "case"
+        ],
+        "type": "object"
+      },
+      "name": "image.verify",
+      "outputs": {
+        "properties": {
+          "result": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "lines": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "lines"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "verified": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "verified"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "step": {
+            "type": [
+              "object",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "step",
+          "result"
+        ],
+        "type": "object"
+      },
+      "tags": [
+        "amanecer",
+        "forensics",
+        "read-only",
+        "reads-evidence"
+      ],
+      "tool_call_template": {
+        "call_template_type": "cli",
+        "commands": [
+          {
+            "append_to_final_output": true,
+            "command": "amanecer call image.verify UTCP_ARG_params_UTCP_END --case UTCP_ARG_case_UTCP_END --json"
+          }
+        ],
+        "name": "amanecer"
+      }
+    },
+    {
+      "description": "state and result of a background step. Does not read evidence. Writes nothing.",
+      "inputs": {
+        "additionalProperties": false,
+        "properties": {
+          "case": {
+            "description": "case folder for the step log, outside the evidence",
+            "type": "string"
+          },
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "job_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "job_id"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "params",
+          "case"
+        ],
+        "type": "object"
+      },
+      "name": "job.status",
+      "outputs": {
+        "properties": {
+          "result": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "lines": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "lines"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "job_id": {
+                    "pattern": "^j-[0-9a-f]{16}$",
+                    "type": "string"
+                  },
+                  "poll": {
+                    "type": "string"
+                  },
+                  "result": {
+                    "type": "object"
+                  },
+                  "state": {
+                    "enum": [
+                      "queued",
+                      "running",
+                      "done",
+                      "failed",
+                      "approval_required"
+                    ]
+                  },
+                  "step_id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "job_id",
+                  "state"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "step": {
+            "type": [
+              "object",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "step",
+          "result"
+        ],
+        "type": "object"
+      },
+      "tags": [
+        "amanecer",
+        "forensics",
+        "read-only"
+      ],
+      "tool_call_template": {
+        "call_template_type": "cli",
+        "commands": [
+          {
+            "append_to_final_output": true,
+            "command": "amanecer call job.status UTCP_ARG_params_UTCP_END --case UTCP_ARG_case_UTCP_END --json"
+          }
+        ],
+        "name": "amanecer"
+      }
+    },
+    {
+      "description": "restore encrypted files from identical e-mail attachments. Reads evidence (read-only). Writes into a new or empty output folder. Can be long-running.",
+      "inputs": {
+        "additionalProperties": false,
+        "properties": {
+          "case": {
+            "description": "case folder for the step log, outside the evidence",
+            "type": "string"
+          },
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "encrypted": {
+                "description": "folder of encrypted files (read only)",
+                "type": "string"
+              },
+              "extra_hashes": {
+                "description": "also record MD5 and SHA-1 of inputs and outputs",
+                "type": "boolean"
+              },
+              "max_candidates": {
+                "default": 5,
+                "description": "candidates written per ambiguous file",
+                "type": "integer"
+              },
+              "no_hash_inputs": {
+                "description": "do not hash the inputs (huge inputs); the manifest records that it was skipped",
+                "type": "boolean"
+              },
+              "no_run_summary": {
+                "description": "do not write the human-readable amanecer-run.txt next to the manifest",
+                "type": "boolean"
+              },
+              "output": {
+                "description": "new or empty output folder",
+                "type": "string"
+              },
+              "quarantine_archive": {
+                "description": "move recovered files into QUARANTINE-untrusted-recovered-files-DO-NOT-OPEN-ON-A-WORKSTATION.zip (no password; the name is the warning)",
+                "type": "boolean"
+              },
+              "read_only_outputs": {
+                "description": "outputs mode 0444 instead of 0644",
+                "type": "boolean"
+              },
+              "scan": {
+                "description": "scan every output with ClamAV (clamscan/clamdscan, if installed) and record the result in output-safety.json",
+                "type": "boolean"
+              },
+              "source": {
+                "description": "PST/OST file or export folder (read only)",
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1,
+                "type": "array"
+              },
+              "strict": {
+                "description": "refuse (instead of warning) when the output is on the same file system or disk as an input",
+                "type": "boolean"
+              },
+              "strip": {
+                "description": "suffix the ransomware appended to names, e.g. '.locked' (repeatable; trailing '.ext' parts are tried anyway)",
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "trailer": {
+                "description": "bytes the encryption added (default: inferred)",
+                "type": "integer"
+              },
+              "verify_stored_hash": {
+                "description": "recompute an E01/AFF4 image's stored hash before running and record the result",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "encrypted",
+              "source",
+              "output"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "params",
+          "case"
+        ],
+        "type": "object"
+      },
+      "name": "match-attachments",
+      "outputs": {
+        "properties": {
+          "result": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "lines": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "lines"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "step": {
+            "type": [
+              "object",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "step",
+          "result"
+        ],
+        "type": "object"
+      },
+      "tags": [
+        "amanecer",
+        "forensics",
+        "writes-output_dir",
+        "reads-evidence"
+      ],
+      "tool_call_template": {
+        "call_template_type": "cli",
+        "commands": [
+          {
+            "append_to_final_output": true,
+            "command": "amanecer call match-attachments UTCP_ARG_params_UTCP_END --case UTCP_ARG_case_UTCP_END --json"
+          }
+        ],
+        "name": "amanecer"
+      }
+    },
+    {
+      "description": "turn a goal into proposed steps (executes nothing). Does not read evidence. Writes nothing.",
+      "inputs": {
+        "additionalProperties": false,
+        "properties": {
+          "case": {
+            "description": "case folder for the step log, outside the evidence",
+            "type": "string"
+          },
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "goal": {
+                "description": "free text, e.g. \"recover deleted photos\", or a JSON object",
+                "type": "string"
+              },
+              "goal_file": {
+                "description": "a structured goal as a JSON file",
+                "type": "string"
+              },
+              "into": {
+                "description": "the folder under which each step gets its output",
+                "type": "string"
+              },
+              "source": {
+                "description": "the input (repeatable)",
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            },
+            "required": [],
+            "type": "object"
+          }
+        },
+        "required": [
+          "params",
+          "case"
+        ],
+        "type": "object"
+      },
+      "name": "plan",
+      "outputs": {
+        "properties": {
+          "result": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "lines": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "lines"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "executes_nothing": {
+                    "const": true
+                  },
+                  "goal": {
+                    "properties": {
+                      "want": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "want"
+                    ],
+                    "type": "object"
+                  },
+                  "matched_rules": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "notes": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "steps": {
+                    "items": {
+                      "properties": {
+                        "approvals_needed": {
+                          "items": {
+                            "enum": [
+                              "needs-secret",
+                              "large-write"
+                            ]
+                          },
+                          "type": "array"
+                        },
+                        "est_write_bytes": {
+                          "minimum": 0,
+                          "type": "integer"
+                        },
+                        "long_running": {
+                          "type": "boolean"
+                        },
+                        "op": {
+                          "type": "string"
+                        },
+                        "params": {
+                          "type": "object"
+                        },
+                        "step_id": {
+                          "pattern": "^s-[0-9a-f]{16}$",
+                          "type": "string"
+                        },
+                        "tool": {
+                          "type": "string"
+                        },
+                        "why": {
+                          "type": "string"
+                        },
+                        "writes": {
+                          "enum": [
+                            "none",
+                            "output_file",
+                            "output_dir",
+                            "case_dir"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "step_id",
+                        "op",
+                        "params",
+                        "why",
+                        "tool",
+                        "writes",
+                        "est_write_bytes",
+                        "approvals_needed",
+                        "long_running"
+                      ],
+                      "type": "object"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "goal",
+                  "matched_rules",
+                  "steps",
+                  "notes",
+                  "executes_nothing"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "step": {
+            "type": [
+              "object",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "step",
+          "result"
+        ],
+        "type": "object"
+      },
+      "tags": [
+        "amanecer",
+        "forensics",
+        "read-only"
+      ],
+      "tool_call_template": {
+        "call_template_type": "cli",
+        "commands": [
+          {
+            "append_to_final_output": true,
+            "command": "amanecer call plan UTCP_ARG_params_UTCP_END --case UTCP_ARG_case_UTCP_END --json"
+          }
+        ],
+        "name": "amanecer"
+      }
+    },
+    {
+      "description": "detect the layers of an input: format, partitions, encryption, file systems, containers, damage hints. Reads evidence (read-only). Writes nothing. Can be long-running.",
+      "inputs": {
+        "additionalProperties": false,
+        "properties": {
+          "case": {
+            "description": "case folder for the step log, outside the evidence",
+            "type": "string"
+          },
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "extra_hashes": {
+                "description": "also record MD5 and SHA-1 of inputs and outputs",
+                "type": "boolean"
+              },
+              "image": {
+                "description": "disk image: raw, split raw (.001), E01/Ex01, AFF4, or a VMDK/VHD/VHDX used as the input disk",
+                "type": "string"
+              },
+              "image_format": {
+                "default": "auto",
+                "description": "force the input image format (default: detect from its signature)",
+                "enum": [
+                  "auto",
+                  "raw",
+                  "split",
+                  "ewf",
+                  "aff4",
+                  "vdisk"
+                ]
+              },
+              "key_file": {
+                "description": "read the key from this file",
+                "type": "string"
+              },
+              "key_prompt": {
+                "description": "ask for the key on the terminal (not echoed)",
+                "type": "boolean"
+              },
+              "key_stdin": {
+                "description": "read the key from standard input",
+                "type": "boolean"
+              },
+              "key_type": {
+                "description": "what the key is: recovery-password, password, bek, fvek, vmk, passphrase, keyfile, master-key (BitLocker without a key: clear-key only)",
+                "enum": [
+                  "recovery-password",
+                  "password",
+                  "bek",
+                  "fvek",
+                  "vmk",
+                  "passphrase",
+                  "keyfile",
+                  "master-key"
+                ]
+              },
+              "no_hash_inputs": {
+                "description": "do not hash the inputs (huge inputs); the manifest records that it was skipped",
+                "type": "boolean"
+              },
+              "no_run_summary": {
+                "description": "do not write the human-readable amanecer-run.txt next to the manifest",
+                "type": "boolean"
+              },
+              "quick": {
+                "description": "skip the container header scan (reads the whole image)",
+                "type": "boolean"
+              },
+              "unlock": {
+                "description": "open a BitLocker or LUKS volume on the input with the key given below, and read its plaintext (read-only, nothing written)",
+                "enum": [
+                  "auto",
+                  "bitlocker",
+                  "luks"
+                ]
+              },
+              "unlock_offset": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "pattern": "^(0x[0-9a-fA-F]+|[0-9]+)$",
+                    "type": "string"
+                  }
+                ],
+                "description": "byte offset of the encrypted volume (default: the whole image or a partition)"
+              },
+              "verify_stored_hash": {
+                "description": "recompute an E01/AFF4 image's stored hash before running and record the result",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "image"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "params",
+          "case"
+        ],
+        "type": "object"
+      },
+      "name": "probe",
+      "outputs": {
+        "properties": {
+          "result": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "lines": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "lines"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "containers": {
+                    "items": {
+                      "properties": {
+                        "format": {
+                          "type": "string"
+                        },
+                        "offset": {
+                          "type": "integer"
+                        },
+                        "summary": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "format",
+                        "offset",
+                        "summary"
+                      ],
+                      "type": "object"
+                    },
+                    "type": "array"
+                  },
+                  "damage_hints": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "encryption": {
+                    "items": {
+                      "properties": {
+                        "offset": {
+                          "type": "integer"
+                        },
+                        "scheme": {
+                          "enum": [
+                            "bitlocker",
+                            "luks"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "offset",
+                        "scheme"
+                      ],
+                      "type": "object"
+                    },
+                    "type": "array"
+                  },
+                  "filesystems": {
+                    "items": {
+                      "properties": {
+                        "kind": {
+                          "type": "string"
+                        },
+                        "offset": {
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "offset",
+                        "kind"
+                      ],
+                      "type": "object"
+                    },
+                    "type": "array"
+                  },
+                  "image": {
+                    "properties": {
+                      "format": {
+                        "type": "string"
+                      },
+                      "kind": {
+                        "type": "string"
+                      },
+                      "path": {
+                        "type": "string"
+                      },
+                      "size": {
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "path",
+                      "format"
+                    ],
+                    "type": "object"
+                  },
+                  "next": {
+                    "items": {
+                      "properties": {
+                        "op": {
+                          "type": "string"
+                        },
+                        "why": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "op",
+                        "why"
+                      ],
+                      "type": "object"
+                    },
+                    "type": "array"
+                  },
+                  "partition_scheme": {
+                    "enum": [
+                      "none",
+                      "mbr",
+                      "gpt"
+                    ]
+                  },
+                  "partitions": {
+                    "items": {
+                      "properties": {
+                        "index": {
+                          "type": "integer"
+                        },
+                        "length": {
+                          "type": "integer"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "offset": {
+                          "type": "integer"
+                        },
+                        "type": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "index",
+                        "offset",
+                        "length",
+                        "type"
+                      ],
+                      "type": "object"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "image",
+                  "partition_scheme",
+                  "partitions",
+                  "encryption",
+                  "filesystems",
+                  "containers",
+                  "damage_hints",
+                  "next"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "step": {
+            "type": [
+              "object",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "step",
+          "result"
+        ],
+        "type": "object"
+      },
+      "tags": [
+        "amanecer",
+        "forensics",
+        "read-only",
+        "reads-evidence"
+      ],
+      "tool_call_template": {
+        "call_template_type": "cli",
+        "commands": [
+          {
+            "append_to_final_output": true,
+            "command": "amanecer call probe UTCP_ARG_params_UTCP_END --case UTCP_ARG_case_UTCP_END --json"
+          }
+        ],
+        "name": "amanecer"
+      }
+    },
+    {
+      "description": "export every readable message from the node table. Reads evidence (read-only). Writes into a new or empty output folder. May need a human approval (large-write) given at a terminal.",
+      "inputs": {
+        "additionalProperties": false,
+        "properties": {
+          "case": {
+            "description": "case folder for the step log, outside the evidence",
+            "type": "string"
+          },
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "extra_hashes": {
+                "description": "also record MD5 and SHA-1 of inputs and outputs",
+                "type": "boolean"
+              },
+              "input": {
+                "type": "string"
+              },
+              "no_hash_inputs": {
+                "description": "do not hash the inputs (huge inputs); the manifest records that it was skipped",
+                "type": "boolean"
+              },
+              "no_run_summary": {
+                "description": "do not write the human-readable amanecer-run.txt next to the manifest",
+                "type": "boolean"
+              },
+              "output": {
+                "type": "string"
+              },
+              "quarantine_archive": {
+                "description": "move recovered files into QUARANTINE-untrusted-recovered-files-DO-NOT-OPEN-ON-A-WORKSTATION.zip (no password; the name is the warning)",
+                "type": "boolean"
+              },
+              "read_only_outputs": {
+                "description": "outputs mode 0444 instead of 0644",
+                "type": "boolean"
+              },
+              "scan": {
+                "description": "scan every output with ClamAV (clamscan/clamdscan, if installed) and record the result in output-safety.json",
+                "type": "boolean"
+              },
+              "strict": {
+                "description": "refuse (instead of warning) when the output is on the same file system or disk as an input",
+                "type": "boolean"
+              },
+              "verify_stored_hash": {
+                "description": "recompute an E01/AFF4 image's stored hash before running and record the result",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "input",
+              "output"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "params",
+          "case"
+        ],
+        "type": "object"
+      },
+      "name": "pst.export",
+      "outputs": {
+        "properties": {
+          "result": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "lines": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "lines"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "step": {
+            "type": [
+              "object",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "step",
+          "result"
+        ],
+        "type": "object"
+      },
+      "tags": [
+        "amanecer",
+        "forensics",
+        "writes-output_dir",
+        "reads-evidence",
+        "may-need-approval"
+      ],
+      "tool_call_template": {
+        "call_template_type": "cli",
+        "commands": [
+          {
+            "append_to_final_output": true,
+            "command": "amanecer call pst.export UTCP_ARG_params_UTCP_END --case UTCP_ARG_case_UTCP_END --json"
+          }
+        ],
+        "name": "amanecer"
+      }
+    },
+    {
+      "description": "rebuild header and B-trees from surviving blocks (numpy optional, faster). Reads evidence (read-only). Writes one new output file. May need a human approval (large-write) given at a terminal.",
+      "inputs": {
+        "additionalProperties": false,
+        "properties": {
+          "case": {
+            "description": "case folder for the step log, outside the evidence",
+            "type": "string"
+          },
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "crypt": {
+                "default": 1,
+                "description": "data encoding: 0 none, 1 permute (Outlook default), 2 cyclic",
+                "enum": [
+                  0,
+                  1,
+                  2
+                ]
+              },
+              "extra_hashes": {
+                "description": "also record MD5 and SHA-1 of inputs and outputs",
+                "type": "boolean"
+              },
+              "input": {
+                "type": "string"
+              },
+              "layout": {
+                "default": "auto",
+                "description": "page layout: 512-byte pages (PST, older OST), 4 KiB pages (Outlook 2013+ OST), or auto: scan for both and keep the one with more verified structures",
+                "enum": [
+                  "auto",
+                  "512",
+                  "4k"
+                ]
+              },
+              "no_hash_inputs": {
+                "description": "do not hash the inputs (huge inputs); the manifest records that it was skipped",
+                "type": "boolean"
+              },
+              "no_run_summary": {
+                "description": "do not write the human-readable amanecer-run.txt next to the manifest",
+                "type": "boolean"
+              },
+              "output": {
+                "type": "string"
+              },
+              "quarantine_archive": {
+                "description": "move recovered files into QUARANTINE-untrusted-recovered-files-DO-NOT-OPEN-ON-A-WORKSTATION.zip (no password; the name is the warning)",
+                "type": "boolean"
+              },
+              "read_only_outputs": {
+                "description": "outputs mode 0444 instead of 0644",
+                "type": "boolean"
+              },
+              "scan": {
+                "description": "scan every output with ClamAV (clamscan/clamdscan, if installed) and record the result in output-safety.json",
+                "type": "boolean"
+              },
+              "strict": {
+                "description": "refuse (instead of warning) when the output is on the same file system or disk as an input",
+                "type": "boolean"
+              },
+              "strip_tail": {
+                "description": "bytes to cut from the end first (e.g. a trailer appended by other software)",
+                "type": "integer"
+              },
+              "verify_stored_hash": {
+                "description": "recompute an E01/AFF4 image's stored hash before running and record the result",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "input",
+              "output"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "params",
+          "case"
+        ],
+        "type": "object"
+      },
+      "name": "pst.rebuild",
+      "outputs": {
+        "properties": {
+          "result": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "lines": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "lines"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "step": {
+            "type": [
+              "object",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "step",
+          "result"
+        ],
+        "type": "object"
+      },
+      "tags": [
+        "amanecer",
+        "forensics",
+        "writes-output_file",
+        "reads-evidence",
+        "may-need-approval"
+      ],
+      "tool_call_template": {
+        "call_template_type": "cli",
+        "commands": [
+          {
+            "append_to_final_output": true,
+            "command": "amanecer call pst.rebuild UTCP_ARG_params_UTCP_END --case UTCP_ARG_case_UTCP_END --json"
+          }
+        ],
+        "name": "amanecer"
+      }
+    },
+    {
+      "description": "reassemble deleted containers and their guest files. Reads evidence (read-only). Writes into a new or empty output folder. May need a human approval (needs-secret, large-write) given at a terminal. Can be long-running.",
+      "inputs": {
+        "additionalProperties": false,
+        "properties": {
+          "case": {
+            "description": "case folder for the step log, outside the evidence",
+            "type": "string"
+          },
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "capacity": {
+                "default": "auto",
+                "description": "counterfeit medium: auto (detect), none, SIZE, wrap:SIZE or discard:SIZE (e.g. wrap:32G)",
+                "type": "string"
+              },
+              "carve": {
+                "description": "also carve the unallocated space of each guest file system (carved-<offset>/)",
+                "type": "boolean"
+              },
+              "cluster": {
+                "default": 4096,
+                "description": "host cluster size when no host FS is used",
+                "type": "integer"
+              },
+              "deleted": {
+                "description": "also recover deleted files inside each guest file system (deleted-<offset>.csv)",
+                "type": "boolean"
+              },
+              "extra_hashes": {
+                "description": "also record MD5 and SHA-1 of inputs and outputs",
+                "type": "boolean"
+              },
+              "extract": {
+                "description": "also write guest files directly (works when the guest volume cannot be mounted)",
+                "type": "boolean"
+              },
+              "format": {
+                "description": "only this container format (vhdx, vhd, vmdk, qcow2, vdi)",
+                "type": "string"
+              },
+              "headerless": {
+                "description": "also assemble guest NTFS volumes directly from free space, without a container header (done anyway when no container is found)",
+                "type": "boolean"
+              },
+              "host_offset": {
+                "description": "byte offset of the host NTFS volume",
+                "type": "integer"
+              },
+              "image": {
+                "description": "disk image: raw, split raw (.001), E01/Ex01, AFF4, or a VMDK/VHD/VHDX used as the input disk",
+                "type": "string"
+              },
+              "image_format": {
+                "default": "auto",
+                "description": "force the input image format (default: detect from its signature)",
+                "enum": [
+                  "auto",
+                  "raw",
+                  "split",
+                  "ewf",
+                  "aff4",
+                  "vdisk"
+                ]
+              },
+              "include_live": {
+                "description": "also process containers that are live (allocated) files on the host",
+                "type": "boolean"
+              },
+              "key_file": {
+                "description": "read the key from this file",
+                "type": "string"
+              },
+              "key_prompt": {
+                "description": "ask for the key on the terminal (not echoed)",
+                "type": "boolean"
+              },
+              "key_stdin": {
+                "description": "read the key from standard input",
+                "type": "boolean"
+              },
+              "key_type": {
+                "description": "what the key is: recovery-password, password, bek, fvek, vmk, passphrase, keyfile, master-key (BitLocker without a key: clear-key only)",
+                "enum": [
+                  "recovery-password",
+                  "password",
+                  "bek",
+                  "fvek",
+                  "vmk",
+                  "passphrase",
+                  "keyfile",
+                  "master-key"
+                ]
+              },
+              "no_chain": {
+                "description": "do not merge differencing disks with their parents",
+                "type": "boolean"
+              },
+              "no_guest": {
+                "description": "do not write guest.raw",
+                "type": "boolean"
+              },
+              "no_hash_inputs": {
+                "description": "do not hash the inputs (huge inputs); the manifest records that it was skipped",
+                "type": "boolean"
+              },
+              "no_headerless": {
+                "description": "never assemble guests without a container",
+                "type": "boolean"
+              },
+              "no_host_fs": {
+                "description": "ignore the host file system's free-space map",
+                "type": "boolean"
+              },
+              "no_log_replay": {
+                "description": "do not replay a VHDX log that still holds updates (by default it is replayed into the guest view and recovered-replayed.vhdx, and reported)",
+                "type": "boolean"
+              },
+              "no_mft_hint": {
+                "description": "ignore a surviving host MFT record of the deleted container (reassemble from evidence only)",
+                "type": "boolean"
+              },
+              "no_run_summary": {
+                "description": "do not write the human-readable amanecer-run.txt next to the manifest",
+                "type": "boolean"
+              },
+              "only": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "pattern": "^(0x[0-9a-fA-F]+|[0-9]+)$",
+                    "type": "string"
+                  }
+                ],
+                "description": "only the container whose header is at this host offset"
+              },
+              "output": {
+                "type": "string"
+              },
+              "parent": {
+                "description": "an intact parent container (base disk of a checkpoint / differencing disk / backing file); repeat for longer chains. Parents recovered from the same image are found automatically",
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "passphrase_file": {
+                "description": "key for encrypted qcow2 (legacy AES or LUKS): the file's bytes, also tried without one trailing newline. Needs the optional 'cryptography' package (amanecer[crypto]); the key is never logged",
+                "type": "string"
+              },
+              "quarantine_archive": {
+                "description": "move recovered files into QUARANTINE-untrusted-recovered-files-DO-NOT-OPEN-ON-A-WORKSTATION.zip (no password; the name is the warning)",
+                "type": "boolean"
+              },
+              "read_only_outputs": {
+                "description": "outputs mode 0444 instead of 0644",
+                "type": "boolean"
+              },
+              "scan": {
+                "description": "scan every output with ClamAV (clamscan/clamdscan, if installed) and record the result in output-safety.json",
+                "type": "boolean"
+              },
+              "shadows": {
+                "default": "auto",
+                "description": "auto: also search the host volume's shadow copies for older copies of deleted containers and of their MFT records (default); none: ignore shadow copies",
+                "enum": [
+                  "auto",
+                  "none"
+                ]
+              },
+              "snapshot": {
+                "description": "qcow2 internal snapshots: also rebuild the guest of this snapshot (or of every one) as its own output, next to the active state",
+                "type": "string"
+              },
+              "strict": {
+                "description": "refuse (instead of warning) when the output is on the same file system or disk as an input",
+                "type": "boolean"
+              },
+              "unlock": {
+                "description": "open a BitLocker or LUKS volume on the input with the key given below, and read its plaintext (read-only, nothing written)",
+                "enum": [
+                  "auto",
+                  "bitlocker",
+                  "luks"
+                ]
+              },
+              "unlock_offset": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "pattern": "^(0x[0-9a-fA-F]+|[0-9]+)$",
+                    "type": "string"
+                  }
+                ],
+                "description": "byte offset of the encrypted volume (default: the whole image or a partition)"
+              },
+              "verbose": {
+                "description": "log every placement",
+                "type": "boolean"
+              },
+              "verify_stored_hash": {
+                "description": "recompute an E01/AFF4 image's stored hash before running and record the result",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "image",
+              "output"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "params",
+          "case"
+        ],
+        "type": "object"
+      },
+      "name": "recover",
+      "outputs": {
+        "properties": {
+          "result": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "lines": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "lines"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "step": {
+            "type": [
+              "object",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "step",
+          "result"
+        ],
+        "type": "object"
+      },
+      "tags": [
+        "amanecer",
+        "forensics",
+        "writes-output_dir",
+        "reads-evidence",
+        "may-need-approval"
+      ],
+      "tool_call_template": {
+        "call_template_type": "cli",
+        "commands": [
+          {
+            "append_to_final_output": true,
+            "command": "amanecer call recover UTCP_ARG_params_UTCP_END --case UTCP_ARG_case_UTCP_END --json"
+          }
+        ],
+        "name": "amanecer"
+      }
+    },
+    {
+      "description": "recover the guest of a container file whose block table is partly encrypted or overwritten. Reads evidence (read-only). Writes into a new or empty output folder. May need a human approval (large-write) given at a terminal.",
+      "inputs": {
+        "additionalProperties": false,
+        "properties": {
+          "case": {
+            "description": "case folder for the step log, outside the evidence",
+            "type": "string"
+          },
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "container": {
+                "type": "string"
+              },
+              "extra_hashes": {
+                "description": "also record MD5 and SHA-1 of inputs and outputs",
+                "type": "boolean"
+              },
+              "extract": {
+                "description": "also write guest files",
+                "type": "boolean"
+              },
+              "format": {
+                "description": "skip format detection",
+                "enum": [
+                  "vhdx",
+                  "other"
+                ]
+              },
+              "no_guest": {
+                "description": "do not write guest.raw",
+                "type": "boolean"
+              },
+              "no_hash_inputs": {
+                "description": "do not hash the inputs (huge inputs); the manifest records that it was skipped",
+                "type": "boolean"
+              },
+              "no_run_summary": {
+                "description": "do not write the human-readable amanecer-run.txt next to the manifest",
+                "type": "boolean"
+              },
+              "output": {
+                "type": "string"
+              },
+              "quarantine_archive": {
+                "description": "move recovered files into QUARANTINE-untrusted-recovered-files-DO-NOT-OPEN-ON-A-WORKSTATION.zip (no password; the name is the warning)",
+                "type": "boolean"
+              },
+              "read_only_outputs": {
+                "description": "outputs mode 0444 instead of 0644",
+                "type": "boolean"
+              },
+              "scan": {
+                "description": "scan every output with ClamAV (clamscan/clamdscan, if installed) and record the result in output-safety.json",
+                "type": "boolean"
+              },
+              "strict": {
+                "description": "refuse (instead of warning) when the output is on the same file system or disk as an input",
+                "type": "boolean"
+              },
+              "verify_stored_hash": {
+                "description": "recompute an E01/AFF4 image's stored hash before running and record the result",
+                "type": "boolean"
+              },
+              "write_container": {
+                "description": "also write repaired.vhdx: recovered BAT entries, and the file identifier, headers, region tables and metadata rebuilt where damaged (from surviving copies, else inferred)",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "container",
+              "output"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "params",
+          "case"
+        ],
+        "type": "object"
+      },
+      "name": "repair",
+      "outputs": {
+        "properties": {
+          "result": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "lines": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "lines"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "step": {
+            "type": [
+              "object",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "step",
+          "result"
+        ],
+        "type": "object"
+      },
+      "tags": [
+        "amanecer",
+        "forensics",
+        "writes-output_dir",
+        "reads-evidence",
+        "may-need-approval"
+      ],
+      "tool_call_template": {
+        "call_template_type": "cli",
+        "commands": [
+          {
+            "append_to_final_output": true,
+            "command": "amanecer call repair UTCP_ARG_params_UTCP_END --case UTCP_ARG_case_UTCP_END --json"
+          }
+        ],
+        "name": "amanecer"
+      }
+    },
+    {
+      "description": "execute one step (from plan) under every invariant, and log it. Reads evidence (read-only). Writes only to the case folder. May need a human approval (needs-secret, large-write) given at a terminal. Can be long-running.",
+      "inputs": {
+        "additionalProperties": false,
+        "properties": {
+          "case": {
+            "description": "case folder for the step log, outside the evidence",
+            "type": "string"
+          },
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "background": {
+                "description": "start it as a job and return its id at once",
+                "type": "boolean"
+              },
+              "step": {
+                "description": "step JSON, a file holding it (or a whole plan with --step-id), or - for stdin",
+                "type": "string"
+              },
+              "step_id": {
+                "description": "the step to run when STEP is a whole plan",
+                "type": "string"
+              },
+              "timeout": {
+                "description": "seconds before the step is stopped",
+                "type": "number"
+              }
+            },
+            "required": [
+              "step"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "params",
+          "case"
+        ],
+        "type": "object"
+      },
+      "name": "run",
+      "outputs": {
+        "properties": {
+          "result": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "lines": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "lines"
+                ],
+                "type": "object"
+              },
+              {
+                "anyOf": [
+                  {
+                    "properties": {
+                      "approvals_needed": {
+                        "items": {
+                          "type": "string"
+                        },
+                        "type": "array"
+                      },
+                      "duration_seconds": {
+                        "type": "number"
+                      },
+                      "est_write_bytes": {
+                        "type": "integer"
+                      },
+                      "exit_code": {
+                        "type": "integer"
+                      },
+                      "log_entry_sha256": {
+                        "type": "string"
+                      },
+                      "message": {
+                        "type": "string"
+                      },
+                      "result": {
+                        "type": [
+                          "object",
+                          "null"
+                        ]
+                      },
+                      "seq": {
+                        "type": "integer"
+                      },
+                      "status": {
+                        "enum": [
+                          "done",
+                          "failed",
+                          "approval_required"
+                        ]
+                      },
+                      "step_id": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "step_id",
+                      "status",
+                      "exit_code"
+                    ],
+                    "type": "object"
+                  },
+                  {
+                    "properties": {
+                      "job_id": {
+                        "pattern": "^j-[0-9a-f]{16}$",
+                        "type": "string"
+                      },
+                      "poll": {
+                        "type": "string"
+                      },
+                      "result": {
+                        "type": "object"
+                      },
+                      "state": {
+                        "enum": [
+                          "queued",
+                          "running",
+                          "done",
+                          "failed",
+                          "approval_required"
+                        ]
+                      },
+                      "step_id": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "job_id",
+                      "state"
+                    ],
+                    "type": "object"
+                  }
+                ]
+              }
+            ]
+          },
+          "step": {
+            "type": [
+              "object",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "step",
+          "result"
+        ],
+        "type": "object"
+      },
+      "tags": [
+        "amanecer",
+        "forensics",
+        "writes-case_dir",
+        "reads-evidence",
+        "may-need-approval"
+      ],
+      "tool_call_template": {
+        "call_template_type": "cli",
+        "commands": [
+          {
+            "append_to_final_output": true,
+            "command": "amanecer call run UTCP_ARG_params_UTCP_END --case UTCP_ARG_case_UTCP_END --json"
+          }
+        ],
+        "name": "amanecer"
+      }
+    },
+    {
+      "description": "recover the intact parts of partly encrypted files into new files. Reads evidence (read-only). Writes into a new or empty output folder. May need a human approval (large-write) given at a terminal. Can be long-running.",
+      "inputs": {
+        "additionalProperties": false,
+        "properties": {
+          "case": {
+            "description": "case folder for the step log, outside the evidence",
+            "type": "string"
+          },
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "extra_hashes": {
+                "description": "also record MD5 and SHA-1 of inputs and outputs",
+                "type": "boolean"
+              },
+              "fill": {
+                "default": "marker",
+                "description": "text: what replaces unreadable runs (default: a one-line marker)",
+                "enum": [
+                  "marker",
+                  "zero",
+                  "drop"
+                ]
+              },
+              "format": {
+                "default": "auto",
+                "enum": [
+                  "auto",
+                  "zip",
+                  "pdf",
+                  "png",
+                  "jpeg",
+                  "sqlite",
+                  "pst",
+                  "text"
+                ]
+              },
+              "identify": {
+                "description": "only report which catalogued layout (footer, marker, damage shape) each file fits, with confidence; write no files except the report",
+                "type": "boolean"
+              },
+              "inputs": {
+                "description": "files or directories",
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1,
+                "type": "array"
+              },
+              "no_hash_inputs": {
+                "description": "do not hash the inputs (huge inputs); the manifest records that it was skipped",
+                "type": "boolean"
+              },
+              "no_keystream": {
+                "description": "do not try keystream-reuse decryption (ZIP/PNG, kept only if CRCs verify)",
+                "type": "boolean"
+              },
+              "no_run_summary": {
+                "description": "do not write the human-readable amanecer-run.txt next to the manifest",
+                "type": "boolean"
+              },
+              "output": {
+                "description": "output directory (new files only)",
+                "type": "string"
+              },
+              "quarantine_archive": {
+                "description": "move recovered files into QUARANTINE-untrusted-recovered-files-DO-NOT-OPEN-ON-A-WORKSTATION.zip (no password; the name is the warning)",
+                "type": "boolean"
+              },
+              "read_only_outputs": {
+                "description": "outputs mode 0444 instead of 0644",
+                "type": "boolean"
+              },
+              "scan": {
+                "description": "scan every output with ClamAV (clamscan/clamdscan, if installed) and record the result in output-safety.json",
+                "type": "boolean"
+              },
+              "strict": {
+                "description": "refuse (instead of warning) when the output is on the same file system or disk as an input",
+                "type": "boolean"
+              },
+              "verify_stored_hash": {
+                "description": "recompute an E01/AFF4 image's stored hash before running and record the result",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "inputs",
+              "output"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "params",
+          "case"
+        ],
+        "type": "object"
+      },
+      "name": "salvage",
+      "outputs": {
+        "properties": {
+          "result": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "lines": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "lines"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "step": {
+            "type": [
+              "object",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "step",
+          "result"
+        ],
+        "type": "object"
+      },
+      "tags": [
+        "amanecer",
+        "forensics",
+        "writes-output_dir",
+        "reads-evidence",
+        "may-need-approval"
+      ],
+      "tool_call_template": {
+        "call_template_type": "cli",
+        "commands": [
+          {
+            "append_to_final_output": true,
+            "command": "amanecer call salvage UTCP_ARG_params_UTCP_END --case UTCP_ARG_case_UTCP_END --json"
+          }
+        ],
+        "name": "amanecer"
+      }
+    },
+    {
+      "description": "list container headers found in an image. Reads evidence (read-only). Writes nothing. Can be long-running.",
+      "inputs": {
+        "additionalProperties": false,
+        "properties": {
+          "case": {
+            "description": "case folder for the step log, outside the evidence",
+            "type": "string"
+          },
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "extra_hashes": {
+                "description": "also record MD5 and SHA-1 of inputs and outputs",
+                "type": "boolean"
+              },
+              "format": {
+                "description": "only this container format (vhdx, vhd, vmdk, qcow2, vdi)",
+                "type": "string"
+              },
+              "image": {
+                "description": "disk image: raw, split raw (.001), E01/Ex01, AFF4, or a VMDK/VHD/VHDX used as the input disk",
+                "type": "string"
+              },
+              "image_format": {
+                "default": "auto",
+                "description": "force the input image format (default: detect from its signature)",
+                "enum": [
+                  "auto",
+                  "raw",
+                  "split",
+                  "ewf",
+                  "aff4",
+                  "vdisk"
+                ]
+              },
+              "key_file": {
+                "description": "read the key from this file",
+                "type": "string"
+              },
+              "key_prompt": {
+                "description": "ask for the key on the terminal (not echoed)",
+                "type": "boolean"
+              },
+              "key_stdin": {
+                "description": "read the key from standard input",
+                "type": "boolean"
+              },
+              "key_type": {
+                "description": "what the key is: recovery-password, password, bek, fvek, vmk, passphrase, keyfile, master-key (BitLocker without a key: clear-key only)",
+                "enum": [
+                  "recovery-password",
+                  "password",
+                  "bek",
+                  "fvek",
+                  "vmk",
+                  "passphrase",
+                  "keyfile",
+                  "master-key"
+                ]
+              },
+              "no_hash_inputs": {
+                "description": "do not hash the inputs (huge inputs); the manifest records that it was skipped",
+                "type": "boolean"
+              },
+              "no_run_summary": {
+                "description": "do not write the human-readable amanecer-run.txt next to the manifest",
+                "type": "boolean"
+              },
+              "unlock": {
+                "description": "open a BitLocker or LUKS volume on the input with the key given below, and read its plaintext (read-only, nothing written)",
+                "enum": [
+                  "auto",
+                  "bitlocker",
+                  "luks"
+                ]
+              },
+              "unlock_offset": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "pattern": "^(0x[0-9a-fA-F]+|[0-9]+)$",
+                    "type": "string"
+                  }
+                ],
+                "description": "byte offset of the encrypted volume (default: the whole image or a partition)"
+              },
+              "verify_stored_hash": {
+                "description": "recompute an E01/AFF4 image's stored hash before running and record the result",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "image"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "params",
+          "case"
+        ],
+        "type": "object"
+      },
+      "name": "scan",
+      "outputs": {
+        "properties": {
+          "result": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "lines": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "lines"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "step": {
+            "type": [
+              "object",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "step",
+          "result"
+        ],
+        "type": "object"
+      },
+      "tags": [
+        "amanecer",
+        "forensics",
+        "read-only",
+        "reads-evidence"
+      ],
+      "tool_call_template": {
+        "call_template_type": "cli",
+        "commands": [
+          {
+            "append_to_final_output": true,
+            "command": "amanecer call scan UTCP_ARG_params_UTCP_END --case UTCP_ARG_case_UTCP_END --json"
+          }
+        ],
+        "name": "amanecer"
+      }
+    },
+    {
+      "description": "write shadow copies as raw volume images (or whole-disk images). Reads evidence (read-only). Writes into a new or empty output folder. May need a human approval (needs-secret, large-write) given at a terminal. Can be long-running.",
+      "inputs": {
+        "additionalProperties": false,
+        "properties": {
+          "case": {
+            "description": "case folder for the step log, outside the evidence",
+            "type": "string"
+          },
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "extra_hashes": {
+                "description": "also record MD5 and SHA-1 of inputs and outputs",
+                "type": "boolean"
+              },
+              "image": {
+                "description": "disk image: raw, split raw (.001), E01/Ex01, AFF4, or a VMDK/VHD/VHDX used as the input disk",
+                "type": "string"
+              },
+              "image_format": {
+                "default": "auto",
+                "description": "force the input image format (default: detect from its signature)",
+                "enum": [
+                  "auto",
+                  "raw",
+                  "split",
+                  "ewf",
+                  "aff4",
+                  "vdisk"
+                ]
+              },
+              "index": {
+                "description": "only this shadow copy (0 = oldest)",
+                "type": "integer"
+              },
+              "key_file": {
+                "description": "read the key from this file",
+                "type": "string"
+              },
+              "key_prompt": {
+                "description": "ask for the key on the terminal (not echoed)",
+                "type": "boolean"
+              },
+              "key_stdin": {
+                "description": "read the key from standard input",
+                "type": "boolean"
+              },
+              "key_type": {
+                "description": "what the key is: recovery-password, password, bek, fvek, vmk, passphrase, keyfile, master-key (BitLocker without a key: clear-key only)",
+                "enum": [
+                  "recovery-password",
+                  "password",
+                  "bek",
+                  "fvek",
+                  "vmk",
+                  "passphrase",
+                  "keyfile",
+                  "master-key"
+                ]
+              },
+              "no_hash_inputs": {
+                "description": "do not hash the inputs (huge inputs); the manifest records that it was skipped",
+                "type": "boolean"
+              },
+              "no_run_summary": {
+                "description": "do not write the human-readable amanecer-run.txt next to the manifest",
+                "type": "boolean"
+              },
+              "output": {
+                "type": "string"
+              },
+              "quarantine_archive": {
+                "description": "move recovered files into QUARANTINE-untrusted-recovered-files-DO-NOT-OPEN-ON-A-WORKSTATION.zip (no password; the name is the warning)",
+                "type": "boolean"
+              },
+              "read_only_outputs": {
+                "description": "outputs mode 0444 instead of 0644",
+                "type": "boolean"
+              },
+              "scan": {
+                "description": "scan every output with ClamAV (clamscan/clamdscan, if installed) and record the result in output-safety.json",
+                "type": "boolean"
+              },
+              "strict": {
+                "description": "refuse (instead of warning) when the output is on the same file system or disk as an input",
+                "type": "boolean"
+              },
+              "unlock": {
+                "description": "open a BitLocker or LUKS volume on the input with the key given below, and read its plaintext (read-only, nothing written)",
+                "enum": [
+                  "auto",
+                  "bitlocker",
+                  "luks"
+                ]
+              },
+              "unlock_offset": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "pattern": "^(0x[0-9a-fA-F]+|[0-9]+)$",
+                    "type": "string"
+                  }
+                ],
+                "description": "byte offset of the encrypted volume (default: the whole image or a partition)"
+              },
+              "verify_stored_hash": {
+                "description": "recompute an E01/AFF4 image's stored hash before running and record the result",
+                "type": "boolean"
+              },
+              "volume_offset": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "pattern": "^(0x[0-9a-fA-F]+|[0-9]+)$",
+                    "type": "string"
+                  }
+                ],
+                "description": "only the volume at this byte offset"
+              },
+              "whole_disk": {
+                "description": "write the whole input disk with the volume replaced by the snapshot, so host offsets stay the same",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "image",
+              "output"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "params",
+          "case"
+        ],
+        "type": "object"
+      },
+      "name": "shadows.extract",
+      "outputs": {
+        "properties": {
+          "result": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "lines": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "lines"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "step": {
+            "type": [
+              "object",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "step",
+          "result"
+        ],
+        "type": "object"
+      },
+      "tags": [
+        "amanecer",
+        "forensics",
+        "writes-output_dir",
+        "reads-evidence",
+        "may-need-approval"
+      ],
+      "tool_call_template": {
+        "call_template_type": "cli",
+        "commands": [
+          {
+            "append_to_final_output": true,
+            "command": "amanecer call shadows.extract UTCP_ARG_params_UTCP_END --case UTCP_ARG_case_UTCP_END --json"
+          }
+        ],
+        "name": "amanecer"
+      }
+    },
+    {
+      "description": "list every shadow copy (creation time, IDs, preserved blocks). Reads evidence (read-only). Writes nothing.",
+      "inputs": {
+        "additionalProperties": false,
+        "properties": {
+          "case": {
+            "description": "case folder for the step log, outside the evidence",
+            "type": "string"
+          },
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "extra_hashes": {
+                "description": "also record MD5 and SHA-1 of inputs and outputs",
+                "type": "boolean"
+              },
+              "image": {
+                "description": "disk image: raw, split raw (.001), E01/Ex01, AFF4, or a VMDK/VHD/VHDX used as the input disk",
+                "type": "string"
+              },
+              "image_format": {
+                "default": "auto",
+                "description": "force the input image format (default: detect from its signature)",
+                "enum": [
+                  "auto",
+                  "raw",
+                  "split",
+                  "ewf",
+                  "aff4",
+                  "vdisk"
+                ]
+              },
+              "key_file": {
+                "description": "read the key from this file",
+                "type": "string"
+              },
+              "key_prompt": {
+                "description": "ask for the key on the terminal (not echoed)",
+                "type": "boolean"
+              },
+              "key_stdin": {
+                "description": "read the key from standard input",
+                "type": "boolean"
+              },
+              "key_type": {
+                "description": "what the key is: recovery-password, password, bek, fvek, vmk, passphrase, keyfile, master-key (BitLocker without a key: clear-key only)",
+                "enum": [
+                  "recovery-password",
+                  "password",
+                  "bek",
+                  "fvek",
+                  "vmk",
+                  "passphrase",
+                  "keyfile",
+                  "master-key"
+                ]
+              },
+              "no_hash_inputs": {
+                "description": "do not hash the inputs (huge inputs); the manifest records that it was skipped",
+                "type": "boolean"
+              },
+              "no_run_summary": {
+                "description": "do not write the human-readable amanecer-run.txt next to the manifest",
+                "type": "boolean"
+              },
+              "unlock": {
+                "description": "open a BitLocker or LUKS volume on the input with the key given below, and read its plaintext (read-only, nothing written)",
+                "enum": [
+                  "auto",
+                  "bitlocker",
+                  "luks"
+                ]
+              },
+              "unlock_offset": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "pattern": "^(0x[0-9a-fA-F]+|[0-9]+)$",
+                    "type": "string"
+                  }
+                ],
+                "description": "byte offset of the encrypted volume (default: the whole image or a partition)"
+              },
+              "verify_stored_hash": {
+                "description": "recompute an E01/AFF4 image's stored hash before running and record the result",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "image"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "params",
+          "case"
+        ],
+        "type": "object"
+      },
+      "name": "shadows.list",
+      "outputs": {
+        "properties": {
+          "result": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "lines": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "lines"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "step": {
+            "type": [
+              "object",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "step",
+          "result"
+        ],
+        "type": "object"
+      },
+      "tags": [
+        "amanecer",
+        "forensics",
+        "read-only",
+        "reads-evidence"
+      ],
+      "tool_call_template": {
+        "call_template_type": "cli",
+        "commands": [
+          {
+            "append_to_final_output": true,
+            "command": "amanecer call shadows.list UTCP_ARG_params_UTCP_END --case UTCP_ARG_case_UTCP_END --json"
+          }
+        ],
+        "name": "amanecer"
+      }
+    },
+    {
+      "description": "which adapter tools are installed. Does not read evidence. Writes nothing.",
+      "inputs": {
+        "additionalProperties": false,
+        "properties": {
+          "case": {
+            "description": "case folder for the step log, outside the evidence",
+            "type": "string"
+          },
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "ids": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            },
+            "required": [],
+            "type": "object"
+          }
+        },
+        "required": [
+          "params",
+          "case"
+        ],
+        "type": "object"
+      },
+      "name": "tools.check",
+      "outputs": {
+        "properties": {
+          "result": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "lines": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "lines"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "tools": {
+                    "items": {
+                      "properties": {},
+                      "required": [
+                        "id"
+                      ],
+                      "type": "object"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "tools"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "step": {
+            "type": [
+              "object",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "step",
+          "result"
+        ],
+        "type": "object"
+      },
+      "tags": [
+        "amanecer",
+        "forensics",
+        "read-only"
+      ],
+      "tool_call_template": {
+        "call_template_type": "cli",
+        "commands": [
+          {
+            "append_to_final_output": true,
+            "command": "amanecer call tools.check UTCP_ARG_params_UTCP_END --case UTCP_ARG_case_UTCP_END --json"
+          }
+        ],
+        "name": "amanecer"
+      }
+    },
+    {
+      "description": "print the install command for a tool (never runs it). Does not read evidence. Writes nothing.",
+      "inputs": {
+        "additionalProperties": false,
+        "properties": {
+          "case": {
+            "description": "case folder for the step log, outside the evidence",
+            "type": "string"
+          },
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "params",
+          "case"
+        ],
+        "type": "object"
+      },
+      "name": "tools.install",
+      "outputs": {
+        "properties": {
+          "result": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "lines": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "lines"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "executed": {
+                    "const": false
+                  }
+                },
+                "required": [
+                  "id",
+                  "commands",
+                  "suggested",
+                  "executed"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "step": {
+            "type": [
+              "object",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "step",
+          "result"
+        ],
+        "type": "object"
+      },
+      "tags": [
+        "amanecer",
+        "forensics",
+        "read-only"
+      ],
+      "tool_call_template": {
+        "call_template_type": "cli",
+        "commands": [
+          {
+            "append_to_final_output": true,
+            "command": "amanecer call tools.install UTCP_ARG_params_UTCP_END --case UTCP_ARG_case_UTCP_END --json"
+          }
+        ],
+        "name": "amanecer"
+      }
+    },
+    {
+      "description": "catalogued tools. Does not read evidence. Writes nothing.",
+      "inputs": {
+        "additionalProperties": false,
+        "properties": {
+          "case": {
+            "description": "case folder for the step log, outside the evidence",
+            "type": "string"
+          },
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "format": {
+                "description": "capability format prefix, e.g. fs/ntfs",
+                "type": "string"
+              },
+              "operation": {
+                "description": "capability operation, e.g. carve",
+                "type": "string"
+              },
+              "tier": {
+                "enum": [
+                  "absorbed",
+                  "adapter",
+                  "reference",
+                  "absorb-candidate"
+                ]
+              }
+            },
+            "required": [],
+            "type": "object"
+          }
+        },
+        "required": [
+          "params",
+          "case"
+        ],
+        "type": "object"
+      },
+      "name": "tools.list",
+      "outputs": {
+        "properties": {
+          "result": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "lines": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "lines"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "tools": {
+                    "items": {
+                      "properties": {},
+                      "required": [
+                        "id",
+                        "name",
+                        "tier"
+                      ],
+                      "type": "object"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "tools"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "step": {
+            "type": [
+              "object",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "step",
+          "result"
+        ],
+        "type": "object"
+      },
+      "tags": [
+        "amanecer",
+        "forensics",
+        "read-only"
+      ],
+      "tool_call_template": {
+        "call_template_type": "cli",
+        "commands": [
+          {
+            "append_to_final_output": true,
+            "command": "amanecer call tools.list UTCP_ARG_params_UTCP_END --case UTCP_ARG_case_UTCP_END --json"
+          }
+        ],
+        "name": "amanecer"
+      }
+    },
+    {
+      "description": "integrated tools whose upstream looks unmaintained. Does not read evidence. Writes nothing.",
+      "inputs": {
+        "additionalProperties": false,
+        "properties": {
+          "case": {
+            "description": "case folder for the step log, outside the evidence",
+            "type": "string"
+          },
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "days": {
+                "default": 365,
+                "description": "no commit for this many days (default 365)",
+                "type": "integer"
+              }
+            },
+            "required": [],
+            "type": "object"
+          }
+        },
+        "required": [
+          "params",
+          "case"
+        ],
+        "type": "object"
+      },
+      "name": "tools.stale",
+      "outputs": {
+        "properties": {
+          "result": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "lines": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "lines"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {},
+                "required": [
+                  "days",
+                  "tools"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "step": {
+            "type": [
+              "object",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "step",
+          "result"
+        ],
+        "type": "object"
+      },
+      "tags": [
+        "amanecer",
+        "forensics",
+        "read-only"
+      ],
+      "tool_call_template": {
+        "call_template_type": "cli",
+        "commands": [
+          {
+            "append_to_final_output": true,
+            "command": "amanecer call tools.stale UTCP_ARG_params_UTCP_END --case UTCP_ARG_case_UTCP_END --json"
+          }
+        ],
+        "name": "amanecer"
+      }
+    },
+    {
+      "description": "recover deleted files from NTFS, ext2/3/4, XFS, FAT32, exFAT on a disk image. Reads evidence (read-only). Writes into a new or empty output folder. May need a human approval (needs-secret, large-write) given at a terminal. Can be long-running.",
+      "inputs": {
+        "additionalProperties": false,
+        "properties": {
+          "case": {
+            "description": "case folder for the step log, outside the evidence",
+            "type": "string"
+          },
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "extra_hashes": {
+                "description": "also record MD5 and SHA-1 of inputs and outputs",
+                "type": "boolean"
+              },
+              "image": {
+                "description": "disk image: raw, split raw (.001), E01/Ex01, AFF4, or a VMDK/VHD/VHDX used as the input disk",
+                "type": "string"
+              },
+              "image_format": {
+                "default": "auto",
+                "description": "force the input image format (default: detect from its signature)",
+                "enum": [
+                  "auto",
+                  "raw",
+                  "split",
+                  "ewf",
+                  "aff4",
+                  "vdisk"
+                ]
+              },
+              "key_file": {
+                "description": "read the key from this file",
+                "type": "string"
+              },
+              "key_prompt": {
+                "description": "ask for the key on the terminal (not echoed)",
+                "type": "boolean"
+              },
+              "key_stdin": {
+                "description": "read the key from standard input",
+                "type": "boolean"
+              },
+              "key_type": {
+                "description": "what the key is: recovery-password, password, bek, fvek, vmk, passphrase, keyfile, master-key (BitLocker without a key: clear-key only)",
+                "enum": [
+                  "recovery-password",
+                  "password",
+                  "bek",
+                  "fvek",
+                  "vmk",
+                  "passphrase",
+                  "keyfile",
+                  "master-key"
+                ]
+              },
+              "list_only": {
+                "description": "write the report only, no files",
+                "type": "boolean"
+              },
+              "no_hash_inputs": {
+                "description": "do not hash the inputs (huge inputs); the manifest records that it was skipped",
+                "type": "boolean"
+              },
+              "no_run_summary": {
+                "description": "do not write the human-readable amanecer-run.txt next to the manifest",
+                "type": "boolean"
+              },
+              "output": {
+                "type": "string"
+              },
+              "quarantine_archive": {
+                "description": "move recovered files into QUARANTINE-untrusted-recovered-files-DO-NOT-OPEN-ON-A-WORKSTATION.zip (no password; the name is the warning)",
+                "type": "boolean"
+              },
+              "read_only_outputs": {
+                "description": "outputs mode 0444 instead of 0644",
+                "type": "boolean"
+              },
+              "scan": {
+                "description": "scan every output with ClamAV (clamscan/clamdscan, if installed) and record the result in output-safety.json",
+                "type": "boolean"
+              },
+              "strict": {
+                "description": "refuse (instead of warning) when the output is on the same file system or disk as an input",
+                "type": "boolean"
+              },
+              "unlock": {
+                "description": "open a BitLocker or LUKS volume on the input with the key given below, and read its plaintext (read-only, nothing written)",
+                "enum": [
+                  "auto",
+                  "bitlocker",
+                  "luks"
+                ]
+              },
+              "unlock_offset": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "pattern": "^(0x[0-9a-fA-F]+|[0-9]+)$",
+                    "type": "string"
+                  }
+                ],
+                "description": "byte offset of the encrypted volume (default: the whole image or a partition)"
+              },
+              "verify_stored_hash": {
+                "description": "recompute an E01/AFF4 image's stored hash before running and record the result",
+                "type": "boolean"
+              },
+              "volume_offset": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "pattern": "^(0x[0-9a-fA-F]+|[0-9]+)$",
+                    "type": "string"
+                  }
+                ],
+                "description": "only the volume at this byte offset"
+              }
+            },
+            "required": [
+              "image",
+              "output"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "params",
+          "case"
+        ],
+        "type": "object"
+      },
+      "name": "undelete",
+      "outputs": {
+        "properties": {
+          "result": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "lines": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "lines"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "step": {
+            "type": [
+              "object",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "step",
+          "result"
+        ],
+        "type": "object"
+      },
+      "tags": [
+        "amanecer",
+        "forensics",
+        "writes-output_dir",
+        "reads-evidence",
+        "may-need-approval"
+      ],
+      "tool_call_template": {
+        "call_template_type": "cli",
+        "commands": [
+          {
+            "append_to_final_output": true,
+            "command": "amanecer call undelete UTCP_ARG_params_UTCP_END --case UTCP_ARG_case_UTCP_END --json"
+          }
+        ],
+        "name": "amanecer"
+      }
+    },
+    {
+      "description": "recheck every output file against the run manifest. Does not read evidence. Writes nothing.",
+      "inputs": {
+        "additionalProperties": false,
+        "properties": {
+          "case": {
+            "description": "case folder for the step log, outside the evidence",
+            "type": "string"
+          },
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "target": {
+                "description": "output folder (holding amanecer-run.json) or a manifest file",
+                "type": "string"
+              }
+            },
+            "required": [
+              "target"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "params",
+          "case"
+        ],
+        "type": "object"
+      },
+      "name": "verify-output",
+      "outputs": {
+        "properties": {
+          "result": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "lines": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "lines"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "extra": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "manifest": {
+                    "type": "string"
+                  },
+                  "missing": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "modified": {
+                    "items": {
+                      "type": "object"
+                    },
+                    "type": "array"
+                  },
+                  "ok": {
+                    "type": "integer"
+                  },
+                  "verified": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "manifest",
+                  "ok",
+                  "modified",
+                  "missing",
+                  "extra"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "step": {
+            "type": [
+              "object",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "step",
+          "result"
+        ],
+        "type": "object"
+      },
+      "tags": [
+        "amanecer",
+        "forensics",
+        "read-only"
+      ],
+      "tool_call_template": {
+        "call_template_type": "cli",
+        "commands": [
+          {
+            "append_to_final_output": true,
+            "command": "amanecer call verify-output UTCP_ARG_params_UTCP_END --case UTCP_ARG_case_UTCP_END --json"
+          }
+        ],
+        "name": "amanecer"
+      }
+    }
+  ],
+  "utcp_version": "1.0.1"
+}

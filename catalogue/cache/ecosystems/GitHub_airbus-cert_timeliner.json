@@ -1,0 +1,14 @@
+{
+ "api": "ecosystems",
+ "derived": {
+  "archived": false,
+  "latest_tag": null,
+  "latest_tag_at": null,
+  "licence": "apache-2.0",
+  "open_issues": 0,
+  "pushed_at": "2024-08-05T09:52:50.000Z"
+ },
+ "fetched_at": "2026-11-27",
+ "http_status": 200,
+ "key": "GitHub/airbus-cert/timeliner"
+}

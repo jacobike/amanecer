@@ -1,0 +1,502 @@
+{
+ "commit": "24375c45723b922a6a9be3eace9ae3658ccad3fd",
+ "entries": [
+  {
+   "name": "Acquire",
+   "section": "Acquisition",
+   "url": "https://github.com/fox-it/acquire"
+  },
+  {
+   "name": "AIFT",
+   "section": "Frameworks",
+   "url": "https://github.com/FlipForensics/AIFT"
+  },
+  {
+   "name": "ALEAPP",
+   "section": "Mobile Forensics",
+   "url": "https://github.com/abrignoni/ALEAPP"
+  },
+  {
+   "name": "ALEX",
+   "section": "Acquisition",
+   "url": "https://github.com/prosch88/ALEX"
+  },
+  {
+   "name": "APFS Fuse",
+   "section": "OS X Forensics",
+   "url": "https://github.com/sgan81/apfs-fuse"
+  },
+  {
+   "name": "ArtEx",
+   "section": "Mobile Forensics",
+   "url": "https://www.doubleblak.com/index.php"
+  },
+  {
+   "name": "artifactcollector",
+   "section": "Acquisition",
+   "url": "https://github.com/forensicanalysis/artifactcollector"
+  },
+  {
+   "name": "AVML",
+   "section": "Acquisition",
+   "url": "https://github.com/microsoft/avml"
+  },
+  {
+   "name": "Belkasoft RAM Capturer",
+   "section": "Acquisition",
+   "url": "https://belkasoft.com/ram-capturer"
+  },
+  {
+   "name": "bitscout",
+   "section": "Distributions",
+   "url": "https://github.com/vitaly-kamluk/bitscout"
+  },
+  {
+   "name": "Blauhaunt",
+   "section": "Windows Artifacts",
+   "url": "https://github.com/cgosec/Blauhaunt"
+  },
+  {
+   "name": "bstrings",
+   "section": "Carving",
+   "url": "https://github.com/EricZimmerman/bstrings"
+  },
+  {
+   "name": "bulk_extractor",
+   "section": "Carving",
+   "url": "https://github.com/simsong/bulk_extractor"
+  },
+  {
+   "name": "Catalyst",
+   "section": "Management",
+   "url": "https://github.com/SecurityBrewery/catalyst"
+  },
+  {
+   "name": "ChromeCacheView",
+   "section": "Internet Artifacts",
+   "url": "https://www.nirsoft.net/utils/chrome_cache_view.html"
+  },
+  {
+   "name": "dc3dd",
+   "section": "Imaging",
+   "url": "https://sourceforge.net/projects/dc3dd/"
+  },
+  {
+   "name": "DFIR ORC",
+   "section": "Acquisition",
+   "url": "https://dfir-orc.github.io/"
+  },
+  {
+   "name": "dfirtrack",
+   "section": "Management",
+   "url": "https://github.com/dfirtrack/dfirtrack"
+  },
+  {
+   "name": "DFTimewolf",
+   "section": "Timeline Analysis",
+   "url": "https://github.com/log2timeline/dftimewolf"
+  },
+  {
+   "name": "Disk Arbitrator",
+   "section": "Disk image handling",
+   "url": "https://github.com/aburgh/Disk-Arbitrator"
+  },
+  {
+   "name": "Dissect",
+   "section": "Frameworks",
+   "url": "https://github.com/fox-it/dissect"
+  },
+  {
+   "name": "Eric Zimmerman's Tools",
+   "section": "",
+   "url": "https://ericzimmerman.github.io/#!index.md"
+  },
+  {
+   "name": "EXIF Hound",
+   "section": "Metadata Forensics",
+   "url": "https://github.com/minimallyexceptional/exif-hound"
+  },
+  {
+   "name": "ExifTool",
+   "section": "Metadata Forensics",
+   "url": "https://exiftool.org/"
+  },
+  {
+   "name": "Fastfinder",
+   "section": "IOC Scanner",
+   "url": "https://github.com/codeyourweb/fastfinder"
+  },
+  {
+   "name": "FireEye Memoryze",
+   "section": "Acquisition",
+   "url": "https://fireeye.market/apps/211368"
+  },
+  {
+   "name": "FIT",
+   "section": "Acquisition",
+   "url": "https://github.com/fit-project/fit"
+  },
+  {
+   "name": "floss",
+   "section": "Carving",
+   "url": "https://github.com/mandiant/flare-floss"
+  },
+  {
+   "name": "ForensicMiner",
+   "section": "Acquisition",
+   "url": "https://github.com/securityjoes/ForensicMiner"
+  },
+  {
+   "name": "Forensics tools on Wikipedia",
+   "section": "",
+   "url": "https://en.wikipedia.org/wiki/List_of_digital_forensics_tools"
+  },
+  {
+   "name": "FRED",
+   "section": "Windows Artifacts",
+   "url": "https://www.pinguin.lu/fred"
+  },
+  {
+   "name": "FTK Imager",
+   "section": "Imaging",
+   "url": "https://www.exterro.com/digital-forensics-software/ftk-imager"
+  },
+  {
+   "name": "Fuji",
+   "section": "Acquisition",
+   "url": "https://github.com/Lazza/Fuji/"
+  },
+  {
+   "name": "grr",
+   "section": "Live Forensics",
+   "url": "https://github.com/google/grr"
+  },
+  {
+   "name": "hashcat",
+   "section": "Decryption",
+   "url": "https://hashcat.net/hashcat/"
+  },
+  {
+   "name": "Hayabusa",
+   "section": "Windows Artifacts",
+   "url": "https://github.com/Yamato-Security/hayabusa"
+  },
+  {
+   "name": "hindsight",
+   "section": "Internet Artifacts",
+   "url": "https://github.com/RyanDFIR/hindsight"
+  },
+  {
+   "name": "Hypoxia",
+   "section": "Acquisition",
+   "url": "https://github.com/xinitd/hypoxia"
+  },
+  {
+   "name": "IE10Analyzer",
+   "section": "Internet Artifacts",
+   "url": "https://github.com/moaistory/IE10Analyzer"
+  },
+  {
+   "name": "iLEAPP",
+   "section": "Mobile Forensics",
+   "url": "https://github.com/abrignoni/iLEAPP"
+  },
+  {
+   "name": "IntelMQ",
+   "section": "Frameworks",
+   "url": "https://github.com/certtools/intelmq"
+  },
+  {
+   "name": "iosy",
+   "section": "Mobile Forensics",
+   "url": "https://opensyntaxx.com/"
+  },
+  {
+   "name": "IPED - Indexador e Processador de Evidências Digitais",
+   "section": "Frameworks",
+   "url": "https://github.com/sepinf-inc/IPED"
+  },
+  {
+   "name": "iris",
+   "section": "Management",
+   "url": "https://github.com/dfir-iris/iris-web"
+  },
+  {
+   "name": "jadx",
+   "section": "Mobile Forensics",
+   "url": "https://github.com/skylot/jadx"
+  },
+  {
+   "name": "John the Ripper",
+   "section": "Decryption",
+   "url": "https://www.openwall.com/john/"
+  },
+  {
+   "name": "Kismet",
+   "section": "Network Forensics",
+   "url": "https://github.com/kismetwireless/kismet"
+  },
+  {
+   "name": "Kuiper",
+   "section": "Frameworks",
+   "url": "https://github.com/DFIRKuiper/Kuiper"
+  },
+  {
+   "name": "Laika BOSS",
+   "section": "Frameworks",
+   "url": "https://github.com/lmco/laikaboss"
+  },
+  {
+   "name": "LastActivityView",
+   "section": "Windows Artifacts",
+   "url": "https://www.nirsoft.net/utils/computer_activity_view.html"
+  },
+  {
+   "name": "libewf",
+   "section": "Disk image handling",
+   "url": "https://github.com/libyal/libewf"
+  },
+  {
+   "name": "LiME",
+   "section": "Acquisition",
+   "url": "https://github.com/jtsylve/LiME"
+  },
+  {
+   "name": "LogonTracer",
+   "section": "Windows Artifacts",
+   "url": "https://github.com/JPCERTCC/LogonTracer"
+  },
+  {
+   "name": "Loki",
+   "section": "IOC Scanner",
+   "url": "https://github.com/Neo23x0/Loki"
+  },
+  {
+   "name": "mac_apt (macOS Artifact Parsing Tool)",
+   "section": "OS X Forensics",
+   "url": "https://github.com/ydkhatri/mac_apt"
+  },
+  {
+   "name": "Magnet RAM Capture / DumpIt",
+   "section": "Acquisition",
+   "url": "https://www.magnetforensics.com/resources/magnet-dumpit-for-windows/"
+  },
+  {
+   "name": "mat2",
+   "section": "Metadata Forensics",
+   "url": "https://github.com/jvoisin/mat2"
+  },
+  {
+   "name": "MemProcFS",
+   "section": "Memory Forensics",
+   "url": "https://github.com/ufrisk/MemProcFS"
+  },
+  {
+   "name": "MFT-Parsers",
+   "section": "NTFS/MFT Processing",
+   "url": "http://az4n6.blogspot.com/2015/09/whos-your-master-mft-parsers-reviewed.html"
+  },
+  {
+   "name": "MFTEcmd",
+   "section": "NTFS/MFT Processing",
+   "url": "https://binaryforay.blogspot.com/2018/06/introducing-mftecmd.html"
+  },
+  {
+   "name": "MFTExtractor",
+   "section": "NTFS/MFT Processing",
+   "url": "https://github.com/aarsakian/FileSystemForensics"
+  },
+  {
+   "name": "MobSF",
+   "section": "Mobile Forensics",
+   "url": "https://github.com/MobSF/Mobile-Security-Framework-MobSF"
+  },
+  {
+   "name": "NetworkMiner",
+   "section": "Network Forensics",
+   "url": "https://www.netresec.com/?page=Networkminer"
+  },
+  {
+   "name": "NTFS journal parser",
+   "section": "NTFS/MFT Processing",
+   "url": "http://strozfriedberg.github.io/ntfs-linker/"
+  },
+  {
+   "name": "NTFSTool",
+   "section": "NTFS/MFT Processing",
+   "url": "https://github.com/thewhiteninja/ntfstool"
+  },
+  {
+   "name": "oletools",
+   "section": "Metadata Forensics",
+   "url": "https://github.com/decalage2/oletools"
+  },
+  {
+   "name": "OpenRelik",
+   "section": "Frameworks",
+   "url": "https://openrelik.org/"
+  },
+  {
+   "name": "osquery",
+   "section": "Live Forensics",
+   "url": "https://github.com/osquery/osquery"
+  },
+  {
+   "name": "pdf-parser",
+   "section": "Metadata Forensics",
+   "url": "https://blog.didierstevens.com/programs/pdf-tools/"
+  },
+  {
+   "name": "persisthunt",
+   "section": "Live Forensics",
+   "url": "https://github.com/raj3shp/persisthunt"
+  },
+  {
+   "name": "POFR",
+   "section": "Live Forensics",
+   "url": "https://github.com/gmagklaras/pofr"
+  },
+  {
+   "name": "RecuperaBit",
+   "section": "NTFS/MFT Processing",
+   "url": "https://github.com/Lazza/RecuperaBit"
+  },
+  {
+   "name": "Redline",
+   "section": "IOC Scanner",
+   "url": "https://fireeye.market/apps/211364"
+  },
+  {
+   "name": "RegRipper3.0",
+   "section": "Windows Artifacts",
+   "url": "https://github.com/keydet89/RegRipper3.0"
+  },
+  {
+   "name": "RegRippy",
+   "section": "Windows Artifacts",
+   "url": "https://github.com/airbus-cert/regrippy"
+  },
+  {
+   "name": "Remnux",
+   "section": "Distributions",
+   "url": "https://remnux.org/"
+  },
+  {
+   "name": "RustNet",
+   "section": "Network Forensics",
+   "url": "https://github.com/domcyrus/rustnet"
+  },
+  {
+   "name": "sherloq",
+   "section": "Picture Analysis",
+   "url": "https://github.com/GuidoBartoli/sherloq"
+  },
+  {
+   "name": "Sonicvisualizer",
+   "section": "Steganography",
+   "url": "https://www.sonicvisualiser.org"
+  },
+  {
+   "name": "SPECTR3",
+   "section": "Acquisition",
+   "url": "https://github.com/alpine-sec/SPECTR3"
+  },
+  {
+   "name": "Squey",
+   "section": "Network Forensics",
+   "url": "https://squey.org"
+  },
+  {
+   "name": "THOR Lite",
+   "section": "IOC Scanner",
+   "url": "https://www.nextron-systems.com/thor-lite/"
+  },
+  {
+   "name": "Timeline Explorer",
+   "section": "Timeline Analysis",
+   "url": "https://binaryforay.blogspot.com/2017/04/introducing-timeline-explorer-v0400.html"
+  },
+  {
+   "name": "timeliner",
+   "section": "Timeline Analysis",
+   "url": "https://github.com/airbus-cert/timeliner"
+  },
+  {
+   "name": "timesketch",
+   "section": "Timeline Analysis",
+   "url": "https://github.com/google/timesketch"
+  },
+  {
+   "name": "Tsurugi Linux",
+   "section": "Distributions",
+   "url": "https://tsurugi-linux.org/"
+  },
+  {
+   "name": "turbinia",
+   "section": "Frameworks",
+   "url": "https://github.com/google/turbinia"
+  },
+  {
+   "name": "UAC",
+   "section": "Live Forensics",
+   "url": "https://github.com/tclahr/uac"
+  },
+  {
+   "name": "UFADE",
+   "section": "Acquisition",
+   "url": "https://github.com/prosch88/UFADE"
+  },
+  {
+   "name": "unfurl",
+   "section": "Internet Artifacts",
+   "url": "https://github.com/RyanDFIR/unfurl"
+  },
+  {
+   "name": "unix_collector",
+   "section": "Acquisition",
+   "url": "https://github.com/op7ic/unix_collector"
+  },
+  {
+   "name": "Velociraptor",
+   "section": "Acquisition",
+   "url": "https://github.com/Velocidex/velociraptor"
+  },
+  {
+   "name": "VolUtility",
+   "section": "Memory Forensics",
+   "url": "https://github.com/kevthehermit/VolUtility"
+  },
+  {
+   "name": "WinFE",
+   "section": "Distributions",
+   "url": "https://www.winfe.net/home"
+  },
+  {
+   "name": "WinSearchDBAnalyzer",
+   "section": "Internet Artifacts",
+   "url": "https://github.com/moaistory/WinSearchDBAnalyzer"
+  },
+  {
+   "name": "WinTriage",
+   "section": "Acquisition",
+   "url": "https://www.securizame.com/wintriage-the-triage-tool-for-windows-dfirers/"
+  },
+  {
+   "name": "Wombat Forensics",
+   "section": "Frameworks",
+   "url": "https://github.com/pjrinaldi/wombatforensics"
+  },
+  {
+   "name": "xmount",
+   "section": "Disk image handling",
+   "url": "https://www.pinguin.lu/xmount"
+  },
+  {
+   "name": "Zsteg",
+   "section": "Steganography",
+   "url": "https://github.com/zed-0xff/zsteg"
+  }
+ ],
+ "licence": "CC0-1.0",
+ "upstream": "https://github.com/cugu/awesome-forensics"
+}

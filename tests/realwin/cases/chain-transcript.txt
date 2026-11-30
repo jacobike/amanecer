@@ -1,0 +1,111 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: [redacted]
+Username: WINDOWS-TEST-A\tester
+RunAs User: WINDOWS-TEST-A\tester
+Configuration Name: 
+Machine: WINDOWS-TEST-A (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\WINDOWS\system32\WindowsPowerShell\v1.0\PowerShell.exe
+Process ID: 4568
+PSVersion: 5.1.26100.9444
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9444
+BuildVersion: 10.0.26100.9444
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is O:\chain-transcript.txt
+host HOSTCHAIN : NTFS cluster 4096 partition at 16777216
+
+Microsoft DiskPart version 10.0.26100.1150
+
+Copyright (C) Microsoft Corporation.
+On computer: WINDOWS-TEST-A
+
+
+    0 percent completed
+  100 percent completed
+
+
+DiskPart successfully created the virtual disk file.
+
+Microsoft DiskPart version 10.0.26100.1150
+
+Copyright (C) Microsoft Corporation.
+On computer: WINDOWS-TEST-A
+
+DiskPart successfully selected the virtual disk file.
+
+
+  100 percent completed
+
+
+DiskPart successfully attached the virtual disk file.
+
+DiskPart successfully converted the selected disk to GPT format.
+
+DiskPart succeeded in creating the specified partition.
+
+
+    0 percent completed
+    0 percent completed
+    0 percent completed
+    0 percent completed
+  100 percent completed
+
+
+DiskPart successfully formatted the volume.
+
+DiskPart successfully assigned the drive letter or mount point.
+
+Microsoft DiskPart version 10.0.26100.1150
+
+Copyright (C) Microsoft Corporation.
+On computer: WINDOWS-TEST-A
+
+DiskPart successfully selected the virtual disk file.
+
+DiskPart successfully detached the virtual disk file.
+
+Microsoft DiskPart version 10.0.26100.1150
+
+Copyright (C) Microsoft Corporation.
+On computer: WINDOWS-TEST-A
+
+
+    0 percent completed
+  100 percent completed
+
+
+DiskPart successfully created the virtual disk file.
+
+Microsoft DiskPart version 10.0.26100.1150
+
+Copyright (C) Microsoft Corporation.
+On computer: WINDOWS-TEST-A
+
+DiskPart successfully selected the virtual disk file.
+
+
+  100 percent completed
+
+
+DiskPart successfully attached the virtual disk file.
+
+Microsoft DiskPart version 10.0.26100.1150
+
+Copyright (C) Microsoft Corporation.
+On computer: WINDOWS-TEST-A
+
+DiskPart successfully selected the virtual disk file.
+
+DiskPart successfully detached the virtual disk file.
+case win-vhdx-diff-chain-ntfs : 51380224 bytes, 120 files, extents:
+VCN: 0x0        Clusters: 0x2400     LCN: 0x14847
+VCN: 0x2400     Clusters: 0xd00      LCN: 0x18f47
+**********************
+Windows PowerShell transcript end
+End time: [redacted]
+**********************

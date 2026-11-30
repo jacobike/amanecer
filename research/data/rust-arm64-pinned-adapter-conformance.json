@@ -1,0 +1,224 @@
+{
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "python": "3.12.13",
+  "image": "sha256:75adf9746c2bfe9459d486bf78e508ed30bcf61a200b33f18c447bc2434778b3",
+  "cli_sha256": "b39e8a4819b20168a55e5903e3e6c9d35667f8bb2419035ea31dee134c50b662",
+  "pins": [
+    {
+      "adapter": "libewf",
+      "name": "ewfinfo",
+      "path": "/usr/bin/ewfinfo",
+      "sha256": "8fa2ede9e720e23f4e49694ae6314fcd392e0b178bb3bd6980159e6a877499f7",
+      "version": "20140814"
+    },
+    {
+      "adapter": "libewf",
+      "name": "ewfverify",
+      "path": "/usr/bin/ewfverify",
+      "sha256": "8a3070f9dba03f83a259105fbd627201f87b814e8033c6418a5489969f02c7d3",
+      "version": "20140814"
+    },
+    {
+      "adapter": "libvshadow",
+      "name": "vshadowinfo",
+      "path": "/usr/bin/vshadowinfo",
+      "sha256": "d5502fa599517f564a12c5dcc1becbe8e865b827c8738f7df0f312677a3d47cc",
+      "version": "20190323"
+    },
+    {
+      "adapter": "libpff",
+      "name": "pffexport",
+      "path": "/usr/bin/pffexport",
+      "sha256": "ae92a6b100a382956df1659573f66fed8ad3eafbedadb2e6de1b89a22bc76309",
+      "version": "20180714"
+    },
+    {
+      "adapter": "sleuthkit",
+      "name": "fls",
+      "path": "/usr/bin/fls",
+      "sha256": "7bb1b1f207d8fae2fe0d8742e35d8b615f27085491ede56984d19a6d7de45854",
+      "version": "4.12.1"
+    },
+    {
+      "adapter": "sleuthkit",
+      "name": "icat",
+      "path": "/usr/bin/icat",
+      "sha256": "9c49823e4c7a9d98f98493dd433622fce379fa910997e3cfecb772ef8de5446a",
+      "version": "4.12.1"
+    },
+    {
+      "adapter": "sleuthkit",
+      "name": "mmls",
+      "path": "/usr/bin/mmls",
+      "sha256": "ef84509eb2379499f8b80c8741eda071a9c8a258575297dacdf36341d5f2fee9",
+      "version": "4.12.1"
+    },
+    {
+      "adapter": "photorec",
+      "name": "photorec",
+      "path": "/usr/bin/photorec",
+      "sha256": "df0906d1da4dc2b667515d8af17b26951fd9ba7910a8c16616b81c21bfe9b0e7",
+      "version": "7.1"
+    },
+    {
+      "adapter": "qemu-img",
+      "name": "qemu-img",
+      "path": "/usr/bin/qemu-img",
+      "sha256": "f26da24f8a7fd880ab13f6fcabf42d099fb68ea86df5de0c55e6faadfe2d9a6e",
+      "version": "8.2.2"
+    }
+  ],
+  "repeats": 0,
+  "workloads": [
+    {
+      "adapter": "libewf",
+      "operation": "info",
+      "input_sha256": "8ee32cd332355b0b9745e8abca59804d3c53394fa004bdb5ef79ac3803000f73",
+      "input_bytes": 73197,
+      "summary": {
+        "sections": 5,
+        "stores": 0
+      },
+      "payload_sha256": {
+        "ewfinfo.txt": "aa98c9f19c076933d7725a4fe517de1cc8e06c46f32c62c536fbc4fd73f7916d"
+      }
+    },
+    {
+      "adapter": "libewf",
+      "operation": "verify",
+      "input_sha256": "8ee32cd332355b0b9745e8abca59804d3c53394fa004bdb5ef79ac3803000f73",
+      "input_bytes": 73197,
+      "summary": {
+        "md5_computed": "f8d309dbe337460385163ce048b712f8",
+        "md5_stored": "f8d309dbe337460385163ce048b712f8",
+        "verified": true
+      },
+      "payload_sha256": {
+        "ewfverify.txt": "58142c60957b51fabcff1fd19b2c19485dc38d457adb3525e85da97a9a2a5081"
+      }
+    },
+    {
+      "adapter": "libvshadow",
+      "operation": "list",
+      "input_sha256": "b9b77ce71aa791c3c5e42a9940f6d9d2a52bd1b55fa342048d00785a02cae72c",
+      "input_bytes": 17827192,
+      "summary": {
+        "sections": 4,
+        "stores": 2
+      },
+      "payload_sha256": {
+        "vshadowinfo.txt": "b21ae85412a39b7ffe23f4069857284f7c8985a1d20c1f48823256b32bc87c1f"
+      }
+    },
+    {
+      "adapter": "libpff",
+      "operation": "export",
+      "input_sha256": "d737fb2308a285a9f27deeda0fc2bcf26a877e795ce8eb32c0c041ffa01972bf",
+      "input_bytes": 266240,
+      "summary": {
+        "files": 24,
+        "messages": 10
+      },
+      "payload_sha256": {
+        "export.export/Top of Personal Folders/Inbox/Message00001/Attachments/1_proposal-figures-1-0.docx": "3cc862cc4256b0d9d87d0ec34d8eba48d1fabfbb2ed65ed5bcbf1d47f6074ea1",
+        "export.export/Top of Personal Folders/Inbox/Message00001/Attachments/Attachment00002/Message00001/ConversationIndex.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "export.export/Top of Personal Folders/Inbox/Message00001/Attachments/Attachment00002/Message00001/Message.txt": "f8659cd9ad617ce3aa28f5daffc281d23a1d16959173db2d6b2d967e23fb6d8c",
+        "export.export/Top of Personal Folders/Inbox/Message00001/Attachments/Attachment00002/Message00001/OutlookHeaders.txt": "bda90c1a205af391c9f87d556f77558d379debd5586c81a7b8d2f26a94ec26d0",
+        "export.export/Top of Personal Folders/Inbox/Message00001/Attachments/Attachment00002/Message00001/Recipients.txt": "38bd3db0d103d4cf9e85858df862670360c7436344f96a18329b5e9661c96bf8",
+        "export.export/Top of Personal Folders/Inbox/Message00001/ConversationIndex.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "export.export/Top of Personal Folders/Inbox/Message00001/Message.txt": "c4e4d0ff2092f47714663f96d839221d97e89d5227e6f44fdffe4b99906ea825",
+        "export.export/Top of Personal Folders/Inbox/Message00001/OutlookHeaders.txt": "2b5e24cac6ec04aedbd817272971baebf7b277645294d6cbfc051d45ce775b0c",
+        "export.export/Top of Personal Folders/Inbox/Message00001/Recipients.txt": "4c751488dc35d9049643b35d4e0ff0e9eb3d213d6f5704546ac124ae73055bff",
+        "export.export/Top of Personal Folders/Inbox/Message00002/Attachments/1_meeting-schedule-2-0.png": "76407f60aedf132d65d2c3d55fb70b739aa600c0f2797313a1ad798c9607c0ea",
+        "export.export/Top of Personal Folders/Inbox/Message00002/ConversationIndex.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "export.export/Top of Personal Folders/Inbox/Message00002/Message.txt": "0950a1b38a6aebe762c97269ef00895b224b400c0d52034b409e8402ff279d96",
+        "export.export/Top of Personal Folders/Inbox/Message00002/OutlookHeaders.txt": "d7ca5b224b6dee1b1f4e8e361c7536de4ff7c7c2127788f69fac6f0667ab390b",
+        "export.export/Top of Personal Folders/Inbox/Message00002/Recipients.txt": "4c751488dc35d9049643b35d4e0ff0e9eb3d213d6f5704546ac124ae73055bff",
+        "export.export/Top of Personal Folders/Sent Items/Message00001/Attachments/1_minutes-figures-0-0.zip": "a3a18dc5bb6e2e98782dfda2607e46b57a131d5adee2afed55fac6b2a20773dd",
+        "export.export/Top of Personal Folders/Sent Items/Message00001/ConversationIndex.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "export.export/Top of Personal Folders/Sent Items/Message00001/Message.txt": "47db9712ff3365e2d57fdc24ab7d9afd1aefcae86235f428c61c4b6ae745a341",
+        "export.export/Top of Personal Folders/Sent Items/Message00001/OutlookHeaders.txt": "cacc28fc639b1b2b657459ca543ac41ffe39be6aed9bad1da9ee0ec1411b4164",
+        "export.export/Top of Personal Folders/Sent Items/Message00001/Recipients.txt": "4c751488dc35d9049643b35d4e0ff0e9eb3d213d6f5704546ac124ae73055bff",
+        "export.export/Top of Personal Folders/Sent Items/Message00002/Attachments/1_estimate-figures-3-0.docx": "5f16e26830c3772da6cb2058b4bc00c8471844de4707f9af52b09a775187f442",
+        "export.export/Top of Personal Folders/Sent Items/Message00002/ConversationIndex.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "export.export/Top of Personal Folders/Sent Items/Message00002/Message.txt": "cd64abf56a23c19efe9428c3ca8ab78f45de0b81a9de6c6947d9c1cb4c0c83fa",
+        "export.export/Top of Personal Folders/Sent Items/Message00002/OutlookHeaders.txt": "c79bb031dc8a58096d9f0a4e6c01ac40c0534a290cc240f24d3145ec1eb47a89",
+        "export.export/Top of Personal Folders/Sent Items/Message00002/Recipients.txt": "4c751488dc35d9049643b35d4e0ff0e9eb3d213d6f5704546ac124ae73055bff"
+      }
+    },
+    {
+      "adapter": "sleuthkit",
+      "operation": "partitions",
+      "input_sha256": "34ae1928a1249a2ca625e3c50a100ea0c7e51449986e85d280cfbfc92a7f6d97",
+      "input_bytes": 5242880,
+      "summary": {
+        "partitions": 3
+      },
+      "payload_sha256": {
+        "mmls.txt": "6596a073f1a2839b8fe648e27d5c0eaad3ccc5a531c31623c9fc39bb86d05d5f"
+      }
+    },
+    {
+      "adapter": "sleuthkit",
+      "operation": "list",
+      "input_sha256": "34ae1928a1249a2ca625e3c50a100ea0c7e51449986e85d280cfbfc92a7f6d97",
+      "input_bytes": 5242880,
+      "summary": {
+        "deleted": 2,
+        "entries": 4
+      },
+      "payload_sha256": {
+        "bodyfile.txt": "8b8bd31bf4145f109e9fbe06f57030ae499797532527aa8d4e50f5a615b49185"
+      }
+    },
+    {
+      "adapter": "sleuthkit",
+      "operation": "extract",
+      "input_sha256": "34ae1928a1249a2ca625e3c50a100ea0c7e51449986e85d280cfbfc92a7f6d97",
+      "input_bytes": 5242880,
+      "summary": {
+        "files": 1
+      },
+      "payload_sha256": {
+        "extracted.bin": "60e2a296431c939f8d8b9493a13bd2d073cb2ac44843b6175cad27e9f39e8a50"
+      }
+    },
+    {
+      "adapter": "photorec",
+      "operation": "carve",
+      "input_sha256": "c7b3e603042098caada5fd6cf9cd30f8788d238e4baae8ed344a2325d8bdf71d",
+      "input_bytes": 2099829,
+      "summary": {
+        "files": 1
+      },
+      "payload_sha256": {
+        "recup.1/f0002048.png": "de8134e388257d966ca755109be27f4791abca89c1710090b9c8f2baa4141107"
+      }
+    },
+    {
+      "adapter": "qemu-img",
+      "operation": "info",
+      "input_sha256": "121467ccc3d90cbbb432f6b8f11cc77719a67bc1dcab47069fdd8855035ba55b",
+      "input_bytes": 393216,
+      "summary": {
+        "format": "qcow2",
+        "virtual_size": 1081344
+      },
+      "payload_sha256": {
+        "qemu-img-info.json": "2817b8dc8698899802bfd13d1069873bb876b68149c5c03d32667c4f942269d8"
+      }
+    },
+    {
+      "adapter": "qemu-img",
+      "operation": "convert",
+      "input_sha256": "121467ccc3d90cbbb432f6b8f11cc77719a67bc1dcab47069fdd8855035ba55b",
+      "input_bytes": 393216,
+      "summary": {
+        "files": 1
+      },
+      "payload_sha256": {
+        "disk.raw": "a3a4fc6281fc77dac4160cc2fdac5ed889b53f4ecdcbf47fd84ef154287e0759"
+      }
+    }
+  ]
+}

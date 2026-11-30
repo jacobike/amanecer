@@ -1,0 +1,10 @@
+﻿LogicalBytesPerSector :                                 512
+PhysicalBytesPerSectorForAtomicity :                    512
+PhysicalBytesPerSectorForPerformance :                  512
+FileSystemEffectivePhysicalBytesPerSectorForAtomicity : 512
+Device Alignment :                                      Aligned (0x000)
+Partition alignment on device :                         Aligned (0x000)
+Performs Normal Seeks
+Trim Supported
+Not DAX capable
+Not Thinly-Provisioned

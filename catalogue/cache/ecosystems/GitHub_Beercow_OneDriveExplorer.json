@@ -1,0 +1,14 @@
+{
+ "api": "ecosystems",
+ "derived": {
+  "archived": false,
+  "latest_tag": null,
+  "latest_tag_at": null,
+  "licence": "mit",
+  "open_issues": 0,
+  "pushed_at": "2026-09-15T02:50:04.000Z"
+ },
+ "fetched_at": "2026-11-27",
+ "http_status": 200,
+ "key": "GitHub/Beercow/OneDriveExplorer"
+}

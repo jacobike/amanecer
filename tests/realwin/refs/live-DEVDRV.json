@@ -1,0 +1,818 @@
+﻿[
+    {
+        "path":  "V:\\$RECYCLE.BIN\\S-1-5-21-922182418-3922911670-476651696-1000\\desktop.ini",
+        "file_id":  "File ID is 0x00000000000007070000000000000002",
+        "extents":  "No extents matching specified range.",
+        "size":  129
+    },
+    {
+        "path":  "V:\\age5\\fill5_0001.bin",
+        "file_id":  "File ID is 0x00000000000007090000000000000002",
+        "extents":  "VCN: 0x0        Clusters: 0x100      LCN: 0x169800",
+        "size":  1048576
+    },
+    {
+        "path":  "V:\\age5\\fill5_0002.bin",
+        "file_id":  "File ID is 0x00000000000007090000000000000003",
+        "extents":  "VCN: 0x0        Clusters: 0x800      LCN: 0x169900",
+        "size":  8388608
+    },
+    {
+        "path":  "V:\\age5\\fill5_0003.bin",
+        "file_id":  "File ID is 0x00000000000007090000000000000004",
+        "extents":  "VCN: 0x0        Clusters: 0x400      LCN: 0x16a100",
+        "size":  4194304
+    },
+    {
+        "path":  "V:\\age5\\fill5_0004.bin",
+        "file_id":  "File ID is 0x00000000000007090000000000000005",
+        "extents":  "VCN: 0x0        Clusters: 0x500      LCN: 0x16c500",
+        "size":  5242880
+    },
+    {
+        "path":  "V:\\age5\\fill5_0005.bin",
+        "file_id":  "File ID is 0x00000000000007090000000000000006",
+        "extents":  "VCN: 0x0        Clusters: 0x700      LCN: 0x16ca00",
+        "size":  7340032
+    },
+    {
+        "path":  "V:\\age5\\fill5_0006.bin",
+        "file_id":  "File ID is 0x00000000000007090000000000000007",
+        "extents":  "VCN: 0x0        Clusters: 0x700      LCN: 0x16d100",
+        "size":  7340032
+    },
+    {
+        "path":  "V:\\age5\\fill5_0007.bin",
+        "file_id":  "File ID is 0x00000000000007090000000000000008",
+        "extents":  "VCN: 0x0        Clusters: 0x100      LCN: 0x16d800",
+        "size":  1048576
+    },
+    {
+        "path":  "V:\\age5\\fill5_0008.bin",
+        "file_id":  "File ID is 0x00000000000007090000000000000009",
+        "extents":  "VCN: 0x0        Clusters: 0x100      LCN: 0x16d900",
+        "size":  1048576
+    },
+    {
+        "path":  "V:\\age5\\fill5_0009.bin",
+        "file_id":  "File ID is 0x0000000000000709000000000000000a",
+        "extents":  "VCN: 0x0        Clusters: 0x200      LCN: 0x16da00",
+        "size":  2097152
+    },
+    {
+        "path":  "V:\\age5\\fill5_0010.bin",
+        "file_id":  "File ID is 0x0000000000000709000000000000000b",
+        "extents":  "VCN: 0x0        Clusters: 0x400      LCN: 0x16dc00",
+        "size":  4194304
+    },
+    {
+        "path":  "V:\\age5\\fill5_0011.bin",
+        "file_id":  "File ID is 0x0000000000000709000000000000000c",
+        "extents":  "VCN: 0x0        Clusters: 0x800      LCN: 0x16e000",
+        "size":  8388608
+    },
+    {
+        "path":  "V:\\age5\\fill5_0012.bin",
+        "file_id":  "File ID is 0x0000000000000709000000000000000d",
+        "extents":  "VCN: 0x0        Clusters: 0x400      LCN: 0x16e800",
+        "size":  4194304
+    },
+    {
+        "path":  "V:\\age5\\fill5_0013.bin",
+        "file_id":  "File ID is 0x0000000000000709000000000000000e",
+        "extents":  "VCN: 0x0        Clusters: 0x100      LCN: 0x16ec00",
+        "size":  1048576
+    },
+    {
+        "path":  "V:\\age5\\fill5_0014.bin",
+        "file_id":  "File ID is 0x0000000000000709000000000000000f",
+        "extents":  "VCN: 0x0        Clusters: 0x800      LCN: 0x16ed00",
+        "size":  8388608
+    },
+    {
+        "path":  "V:\\age5\\fill5_0015.bin",
+        "file_id":  "File ID is 0x00000000000007090000000000000010",
+        "extents":  "VCN: 0x0        Clusters: 0x300      LCN: 0x16f500",
+        "size":  3145728
+    },
+    {
+        "path":  "V:\\age5\\fill5_0016.bin",
+        "file_id":  "File ID is 0x00000000000007090000000000000011",
+        "extents":  "VCN: 0x0        Clusters: 0x300      LCN: 0x16f800",
+        "size":  3145728
+    },
+    {
+        "path":  "V:\\age5\\fill5_0017.bin",
+        "file_id":  "File ID is 0x00000000000007090000000000000012",
+        "extents":  "VCN: 0x0        Clusters: 0x600      LCN: 0x16fb00",
+        "size":  6291456
+    },
+    {
+        "path":  "V:\\age5\\fill5_0018.bin",
+        "file_id":  "File ID is 0x00000000000007090000000000000013",
+        "extents":  "VCN: 0x0        Clusters: 0x100      LCN: 0x170100",
+        "size":  1048576
+    },
+    {
+        "path":  "V:\\age5\\fill5_0019.bin",
+        "file_id":  "File ID is 0x00000000000007090000000000000014",
+        "extents":  "VCN: 0x0        Clusters: 0x200      LCN: 0x172200",
+        "size":  2097152
+    },
+    {
+        "path":  "V:\\age5\\fill5_0020.bin",
+        "file_id":  "File ID is 0x00000000000007090000000000000015",
+        "extents":  "VCN: 0x0        Clusters: 0x700      LCN: 0x172400",
+        "size":  7340032
+    },
+    {
+        "path":  "V:\\age5\\fill5_0021.bin",
+        "file_id":  "File ID is 0x00000000000007090000000000000016",
+        "extents":  "VCN: 0x0        Clusters: 0x800      LCN: 0x172b00",
+        "size":  8388608
+    },
+    {
+        "path":  "V:\\age5\\fill5_0022.bin",
+        "file_id":  "File ID is 0x00000000000007090000000000000017",
+        "extents":  "VCN: 0x0        Clusters: 0x200      LCN: 0x173300",
+        "size":  2097152
+    },
+    {
+        "path":  "V:\\age5\\fill5_0023.bin",
+        "file_id":  "File ID is 0x00000000000007090000000000000018",
+        "extents":  "VCN: 0x0        Clusters: 0x500      LCN: 0x173500",
+        "size":  5242880
+    },
+    {
+        "path":  "V:\\age5\\fill5_0024.bin",
+        "file_id":  "File ID is 0x00000000000007090000000000000019",
+        "extents":  "VCN: 0x0        Clusters: 0x700      LCN: 0x173a00",
+        "size":  7340032
+    },
+    {
+        "path":  "V:\\age5\\fill5_0025.bin",
+        "file_id":  "File ID is 0x0000000000000709000000000000001a",
+        "extents":  "VCN: 0x0        Clusters: 0x700      LCN: 0x174100",
+        "size":  7340032
+    },
+    {
+        "path":  "V:\\age5\\fill5_0026.bin",
+        "file_id":  "File ID is 0x0000000000000709000000000000001b",
+        "extents":  "VCN: 0x0        Clusters: 0x800      LCN: 0x174800",
+        "size":  8388608
+    },
+    {
+        "path":  "V:\\age5\\fill5_0027.bin",
+        "file_id":  "File ID is 0x0000000000000709000000000000001c",
+        "extents":  "VCN: 0x0        Clusters: 0x200      LCN: 0x175000",
+        "size":  2097152
+    },
+    {
+        "path":  "V:\\age5\\fill5_0028.bin",
+        "file_id":  "File ID is 0x0000000000000709000000000000001d",
+        "extents":  "VCN: 0x0        Clusters: 0x300      LCN: 0x175200",
+        "size":  3145728
+    },
+    {
+        "path":  "V:\\age5\\fill5_0029.bin",
+        "file_id":  "File ID is 0x0000000000000709000000000000001e",
+        "extents":  "VCN: 0x0        Clusters: 0x600      LCN: 0x175500",
+        "size":  6291456
+    },
+    {
+        "path":  "V:\\age5\\fill5_0030.bin",
+        "file_id":  "File ID is 0x0000000000000709000000000000001f",
+        "extents":  "VCN: 0x0        Clusters: 0x700      LCN: 0x175b00",
+        "size":  7340032
+    },
+    {
+        "path":  "V:\\age5\\fill5_0031.bin",
+        "file_id":  "File ID is 0x00000000000007090000000000000020",
+        "extents":  "VCN: 0x0        Clusters: 0x100      LCN: 0x176200",
+        "size":  1048576
+    },
+    {
+        "path":  "V:\\age5\\fill5_0032.bin",
+        "file_id":  "File ID is 0x00000000000007090000000000000021",
+        "extents":  "VCN: 0x0        Clusters: 0x700      LCN: 0x176300",
+        "size":  7340032
+    },
+    {
+        "path":  "V:\\age5\\fill5_0033.bin",
+        "file_id":  "File ID is 0x00000000000007090000000000000022",
+        "extents":  "VCN: 0x0        Clusters: 0x600      LCN: 0x178a00",
+        "size":  6291456
+    },
+    {
+        "path":  "V:\\age5\\fill5_0034.bin",
+        "file_id":  "File ID is 0x00000000000007090000000000000023",
+        "extents":  "VCN: 0x0        Clusters: 0x300      LCN: 0x179000",
+        "size":  3145728
+    },
+    {
+        "path":  "V:\\age5\\fill5_0035.bin",
+        "file_id":  "File ID is 0x00000000000007090000000000000024",
+        "extents":  "VCN: 0x0        Clusters: 0x800      LCN: 0x179300",
+        "size":  8388608
+    },
+    {
+        "path":  "V:\\age5\\fill5_0036.bin",
+        "file_id":  "File ID is 0x00000000000007090000000000000025",
+        "extents":  "VCN: 0x0        Clusters: 0x500      LCN: 0x179b00",
+        "size":  5242880
+    },
+    {
+        "path":  "V:\\age5\\fill5_0037.bin",
+        "file_id":  "File ID is 0x00000000000007090000000000000026",
+        "extents":  "VCN: 0x0        Clusters: 0x700      LCN: 0x17a000",
+        "size":  7340032
+    },
+    {
+        "path":  "V:\\age5\\fill5_0038.bin",
+        "file_id":  "File ID is 0x00000000000007090000000000000027",
+        "extents":  "VCN: 0x0        Clusters: 0x300      LCN: 0x17a700",
+        "size":  3145728
+    },
+    {
+        "path":  "V:\\age5\\fill5_0039.bin",
+        "file_id":  "File ID is 0x00000000000007090000000000000028",
+        "extents":  "VCN: 0x0        Clusters: 0x400      LCN: 0x17aa00",
+        "size":  4194304
+    },
+    {
+        "path":  "V:\\age5\\fill5_0040.bin",
+        "file_id":  "File ID is 0x00000000000007090000000000000029",
+        "extents":  "VCN: 0x0        Clusters: 0x600      LCN: 0x17ae00",
+        "size":  6291456
+    },
+    {
+        "path":  "V:\\age5\\fill5_0041.bin",
+        "file_id":  "File ID is 0x0000000000000709000000000000002a",
+        "extents":  "VCN: 0x0        Clusters: 0x600      LCN: 0x183804",
+        "size":  6291456
+    },
+    {
+        "path":  "V:\\age5\\fill5_0042.bin",
+        "file_id":  "File ID is 0x0000000000000709000000000000002b",
+        "extents":  "VCN: 0x0        Clusters: 0x200      LCN: 0x183e04",
+        "size":  2097152
+    },
+    {
+        "path":  "V:\\age5\\fill5_0043.bin",
+        "file_id":  "File ID is 0x0000000000000709000000000000002c",
+        "extents":  "VCN: 0x0        Clusters: 0x600      LCN: 0x184004",
+        "size":  6291456
+    },
+    {
+        "path":  "V:\\age5\\fill5_0044.bin",
+        "file_id":  "File ID is 0x0000000000000709000000000000002d",
+        "extents":  "VCN: 0x0        Clusters: 0x100      LCN: 0x184604",
+        "size":  1048576
+    },
+    {
+        "path":  "V:\\age5\\fill5_0045.bin",
+        "file_id":  "File ID is 0x0000000000000709000000000000002e",
+        "extents":  "VCN: 0x0        Clusters: 0x200      LCN: 0x184704",
+        "size":  2097152
+    },
+    {
+        "path":  "V:\\age5\\fill5_0046.bin",
+        "file_id":  "File ID is 0x0000000000000709000000000000002f",
+        "extents":  "VCN: 0x0        Clusters: 0x400      LCN: 0x184904",
+        "size":  4194304
+    },
+    {
+        "path":  "V:\\age9\\fill7_0052.bin",
+        "file_id":  "File ID is 0x000000000000070e0000000000000003",
+        "extents":  "VCN: 0x0        Clusters: 0x400      LCN: 0x188f5f",
+        "size":  4194304
+    },
+    {
+        "path":  "V:\\age9\\fill7_0053.bin",
+        "file_id":  "File ID is 0x000000000000070e0000000000000004",
+        "extents":  "VCN: 0x0        Clusters: 0x300      LCN: 0x18935f",
+        "size":  3145728
+    },
+    {
+        "path":  "V:\\age9\\fill7_0055.bin",
+        "file_id":  "File ID is 0x000000000000070e0000000000000006",
+        "extents":  "VCN: 0x0        Clusters: 0x400      LCN: 0x18965f",
+        "size":  4194304
+    },
+    {
+        "path":  "V:\\age9\\fill7_0056.bin",
+        "file_id":  "File ID is 0x000000000000070e0000000000000007",
+        "extents":  "VCN: 0x0        Clusters: 0x500      LCN: 0x189a5f",
+        "size":  5242880
+    },
+    {
+        "path":  "V:\\age9\\fill7_0058.bin",
+        "file_id":  "File ID is 0x000000000000070e0000000000000009",
+        "extents":  "VCN: 0x0        Clusters: 0x400      LCN: 0x189f5f",
+        "size":  4194304
+    },
+    {
+        "path":  "V:\\age9\\fill7_0059.bin",
+        "file_id":  "File ID is 0x000000000000070e000000000000000a",
+        "extents":  "VCN: 0x0        Clusters: 0x500      LCN: 0x18a35f",
+        "size":  5242880
+    },
+    {
+        "path":  "V:\\age9\\fill7_0061.bin",
+        "file_id":  "File ID is 0x000000000000070e000000000000000c",
+        "extents":  "VCN: 0x0        Clusters: 0x300      LCN: 0x18a85f",
+        "size":  3145728
+    },
+    {
+        "path":  "V:\\age9\\fill7_0062.bin",
+        "file_id":  "File ID is 0x000000000000070e000000000000000d",
+        "extents":  "VCN: 0x0        Clusters: 0x100      LCN: 0x18ab5f",
+        "size":  1048576
+    },
+    {
+        "path":  "V:\\age9\\fill7_0064.bin",
+        "file_id":  "File ID is 0x000000000000070e000000000000000f",
+        "extents":  "VCN: 0x0        Clusters: 0x1        LCN: 0x18ac60\nVCN: 0x1        Clusters: 0xff       LCN: 0x18ae62",
+        "size":  1048576
+    },
+    {
+        "path":  "V:\\age9\\fill7_0065.bin",
+        "file_id":  "File ID is 0x000000000000070e0000000000000010",
+        "extents":  "VCN: 0x0        Clusters: 0x1        LCN: 0x18ac62\nVCN: 0x1        Clusters: 0x1ff      LCN: 0x18b260",
+        "size":  2097152
+    },
+    {
+        "path":  "V:\\age9\\fill7_0067.bin",
+        "file_id":  "File ID is 0x000000000000070e0000000000000012",
+        "extents":  "VCN: 0x0        Clusters: 0x1        LCN: 0x18ac5f\nVCN: 0x1        Clusters: 0x2ff      LCN: 0x18af61",
+        "size":  3145728
+    },
+    {
+        "path":  "V:\\age9\\fill7_0068.bin",
+        "file_id":  "File ID is 0x000000000000070e0000000000000013",
+        "extents":  "VCN: 0x0        Clusters: 0x1        LCN: 0x18ac61\nVCN: 0x1        Clusters: 0x1ff      LCN: 0x18ac63",
+        "size":  2097152
+    },
+    {
+        "path":  "V:\\age9\\fill7_0070.bin",
+        "file_id":  "File ID is 0x000000000000070e0000000000000015",
+        "extents":  "VCN: 0x0        Clusters: 0x300      LCN: 0x18b45f",
+        "size":  3145728
+    },
+    {
+        "path":  "V:\\age9\\fill7_0071.bin",
+        "file_id":  "File ID is 0x000000000000070e0000000000000016",
+        "extents":  "VCN: 0x0        Clusters: 0x300      LCN: 0x18b760",
+        "size":  3145728
+    },
+    {
+        "path":  "V:\\age9\\fill7_0073.bin",
+        "file_id":  "File ID is 0x000000000000070e0000000000000018",
+        "extents":  "VCN: 0x0        Clusters: 0x1        LCN: 0x18b75f\nVCN: 0x1        Clusters: 0x1ff      LCN: 0x18ba60",
+        "size":  2097152
+    },
+    {
+        "path":  "V:\\age9\\fill7_0074.bin",
+        "file_id":  "File ID is 0x000000000000070e0000000000000019",
+        "extents":  "VCN: 0x0        Clusters: 0x300      LCN: 0x18bc5f",
+        "size":  3145728
+    },
+    {
+        "path":  "V:\\cow\\clone0.bin",
+        "file_id":  "File ID is 0x000000000000070d0000000000000003",
+        "extents":  "VCN: 0x0        Clusters: 0x9e       LCN: 0x186ef0\nVCN: 0x9e       Clusters: 0x4a       LCN: 0x18733a\nVCN: 0xe8       Clusters: 0x7a       LCN: 0x186fd8\nVCN: 0x162      Clusters: 0x4a       LCN: 0x1872f0\nVCN: 0x1ac      Clusters: 0x254      LCN: 0x18709c",
+        "size":  4194304
+    },
+    {
+        "path":  "V:\\cow\\clone1.bin",
+        "file_id":  "File ID is 0x000000000000070d0000000000000005",
+        "extents":  "VCN: 0x0        Clusters: 0x291      LCN: 0x187384\nVCN: 0x291      Clusters: 0x56       LCN: 0x187784\nVCN: 0x2e7      Clusters: 0x119      LCN: 0x18766b",
+        "size":  4194304
+    },
+    {
+        "path":  "V:\\cow\\clone2.bin",
+        "file_id":  "File ID is 0x000000000000070d0000000000000007",
+        "extents":  "VCN: 0x0        Clusters: 0x4a       LCN: 0x187052\nVCN: 0x4a       Clusters: 0x16       LCN: 0x186f8e\nVCN: 0x60       Clusters: 0x4a       LCN: 0x187b46\nVCN: 0xaa       Clusters: 0x69       LCN: 0x1877f0\nVCN: 0x113      Clusters: 0x4a       LCN: 0x187b90\nVCN: 0x15d      Clusters: 0x2a3      LCN: 0x1878a3",
+        "size":  4194304
+    },
+    {
+        "path":  "V:\\cow\\clone3.bin",
+        "file_id":  "File ID is 0x000000000000070d0000000000000009",
+        "extents":  "VCN: 0x0        Clusters: 0x23       LCN: 0x187615\nVCN: 0x23       Clusters: 0x7c       LCN: 0x187f84\nVCN: 0x9f       Clusters: 0x1        LCN: 0x188339\nVCN: 0xa0       Clusters: 0x2b       LCN: 0x187c24\nVCN: 0xcb       Clusters: 0x4b       LCN: 0x18833a\nVCN: 0x116      Clusters: 0x2ea      LCN: 0x187c9a",
+        "size":  4194304
+    },
+    {
+        "path":  "V:\\cow\\clone4.bin",
+        "file_id":  "File ID is 0x000000000000070d000000000000000b",
+        "extents":  "VCN: 0x0        Clusters: 0x4a       LCN: 0x187859\nVCN: 0x4a       Clusters: 0x12       LCN: 0x186fa4\nVCN: 0x5c       Clusters: 0x4a       LCN: 0x18873b\nVCN: 0xa6       Clusters: 0x5d       LCN: 0x188397\nVCN: 0x103      Clusters: 0x4a       LCN: 0x188785\nVCN: 0x14d      Clusters: 0x4f       LCN: 0x18843e\nVCN: 0x19c      Clusters: 0x4a       LCN: 0x1886f1\nVCN: 0x1e6      Clusters: 0x21a      LCN: 0x1884d7",
+        "size":  4194304
+    },
+    {
+        "path":  "V:\\cow\\clone5.bin",
+        "file_id":  "File ID is 0x000000000000070d000000000000000d",
+        "extents":  "VCN: 0x0        Clusters: 0x4b       LCN: 0x187c4f\nVCN: 0x4b       Clusters: 0x4a       LCN: 0x187bda\nVCN: 0x95       Clusters: 0x15       LCN: 0x187638\nVCN: 0xaa       Clusters: 0x4a       LCN: 0x188b07\nVCN: 0xf4       Clusters: 0x20a      LCN: 0x1887fb\nVCN: 0x2fe      Clusters: 0x4a       LCN: 0x188b51\nVCN: 0x348      Clusters: 0xb8       LCN: 0x188a4f",
+        "size":  4194304
+    },
+    {
+        "path":  "V:\\cow\\i0.bin",
+        "file_id":  "File ID is 0x000000000000070d0000000000000002",
+        "extents":  "VCN: 0x0        Clusters: 0x7b       LCN: 0x18bf5f\nVCN: 0x7b       Clusters: 0x23       LCN: 0x186f6b\nVCN: 0x9e       Clusters: 0x4a       LCN: 0x18733a\nVCN: 0xe8       Clusters: 0x7a       LCN: 0x186fd8\nVCN: 0x162      Clusters: 0x4a       LCN: 0x1872f0\nVCN: 0x1ac      Clusters: 0x254      LCN: 0x18709c",
+        "size":  4194304
+    },
+    {
+        "path":  "V:\\cow\\i1.bin",
+        "file_id":  "File ID is 0x000000000000070d0000000000000004",
+        "extents":  "VCN: 0x0        Clusters: 0x291      LCN: 0x187384\nVCN: 0x291      Clusters: 0x56       LCN: 0x187784\nVCN: 0x2e7      Clusters: 0x119      LCN: 0x18766b",
+        "size":  4194304
+    },
+    {
+        "path":  "V:\\cow\\i2.bin",
+        "file_id":  "File ID is 0x000000000000070d0000000000000006",
+        "extents":  "VCN: 0x0        Clusters: 0x4a       LCN: 0x187052\nVCN: 0x4a       Clusters: 0x16       LCN: 0x186f8e\nVCN: 0x60       Clusters: 0x4a       LCN: 0x187b46\nVCN: 0xaa       Clusters: 0x69       LCN: 0x1877f0\nVCN: 0x113      Clusters: 0x4a       LCN: 0x187b90\nVCN: 0x15d      Clusters: 0x2a3      LCN: 0x1878a3",
+        "size":  4194304
+    },
+    {
+        "path":  "V:\\cow\\i3.bin",
+        "file_id":  "File ID is 0x000000000000070d0000000000000008",
+        "extents":  "VCN: 0x0        Clusters: 0x23       LCN: 0x187615\nVCN: 0x23       Clusters: 0x7c       LCN: 0x187f84\nVCN: 0x9f       Clusters: 0x1        LCN: 0x188339\nVCN: 0xa0       Clusters: 0x2b       LCN: 0x187c24\nVCN: 0xcb       Clusters: 0x4b       LCN: 0x18833a\nVCN: 0x116      Clusters: 0x2ea      LCN: 0x187c9a",
+        "size":  4194304
+    },
+    {
+        "path":  "V:\\cow\\i4.bin",
+        "file_id":  "File ID is 0x000000000000070d000000000000000a",
+        "extents":  "VCN: 0x0        Clusters: 0x4a       LCN: 0x187859\nVCN: 0x4a       Clusters: 0x12       LCN: 0x186fa4\nVCN: 0x5c       Clusters: 0x4a       LCN: 0x18873b\nVCN: 0xa6       Clusters: 0x5d       LCN: 0x188397\nVCN: 0x103      Clusters: 0x4a       LCN: 0x188785\nVCN: 0x14d      Clusters: 0x4f       LCN: 0x18843e\nVCN: 0x19c      Clusters: 0x4a       LCN: 0x1886f1\nVCN: 0x1e6      Clusters: 0x21a      LCN: 0x1884d7",
+        "size":  4194304
+    },
+    {
+        "path":  "V:\\cow\\i5.bin",
+        "file_id":  "File ID is 0x000000000000070d000000000000000c",
+        "extents":  "VCN: 0x0        Clusters: 0x4b       LCN: 0x187c4f\nVCN: 0x4b       Clusters: 0x4a       LCN: 0x187bda\nVCN: 0x95       Clusters: 0x15       LCN: 0x187638\nVCN: 0xaa       Clusters: 0x4a       LCN: 0x188b07\nVCN: 0xf4       Clusters: 0x20a      LCN: 0x1887fb\nVCN: 0x2fe      Clusters: 0x4a       LCN: 0x188b51\nVCN: 0x348      Clusters: 0xb8       LCN: 0x188a4f",
+        "size":  4194304
+    },
+    {
+        "path":  "V:\\cow\\small1.txt",
+        "file_id":  "File ID is 0x000000000000070d000000000000000f",
+        "extents":  "VCN: 0x0        Clusters: 0x1        LCN: 0x188b9c",
+        "size":  2843
+    },
+    {
+        "path":  "V:\\cow\\small11.txt",
+        "file_id":  "File ID is 0x000000000000070d0000000000000019",
+        "extents":  "VCN: 0x0        Clusters: 0x1        LCN: 0x188bac",
+        "size":  1636
+    },
+    {
+        "path":  "V:\\cow\\small12-renamed.txt",
+        "file_id":  "File ID is 0x000000000000070d000000000000001a",
+        "extents":  "VCN: 0x0        Clusters: 0x2        LCN: 0x188bad",
+        "size":  6068
+    },
+    {
+        "path":  "V:\\cow\\small13.txt",
+        "file_id":  "File ID is 0x000000000000070d000000000000001b",
+        "extents":  "VCN: 0x0        Clusters: 0x2        LCN: 0x188baf",
+        "size":  6125
+    },
+    {
+        "path":  "V:\\cow\\small14.txt",
+        "file_id":  "File ID is 0x000000000000070d000000000000001c",
+        "extents":  "VCN: 0x0        Clusters: 0x1        LCN: 0x188bb1",
+        "size":  2035
+    },
+    {
+        "path":  "V:\\cow\\small16.txt",
+        "file_id":  "File ID is 0x000000000000070d000000000000001e",
+        "extents":  "VCN: 0x0        Clusters: 0x1        LCN: 0x188bb4",
+        "size":  3399
+    },
+    {
+        "path":  "V:\\cow\\small17.txt",
+        "file_id":  "File ID is 0x000000000000070d000000000000001f",
+        "extents":  "VCN: 0x0        Clusters: 0x3        LCN: 0x188bb5",
+        "size":  8952
+    },
+    {
+        "path":  "V:\\cow\\small18-renamed.txt",
+        "file_id":  "File ID is 0x000000000000070d0000000000000020",
+        "extents":  "VCN: 0x0        Clusters: 0x1        LCN: 0x188bb8",
+        "size":  174
+    },
+    {
+        "path":  "V:\\cow\\small19.txt",
+        "file_id":  "File ID is 0x000000000000070d0000000000000021",
+        "extents":  "VCN: 0x0        Clusters: 0x1        LCN: 0x188bbc",
+        "size":  700
+    },
+    {
+        "path":  "V:\\cow\\small2.txt",
+        "file_id":  "File ID is 0x000000000000070d0000000000000010",
+        "extents":  "VCN: 0x0        Clusters: 0x1        LCN: 0x188b9b",
+        "size":  2027
+    },
+    {
+        "path":  "V:\\cow\\small21-renamed.txt",
+        "file_id":  "File ID is 0x000000000000070d0000000000000023",
+        "extents":  "VCN: 0x0        Clusters: 0x1        LCN: 0x188bbd",
+        "size":  822
+    },
+    {
+        "path":  "V:\\cow\\small22.txt",
+        "file_id":  "File ID is 0x000000000000070d0000000000000024",
+        "extents":  "VCN: 0x0        Clusters: 0x3        LCN: 0x188bbe",
+        "size":  8948
+    },
+    {
+        "path":  "V:\\cow\\small23.txt",
+        "file_id":  "File ID is 0x000000000000070d0000000000000025",
+        "extents":  "VCN: 0x0        Clusters: 0x2        LCN: 0x188bc1",
+        "size":  7228
+    },
+    {
+        "path":  "V:\\cow\\small24-renamed.txt",
+        "file_id":  "File ID is 0x000000000000070d0000000000000026",
+        "extents":  "VCN: 0x0        Clusters: 0x1        LCN: 0x188bc3",
+        "size":  1362
+    },
+    {
+        "path":  "V:\\cow\\small26.txt",
+        "file_id":  "File ID is 0x000000000000070d0000000000000028",
+        "extents":  "VCN: 0x0        Clusters: 0x1        LCN: 0x188bc5",
+        "size":  3381
+    },
+    {
+        "path":  "V:\\cow\\small27-renamed.txt",
+        "file_id":  "File ID is 0x000000000000070d0000000000000029",
+        "extents":  "VCN: 0x0        Clusters: 0x2        LCN: 0x188bc6",
+        "size":  5615
+    },
+    {
+        "path":  "V:\\cow\\small28.txt",
+        "file_id":  "File ID is 0x000000000000070d000000000000002a",
+        "extents":  "VCN: 0x0        Clusters: 0x2        LCN: 0x188bc8",
+        "size":  7681
+    },
+    {
+        "path":  "V:\\cow\\small29.txt",
+        "file_id":  "File ID is 0x000000000000070d000000000000002b",
+        "extents":  "VCN: 0x0        Clusters: 0x1        LCN: 0x188bca",
+        "size":  2876
+    },
+    {
+        "path":  "V:\\cow\\small3-renamed.txt",
+        "file_id":  "File ID is 0x000000000000070d0000000000000011",
+        "extents":  "VCN: 0x0        Clusters: 0x3        LCN: 0x188b9d",
+        "size":  8743
+    },
+    {
+        "path":  "V:\\cow\\small31.txt",
+        "file_id":  "File ID is 0x000000000000070d000000000000002d",
+        "extents":  "VCN: 0x0        Clusters: 0x2        LCN: 0x188bcc",
+        "size":  4218
+    },
+    {
+        "path":  "V:\\cow\\small32.txt",
+        "file_id":  "File ID is 0x000000000000070d000000000000002e",
+        "extents":  "VCN: 0x0        Clusters: 0x2        LCN: 0x188bce",
+        "size":  7406
+    },
+    {
+        "path":  "V:\\cow\\small33-renamed.txt",
+        "file_id":  "File ID is 0x000000000000070d000000000000002f",
+        "extents":  "VCN: 0x0        Clusters: 0x1        LCN: 0x188bd0",
+        "size":  3534
+    },
+    {
+        "path":  "V:\\cow\\small34.txt",
+        "file_id":  "File ID is 0x000000000000070d0000000000000030",
+        "extents":  "VCN: 0x0        Clusters: 0x2        LCN: 0x188bd1",
+        "size":  5108
+    },
+    {
+        "path":  "V:\\cow\\small36-renamed.txt",
+        "file_id":  "File ID is 0x000000000000070d0000000000000032",
+        "extents":  "VCN: 0x0        Clusters: 0x1        LCN: 0x188bd5",
+        "size":  2265
+    },
+    {
+        "path":  "V:\\cow\\small37.txt",
+        "file_id":  "File ID is 0x000000000000070d0000000000000033",
+        "extents":  "VCN: 0x0        Clusters: 0x2        LCN: 0x188bd6",
+        "size":  5214
+    },
+    {
+        "path":  "V:\\cow\\small38.txt",
+        "file_id":  "File ID is 0x000000000000070d0000000000000034",
+        "extents":  "VCN: 0x0        Clusters: 0x2        LCN: 0x188bd8",
+        "size":  5067
+    },
+    {
+        "path":  "V:\\cow\\small39-renamed.txt",
+        "file_id":  "File ID is 0x000000000000070d0000000000000035",
+        "extents":  "VCN: 0x0        Clusters: 0x3        LCN: 0x188bda",
+        "size":  8925
+    },
+    {
+        "path":  "V:\\cow\\small4.txt",
+        "file_id":  "File ID is 0x000000000000070d0000000000000012",
+        "extents":  "VCN: 0x0        Clusters: 0x2        LCN: 0x188ba0",
+        "size":  5079
+    },
+    {
+        "path":  "V:\\cow\\small6-renamed.txt",
+        "file_id":  "File ID is 0x000000000000070d0000000000000014",
+        "extents":  "VCN: 0x0        Clusters: 0x2        LCN: 0x188ba2",
+        "size":  5951
+    },
+    {
+        "path":  "V:\\cow\\small7.txt",
+        "file_id":  "File ID is 0x000000000000070d0000000000000015",
+        "extents":  "VCN: 0x0        Clusters: 0x2        LCN: 0x188ba7",
+        "size":  7929
+    },
+    {
+        "path":  "V:\\cow\\small8.txt",
+        "file_id":  "File ID is 0x000000000000070d0000000000000016",
+        "extents":  "VCN: 0x0        Clusters: 0x2        LCN: 0x188ba9",
+        "size":  4775
+    },
+    {
+        "path":  "V:\\cow\\small9-renamed.txt",
+        "file_id":  "File ID is 0x000000000000070d0000000000000017",
+        "extents":  "VCN: 0x0        Clusters: 0x1        LCN: 0x188bab",
+        "size":  4046
+    },
+    {
+        "path":  "V:\\gap6\\fill6_0001.bin",
+        "file_id":  "File ID is 0x000000000000070b0000000000000002",
+        "extents":  "VCN: 0x0        Clusters: 0x100      LCN: 0x18513a",
+        "size":  1048576
+    },
+    {
+        "path":  "V:\\gap6\\fill6_0002.bin",
+        "file_id":  "File ID is 0x000000000000070b0000000000000003",
+        "extents":  "VCN: 0x0        Clusters: 0x1        LCN: 0x185698\nVCN: 0x1        Clusters: 0xff       LCN: 0x18569a",
+        "size":  1048576
+    },
+    {
+        "path":  "V:\\gap6\\fill6_0003.bin",
+        "file_id":  "File ID is 0x000000000000070b0000000000000004",
+        "extents":  "VCN: 0x0        Clusters: 0x1        LCN: 0x185aa4\nVCN: 0x1        Clusters: 0xff       LCN: 0x188239",
+        "size":  1048576
+    },
+    {
+        "path":  "V:\\gap6\\fill6_0004.bin",
+        "file_id":  "File ID is 0x000000000000070b0000000000000005",
+        "extents":  "VCN: 0x0        Clusters: 0x1        LCN: 0x185ec4\nVCN: 0x1        Clusters: 0xff       LCN: 0x185ec6",
+        "size":  1048576
+    },
+    {
+        "path":  "V:\\gap6\\fill6_0005.bin",
+        "file_id":  "File ID is 0x000000000000070b0000000000000006",
+        "extents":  "VCN: 0x0        Clusters: 0x1        LCN: 0x1864ff\nVCN: 0x1        Clusters: 0xff       LCN: 0x186502",
+        "size":  1048576
+    },
+    {
+        "path":  "V:\\gap6\\fill6_0006.bin",
+        "file_id":  "File ID is 0x000000000000070b0000000000000007",
+        "extents":  "VCN: 0x0        Clusters: 0x100      LCN: 0x186b32",
+        "size":  1048576
+    },
+    {
+        "path":  "V:\\keep\\p53_00.dat",
+        "file_id":  "File ID is 0x000000000000070a0000000000000002",
+        "extents":  "VCN: 0x0        Clusters: 0x13f      LCN: 0x184d04",
+        "size":  1306556
+    },
+    {
+        "path":  "V:\\keep\\p53_01.dat",
+        "file_id":  "File ID is 0x000000000000070a0000000000000003",
+        "extents":  "VCN: 0x0        Clusters: 0xc4       LCN: 0x184e43",
+        "size":  799119
+    },
+    {
+        "path":  "V:\\keep\\p53_02.dat",
+        "file_id":  "File ID is 0x000000000000070a0000000000000004",
+        "extents":  "VCN: 0x0        Clusters: 0x232      LCN: 0x184f07",
+        "size":  2298893
+    },
+    {
+        "path":  "V:\\keep\\p53_03.dat",
+        "file_id":  "File ID is 0x000000000000070a0000000000000005",
+        "extents":  "VCN: 0x0        Clusters: 0x1        LCN: 0x185139\nVCN: 0x1        Clusters: 0xaa       LCN: 0x188000",
+        "size":  698711
+    },
+    {
+        "path":  "V:\\keep\\p53_04.dat",
+        "file_id":  "File ID is 0x000000000000070a0000000000000006",
+        "extents":  "VCN: 0x0        Clusters: 0x1aa      LCN: 0x18523a",
+        "size":  1741589
+    },
+    {
+        "path":  "V:\\keep\\p53_05.dat",
+        "file_id":  "File ID is 0x000000000000070a0000000000000007",
+        "extents":  "VCN: 0x0        Clusters: 0xea       LCN: 0x1853e4",
+        "size":  955241
+    },
+    {
+        "path":  "V:\\keep\\p53_06.dat",
+        "file_id":  "File ID is 0x000000000000070a0000000000000008",
+        "extents":  "VCN: 0x0        Clusters: 0x1ca      LCN: 0x1854ce",
+        "size":  1874580
+    },
+    {
+        "path":  "V:\\keep\\p53_07.dat",
+        "file_id":  "File ID is 0x000000000000070a0000000000000009",
+        "extents":  "VCN: 0x0        Clusters: 0x1        LCN: 0x185699\nVCN: 0x1        Clusters: 0x18f      LCN: 0x1880aa",
+        "size":  1634368
+    },
+    {
+        "path":  "V:\\keep\\p53_08.dat",
+        "file_id":  "File ID is 0x000000000000070a000000000000000a",
+        "extents":  "VCN: 0x0        Clusters: 0x199      LCN: 0x185799",
+        "size":  1671859
+    },
+    {
+        "path":  "V:\\keep\\p53_09.dat",
+        "file_id":  "File ID is 0x000000000000070a000000000000000b",
+        "extents":  "VCN: 0x0        Clusters: 0xad       LCN: 0x185932",
+        "size":  707827
+    },
+    {
+        "path":  "V:\\keep\\p53_10.dat",
+        "file_id":  "File ID is 0x000000000000070a000000000000000c",
+        "extents":  "VCN: 0x0        Clusters: 0xc4       LCN: 0x1859df",
+        "size":  799840
+    },
+    {
+        "path":  "V:\\keep\\p53_11.dat",
+        "file_id":  "File ID is 0x000000000000070a000000000000000d",
+        "extents":  "VCN: 0x0        Clusters: 0x1        LCN: 0x185aa3\nVCN: 0x1        Clusters: 0x1a0      LCN: 0x185aa6",
+        "size":  1704994
+    },
+    {
+        "path":  "V:\\pre\\fill0_0002.bin",
+        "file_id":  "File ID is 0x00000000000007020000000000000003",
+        "extents":  "VCN: 0x0        Clusters: 0xb00      LCN: 0x160800",
+        "size":  11534336
+    },
+    {
+        "path":  "V:\\pre\\fill0_0004.bin",
+        "file_id":  "File ID is 0x00000000000007020000000000000005",
+        "extents":  "VCN: 0x0        Clusters: 0x600      LCN: 0x161300",
+        "size":  6291456
+    },
+    {
+        "path":  "V:\\pre\\fill0_0006.bin",
+        "file_id":  "File ID is 0x00000000000007020000000000000007",
+        "extents":  "VCN: 0x0        Clusters: 0x500      LCN: 0x161900",
+        "size":  5242880
+    },
+    {
+        "path":  "V:\\pre\\fill0_0008.bin",
+        "file_id":  "File ID is 0x00000000000007020000000000000009",
+        "extents":  "VCN: 0x0        Clusters: 0xa00      LCN: 0x161e00",
+        "size":  10485760
+    },
+    {
+        "path":  "V:\\pre\\fill0_0010.bin",
+        "file_id":  "File ID is 0x0000000000000702000000000000000b",
+        "extents":  "VCN: 0x0        Clusters: 0x1        LCN: 0x162802\nVCN: 0x1        Clusters: 0x4ff      LCN: 0x162804",
+        "size":  5242880
+    },
+    {
+        "path":  "V:\\pre\\fill0_0012.bin",
+        "file_id":  "File ID is 0x0000000000000702000000000000000d",
+        "extents":  "VCN: 0x0        Clusters: 0x1        LCN: 0x162803\nVCN: 0x1        Clusters: 0x4ff      LCN: 0x163701",
+        "size":  5242880
+    },
+    {
+        "path":  "V:\\pre\\fill0_0014.bin",
+        "file_id":  "File ID is 0x0000000000000702000000000000000f",
+        "extents":  "VCN: 0x0        Clusters: 0x1        LCN: 0x162800\nVCN: 0x1        Clusters: 0x7ff      LCN: 0x162f02",
+        "size":  8388608
+    },
+    {
+        "path":  "V:\\pre\\fill0_0016.bin",
+        "file_id":  "File ID is 0x00000000000007020000000000000011",
+        "extents":  "VCN: 0x0        Clusters: 0x1        LCN: 0x162801\nVCN: 0x1        Clusters: 0x1ff      LCN: 0x162d03",
+        "size":  2097152
+    },
+    {
+        "path":  "V:\\System Volume Information\\IndexerVolumeGuid",
+        "file_id":  "File ID is 0x00000000000007010000000000000003",
+        "extents":  "No extents matching specified range.",
+        "size":  76
+    },
+    {
+        "path":  "V:\\System Volume Information\\WPSettings.dat",
+        "file_id":  "File ID is 0x00000000000007010000000000000002",
+        "extents":  "No extents matching specified range.",
+        "size":  12
+    },
+    {
+        "path":  "V:\\vm\\live.vhdx",
+        "file_id":  "File ID is 0x00000000000007080000000000000003",
+        "extents":  "VCN: 0x0        Clusters: 0x405      LCN: 0x17b400\nVCN: 0x405      Clusters: 0xffb      LCN: 0x17b805\nVCN: 0x1400     Clusters: 0x2b       LCN: 0x17c800\nVCN: 0x142b     Clusters: 0x1f7      LCN: 0x17c82b\nVCN: 0x1622     Clusters: 0x9        LCN: 0x17ca22\nVCN: 0x162b     Clusters: 0x42       LCN: 0x17ca2b\nVCN: 0x166d     Clusters: 0x4        LCN: 0x17ca6d\nVCN: 0x1671     Clusters: 0x10       LCN: 0x17ca71\nVCN: 0x1681     Clusters: 0x1        LCN: 0x17ca81\nVCN: 0x1682     Clusters: 0x3f       LCN: 0x17ca82\nVCN: 0x16c1     Clusters: 0xcc8      LCN: 0x17cac1\nVCN: 0x2389     Clusters: 0x2066     LCN: 0x17d789\nVCN: 0x43ef     Clusters: 0x1        LCN: 0x17f7ef\nVCN: 0x43f0     Clusters: 0xb        LCN: 0x17f7f0\nVCN: 0x43fb     Clusters: 0x5        LCN: 0x17f7fb\nVCN: 0x4400     Clusters: 0x70       LCN: 0x17f800\nVCN: 0x4470     Clusters: 0x1d1f     LCN: 0x17f874\nVCN: 0x618f     Clusters: 0x27b      LCN: 0x181593\nVCN: 0x640a     Clusters: 0x1ff6     LCN: 0x18180e",
+        "size":  138412032
+    }
+]

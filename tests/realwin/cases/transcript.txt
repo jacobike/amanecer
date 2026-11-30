@@ -1,0 +1,2965 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: [redacted]
+Username: WORKGROUP\SYSTEM
+RunAs User: WORKGROUP\SYSTEM
+Configuration Name: 
+Machine: WINDOWS-TEST-A (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.EXE -NoProfile -ExecutionPolicy Bypass -File C:\realwin\run.ps1
+Process ID: 2112
+PSVersion: 5.1.26100.9444
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9444
+BuildVersion: 10.0.26100.9444
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is O:\transcript.txt
+=== phase 0
+host HOSTNTFS : NTFS cluster 4096 partition at 16777216
+host HOSTREFS : ReFS cluster 4096 partition at 16777216
+host DEVDRIVE : ReFS cluster 4096 partition at 16777216
+**********************
+Windows PowerShell transcript end
+End time: [redacted]
+**********************
+**********************
+Windows PowerShell transcript start
+Start time: [redacted]
+Username: WORKGROUP\SYSTEM
+RunAs User: WORKGROUP\SYSTEM
+Configuration Name: 
+Machine: WINDOWS-TEST-A (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.EXE -NoProfile -ExecutionPolicy Bypass -File C:\realwin\run.ps1
+Process ID: 2144
+PSVersion: 5.1.26100.9444
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9444
+BuildVersion: 10.0.26100.9444
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is O:\transcript.txt
+=== phase 1
+
+Microsoft DiskPart version 10.0.26100.1150
+
+Copyright (C) Microsoft Corporation.
+On computer: WINDOWS-TEST-A
+
+
+    0 percent completed
+  100 percent completed
+
+
+DiskPart successfully created the virtual disk file.
+
+Microsoft DiskPart version 10.0.26100.1150
+
+Copyright (C) Microsoft Corporation.
+On computer: WINDOWS-TEST-A
+
+DiskPart successfully selected the virtual disk file.
+
+
+  100 percent completed
+
+
+DiskPart successfully attached the virtual disk file.
+
+DiskPart successfully converted the selected disk to GPT format.
+
+DiskPart succeeded in creating the specified partition.
+
+
+    0 percent completed
+    0 percent completed
+    0 percent completed
+  100 percent completed
+
+
+DiskPart successfully formatted the volume.
+
+DiskPart successfully assigned the drive letter or mount point.
+
+Microsoft DiskPart version 10.0.26100.1150
+
+Copyright (C) Microsoft Corporation.
+On computer: WINDOWS-TEST-A
+
+DiskPart successfully selected the virtual disk file.
+
+DiskPart successfully detached the virtual disk file.
+case win-vhdx-dynamic-ntfs : 272629760 bytes, 160 files, extents:
+VCN: 0x0        Clusters: 0x400      LCN: 0x5647
+VCN: 0x400      Clusters: 0xc000     LCN: 0x18249
+VCN: 0xc400     Clusters: 0x2000     LCN: 0x25749
+VCN: 0xe400     Clusters: 0x2000     LCN: 0x29149
+**********************
+Windows PowerShell transcript end
+End time: [redacted]
+**********************
+**********************
+Windows PowerShell transcript start
+Start time: [redacted]
+Username: WORKGROUP\SYSTEM
+RunAs User: WORKGROUP\SYSTEM
+Configuration Name: 
+Machine: WINDOWS-TEST-A (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.EXE -NoProfile -ExecutionPolicy Bypass -File C:\realwin\run.ps1
+Process ID: 2128
+PSVersion: 5.1.26100.9444
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9444
+BuildVersion: 10.0.26100.9444
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is O:\transcript.txt
+=== phase 2
+
+Microsoft DiskPart version 10.0.26100.1150
+
+Copyright (C) Microsoft Corporation.
+On computer: WINDOWS-TEST-A
+
+
+    0 percent completed
+    0 percent completed
+  100 percent completed
+
+
+DiskPart successfully created the virtual disk file.
+
+Microsoft DiskPart version 10.0.26100.1150
+
+Copyright (C) Microsoft Corporation.
+On computer: WINDOWS-TEST-A
+
+DiskPart successfully selected the virtual disk file.
+
+
+  100 percent completed
+
+
+DiskPart successfully attached the virtual disk file.
+
+DiskPart successfully converted the selected disk to GPT format.
+
+DiskPart succeeded in creating the specified partition.
+
+
+    0 percent completed
+    0 percent completed
+  100 percent completed
+
+
+DiskPart successfully formatted the volume.
+
+DiskPart successfully assigned the drive letter or mount point.
+
+Microsoft DiskPart version 10.0.26100.1150
+
+Copyright (C) Microsoft Corporation.
+On computer: WINDOWS-TEST-A
+
+DiskPart successfully selected the virtual disk file.
+
+DiskPart successfully detached the virtual disk file.
+case win-vhd-fixed-ntfs : 314573312 bytes, 90 files, extents:
+VCN: 0x0        Clusters: 0x12c01    LCN: 0x2b149
+
+Microsoft DiskPart version 10.0.26100.1150
+
+Copyright (C) Microsoft Corporation.
+On computer: WINDOWS-TEST-A
+
+
+    0 percent completed
+  100 percent completed
+
+
+DiskPart successfully created the virtual disk file.
+
+Microsoft DiskPart version 10.0.26100.1150
+
+Copyright (C) Microsoft Corporation.
+On computer: WINDOWS-TEST-A
+
+DiskPart successfully selected the virtual disk file.
+
+
+  100 percent completed
+
+
+DiskPart successfully attached the virtual disk file.
+
+DiskPart successfully converted the selected disk to GPT format.
+
+DiskPart succeeded in creating the specified partition.
+
+
+    0 percent completed
+    0 percent completed
+    0 percent completed
+  100 percent completed
+
+
+DiskPart successfully formatted the volume.
+
+DiskPart successfully assigned the drive letter or mount point.
+
+Microsoft DiskPart version 10.0.26100.1150
+
+Copyright (C) Microsoft Corporation.
+On computer: WINDOWS-TEST-A
+
+DiskPart successfully selected the virtual disk file.
+
+DiskPart successfully detached the virtual disk file.
+case win-vhd-dynamic-ntfs : 86159360 bytes, 110 files, extents:
+VCN: 0x0        Clusters: 0x2        LCN: 0xb94c
+VCN: 0x2        Clusters: 0x3d05     LCN: 0x4c840
+VCN: 0x3d07     Clusters: 0x1524     LCN: 0x52e45
+**********************
+Windows PowerShell transcript end
+End time: [redacted]
+**********************
+**********************
+Windows PowerShell transcript start
+Start time: [redacted]
+Username: WORKGROUP\SYSTEM
+RunAs User: WORKGROUP\SYSTEM
+Configuration Name: 
+Machine: WINDOWS-TEST-A (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.EXE -NoProfile -ExecutionPolicy Bypass -File C:\realwin\run.ps1
+Process ID: 2160
+PSVersion: 5.1.26100.9444
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9444
+BuildVersion: 10.0.26100.9444
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is O:\transcript.txt
+=== phase 3
+
+Microsoft DiskPart version 10.0.26100.1150
+
+Copyright (C) Microsoft Corporation.
+On computer: WINDOWS-TEST-A
+
+
+    0 percent completed
+  100 percent completed
+
+
+DiskPart successfully created the virtual disk file.
+
+Microsoft DiskPart version 10.0.26100.1150
+
+Copyright (C) Microsoft Corporation.
+On computer: WINDOWS-TEST-A
+
+DiskPart successfully selected the virtual disk file.
+
+
+  100 percent completed
+
+
+DiskPart successfully attached the virtual disk file.
+
+DiskPart successfully converted the selected disk to GPT format.
+
+DiskPart succeeded in creating the specified partition.
+
+
+    0 percent completed
+    0 percent completed
+    0 percent completed
+    0 percent completed
+  100 percent completed
+
+
+DiskPart successfully formatted the volume.
+
+DiskPart successfully assigned the drive letter or mount point.
+
+Microsoft DiskPart version 10.0.26100.1150
+
+Copyright (C) Microsoft Corporation.
+On computer: WINDOWS-TEST-A
+
+DiskPart successfully selected the virtual disk file.
+
+DiskPart successfully detached the virtual disk file.
+
+Microsoft DiskPart version 10.0.26100.1150
+
+Copyright (C) Microsoft Corporation.
+On computer: WINDOWS-TEST-A
+
+
+    0 percent completed
+    0 percent completed
+
+
+DiskPart has encountered an error: The file or directory is corrupted and unreadable.
+See the System Event Log for more information.
+
+Microsoft DiskPart version 10.0.26100.1150
+
+Copyright (C) Microsoft Corporation.
+On computer: WINDOWS-TEST-A
+
+DiskPart has encountered an error: The system cannot find the file specified.
+See the System Event Log for more information.
+
+There is no virtual disk selected.
+Get-DiskImage : The system cannot find the file specified. 
+At C:\realwin\run.ps1:94 char:12
++     $dn = (Get-DiskImage -ImagePath $path).Number
++            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (MSFT_DiskImage:ROOT/Microsoft/.../MSFT_DiskImage) [Get-DiskImage], 
+CimException
+    + FullyQualifiedErrorId : HRESULT 0x80070002,Get-DiskImage
+Get-DiskImage : The system cannot find the file specified.
+At C:\realwin\run.ps1:94 char:12
++     $dn = (Get-DiskImage -ImagePath $path).Number
++            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (MSFT_DiskImage:ROOT/Microsoft/.../MSFT_DiskImage) [Get-DiskImage], CimE
+   xception
+    + FullyQualifiedErrorId : HRESULT 0x80070002,Get-DiskImage
+
+PS>TerminatingError(Get-Partition): "Cannot validate argument on parameter 'DiskNumber'. The argument is null. Provide a valid value for the argument, and then try running the command again."
+Get-Partition : Cannot validate argument on parameter 'DiskNumber'. The argument is null. Provide a valid value for the 
+argument, and then try running the command again.
+At C:\realwin\run.ps1:95 char:31
++     Get-Partition -DiskNumber $dn | Where-Object Type -eq Basic | Set ...
++                               ~~~
+    + CategoryInfo          : InvalidData: (:) [Get-Partition], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationError,Get-Partition
+Get-Partition : Cannot validate argument on parameter 'DiskNumber'. The argument is null. Provide a valid value for
+the argument, and then try running the command again.
+At C:\realwin\run.ps1:95 char:31
++     Get-Partition -DiskNumber $dn | Where-Object Type -eq Basic | Set ...
++                               ~~~
+    + CategoryInfo          : InvalidData: (:) [Get-Partition], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationError,Get-Partition
+
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+PS>TerminatingError(New-Item): "Cannot bind argument to parameter 'Path' because it is null."
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemComm
+   and
+
+>> TerminatingError(Join-Path): "Cannot bind argument to parameter 'Path' because it is null."
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCom
+   mand
+
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+PS>TerminatingError(New-Item): "Cannot bind argument to parameter 'Path' because it is null."
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemComm
+   and
+
+>> TerminatingError(Join-Path): "Cannot bind argument to parameter 'Path' because it is null."
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCom
+   mand
+
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+PS>TerminatingError(New-Item): "Cannot bind argument to parameter 'Path' because it is null."
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemComm
+   and
+
+>> TerminatingError(Join-Path): "Cannot bind argument to parameter 'Path' because it is null."
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCom
+   mand
+
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+PS>TerminatingError(New-Item): "Cannot bind argument to parameter 'Path' because it is null."
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemComm
+   and
+
+>> TerminatingError(Join-Path): "Cannot bind argument to parameter 'Path' because it is null."
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCom
+   mand
+
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+PS>TerminatingError(New-Item): "Cannot bind argument to parameter 'Path' because it is null."
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemComm
+   and
+
+>> TerminatingError(Join-Path): "Cannot bind argument to parameter 'Path' because it is null."
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCom
+   mand
+
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+PS>TerminatingError(New-Item): "Cannot bind argument to parameter 'Path' because it is null."
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemComm
+   and
+
+>> TerminatingError(Join-Path): "Cannot bind argument to parameter 'Path' because it is null."
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCom
+   mand
+
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+PS>TerminatingError(New-Item): "Cannot bind argument to parameter 'Path' because it is null."
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemComm
+   and
+
+>> TerminatingError(Join-Path): "Cannot bind argument to parameter 'Path' because it is null."
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCom
+   mand
+
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+PS>TerminatingError(New-Item): "Cannot bind argument to parameter 'Path' because it is null."
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemComm
+   and
+
+>> TerminatingError(Join-Path): "Cannot bind argument to parameter 'Path' because it is null."
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCom
+   mand
+
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+PS>TerminatingError(New-Item): "Cannot bind argument to parameter 'Path' because it is null."
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemComm
+   and
+
+>> TerminatingError(Join-Path): "Cannot bind argument to parameter 'Path' because it is null."
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCom
+   mand
+
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+PS>TerminatingError(New-Item): "Cannot bind argument to parameter 'Path' because it is null."
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemComm
+   and
+
+>> TerminatingError(Join-Path): "Cannot bind argument to parameter 'Path' because it is null."
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCom
+   mand
+
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+PS>TerminatingError(New-Item): "Cannot bind argument to parameter 'Path' because it is null."
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemComm
+   and
+
+>> TerminatingError(Join-Path): "Cannot bind argument to parameter 'Path' because it is null."
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCom
+   mand
+
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+PS>TerminatingError(New-Item): "Cannot bind argument to parameter 'Path' because it is null."
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemComm
+   and
+
+>> TerminatingError(Join-Path): "Cannot bind argument to parameter 'Path' because it is null."
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCom
+   mand
+
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+PS>TerminatingError(New-Item): "Cannot bind argument to parameter 'Path' because it is null."
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemComm
+   and
+
+>> TerminatingError(Join-Path): "Cannot bind argument to parameter 'Path' because it is null."
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCom
+   mand
+
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+PS>TerminatingError(New-Item): "Cannot bind argument to parameter 'Path' because it is null."
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemComm
+   and
+
+>> TerminatingError(Join-Path): "Cannot bind argument to parameter 'Path' because it is null."
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCom
+   mand
+
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+PS>TerminatingError(New-Item): "Cannot bind argument to parameter 'Path' because it is null."
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemComm
+   and
+
+>> TerminatingError(Join-Path): "Cannot bind argument to parameter 'Path' because it is null."
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCom
+   mand
+
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+PS>TerminatingError(New-Item): "Cannot bind argument to parameter 'Path' because it is null."
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemComm
+   and
+
+>> TerminatingError(Join-Path): "Cannot bind argument to parameter 'Path' because it is null."
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCom
+   mand
+
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+PS>TerminatingError(New-Item): "Cannot bind argument to parameter 'Path' because it is null."
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemComm
+   and
+
+>> TerminatingError(Join-Path): "Cannot bind argument to parameter 'Path' because it is null."
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCom
+   mand
+
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+PS>TerminatingError(New-Item): "Cannot bind argument to parameter 'Path' because it is null."
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemComm
+   and
+
+>> TerminatingError(Join-Path): "Cannot bind argument to parameter 'Path' because it is null."
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCom
+   mand
+
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+PS>TerminatingError(New-Item): "Cannot bind argument to parameter 'Path' because it is null."
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemComm
+   and
+
+>> TerminatingError(Join-Path): "Cannot bind argument to parameter 'Path' because it is null."
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCom
+   mand
+
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+PS>TerminatingError(New-Item): "Cannot bind argument to parameter 'Path' because it is null."
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemComm
+   and
+
+>> TerminatingError(Join-Path): "Cannot bind argument to parameter 'Path' because it is null."
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCom
+   mand
+
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+PS>TerminatingError(New-Item): "Cannot bind argument to parameter 'Path' because it is null."
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemComm
+   and
+
+>> TerminatingError(Join-Path): "Cannot bind argument to parameter 'Path' because it is null."
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCom
+   mand
+
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+PS>TerminatingError(New-Item): "Cannot bind argument to parameter 'Path' because it is null."
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemComm
+   and
+
+>> TerminatingError(Join-Path): "Cannot bind argument to parameter 'Path' because it is null."
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCom
+   mand
+
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+PS>TerminatingError(New-Item): "Cannot bind argument to parameter 'Path' because it is null."
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemComm
+   and
+
+>> TerminatingError(Join-Path): "Cannot bind argument to parameter 'Path' because it is null."
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCom
+   mand
+
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+PS>TerminatingError(New-Item): "Cannot bind argument to parameter 'Path' because it is null."
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemComm
+   and
+
+>> TerminatingError(Join-Path): "Cannot bind argument to parameter 'Path' because it is null."
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCom
+   mand
+
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+PS>TerminatingError(New-Item): "Cannot bind argument to parameter 'Path' because it is null."
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemComm
+   and
+
+>> TerminatingError(Join-Path): "Cannot bind argument to parameter 'Path' because it is null."
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCom
+   mand
+
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+PS>TerminatingError(New-Item): "Cannot bind argument to parameter 'Path' because it is null."
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemComm
+   and
+
+>> TerminatingError(Join-Path): "Cannot bind argument to parameter 'Path' because it is null."
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCom
+   mand
+
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+PS>TerminatingError(New-Item): "Cannot bind argument to parameter 'Path' because it is null."
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemComm
+   and
+
+>> TerminatingError(Join-Path): "Cannot bind argument to parameter 'Path' because it is null."
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCom
+   mand
+
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+PS>TerminatingError(New-Item): "Cannot bind argument to parameter 'Path' because it is null."
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemComm
+   and
+
+>> TerminatingError(Join-Path): "Cannot bind argument to parameter 'Path' because it is null."
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCom
+   mand
+
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+PS>TerminatingError(New-Item): "Cannot bind argument to parameter 'Path' because it is null."
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemComm
+   and
+
+>> TerminatingError(Join-Path): "Cannot bind argument to parameter 'Path' because it is null."
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCom
+   mand
+
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+PS>TerminatingError(New-Item): "Cannot bind argument to parameter 'Path' because it is null."
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemComm
+   and
+
+>> TerminatingError(Join-Path): "Cannot bind argument to parameter 'Path' because it is null."
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCom
+   mand
+
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+PS>TerminatingError(New-Item): "Cannot bind argument to parameter 'Path' because it is null."
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemComm
+   and
+
+>> TerminatingError(Join-Path): "Cannot bind argument to parameter 'Path' because it is null."
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCom
+   mand
+
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+PS>TerminatingError(New-Item): "Cannot bind argument to parameter 'Path' because it is null."
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemComm
+   and
+
+>> TerminatingError(Join-Path): "Cannot bind argument to parameter 'Path' because it is null."
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCom
+   mand
+
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+PS>TerminatingError(New-Item): "Cannot bind argument to parameter 'Path' because it is null."
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemComm
+   and
+
+>> TerminatingError(Join-Path): "Cannot bind argument to parameter 'Path' because it is null."
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCom
+   mand
+
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+PS>TerminatingError(New-Item): "Cannot bind argument to parameter 'Path' because it is null."
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemComm
+   and
+
+>> TerminatingError(Join-Path): "Cannot bind argument to parameter 'Path' because it is null."
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCom
+   mand
+
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+PS>TerminatingError(New-Item): "Cannot bind argument to parameter 'Path' because it is null."
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemComm
+   and
+
+>> TerminatingError(Join-Path): "Cannot bind argument to parameter 'Path' because it is null."
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCom
+   mand
+
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+PS>TerminatingError(New-Item): "Cannot bind argument to parameter 'Path' because it is null."
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemComm
+   and
+
+>> TerminatingError(Join-Path): "Cannot bind argument to parameter 'Path' because it is null."
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCom
+   mand
+
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+PS>TerminatingError(New-Item): "Cannot bind argument to parameter 'Path' because it is null."
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemComm
+   and
+
+>> TerminatingError(Join-Path): "Cannot bind argument to parameter 'Path' because it is null."
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCom
+   mand
+
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+PS>TerminatingError(New-Item): "Cannot bind argument to parameter 'Path' because it is null."
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemComm
+   and
+
+>> TerminatingError(Join-Path): "Cannot bind argument to parameter 'Path' because it is null."
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCom
+   mand
+
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+PS>TerminatingError(New-Item): "Cannot bind argument to parameter 'Path' because it is null."
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemComm
+   and
+
+>> TerminatingError(Join-Path): "Cannot bind argument to parameter 'Path' because it is null."
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCom
+   mand
+
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+PS>TerminatingError(New-Item): "Cannot bind argument to parameter 'Path' because it is null."
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemComm
+   and
+
+>> TerminatingError(Join-Path): "Cannot bind argument to parameter 'Path' because it is null."
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCom
+   mand
+
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+PS>TerminatingError(New-Item): "Cannot bind argument to parameter 'Path' because it is null."
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemComm
+   and
+
+>> TerminatingError(Join-Path): "Cannot bind argument to parameter 'Path' because it is null."
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCom
+   mand
+
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+PS>TerminatingError(New-Item): "Cannot bind argument to parameter 'Path' because it is null."
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemComm
+   and
+
+>> TerminatingError(Join-Path): "Cannot bind argument to parameter 'Path' because it is null."
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCom
+   mand
+
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+PS>TerminatingError(New-Item): "Cannot bind argument to parameter 'Path' because it is null."
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemComm
+   and
+
+>> TerminatingError(Join-Path): "Cannot bind argument to parameter 'Path' because it is null."
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCom
+   mand
+
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+PS>TerminatingError(New-Item): "Cannot bind argument to parameter 'Path' because it is null."
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemComm
+   and
+
+>> TerminatingError(Join-Path): "Cannot bind argument to parameter 'Path' because it is null."
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCom
+   mand
+
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+PS>TerminatingError(New-Item): "Cannot bind argument to parameter 'Path' because it is null."
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemComm
+   and
+
+>> TerminatingError(Join-Path): "Cannot bind argument to parameter 'Path' because it is null."
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCom
+   mand
+
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+PS>TerminatingError(New-Item): "Cannot bind argument to parameter 'Path' because it is null."
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemComm
+   and
+
+>> TerminatingError(Join-Path): "Cannot bind argument to parameter 'Path' because it is null."
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCom
+   mand
+
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+PS>TerminatingError(New-Item): "Cannot bind argument to parameter 'Path' because it is null."
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemComm
+   and
+
+>> TerminatingError(Join-Path): "Cannot bind argument to parameter 'Path' because it is null."
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCom
+   mand
+
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+PS>TerminatingError(New-Item): "Cannot bind argument to parameter 'Path' because it is null."
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemComm
+   and
+
+>> TerminatingError(Join-Path): "Cannot bind argument to parameter 'Path' because it is null."
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCom
+   mand
+
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+PS>TerminatingError(New-Item): "Cannot bind argument to parameter 'Path' because it is null."
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemComm
+   and
+
+>> TerminatingError(Join-Path): "Cannot bind argument to parameter 'Path' because it is null."
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCom
+   mand
+
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:67 char:14
++         $d = Join-Path "${g}:\" $dirs[$i % $dirs.Length]
++              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Join-Path], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.JoinPathCommand
+
+PS>TerminatingError(New-Item): "Cannot bind argument to parameter 'Path' because it is null."
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemCommand
+New-Item : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:68 char:45
++         New-Item -ItemType Directory -Force $d | Out-Null
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [New-Item], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.NewItemComm
+   and
+
+>> TerminatingError(Join-Path): "Cannot bind argument to parameter 'Path' because it is null."
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCommand
+Join-Path : Cannot bind argument to parameter 'Path' because it is null.
+At C:\realwin\run.ps1:71 char:45
++         [IO.File]::WriteAllBytes((Join-Path $d ("f{0}_{1:d4}{2}" -f $ ...
++                                             ~~
+    + CategoryInfo          : InvalidData: (:) [Join-Path], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.JoinPathCom
+   mand
+
+Get-ChildItem : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:159 char:5
++     Get-ChildItem -Recurse -File G:\docs | Select-Object -First 8 | F ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Get-ChildItem], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.GetChildItemCommand
+Get-ChildItem : Cannot find drive. A drive with the name 'G' does not exist.
+At C:\realwin\run.ps1:159 char:5
++     Get-ChildItem -Recurse -File G:\docs | Select-Object -First 8 | F ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Get-ChildItem], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.GetChildItemCommand
+
+
+Microsoft DiskPart version 10.0.26100.1150
+
+Copyright (C) Microsoft Corporation.
+On computer: WINDOWS-TEST-A
+
+DiskPart has encountered an error: The system cannot find the file specified.
+See the System Event Log for more information.
+
+There is no virtual disk selected.
+Get-Item : Cannot find path 'H:\vm\child.avhdx' because it does not exist.
+At C:\realwin\run.ps1:104 char:54
++ ...  = @{ path = $path; host = $hostlabel; size = (Get-Item $path).Length ...
++                                                    ~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (H:\vm\child.avhdx:String) [Get-Item], ItemNotFoundException
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.GetItemCommand
+Get-Item : Cannot find path 'H:\vm\child.avhdx' because it does not exist.
+At C:\realwin\run.ps1:104 char:54
++ ...  = @{ path = $path; host = $hostlabel; size = (Get-Item $path).Length ...
++                                                    ~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (H:\vm\child.avhdx:String) [Get-Item], ItemNotFoundException
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.GetItemCommand
+
+Resolve-Path : Cannot find path 'H:\vm\child.avhdx' because it does not exist.
+At 
+C:\WINDOWS\system32\WindowsPowerShell\v1.0\Modules\Microsoft.PowerShell.Utility\Microsoft.PowerShell.Utility.psm1:110 
+char:36
++                 $pathsToProcess += Resolve-Path $Path | Foreach-Objec ...
++                                    ~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (H:\vm\child.avhdx:String) [Resolve-Path], ItemNotFoundException
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.ResolvePathCommand
+Resolve-Path : Cannot find path 'H:\vm\child.avhdx' because it does not exist.
+At
+C:\WINDOWS\system32\WindowsPowerShell\v1.0\Modules\Microsoft.PowerShell.Utility\Microsoft.PowerShell.Utility.psm1:110
+char:36
++                 $pathsToProcess += Resolve-Path $Path | Foreach-Objec ...
++                                    ~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (H:\vm\child.avhdx:String) [Resolve-Path], ItemNotFoundException
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.ResolvePathCommand
+
+You cannot call a method on a null-valued expression.
+At C:\realwin\run.ps1:104 char:5
++     $c = @{ path = $path; host = $hostlabel; size = (Get-Item $path). ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvokeMethodOnNull
+You cannot call a method on a null-valued expression.
+At C:\realwin\run.ps1:104 char:5
++     $c = @{ path = $path; host = $hostlabel; size = (Get-Item $path). ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvokeMethodOnNull
+
+Cannot index into a null array.
+At C:\realwin\run.ps1:107 char:49
++ ...   if ($extra) { foreach ($k in $extra.Keys) { $c[$k] = $extra[$k] } }
++                                                   ~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
+    + FullyQualifiedErrorId : NullArray
+Cannot index into a null array.
+At C:\realwin\run.ps1:107 char:49
++ ...   if ($extra) { foreach ($k in $extra.Keys) { $c[$k] = $extra[$k] } }
++                                                   ~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
+    + FullyQualifiedErrorId : NullArray
+
+Cannot index into a null array.
+At C:\realwin\run.ps1:107 char:49
++ ...   if ($extra) { foreach ($k in $extra.Keys) { $c[$k] = $extra[$k] } }
++                                                   ~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
+    + FullyQualifiedErrorId : NullArray
+Cannot index into a null array.
+At C:\realwin\run.ps1:107 char:49
++ ...   if ($extra) { foreach ($k in $extra.Keys) { $c[$k] = $extra[$k] } }
++                                                   ~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
+    + FullyQualifiedErrorId : NullArray
+
+Cannot index into a null array.
+At C:\realwin\run.ps1:107 char:49
++ ...   if ($extra) { foreach ($k in $extra.Keys) { $c[$k] = $extra[$k] } }
++                                                   ~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
+    + FullyQualifiedErrorId : NullArray
+Cannot index into a null array.
+At C:\realwin\run.ps1:107 char:49
++ ...   if ($extra) { foreach ($k in $extra.Keys) { $c[$k] = $extra[$k] } }
++                                                   ~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
+    + FullyQualifiedErrorId : NullArray
+
+Cannot index into a null array.
+At C:\realwin\run.ps1:107 char:49
++ ...   if ($extra) { foreach ($k in $extra.Keys) { $c[$k] = $extra[$k] } }
++                                                   ~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
+    + FullyQualifiedErrorId : NullArray
+Cannot index into a null array.
+At C:\realwin\run.ps1:107 char:49
++ ...   if ($extra) { foreach ($k in $extra.Keys) { $c[$k] = $extra[$k] } }
++                                                   ~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
+    + FullyQualifiedErrorId : NullArray
+
+case win-avhdx-chain-ntfs :  bytes, 0 files, extents:
+Error 2: The system cannot find the file specified.
+**********************
+Windows PowerShell transcript end
+End time: [redacted]
+**********************
+**********************
+Windows PowerShell transcript start
+Start time: [redacted]
+Username: WORKGROUP\SYSTEM
+RunAs User: WORKGROUP\SYSTEM
+Configuration Name: 
+Machine: WINDOWS-TEST-A (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.EXE -NoProfile -ExecutionPolicy Bypass -File C:\realwin\run.ps1
+Process ID: 2140
+PSVersion: 5.1.26100.9444
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9444
+BuildVersion: 10.0.26100.9444
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is O:\transcript.txt
+=== phase 4
+
+Microsoft DiskPart version 10.0.26100.1150
+
+Copyright (C) Microsoft Corporation.
+On computer: WINDOWS-TEST-A
+
+
+    0 percent completed
+  100 percent completed
+
+
+DiskPart successfully created the virtual disk file.
+
+Microsoft DiskPart version 10.0.26100.1150
+
+Copyright (C) Microsoft Corporation.
+On computer: WINDOWS-TEST-A
+
+DiskPart successfully selected the virtual disk file.
+
+
+  100 percent completed
+
+
+DiskPart successfully attached the virtual disk file.
+
+DiskPart successfully converted the selected disk to GPT format.
+
+DiskPart succeeded in creating the specified partition.
+
+
+    0 percent completed
+    0 percent completed
+    0 percent completed
+    0 percent completed
+    0 percent completed
+  100 percent completed
+
+
+DiskPart successfully formatted the volume.
+
+DiskPart successfully assigned the drive letter or mount point.
+
+Microsoft DiskPart version 10.0.26100.1150
+
+Copyright (C) Microsoft Corporation.
+On computer: WINDOWS-TEST-A
+
+DiskPart successfully selected the virtual disk file.
+
+DiskPart successfully detached the virtual disk file.
+case win-vhdx-dynamic-refs : 205520896 bytes, 120 files, extents:
+VCN: 0x0        Clusters: 0x400      LCN: 0x1b174
+VCN: 0x400      Clusters: 0x5        LCN: 0x1be74
+VCN: 0x405      Clusters: 0xffb      LCN: 0x1be79
+VCN: 0x1400     Clusters: 0x2b       LCN: 0x1ce74
+VCN: 0x142b     Clusters: 0x1f7      LCN: 0x1ce9f
+VCN: 0x1622     Clusters: 0x9        LCN: 0x1d096
+VCN: 0x162b     Clusters: 0x42       LCN: 0x1d09f
+VCN: 0x166d     Clusters: 0x4        LCN: 0x1d0e1
+VCN: 0x1671     Clusters: 0x10       LCN: 0x1d0e5
+VCN: 0x1681     Clusters: 0x1        LCN: 0x1d0f5
+VCN: 0x1682     Clusters: 0x3f       LCN: 0x1d0f6
+VCN: 0x16c1     Clusters: 0xd3f      LCN: 0x1d135
+VCN: 0x2400     Clusters: 0x580      LCN: 0x1de74
+VCN: 0x2980     Clusters: 0x1a6f     LCN: 0x1e3f8
+VCN: 0x43ef     Clusters: 0x1        LCN: 0x1fe67
+VCN: 0x43f0     Clusters: 0xb        LCN: 0x1fe68
+VCN: 0x43fb     Clusters: 0x5        LCN: 0x1fe73
+VCN: 0x4400     Clusters: 0x62a      LCN: 0x3c978
+VCN: 0x4a2a     Clusters: 0x4bb      LCN: 0x3cfa2
+VCN: 0x4ee5     Clusters: 0x151b     LCN: 0x3d45d
+VCN: 0x6400     Clusters: 0x2000     LCN: 0x3fb78
+VCN: 0x8400     Clusters: 0x2000     LCN: 0x46378
+VCN: 0xa400     Clusters: 0x175f     LCN: 0x4b878
+VCN: 0xbb5f     Clusters: 0x8a1      LCN: 0x4cfd7
+**********************
+Windows PowerShell transcript end
+End time: [redacted]
+**********************
+**********************
+Windows PowerShell transcript start
+Start time: [redacted]
+Username: WORKGROUP\SYSTEM
+RunAs User: WORKGROUP\SYSTEM
+Configuration Name: 
+Machine: WINDOWS-TEST-A (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.EXE -NoProfile -ExecutionPolicy Bypass -File C:\realwin\run.ps1
+Process ID: 2148
+PSVersion: 5.1.26100.9444
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9444
+BuildVersion: 10.0.26100.9444
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is O:\transcript.txt
+=== phase 5
+
+Microsoft DiskPart version 10.0.26100.1150
+
+Copyright (C) Microsoft Corporation.
+On computer: WINDOWS-TEST-A
+
+
+    0 percent completed
+  100 percent completed
+
+
+DiskPart successfully created the virtual disk file.
+
+Microsoft DiskPart version 10.0.26100.1150
+
+Copyright (C) Microsoft Corporation.
+On computer: WINDOWS-TEST-A
+
+DiskPart successfully selected the virtual disk file.
+
+
+  100 percent completed
+
+
+DiskPart successfully attached the virtual disk file.
+
+DiskPart successfully converted the selected disk to GPT format.
+
+DiskPart succeeded in creating the specified partition.
+
+
+    0 percent completed
+    0 percent completed
+    0 percent completed
+  100 percent completed
+
+
+DiskPart successfully formatted the volume.
+
+DiskPart successfully assigned the drive letter or mount point.
+
+Microsoft DiskPart version 10.0.26100.1150
+
+Copyright (C) Microsoft Corporation.
+On computer: WINDOWS-TEST-A
+
+DiskPart successfully selected the virtual disk file.
+
+DiskPart successfully detached the virtual disk file.
+case win-vhdx-dynamic-devdrive : 205520896 bytes, 120 files, extents:
+VCN: 0x0        Clusters: 0x400      LCN: 0x162c00
+VCN: 0x400      Clusters: 0x5        LCN: 0x164900
+VCN: 0x405      Clusters: 0xffb      LCN: 0x164905
+VCN: 0x1400     Clusters: 0x2b       LCN: 0x165900
+VCN: 0x142b     Clusters: 0x1f7      LCN: 0x16592b
+VCN: 0x1622     Clusters: 0x9        LCN: 0x165b22
+VCN: 0x162b     Clusters: 0x42       LCN: 0x165b2b
+VCN: 0x166d     Clusters: 0x4        LCN: 0x165b6d
+VCN: 0x1671     Clusters: 0x10       LCN: 0x165b71
+VCN: 0x1681     Clusters: 0x1        LCN: 0x165b81
+VCN: 0x1682     Clusters: 0x3f       LCN: 0x165b82
+VCN: 0x16c1     Clusters: 0xd3f      LCN: 0x165bc1
+VCN: 0x2400     Clusters: 0x1fef     LCN: 0x166900
+VCN: 0x43ef     Clusters: 0x1        LCN: 0x1688ef
+VCN: 0x43f0     Clusters: 0xb        LCN: 0x1688f0
+VCN: 0x43fb     Clusters: 0x5        LCN: 0x1688fb
+VCN: 0x4400     Clusters: 0x62a      LCN: 0x168900
+VCN: 0x4a2a     Clusters: 0x4bb      LCN: 0x168f2a
+VCN: 0x4ee5     Clusters: 0x151b     LCN: 0x1693e5
+VCN: 0x6400     Clusters: 0x2000     LCN: 0x16aa00
+VCN: 0x8400     Clusters: 0x2000     LCN: 0x171000
+VCN: 0xa400     Clusters: 0x10a3     LCN: 0x176100
+VCN: 0xb4a3     Clusters: 0xf5d      LCN: 0x1771a3
+**********************
+Windows PowerShell transcript end
+End time: [redacted]
+**********************
+**********************
+Windows PowerShell transcript start
+Start time: [redacted]
+Username: WORKGROUP\SYSTEM
+RunAs User: WORKGROUP\SYSTEM
+Configuration Name: 
+Machine: WINDOWS-TEST-A (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.EXE -NoProfile -ExecutionPolicy Bypass -File C:\realwin\run.ps1
+Process ID: 2132
+PSVersion: 5.1.26100.9444
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9444
+BuildVersion: 10.0.26100.9444
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is O:\transcript.txt
+=== phase 6
+Remove-Item : Cannot find path 'H:\vm\child.avhdx' because it does not exist.
+At C:\realwin\run.ps1:183 char:5
++     Remove-Item H:\vm\dyn.vhdx, H:\vm\fixed.vhd, H:\vm\dyn.vhd, H:\vm ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (H:\vm\child.avhdx:String) [Remove-Item], ItemNotFoundException
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : Cannot find path 'H:\vm\child.avhdx' because it does not exist.
+At C:\realwin\run.ps1:183 char:5
++     Remove-Item H:\vm\dyn.vhdx, H:\vm\fixed.vhd, H:\vm\dyn.vhd, H:\vm ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (H:\vm\child.avhdx:String) [Remove-Item], ItemNotFoundException
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.RemoveItemCommand
+
+**********************
+Windows PowerShell transcript end
+End time: [redacted]
+**********************

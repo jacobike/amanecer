@@ -1,0 +1,24 @@
+﻿NTFS Volume Serial Number :        0xfc6ce3326ce2e67c
+NTFS Version      :                3.1
+LFS Version       :                2.0
+Total Sectors     :                12,548,095  (6.0 GB)
+Total Clusters    :                 1,568,511  (6.0 GB)
+Free Clusters     :                 1,562,397  (6.0 GB)
+Total Reserved Clusters :               1,024  (4.0 MB)
+Reserved For Storage Reserve :              0  (0.0 KB)
+Bytes Per Sector  :                512
+Bytes Per Physical Sector :        512
+Bytes Per Cluster :                4096  (4 KB)
+Bytes Per FileRecord Segment    :  1024
+Clusters Per FileRecord Segment :  0
+Mft Valid Data Length :            256.00 KB
+Mft Start Lcn  :                   0x0000000000040000
+Mft2 Start Lcn :                   0x0000000000000002
+Mft Zone Start :                   0x0000000000040000
+Mft Zone End   :                   0x000000000004c820
+MFT Zone Size  :                   200.13 MB
+Max Device Trim Extent Count :     512
+Max Device Trim Byte Count :       0xffffffff
+Max Volume Trim Extent Count :     62
+Max Volume Trim Byte Count :       0x40000000
+Resource Manager Identifier :      6F5E96EE-EAE2-11F1-8E34-B7BE8165DBE5

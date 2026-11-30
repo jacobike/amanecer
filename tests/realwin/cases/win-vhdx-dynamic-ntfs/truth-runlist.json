@@ -1,0 +1,22 @@
+[
+ {
+  "file_offset": 0,
+  "length": 4194304,
+  "host_offset": 107245568
+ },
+ {
+  "file_offset": 4194304,
+  "length": 201326592,
+  "host_offset": 421826560
+ },
+ {
+  "file_offset": 205520896,
+  "length": 33554432,
+  "host_offset": 645173248
+ },
+ {
+  "file_offset": 239075328,
+  "length": 33554432,
+  "host_offset": 705990656
+ }
+]

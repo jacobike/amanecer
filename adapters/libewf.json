@@ -1,0 +1,80 @@
+{
+  "binaries": {
+    "ewfinfo": {
+      "pinned": {
+        "note": "pinned for linux-aarch64 (linux-aarch64: Ubuntu 24.04 package binary, measured in a container); other platforms are unpinned",
+        "sha256": {
+          "linux-aarch64": "8fa2ede9e720e23f4e49694ae6314fcd392e0b178bb3bd6980159e6a877499f7"
+        },
+        "status": "pinned",
+        "version": {
+          "linux-aarch64": "20140814"
+        }
+      },
+      "version_cmd": [
+        "ewfinfo",
+        "-V"
+      ],
+      "version_regex": "ewfinfo (\\d+)"
+    },
+    "ewfverify": {
+      "pinned": {
+        "note": "pinned for linux-aarch64 (linux-aarch64: Ubuntu 24.04 package binary, measured in a container); other platforms are unpinned",
+        "sha256": {
+          "linux-aarch64": "8a3070f9dba03f83a259105fbd627201f87b814e8033c6418a5489969f02c7d3"
+        },
+        "status": "pinned",
+        "version": {
+          "linux-aarch64": "20140814"
+        }
+      },
+      "version_cmd": [
+        "ewfverify",
+        "-V"
+      ],
+      "version_regex": "ewfverify (\\d+)"
+    }
+  },
+  "catalogue": "libewf",
+  "id": "libewf",
+  "manifest_version": 1,
+  "operations": {
+    "info": {
+      "argv": [
+        "ewfinfo",
+        "{input}"
+      ],
+      "input_types": [
+        "image/ewf"
+      ],
+      "output_types": [
+        "metadata/acquisition"
+      ],
+      "params": {},
+      "parser": "libyal-info-text-v1",
+      "stdout_to": "ewfinfo.txt"
+    },
+    "verify": {
+      "argv": [
+        "ewfverify",
+        "-q",
+        "{input}"
+      ],
+      "input_types": [
+        "image/ewf"
+      ],
+      "output_types": [
+        "verdict/stored-hash"
+      ],
+      "params": {},
+      "parser": "ewfverify-text-v1",
+      "stdout_to": "ewfverify.txt"
+    }
+  },
+  "sandbox": {
+    "container_image": null,
+    "max_runtime_s": 86400,
+    "network": false
+  },
+  "summary": "libewf tools: E01 metadata (ewfinfo) and stored-hash verification (ewfverify)"
+}

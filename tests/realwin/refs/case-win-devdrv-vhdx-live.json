@@ -1,0 +1,32 @@
+﻿{
+    "size":  138412032,
+    "files":  {
+                  "docs/f43_0000.txt":  "9d2ebf699ae706a46e74c64f4e623bf85d0b14751f78edb3589bd48a46a78c61",
+                  "photos/2024/f43_0010.bin":  "2db44d471e4f82c5e6c0cd4d1706dcf9e972b393f7a9c06cc697781bdee51c8e",
+                  "docs/f43_0008.dat":  "5fdf6cb9c0d3913c186decc17921a7c5a48cd0d070f88bb735a051bcb4385e39",
+                  "archive/old/f43_0011.dat":  "c3658839c1669473068098d84ad99152963a9c15fc6c0f1fbc7b3b65ce74dec0",
+                  "docs/f43_0012.txt":  "16b31daac6943e65bef3a9463eb7c356314d5a88533b40308aa12d478aae7588",
+                  "photos/2024/f43_0002.dat":  "ff0fb2dcc0db070522fa673fea86b3c9dda160e705168967509912fa2a5ac5e8",
+                  "docs/f43_0016.bin":  "c92db987b2bd9f547c920d4b45568ae9023c965a7e86198de351aeb5aba82d1b",
+                  "data/f43_0013.bin":  "88471aa3fe0cead90bb972aed25aa6a35d9ead2f09285c44555bee3d26ec3fda",
+                  "data/f43_0001.bin":  "7a7634c09447802db1dc8ff516d7277286903c3c24a78d7dda4b36c87e1e6053",
+                  "data/f43_0009.txt":  "a6ef113a39769d4f6eeeef844bc48e0837afda0bf81e78e0e82476e4135a93e7",
+                  "data/f43_0017.dat":  "c17a33ebf1c864b24838387cb1bb920e6c11003325cc662758fb62ab11509b0b",
+                  "archive/old/f43_0003.txt":  "09e0c0a3955cf6b83789722fd15bc65720709490771a455bf998afd6f69923d9",
+                  "photos/2024/f43_0014.dat":  "4bd7ae86bdc5f2f79f261f6e0575826da8b41665796d5db588e2d2e4548a4f1a",
+                  "photos/2024/f43_0018.txt":  "b70fbfd7c0086157bc0a55578a59c6ba278a06b641e36e154c908aa89b3f37d9",
+                  "docs/f43_0004.bin":  "3e2f674f8ecc7ddc57cf0d45b05a3ca4286d26240687818f63f26461bde7740f",
+                  "photos/2024/f43_0006.txt":  "482809c2bd3eafe94550aba334b6262a8712c2b92da5e9e86a804440a621fcec",
+                  "data/f43_0005.dat":  "533b04f2e568086a5e79e95f769d051f89ff43fa005ef39da82928f81fdd6510",
+                  "archive/old/f43_0019.bin":  "508e47ccd9e6bf730a0646a2e8e1e1b6e0b0fbadd2ae39add8d51ba42703f1e7",
+                  "archive/old/f43_0007.bin":  "00042a79de82d1878985dca6408c30a049b2196bcc4c7c9582bdd3c78ab6c6d9",
+                  "archive/old/f43_0015.txt":  "ede0d434936f1502044cc45fb416302a3961f1e0442aa3aa27c58784a4c56df5"
+              },
+    "extents":  "VCN: 0x0        Clusters: 0x405      LCN: 0x17b400\nVCN: 0x405      Clusters: 0xffb      LCN: 0x17b805\nVCN: 0x1400     Clusters: 0x2b       LCN: 0x17c800\nVCN: 0x142b     Clusters: 0x1f7      LCN: 0x17c82b\nVCN: 0x1622     Clusters: 0x9        LCN: 0x17ca22\nVCN: 0x162b     Clusters: 0x42       LCN: 0x17ca2b\nVCN: 0x166d     Clusters: 0x4        LCN: 0x17ca6d\nVCN: 0x1671     Clusters: 0x10       LCN: 0x17ca71\nVCN: 0x1681     Clusters: 0x1        LCN: 0x17ca81\nVCN: 0x1682     Clusters: 0x3f       LCN: 0x17ca82\nVCN: 0x16c1     Clusters: 0xcc8      LCN: 0x17cac1\nVCN: 0x2389     Clusters: 0x2066     LCN: 0x17d789\nVCN: 0x43ef     Clusters: 0x1        LCN: 0x17f7ef\nVCN: 0x43f0     Clusters: 0xb        LCN: 0x17f7f0\nVCN: 0x43fb     Clusters: 0x5        LCN: 0x17f7fb\nVCN: 0x4400     Clusters: 0x70       LCN: 0x17f800\nVCN: 0x4470     Clusters: 0x1d1f     LCN: 0x17f874\nVCN: 0x618f     Clusters: 0x27b      LCN: 0x181593\nVCN: 0x640a     Clusters: 0x1ff6     LCN: 0x18180e",
+    "format":  "vhdx",
+    "host":  "DEVDRV",
+    "file_id":  "File ID is 0x00000000000007080000000000000003",
+    "path":  "V:\\vm\\live.vhdx",
+    "partition_offset":  16777216,
+    "sha256":  "f7cfa3653471ef5c8b8d64fae75cb23cde7f73ed2ce42d3626c66680d86d952e"
+}

@@ -1,0 +1,311 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "approval": [
+    "needs-secret",
+    "large-write"
+  ],
+  "capabilities": [],
+  "cli": {
+    "options": {
+      "background": {
+        "flag": "--background",
+        "kind": "bool"
+      },
+      "case": {
+        "flag": "--case",
+        "kind": "value"
+      },
+      "job_id": {
+        "flag": "--job-id",
+        "kind": "value"
+      },
+      "step_id": {
+        "flag": "--step-id",
+        "kind": "value"
+      },
+      "timeout": {
+        "flag": "--timeout",
+        "kind": "value"
+      }
+    },
+    "path": [
+      "run"
+    ],
+    "positional": [
+      "step"
+    ]
+  },
+  "effects": {
+    "destructive": false,
+    "long_running": true,
+    "needs_secret": "optional",
+    "network": false,
+    "reads_evidence": true,
+    "writes": "case_dir"
+  },
+  "evidence_params": [],
+  "expose": {
+    "mcp": true,
+    "utcp": true
+  },
+  "id": "run",
+  "input": {
+    "additionalProperties": false,
+    "properties": {
+      "background": {
+        "description": "start it as a job and return its id at once",
+        "type": "boolean"
+      },
+      "case": {
+        "description": "case folder (step log, manifests, approvals, jobs); default $AMANECER_CASE",
+        "type": "string"
+      },
+      "job_id": {
+        "description": "(internal) the job this run reports to",
+        "type": "string"
+      },
+      "step": {
+        "description": "step JSON, a file holding it (or a whole plan with --step-id), or - for stdin",
+        "type": "string"
+      },
+      "step_id": {
+        "description": "the step to run when STEP is a whole plan",
+        "type": "string"
+      },
+      "timeout": {
+        "description": "seconds before the step is stopped",
+        "type": "number"
+      }
+    },
+    "required": [
+      "step"
+    ],
+    "type": "object"
+  },
+  "manifest": false,
+  "output": {
+    "additionalProperties": false,
+    "properties": {
+      "amanecer_version": {
+        "type": "string"
+      },
+      "error": {
+        "anyOf": [
+          {
+            "type": "null"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "class": {
+                "enum": [
+                  "check_failed",
+                  "usage",
+                  "nothing_found",
+                  "interrupted",
+                  "failed",
+                  "timeout"
+                ]
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "class",
+              "message"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "exit_code": {
+        "minimum": 0,
+        "type": "integer"
+      },
+      "manifest": {
+        "anyOf": [
+          {
+            "type": "null"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "deterministic_sha256": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "output_root": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "outputs": {
+                "items": {
+                  "properties": {
+                    "path": {
+                      "type": "string"
+                    },
+                    "sha256": {
+                      "pattern": "^[0-9a-f]{64}$",
+                      "type": "string"
+                    },
+                    "size": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "path",
+                    "size",
+                    "sha256"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "path": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "path",
+              "deterministic_sha256",
+              "output_root",
+              "outputs"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "ok": {
+        "type": "boolean"
+      },
+      "op": {
+        "const": "run"
+      },
+      "result": {
+        "anyOf": [
+          {
+            "type": "null"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "lines": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "lines"
+            ],
+            "type": "object"
+          },
+          {
+            "anyOf": [
+              {
+                "properties": {
+                  "approvals_needed": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "duration_seconds": {
+                    "type": "number"
+                  },
+                  "est_write_bytes": {
+                    "type": "integer"
+                  },
+                  "exit_code": {
+                    "type": "integer"
+                  },
+                  "log_entry_sha256": {
+                    "type": "string"
+                  },
+                  "message": {
+                    "type": "string"
+                  },
+                  "result": {
+                    "type": [
+                      "object",
+                      "null"
+                    ]
+                  },
+                  "seq": {
+                    "type": "integer"
+                  },
+                  "status": {
+                    "enum": [
+                      "done",
+                      "failed",
+                      "approval_required"
+                    ]
+                  },
+                  "step_id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "step_id",
+                  "status",
+                  "exit_code"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "job_id": {
+                    "pattern": "^j-[0-9a-f]{16}$",
+                    "type": "string"
+                  },
+                  "poll": {
+                    "type": "string"
+                  },
+                  "result": {
+                    "type": "object"
+                  },
+                  "state": {
+                    "enum": [
+                      "queued",
+                      "running",
+                      "done",
+                      "failed",
+                      "approval_required"
+                    ]
+                  },
+                  "step_id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "job_id",
+                  "state"
+                ],
+                "type": "object"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "required": [
+      "op",
+      "amanecer_version",
+      "ok",
+      "exit_code",
+      "error",
+      "result",
+      "manifest"
+    ],
+    "type": "object"
+  },
+  "result_from": "native",
+  "steppable": false,
+  "summary": "execute one step (from plan) under every invariant, and log it"
+}

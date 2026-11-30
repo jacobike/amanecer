@@ -1,0 +1,6 @@
+# Comparators for undelete and carving. Offline use only (run with --network none).
+#   docker build -t amanecer-compare tests/compare
+#   docker build -t amanecer-carvecmp -f tests/compare/Dockerfile.carve tests/compare
+FROM amanecer-compare
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+      foremost scalpel extundelete ext4magic e2fsprogs xfsprogs dosfstools exfatprogs bc && rm -rf /var/lib/apt/lists/*

@@ -1,0 +1,9 @@
+# DMDE free edition, Linux console build, for an offline evaluation run (EULA 1.1 permits evaluation).
+# The binary is not part of this repository: download dmde-<ver>-lin64-con.zip from the vendor's site
+# yourself, unpack it into ./dmde next to this file, then build:
+#   docker build --platform linux/amd64 -t amanecer-dmde -f Dockerfile.dmde .
+# Run only with --network none.
+FROM --platform=linux/amd64 ubuntu:24.04
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends tmux \
+      && rm -rf /var/lib/apt/lists/*
+COPY dmde /opt/dmde

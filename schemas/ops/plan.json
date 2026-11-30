@@ -1,0 +1,305 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "approval": [],
+  "capabilities": [],
+  "cli": {
+    "options": {
+      "goal_file": {
+        "flag": "--goal-file",
+        "kind": "value"
+      },
+      "into": {
+        "flag": "--into",
+        "kind": "value"
+      },
+      "source": {
+        "flag": "--from",
+        "kind": "append"
+      }
+    },
+    "path": [
+      "plan"
+    ],
+    "positional": [
+      "goal"
+    ]
+  },
+  "effects": {
+    "destructive": false,
+    "long_running": false,
+    "needs_secret": "never",
+    "network": false,
+    "reads_evidence": false,
+    "writes": "none"
+  },
+  "evidence_params": [],
+  "expose": {
+    "mcp": true,
+    "utcp": true
+  },
+  "id": "plan",
+  "input": {
+    "additionalProperties": false,
+    "properties": {
+      "goal": {
+        "description": "free text, e.g. \"recover deleted photos\", or a JSON object",
+        "type": "string"
+      },
+      "goal_file": {
+        "description": "a structured goal as a JSON file",
+        "type": "string"
+      },
+      "into": {
+        "description": "the folder under which each step gets its output",
+        "type": "string"
+      },
+      "source": {
+        "description": "the input (repeatable)",
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "manifest": false,
+  "output": {
+    "additionalProperties": false,
+    "properties": {
+      "amanecer_version": {
+        "type": "string"
+      },
+      "error": {
+        "anyOf": [
+          {
+            "type": "null"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "class": {
+                "enum": [
+                  "check_failed",
+                  "usage",
+                  "nothing_found",
+                  "interrupted",
+                  "failed",
+                  "timeout"
+                ]
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "class",
+              "message"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "exit_code": {
+        "minimum": 0,
+        "type": "integer"
+      },
+      "manifest": {
+        "anyOf": [
+          {
+            "type": "null"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "deterministic_sha256": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "output_root": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "outputs": {
+                "items": {
+                  "properties": {
+                    "path": {
+                      "type": "string"
+                    },
+                    "sha256": {
+                      "pattern": "^[0-9a-f]{64}$",
+                      "type": "string"
+                    },
+                    "size": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "path",
+                    "size",
+                    "sha256"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "path": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "path",
+              "deterministic_sha256",
+              "output_root",
+              "outputs"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "ok": {
+        "type": "boolean"
+      },
+      "op": {
+        "const": "plan"
+      },
+      "result": {
+        "anyOf": [
+          {
+            "type": "null"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "lines": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "lines"
+            ],
+            "type": "object"
+          },
+          {
+            "properties": {
+              "executes_nothing": {
+                "const": true
+              },
+              "goal": {
+                "properties": {
+                  "want": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "want"
+                ],
+                "type": "object"
+              },
+              "matched_rules": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "notes": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "steps": {
+                "items": {
+                  "properties": {
+                    "approvals_needed": {
+                      "items": {
+                        "enum": [
+                          "needs-secret",
+                          "large-write"
+                        ]
+                      },
+                      "type": "array"
+                    },
+                    "est_write_bytes": {
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    "long_running": {
+                      "type": "boolean"
+                    },
+                    "op": {
+                      "type": "string"
+                    },
+                    "params": {
+                      "type": "object"
+                    },
+                    "step_id": {
+                      "pattern": "^s-[0-9a-f]{16}$",
+                      "type": "string"
+                    },
+                    "tool": {
+                      "type": "string"
+                    },
+                    "why": {
+                      "type": "string"
+                    },
+                    "writes": {
+                      "enum": [
+                        "none",
+                        "output_file",
+                        "output_dir",
+                        "case_dir"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "step_id",
+                    "op",
+                    "params",
+                    "why",
+                    "tool",
+                    "writes",
+                    "est_write_bytes",
+                    "approvals_needed",
+                    "long_running"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "goal",
+              "matched_rules",
+              "steps",
+              "notes",
+              "executes_nothing"
+            ],
+            "type": "object"
+          }
+        ]
+      }
+    },
+    "required": [
+      "op",
+      "amanecer_version",
+      "ok",
+      "exit_code",
+      "error",
+      "result",
+      "manifest"
+    ],
+    "type": "object"
+  },
+  "result_from": "native",
+  "steppable": false,
+  "summary": "turn a goal into proposed steps (executes nothing)"
+}

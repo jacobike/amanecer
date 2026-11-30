@@ -1,0 +1,100 @@
+{
+  "target": "x86_64-pc-windows-gnu",
+  "windows": "10.0.26200.0",
+  "binary_sha256": "a015903b5d14f4ffa673f4594ad316d88878a8cd327fa6b1ab14e92f32c6eae0",
+  "version": "0.2.0-alpha.0",
+  "raw": {
+    "amanecer_version": "0.2.0-alpha.0",
+    "error": null,
+    "exit_code": 0,
+    "manifest": null,
+    "ok": true,
+    "op": "image.info",
+    "result": {
+      "kind": "raw",
+      "path": "E:\\smoke.raw",
+      "size": 35
+    }
+  },
+  "ewf": {
+    "amanecer_version": "0.2.0-alpha.0",
+    "error": null,
+    "exit_code": 0,
+    "manifest": null,
+    "ok": true,
+    "op": "image.info",
+    "result": {
+      "acquisition_errors": [],
+      "bytes_per_sector": 512,
+      "chunks": 25,
+      "header": {
+        "a": "",
+        "av": "20140814",
+        "c": "",
+        "dc": "",
+        "e": "",
+        "m": "1795780546",
+        "md": "",
+        "n": "",
+        "ov": "Linux",
+        "p": "0",
+        "sn": "",
+        "t": "",
+        "u": "1795780546"
+      },
+      "kind": "ewf1 (.E01, 1 segment(s))",
+      "notes": [],
+      "path": "E:\\smoke.E01",
+      "sectors_per_chunk": 16,
+      "segments": [
+        "E:\\smoke.E01"
+      ],
+      "size": 199680,
+      "stored_md5": "f8d309dbe337460385163ce048b712f8",
+      "stored_sha1": "b637f463cc1f55f09f43c963ce4818cbeeef63be"
+    }
+  },
+  "stored_digest_check": {
+    "amanecer_version": "0.2.0-alpha.0",
+    "error": null,
+    "exit_code": 0,
+    "manifest": null,
+    "ok": true,
+    "op": "image.verify",
+    "result": {
+      "bad_chunks": {},
+      "checks": {
+        "md5": true,
+        "sha1": true
+      },
+      "computed": {
+        "md5": "f8d309dbe337460385163ce048b712f8",
+        "sha1": "b637f463cc1f55f09f43c963ce4818cbeeef63be"
+      },
+      "kind": "ewf1 (.E01, 1 segment(s))",
+      "stored": {
+        "md5": "f8d309dbe337460385163ce048b712f8",
+        "sha1": "b637f463cc1f55f09f43c963ce4818cbeeef63be"
+      },
+      "verified": true
+    }
+  },
+  "converted_media_sha256": "3048fe523218784ccad540cbc649709150f8624f4a3125e75adede06ac908607",
+  "verified_manifest": {
+    "amanecer_version": "0.2.0-alpha.0",
+    "error": null,
+    "exit_code": 0,
+    "manifest": null,
+    "ok": true,
+    "op": "verify-output",
+    "result": {
+      "extra": [],
+      "manifest": "O:\\amanecer-gnu-b3e919e28921404ca5b4672a6f336f0d\\converted.raw.amanecer-run.json",
+      "manifest_self_consistent": true,
+      "missing": [],
+      "modified": [],
+      "ok": 1,
+      "verified": true
+    }
+  }
+}

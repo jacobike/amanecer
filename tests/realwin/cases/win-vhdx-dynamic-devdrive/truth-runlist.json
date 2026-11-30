@@ -1,0 +1,117 @@
+[
+ {
+  "file_offset": 0,
+  "length": 4194304,
+  "host_offset": 5968494592
+ },
+ {
+  "file_offset": 4194304,
+  "length": 20480,
+  "host_offset": 5998903296
+ },
+ {
+  "file_offset": 4214784,
+  "length": 16756736,
+  "host_offset": 5998923776
+ },
+ {
+  "file_offset": 20971520,
+  "length": 176128,
+  "host_offset": 6015680512
+ },
+ {
+  "file_offset": 21147648,
+  "length": 2060288,
+  "host_offset": 6015856640
+ },
+ {
+  "file_offset": 23207936,
+  "length": 36864,
+  "host_offset": 6017916928
+ },
+ {
+  "file_offset": 23244800,
+  "length": 270336,
+  "host_offset": 6017953792
+ },
+ {
+  "file_offset": 23515136,
+  "length": 16384,
+  "host_offset": 6018224128
+ },
+ {
+  "file_offset": 23531520,
+  "length": 65536,
+  "host_offset": 6018240512
+ },
+ {
+  "file_offset": 23597056,
+  "length": 4096,
+  "host_offset": 6018306048
+ },
+ {
+  "file_offset": 23601152,
+  "length": 258048,
+  "host_offset": 6018310144
+ },
+ {
+  "file_offset": 23859200,
+  "length": 13889536,
+  "host_offset": 6018568192
+ },
+ {
+  "file_offset": 37748736,
+  "length": 33484800,
+  "host_offset": 6032457728
+ },
+ {
+  "file_offset": 71233536,
+  "length": 4096,
+  "host_offset": 6065942528
+ },
+ {
+  "file_offset": 71237632,
+  "length": 45056,
+  "host_offset": 6065946624
+ },
+ {
+  "file_offset": 71282688,
+  "length": 20480,
+  "host_offset": 6065991680
+ },
+ {
+  "file_offset": 71303168,
+  "length": 6463488,
+  "host_offset": 6066012160
+ },
+ {
+  "file_offset": 77766656,
+  "length": 4960256,
+  "host_offset": 6072475648
+ },
+ {
+  "file_offset": 82726912,
+  "length": 22130688,
+  "host_offset": 6077435904
+ },
+ {
+  "file_offset": 104857600,
+  "length": 33554432,
+  "host_offset": 6100615168
+ },
+ {
+  "file_offset": 138412032,
+  "length": 33554432,
+  "host_offset": 6207569920
+ },
+ {
+  "file_offset": 171966464,
+  "length": 17444864,
+  "host_offset": 6292504576
+ },
+ {
+  "file_offset": 189411328,
+  "length": 16109568,
+  "host_offset": 6309949440
+ }
+]

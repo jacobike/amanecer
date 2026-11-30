@@ -1,0 +1,351 @@
+{
+  "baseline": {
+    "version": "0.1.0",
+    "distribution_version": "0.1.0",
+    "python": "3.12.13",
+    "native": false
+  },
+  "rust_version": "0.2.0-alpha.0",
+  "platform": "macOS-27.2.1-x86_64-arm-64bit",
+  "rust_cli_sha256": "7cd2261ccb68bb453d5b92fab4d78c0a481a0d394c872401aabe93610f09fdb6",
+  "rust_reader_sha256": "55d4cae6347ce0b33562065beb4a22582f46500256b24fff77988ef489252abe",
+  "repeats": 11,
+  "media_mib": 64,
+  "workloads": [
+    {
+      "workload": "image info, raw",
+      "python_ms": 280.821,
+      "rust_ms": 16.87,
+      "speedup": 16.646,
+      "python_samples_ms": [
+        274.415,
+        282.167,
+        271.054,
+        276.773,
+        279.196,
+        288.816,
+        278.526,
+        290.236,
+        280.821,
+        304.862,
+        300.686
+      ],
+      "rust_samples_ms": [
+        16.968,
+        15.969,
+        16.222,
+        15.094,
+        16.86,
+        17.66,
+        17.04,
+        15.42,
+        16.87,
+        16.986,
+        17.0
+      ]
+    },
+    {
+      "workload": "image info, sparse VHDX",
+      "python_ms": 238.782,
+      "rust_ms": 19.065,
+      "speedup": 12.525,
+      "python_samples_ms": [
+        246.995,
+        246.557,
+        228.904,
+        245.076,
+        217.441,
+        244.303,
+        228.18,
+        231.301,
+        238.856,
+        238.782,
+        235.68
+      ],
+      "rust_samples_ms": [
+        17.575,
+        19.342,
+        18.377,
+        19.124,
+        19.065,
+        18.345,
+        18.311,
+        19.508,
+        19.146,
+        17.77,
+        21.504
+      ]
+    },
+    {
+      "workload": "image verify, Ex01",
+      "python_ms": 140.946,
+      "rust_ms": 19.129,
+      "speedup": 7.368,
+      "python_samples_ms": [
+        138.12,
+        141.413,
+        130.404,
+        155.864,
+        135.975,
+        126.526,
+        130.278,
+        166.923,
+        144.96,
+        142.439,
+        140.946
+      ],
+      "rust_samples_ms": [
+        17.698,
+        17.43,
+        32.474,
+        25.013,
+        19.878,
+        18.335,
+        19.368,
+        19.009,
+        18.892,
+        19.129,
+        20.227
+      ]
+    },
+    {
+      "workload": "probe --quick, sparse VHDX",
+      "python_ms": 250.693,
+      "rust_ms": 18.092,
+      "speedup": 13.857,
+      "python_samples_ms": [
+        247.843,
+        262.131,
+        240.229,
+        254.371,
+        238.87,
+        250.726,
+        243.179,
+        245.399,
+        250.693,
+        255.433,
+        267.941
+      ],
+      "rust_samples_ms": [
+        17.783,
+        19.579,
+        17.565,
+        18.54,
+        16.656,
+        17.789,
+        18.509,
+        18.199,
+        18.818,
+        18.092,
+        17.958
+      ]
+    },
+    {
+      "workload": "verify-output, large raw",
+      "python_ms": 264.114,
+      "rust_ms": 244.131,
+      "speedup": 1.082,
+      "python_samples_ms": [
+        284.968,
+        266.097,
+        263.457,
+        272.758,
+        261.639,
+        261.467,
+        269.172,
+        261.992,
+        260.225,
+        269.262,
+        264.114
+      ],
+      "rust_samples_ms": [
+        246.68,
+        239.167,
+        249.928,
+        253.779,
+        240.507,
+        248.595,
+        255.671,
+        244.131,
+        230.095,
+        241.905,
+        236.341
+      ]
+    },
+    {
+      "workload": "tools list, full index",
+      "python_ms": 503.692,
+      "rust_ms": 18.467,
+      "speedup": 27.275,
+      "python_samples_ms": [
+        543.549,
+        519.363,
+        507.381,
+        502.702,
+        495.303,
+        512.039,
+        500.52,
+        499.169,
+        487.257,
+        503.692,
+        506.398
+      ],
+      "rust_samples_ms": [
+        18.145,
+        20.031,
+        19.386,
+        18.83,
+        17.879,
+        18.161,
+        20.206,
+        18.155,
+        18.432,
+        18.467,
+        18.586
+      ]
+    },
+    {
+      "workload": "sequential read + SHA-256, raw",
+      "python_ms": 209.801,
+      "rust_ms": 213.831,
+      "speedup": 0.981,
+      "python_samples_ms": [
+        201.342,
+        209.507,
+        204.162,
+        210.995,
+        209.823,
+        222.295,
+        210.758,
+        210.665,
+        205.5,
+        209.801,
+        205.163
+      ],
+      "rust_samples_ms": [
+        213.831,
+        206.498,
+        218.476,
+        236.334,
+        202.176,
+        218.585,
+        220.982,
+        212.976,
+        208.56,
+        209.81,
+        228.286
+      ],
+      "media_bytes": 67108864,
+      "python_mib_s": 305.1,
+      "rust_mib_s": 299.3
+    },
+    {
+      "workload": "sequential read + SHA-256, vhdx",
+      "python_ms": 228.653,
+      "rust_ms": 211.905,
+      "speedup": 1.079,
+      "python_samples_ms": [
+        234.099,
+        228.653,
+        228.56,
+        227.967,
+        230.655,
+        231.05,
+        220.353,
+        229.058,
+        233.801,
+        227.187,
+        227.018
+      ],
+      "rust_samples_ms": [
+        216.015,
+        211.905,
+        214.546,
+        212.757,
+        211.044,
+        205.798,
+        206.14,
+        205.671,
+        215.387,
+        213.877,
+        205.975
+      ],
+      "media_bytes": 67108864,
+      "python_mib_s": 279.9,
+      "rust_mib_s": 302.0
+    },
+    {
+      "workload": "image convert, sparse VHDX + manifest",
+      "python_ms": 562.392,
+      "rust_ms": 448.675,
+      "speedup": 1.253,
+      "python_samples_ms": [
+        554.437,
+        557.81,
+        565.845,
+        571.25,
+        579.585,
+        582.137,
+        587.181,
+        562.392,
+        552.668,
+        545.926,
+        548.329
+      ],
+      "rust_samples_ms": [
+        436.279,
+        441.233,
+        458.614,
+        448.675,
+        515.472,
+        462.659,
+        453.627,
+        517.27,
+        444.552,
+        442.618,
+        423.463
+      ],
+      "media_bytes": 67108864,
+      "python_mib_s": 113.8,
+      "rust_mib_s": 142.6
+    }
+  ],
+  "environment": {
+    "runtime": "Rosetta 2",
+    "sysctl_proc_translated": 1,
+    "mach_o_architectures": {
+      "python": "x86_64",
+      "cli": "x86_64",
+      "reader": "x86_64"
+    },
+    "host_cpu": "Apple M5 Pro",
+    "host_model": "Mac17,8",
+    "rust_source_sha256": "dd5af3d44578234aaaecf4d12019dbebd7995ed6b0e742371ec77636aeecc586",
+    "vendored_source_sha256": "a094a3506dd91bd128a35cb8bcfe678b40560b3764d9c1a49906bdd86a969c89",
+    "baseline_wheel_sha256": "e04e8318be4104c83818a34a6ab2e87d194b97a70915c6ffe9799a9469d95b50",
+    "rustc": {
+      "LLVM version": "23.1.5",
+      "binary": "rustc",
+      "commit-date": "2026-11-25",
+      "commit-hash": "20ddd01716a87c0fcf06ae4752d85a4abc15bcdf",
+      "host": "x86_64-apple-darwin",
+      "release": "1.100.1"
+    },
+    "started_utc": "2026-11-29T16:20:48.920278+00:00",
+    "finished_utc": "2026-11-29T16:21:41.000442+00:00",
+    "background_process_counts_start_end": [
+      {
+        "qemu-system-x86_64": 1,
+        "rustc": 0,
+        "cargo": 0,
+        "docker": 3
+      },
+      {
+        "qemu-system-x86_64": 1,
+        "rustc": 0,
+        "cargo": 0,
+        "docker": 2
+      }
+    ]
+  }
+}

@@ -1,0 +1,386 @@
+[
+ {
+  "variant": "512-c1",
+  "damage": "none",
+  "attachments": 23,
+  "readpst": {
+   "exact": 23,
+   "false_ok": 0
+  },
+  "pffexport": {
+   "exact": 23,
+   "false_ok": 0
+  },
+  "amanecer_export": {
+   "exact": 23,
+   "false_ok": 0
+  },
+  "amanecer_rebuild": {
+   "exact": 23,
+   "false_ok": 0
+  }
+ },
+ {
+  "variant": "512-c1",
+  "damage": "head",
+  "attachments": 23,
+  "readpst": {
+   "exact": 0,
+   "false_ok": 0
+  },
+  "pffexport": {
+   "exact": 0,
+   "false_ok": 0
+  },
+  "amanecer_direct_error": "not a Unicode PST/OST header (rebuild it first: amanecer pst rebuild)",
+  "amanecer_export": {
+   "exact": 0,
+   "false_ok": 0
+  },
+  "amanecer_rebuild": {
+   "exact": 23,
+   "false_ok": 0
+  }
+ },
+ {
+  "variant": "512-c1",
+  "damage": "heavy",
+  "attachments": 23,
+  "readpst": {
+   "exact": 0,
+   "false_ok": 0
+  },
+  "pffexport": {
+   "exact": 0,
+   "false_ok": 0
+  },
+  "amanecer_direct_error": "not a Unicode PST/OST header (rebuild it first: amanecer pst rebuild)",
+  "amanecer_export": {
+   "exact": 0,
+   "false_ok": 0
+  },
+  "amanecer_rebuild": {
+   "exact": 11,
+   "false_ok": 0
+  }
+ },
+ {
+  "variant": "512-c1",
+  "damage": "trees",
+  "attachments": 23,
+  "readpst": {
+   "exact": 0,
+   "false_ok": 0
+  },
+  "pffexport": {
+   "exact": 0,
+   "false_ok": 0
+  },
+  "amanecer_export": {
+   "exact": 0,
+   "false_ok": 0
+  },
+  "amanecer_rebuild": {
+   "exact": 20,
+   "false_ok": 0
+  }
+ },
+ {
+  "variant": "512-c1",
+  "damage": "btpages",
+  "attachments": 23,
+  "readpst": {
+   "exact": 0,
+   "false_ok": 0
+  },
+  "pffexport": {
+   "exact": 0,
+   "false_ok": 0
+  },
+  "amanecer_export": {
+   "exact": 0,
+   "false_ok": 0
+  },
+  "amanecer_rebuild": {
+   "exact": 23,
+   "false_ok": 0
+  }
+ },
+ {
+  "variant": "512-c1",
+  "damage": "middle",
+  "attachments": 23,
+  "readpst": {
+   "exact": 22,
+   "false_ok": 1
+  },
+  "pffexport": {
+   "exact": 22,
+   "false_ok": 1
+  },
+  "amanecer_export": {
+   "exact": 22,
+   "false_ok": 1
+  },
+  "amanecer_rebuild": {
+   "exact": 22,
+   "false_ok": 0
+  }
+ },
+ {
+  "variant": "4k-c1",
+  "damage": "none",
+  "attachments": 23,
+  "readpst": {
+   "exact": 23,
+   "false_ok": 0
+  },
+  "pffexport": {
+   "exact": 23,
+   "false_ok": 0
+  },
+  "amanecer_export": {
+   "exact": 23,
+   "false_ok": 0
+  },
+  "amanecer_rebuild": {
+   "exact": 23,
+   "false_ok": 0
+  }
+ },
+ {
+  "variant": "4k-c1",
+  "damage": "head",
+  "attachments": 23,
+  "readpst": {
+   "exact": 0,
+   "false_ok": 0
+  },
+  "pffexport": {
+   "exact": 0,
+   "false_ok": 0
+  },
+  "amanecer_direct_error": "not a Unicode PST/OST header (rebuild it first: amanecer pst rebuild)",
+  "amanecer_export": {
+   "exact": 0,
+   "false_ok": 0
+  },
+  "amanecer_rebuild": {
+   "exact": 23,
+   "false_ok": 0
+  }
+ },
+ {
+  "variant": "4k-c1",
+  "damage": "heavy",
+  "attachments": 23,
+  "readpst": {
+   "exact": 0,
+   "false_ok": 0
+  },
+  "pffexport": {
+   "exact": 0,
+   "false_ok": 0
+  },
+  "amanecer_direct_error": "not a Unicode PST/OST header (rebuild it first: amanecer pst rebuild)",
+  "amanecer_export": {
+   "exact": 0,
+   "false_ok": 0
+  },
+  "amanecer_rebuild": {
+   "exact": 21,
+   "false_ok": 0
+  }
+ },
+ {
+  "variant": "4k-c1",
+  "damage": "trees",
+  "attachments": 23,
+  "readpst": {
+   "exact": 0,
+   "false_ok": 0
+  },
+  "pffexport": {
+   "exact": 0,
+   "false_ok": 0
+  },
+  "amanecer_export": {
+   "exact": 0,
+   "false_ok": 0
+  },
+  "amanecer_rebuild": {
+   "exact": 20,
+   "false_ok": 0
+  }
+ },
+ {
+  "variant": "4k-c1",
+  "damage": "btpages",
+  "attachments": 23,
+  "readpst": {
+   "exact": 0,
+   "false_ok": 0
+  },
+  "pffexport": {
+   "exact": 0,
+   "false_ok": 0
+  },
+  "amanecer_export": {
+   "exact": 0,
+   "false_ok": 0
+  },
+  "amanecer_rebuild": {
+   "exact": 23,
+   "false_ok": 0
+  }
+ },
+ {
+  "variant": "4k-c1",
+  "damage": "middle",
+  "attachments": 23,
+  "readpst": {
+   "exact": 18,
+   "false_ok": 1
+  },
+  "pffexport": {
+   "exact": 18,
+   "false_ok": 1
+  },
+  "amanecer_export": {
+   "exact": 18,
+   "false_ok": 1
+  },
+  "amanecer_rebuild": {
+   "exact": 18,
+   "false_ok": 0
+  }
+ },
+ {
+  "variant": "4k-c1-zsingle",
+  "damage": "none",
+  "attachments": 23,
+  "readpst": {
+   "exact": 0,
+   "false_ok": 0
+  },
+  "pffexport": {
+   "exact": 23,
+   "false_ok": 0
+  },
+  "amanecer_export": {
+   "exact": 23,
+   "false_ok": 0
+  },
+  "amanecer_rebuild": {
+   "exact": 23,
+   "false_ok": 0
+  }
+ },
+ {
+  "variant": "4k-c1-zsingle",
+  "damage": "head",
+  "attachments": 23,
+  "readpst": {
+   "exact": 0,
+   "false_ok": 0
+  },
+  "pffexport": {
+   "exact": 0,
+   "false_ok": 0
+  },
+  "amanecer_direct_error": "not a Unicode PST/OST header (rebuild it first: amanecer pst rebuild)",
+  "amanecer_export": {
+   "exact": 0,
+   "false_ok": 0
+  },
+  "amanecer_rebuild": {
+   "exact": 23,
+   "false_ok": 0
+  }
+ },
+ {
+  "variant": "4k-c1-zsingle",
+  "damage": "heavy",
+  "attachments": 23,
+  "readpst": {
+   "exact": 0,
+   "false_ok": 0
+  },
+  "pffexport": {
+   "exact": 0,
+   "false_ok": 0
+  },
+  "amanecer_direct_error": "not a Unicode PST/OST header (rebuild it first: amanecer pst rebuild)",
+  "amanecer_export": {
+   "exact": 0,
+   "false_ok": 0
+  },
+  "amanecer_rebuild": {
+   "exact": 19,
+   "false_ok": 0
+  }
+ },
+ {
+  "variant": "4k-c1-zsingle",
+  "damage": "trees",
+  "attachments": 23,
+  "readpst": {
+   "exact": 0,
+   "false_ok": 0
+  },
+  "pffexport": {
+   "exact": 0,
+   "false_ok": 0
+  },
+  "amanecer_export": {
+   "exact": 0,
+   "false_ok": 0
+  },
+  "amanecer_rebuild": {
+   "exact": 20,
+   "false_ok": 0
+  }
+ },
+ {
+  "variant": "4k-c1-zsingle",
+  "damage": "btpages",
+  "attachments": 23,
+  "readpst": {
+   "exact": 0,
+   "false_ok": 0
+  },
+  "pffexport": {
+   "exact": 0,
+   "false_ok": 0
+  },
+  "amanecer_export": {
+   "exact": 0,
+   "false_ok": 0
+  },
+  "amanecer_rebuild": {
+   "exact": 23,
+   "false_ok": 0
+  }
+ },
+ {
+  "variant": "4k-c1-zsingle",
+  "damage": "middle",
+  "attachments": 23,
+  "readpst": {
+   "exact": 0,
+   "false_ok": 0
+  },
+  "pffexport": {
+   "exact": 18,
+   "false_ok": 1
+  },
+  "amanecer_export": {
+   "exact": 18,
+   "false_ok": 1
+  },
+  "amanecer_rebuild": {
+   "exact": 18,
+   "false_ok": 0
+  }
+ }
+]

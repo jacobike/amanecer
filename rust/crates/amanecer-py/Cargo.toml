@@ -1,0 +1,22 @@
+[package]
+name = "amanecer-py"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "amanecer_engine"
+crate-type = ["cdylib"]
+test = false
+doctest = false
+
+[build-dependencies]
+pyo3-build-config = "0.27"
+
+[dependencies]
+amanecer-mail = { path = "../amanecer-mail" }
+amanecer-fs.workspace = true
+amanecer-io.workspace = true
+amanecer-ops.workspace = true
+pyo3.workspace = true

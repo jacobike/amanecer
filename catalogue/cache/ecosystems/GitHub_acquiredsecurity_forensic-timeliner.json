@@ -1,0 +1,14 @@
+{
+ "api": "ecosystems",
+ "derived": {
+  "archived": false,
+  "latest_tag": null,
+  "latest_tag_at": null,
+  "licence": "other",
+  "open_issues": 5,
+  "pushed_at": "2026-02-26T16:55:53.000Z"
+ },
+ "fetched_at": "2026-11-27",
+ "http_status": 200,
+ "key": "GitHub/acquiredsecurity/forensic-timeliner"
+}

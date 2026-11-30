@@ -1,0 +1,14 @@
+{
+ "api": "ecosystems",
+ "derived": {
+  "archived": false,
+  "latest_tag": null,
+  "latest_tag_at": null,
+  "licence": null,
+  "open_issues": 0,
+  "pushed_at": "2026-10-20T22:14:57.000Z"
+ },
+ "fetched_at": "2026-11-27",
+ "http_status": 200,
+ "key": "GitHub/Abyss-W4tcher/volatility3-symbols"
+}

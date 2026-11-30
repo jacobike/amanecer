@@ -1,0 +1,111 @@
+{
+  "binaries": {
+    "qemu-img": {
+      "pinned": {
+        "note": "pinned for darwin-arm64, linux-aarch64 (darwin-arm64: Homebrew build; linux-aarch64: Ubuntu 24.04 package binary, measured in a container); other platforms are unpinned",
+        "sha256": {
+          "darwin-arm64": "9700138fb0464bdf494e3fa6a1a4368abdc44b5edc847fcd2ae3a7b94917a11e",
+          "linux-aarch64": "f26da24f8a7fd880ab13f6fcabf42d099fb68ea86df5de0c55e6faadfe2d9a6e"
+        },
+        "status": "pinned",
+        "version": {
+          "darwin-arm64": "11.1.3",
+          "linux-aarch64": "8.2.2"
+        }
+      },
+      "version_cmd": [
+        "qemu-img",
+        "--version"
+      ],
+      "version_regex": "qemu-img version (\\S+)"
+    }
+  },
+  "catalogue": null,
+  "id": "qemu-img",
+  "manifest_version": 1,
+  "operations": {
+    "convert": {
+      "argv": [
+        "qemu-img",
+        "convert",
+        "-O",
+        "raw",
+        "{input}",
+        "{output}/disk.raw"
+      ],
+      "input_types": [
+        "container/qcow2",
+        "container/vmdk",
+        "container/vhdx",
+        "container/vhd",
+        "container/vdi"
+      ],
+      "output_types": [
+        "image/raw"
+      ],
+      "params": {
+        "format": {
+          "argv": [
+            "-f",
+            "{format}"
+          ],
+          "type": "enum",
+          "values": [
+            "raw",
+            "qcow2",
+            "vmdk",
+            "vhdx",
+            "vpc",
+            "vdi"
+          ]
+        }
+      },
+      "parser": "outputs-v1",
+      "stdout_to": null
+    },
+    "info": {
+      "argv": [
+        "qemu-img",
+        "info",
+        "--output=json",
+        "{input}"
+      ],
+      "input_types": [
+        "container/qcow2",
+        "container/vmdk",
+        "container/vhdx",
+        "container/vhd",
+        "container/vdi",
+        "image/raw"
+      ],
+      "output_types": [
+        "metadata/virtual-disk"
+      ],
+      "params": {
+        "format": {
+          "argv": [
+            "-f",
+            "{format}"
+          ],
+          "type": "enum",
+          "values": [
+            "raw",
+            "qcow2",
+            "vmdk",
+            "vhdx",
+            "vpc",
+            "vdi"
+          ]
+        }
+      },
+      "parser": "qemu-img-info-json-v1",
+      "stdout_to": "qemu-img-info.json"
+    }
+  },
+  "sandbox": {
+    "container_image": null,
+    "max_runtime_s": 86400,
+    "network": false
+  },
+  "summary": "qemu-img: virtual disk metadata (info) and conversion to raw (convert)"
+}

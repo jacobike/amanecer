@@ -1,0 +1,202 @@
+{
+ "commit": "c6ed344115661de213efbaacb8f345a8eb9721d8",
+ "entries": [
+  {
+   "name": "AVML",
+   "section": "Software",
+   "url": "https://github.com/microsoft/avml"
+  },
+  {
+   "name": "BPFVol3",
+   "section": "Misc",
+   "url": "https://github.com/vobst/BPFVol3"
+  },
+  {
+   "name": "btf2json",
+   "section": "Misc",
+   "url": "https://github.com/vobst/btf2json"
+  },
+  {
+   "name": "Digital Collector",
+   "section": "Software",
+   "url": "https://cellebrite.com/en/digital-collector/"
+  },
+  {
+   "name": "dwarf2json",
+   "section": "Memory Analysis",
+   "url": "https://github.com/volatilityfoundation/dwarf2json"
+  },
+  {
+   "name": "ETW Scan",
+   "section": "Misc",
+   "url": "https://github.com/JPCERTCC/etw-scan"
+  },
+  {
+   "name": "EVTXtract",
+   "section": "Misc",
+   "url": "https://github.com/williballenthin/EVTXtract"
+  },
+  {
+   "name": "FEX Memory Imager",
+   "section": "Software",
+   "url": "https://getdataforensics.com/product/fex-memory-imager/"
+  },
+  {
+   "name": "fmem",
+   "section": "Software",
+   "url": "https://github.com/NateBrune/fmem"
+  },
+  {
+   "name": "FTK Imager",
+   "section": "Software",
+   "url": "https://www.exterro.com/digital-forensics-software/ftk-imager"
+  },
+  {
+   "name": "LEMON",
+   "section": "Software",
+   "url": "https://github.com/eurecom-s3/lemon"
+  },
+  {
+   "name": "LiME",
+   "section": "Software",
+   "url": "https://github.com/504ensicsLabs/LiME"
+  },
+  {
+   "name": "MAGNET DumpIt for Linux",
+   "section": "Software",
+   "url": "https://github.com/MagnetForensics/dumpit-linux"
+  },
+  {
+   "name": "MAGNET DumpIt for Windows",
+   "section": "Software",
+   "url": "https://www.magnetforensics.com/resources/magnet-dumpit-for-windows/"
+  },
+  {
+   "name": "MAGNET RAM",
+   "section": "Software",
+   "url": "https://www.magnetforensics.com/resources/magnet-ram-capture/"
+  },
+  {
+   "name": "memflow",
+   "section": "Memory Analysis",
+   "url": "https://github.com/memflow/memflow"
+  },
+  {
+   "name": "Memoryze",
+   "section": "Memory Analysis",
+   "url": "https://web.archive.org/web/20220519011256/https://www.fireeye.com/services/freeware/memoryze.html"
+  },
+  {
+   "name": "MemProcFS",
+   "section": "Memory Analysis",
+   "url": "https://github.com/ufrisk/MemProcFS"
+  },
+  {
+   "name": "MemProcFS-Analyzer",
+   "section": "Misc",
+   "url": "https://github.com/evild3ad/MemProcFS-Analyzer"
+  },
+  {
+   "name": "mquire",
+   "section": "Memory Analysis",
+   "url": "https://github.com/trailofbits/mquire"
+  },
+  {
+   "name": "Orochi",
+   "section": "Memory Analysis",
+   "url": "https://github.com/LDO-CERT/orochi"
+  },
+  {
+   "name": "PCILeech",
+   "section": "Hardware",
+   "url": "https://github.com/ufrisk/pcileech"
+  },
+  {
+   "name": "Ram Capturer",
+   "section": "Software",
+   "url": "https://belkasoft.com/ram-capturer"
+  },
+  {
+   "name": "Redline",
+   "section": "Memory Analysis",
+   "url": "https://fireeye.market/apps/211364"
+  },
+  {
+   "name": "Rekall",
+   "section": "Memory Analysis",
+   "url": "https://github.com/google/rekall"
+  },
+  {
+   "name": "Surge",
+   "section": "Software",
+   "url": "https://www.volexity.com/products-overview/surge/"
+  },
+  {
+   "name": "varc",
+   "section": "Software",
+   "url": "https://github.com/cado-security/varc"
+  },
+  {
+   "name": "Volafox",
+   "section": "Memory Analysis",
+   "url": "https://github.com/n0fate/volafox"
+  },
+  {
+   "name": "Volatility",
+   "section": "Memory Analysis",
+   "url": "https://github.com/volatilityfoundation/volatility"
+  },
+  {
+   "name": "Volatility MCP Server",
+   "section": "Memory Analysis",
+   "url": "https://github.com/bornpresident/Volatility-MCP-Server"
+  },
+  {
+   "name": "Volatility Workbench",
+   "section": "Memory Analysis",
+   "url": "https://www.osforensics.com/tools/volatility-workbench.html"
+  },
+  {
+   "name": "Volatility3",
+   "section": "Memory Analysis",
+   "url": "https://github.com/volatilityfoundation/volatility3"
+  },
+  {
+   "name": "Volatility3 Inodes Plugin",
+   "section": "Misc",
+   "url": "https://github.com/forensicxlab/volatility3_plugins/blob/main/inodes.py"
+  },
+  {
+   "name": "Volatility3 Prefetch Plugin",
+   "section": "Misc",
+   "url": "https://github.com/forensicxlab/volatility3_plugins/blob/main/prefetch.py"
+  },
+  {
+   "name": "volatility3-symbols",
+   "section": "Misc",
+   "url": "https://github.com/Abyss-W4tcher/volatility3-symbols"
+  },
+  {
+   "name": "Volcano",
+   "section": "Memory Analysis",
+   "url": "https://www.volexity.com/products-overview/volcano"
+  },
+  {
+   "name": "VolWeb",
+   "section": "Memory Analysis",
+   "url": "https://github.com/k1nd0ne/VolWeb"
+  },
+  {
+   "name": "WinDbg",
+   "section": "Memory Analysis",
+   "url": "https://docs.microsoft.com/en-us/windows-hardware/drivers/debugger/debugger-download-tools"
+  },
+  {
+   "name": "Winpmem",
+   "section": "Software",
+   "url": "https://github.com/Velocidex/WinPmem"
+  }
+ ],
+ "licence": "CC0-1.0",
+ "upstream": "https://github.com/digitalisx/awesome-memory-forensics"
+}
