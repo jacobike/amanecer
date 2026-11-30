@@ -1,6 +1,7 @@
 """Fast unit tests (no Docker). Run: python -m unittest discover -s tests"""
 import hashlib
 import os
+import random
 import struct
 import sys
 import tempfile
@@ -215,12 +216,14 @@ def _walk(f, ib, cbent):
 class TestPstRebuild(unittest.TestCase):
     def test_rebuild_from_surviving_structures(self):
         size = 64 * 1024 * 8
-        buf = bytearray(os.urandom(size))               # "encrypted" everywhere
+        # A fixed seed: random filler can by chance hold a second block trailer with a wrong CRC.
+        rng = random.Random(20261130)
+        buf = bytearray(rng.randbytes(size))            # "encrypted" everywhere
         blocks = {}
         ib = 0x8000
         for i in range(60):                             # 60 surviving data blocks
             bid = 0x100 + 4 * i
-            payload = os.urandom(100 + 37 * i)
+            payload = rng.randbytes(100 + 37 * i)
             raw = _block(bid, ib, payload)
             buf[ib:ib + len(raw)] = raw
             blocks[bid] = (ib, len(payload))
