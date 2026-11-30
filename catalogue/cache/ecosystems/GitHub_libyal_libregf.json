@@ -1,0 +1,14 @@
+{
+ "api": "ecosystems",
+ "derived": {
+  "archived": false,
+  "latest_tag": null,
+  "latest_tag_at": null,
+  "licence": "lgpl-3.0",
+  "open_issues": 3,
+  "pushed_at": "2026-11-07T13:50:29.000Z"
+ },
+ "fetched_at": "2026-11-27",
+ "http_status": 200,
+ "key": "GitHub/libyal/libregf"
+}

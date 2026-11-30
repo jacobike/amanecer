@@ -1,0 +1,14 @@
+{
+ "api": "ecosystems",
+ "derived": {
+  "archived": false,
+  "latest_tag": null,
+  "latest_tag_at": null,
+  "licence": "bsd-3-clause",
+  "open_issues": 172,
+  "pushed_at": "2026-10-27T11:53:52.000Z"
+ },
+ "fetched_at": "2026-11-27",
+ "http_status": 200,
+ "key": "GitHub/VirusTotal/yara"
+}

@@ -1,0 +1,366 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "approval": [
+    "large-write"
+  ],
+  "capabilities": [],
+  "cli": {
+    "options": {
+      "extra_hashes": {
+        "flag": "--extra-hashes",
+        "kind": "bool"
+      },
+      "log": {
+        "flag": "--log",
+        "kind": "value"
+      },
+      "no_hash_inputs": {
+        "flag": "--no-hash-inputs",
+        "kind": "bool"
+      },
+      "no_run_summary": {
+        "flag": "--no-run-summary",
+        "kind": "bool"
+      },
+      "param": {
+        "flag": "--param",
+        "kind": "append"
+      },
+      "quarantine_archive": {
+        "flag": "--quarantine-archive",
+        "kind": "bool"
+      },
+      "read_only_outputs": {
+        "flag": "--read-only-outputs",
+        "kind": "bool"
+      },
+      "scan": {
+        "flag": "--scan",
+        "kind": "bool"
+      },
+      "strict": {
+        "flag": "--strict",
+        "kind": "bool"
+      },
+      "timeout": {
+        "flag": "--timeout",
+        "kind": "value"
+      },
+      "unsandboxed": {
+        "flag": "--unsandboxed",
+        "kind": "bool"
+      },
+      "verify_stored_hash": {
+        "flag": "--verify-stored-hash",
+        "kind": "bool"
+      }
+    },
+    "path": [
+      "adapter",
+      "run"
+    ],
+    "positional": [
+      "id",
+      "operation",
+      "input",
+      "output"
+    ]
+  },
+  "effects": {
+    "destructive": false,
+    "long_running": true,
+    "needs_secret": "never",
+    "network": false,
+    "reads_evidence": true,
+    "writes": "output_dir"
+  },
+  "evidence_params": [
+    "input"
+  ],
+  "expose": {
+    "mcp": true,
+    "utcp": true
+  },
+  "id": "adapter.run",
+  "input": {
+    "additionalProperties": false,
+    "properties": {
+      "extra_hashes": {
+        "description": "also record MD5 and SHA-1 of inputs and outputs",
+        "type": "boolean"
+      },
+      "id": {
+        "type": "string"
+      },
+      "input": {
+        "type": "string"
+      },
+      "log": {
+        "description": "write the run manifest (JSON) to FILE, created new; default: amanecer-run.json in the output folder, or OUTPUT.amanecer-run.json for a file output",
+        "type": "string"
+      },
+      "no_hash_inputs": {
+        "description": "do not hash the inputs (huge inputs); the manifest records that it was skipped",
+        "type": "boolean"
+      },
+      "no_run_summary": {
+        "description": "do not write the human-readable amanecer-run.txt next to the manifest",
+        "type": "boolean"
+      },
+      "operation": {
+        "type": "string"
+      },
+      "output": {
+        "type": "string"
+      },
+      "param": {
+        "description": "a declared, typed parameter",
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "quarantine_archive": {
+        "description": "move recovered files into QUARANTINE-untrusted-recovered-files-DO-NOT-OPEN-ON-A-WORKSTATION.zip (no password; the name is the warning)",
+        "type": "boolean"
+      },
+      "read_only_outputs": {
+        "description": "outputs mode 0444 instead of 0644",
+        "type": "boolean"
+      },
+      "scan": {
+        "description": "scan every output with ClamAV (clamscan/clamdscan, if installed) and record the result in output-safety.json",
+        "type": "boolean"
+      },
+      "strict": {
+        "description": "refuse (instead of warning) when the output is on the same file system or disk as an input",
+        "type": "boolean"
+      },
+      "timeout": {
+        "description": "seconds before the tool is stopped",
+        "type": "number"
+      },
+      "unsandboxed": {
+        "description": "run without a sandbox when none is available (recorded in the manifest)",
+        "type": "boolean"
+      },
+      "verify_stored_hash": {
+        "description": "recompute an E01/AFF4 image's stored hash before running and record the result",
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "id",
+      "operation",
+      "input",
+      "output"
+    ],
+    "type": "object"
+  },
+  "manifest": true,
+  "output": {
+    "additionalProperties": false,
+    "properties": {
+      "amanecer_version": {
+        "type": "string"
+      },
+      "error": {
+        "anyOf": [
+          {
+            "type": "null"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "class": {
+                "enum": [
+                  "check_failed",
+                  "usage",
+                  "nothing_found",
+                  "interrupted",
+                  "failed",
+                  "timeout"
+                ]
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "class",
+              "message"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "exit_code": {
+        "minimum": 0,
+        "type": "integer"
+      },
+      "manifest": {
+        "anyOf": [
+          {
+            "type": "null"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "deterministic_sha256": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "output_root": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "outputs": {
+                "items": {
+                  "properties": {
+                    "path": {
+                      "type": "string"
+                    },
+                    "sha256": {
+                      "pattern": "^[0-9a-f]{64}$",
+                      "type": "string"
+                    },
+                    "size": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "path",
+                    "size",
+                    "sha256"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "path": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "path",
+              "deterministic_sha256",
+              "output_root",
+              "outputs"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "ok": {
+        "type": "boolean"
+      },
+      "op": {
+        "const": "adapter.run"
+      },
+      "result": {
+        "anyOf": [
+          {
+            "type": "null"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "lines": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "lines"
+            ],
+            "type": "object"
+          },
+          {
+            "properties": {
+              "adapter": {
+                "type": "string"
+              },
+              "argv": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "exit_code": {
+                "type": "integer"
+              },
+              "files": {
+                "items": {
+                  "properties": {
+                    "status": {
+                      "enum": [
+                        "complete (unchecked)",
+                        "lost"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "path",
+                    "size",
+                    "sha256",
+                    "status"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "operation": {
+                "type": "string"
+              },
+              "records": {
+                "items": {
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "sandbox": {
+                "type": "string"
+              },
+              "summary": {
+                "type": "object"
+              },
+              "unsandboxed": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "adapter",
+              "operation",
+              "argv",
+              "sandbox",
+              "exit_code",
+              "records",
+              "files",
+              "summary"
+            ],
+            "type": "object"
+          }
+        ]
+      }
+    },
+    "required": [
+      "op",
+      "amanecer_version",
+      "ok",
+      "exit_code",
+      "error",
+      "result",
+      "manifest"
+    ],
+    "type": "object"
+  },
+  "result_from": "native",
+  "steppable": true,
+  "summary": "run one adapter operation on an input into a new or empty folder"
+}

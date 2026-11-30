@@ -1,0 +1,127 @@
+[
+ {
+  "file_offset": 0,
+  "length": 65536,
+  "host_offset": 1860829184
+ },
+ {
+  "file_offset": 65536,
+  "length": 983040,
+  "host_offset": 1855782912
+ },
+ {
+  "file_offset": 1048576,
+  "length": 393216,
+  "host_offset": 1853030400
+ },
+ {
+  "file_offset": 1441792,
+  "length": 393216,
+  "host_offset": 1852506112
+ },
+ {
+  "file_offset": 1835008,
+  "length": 262144,
+  "host_offset": 1847001088
+ },
+ {
+  "file_offset": 2097152,
+  "length": 65536,
+  "host_offset": 1847263232
+ },
+ {
+  "file_offset": 2162688,
+  "length": 1966080,
+  "host_offset": 1863385088
+ },
+ {
+  "file_offset": 4128768,
+  "length": 262144,
+  "host_offset": 1865351168
+ },
+ {
+  "file_offset": 4390912,
+  "length": 1900544,
+  "host_offset": 1865613312
+ },
+ {
+  "file_offset": 6291456,
+  "length": 65536,
+  "host_offset": 1867513856
+ },
+ {
+  "file_offset": 6356992,
+  "length": 1179648,
+  "host_offset": 1867579392
+ },
+ {
+  "file_offset": 7536640,
+  "length": 4653056,
+  "host_offset": 1868759040
+ },
+ {
+  "file_offset": 12189696,
+  "length": 393216,
+  "host_offset": 1873412096
+ },
+ {
+  "file_offset": 12582912,
+  "length": 65536,
+  "host_offset": 1873805312
+ },
+ {
+  "file_offset": 12648448,
+  "length": 65536,
+  "host_offset": 1873870848
+ },
+ {
+  "file_offset": 12713984,
+  "length": 131072,
+  "host_offset": 1873936384
+ },
+ {
+  "file_offset": 12845056,
+  "length": 196608,
+  "host_offset": 1874067456
+ },
+ {
+  "file_offset": 13041664,
+  "length": 131072,
+  "host_offset": 1874264064
+ },
+ {
+  "file_offset": 13172736,
+  "length": 196608,
+  "host_offset": 1874395136
+ },
+ {
+  "file_offset": 13369344,
+  "length": 1376256,
+  "host_offset": 1874591744
+ },
+ {
+  "file_offset": 14745600,
+  "length": 1835008,
+  "host_offset": 1875968000
+ },
+ {
+  "file_offset": 16580608,
+  "length": 17039360,
+  "host_offset": 1877803008
+ },
+ {
+  "file_offset": 33619968,
+  "length": 42663936,
+  "host_offset": 1907032064
+ },
+ {
+  "file_offset": 76283904,
+  "length": 1441792,
+  "host_offset": 1949696000
+ },
+ {
+  "file_offset": 77725696,
+  "length": 28672,
+  "host_offset": 1951137792
+ }
+]

@@ -1,0 +1,24 @@
+[workspace]
+members = ["crates/*"]
+resolver = "2"
+
+[workspace.package]
+version = "0.2.0-alpha.1"
+edition = "2021"
+license = "GPL-3.0-or-later"
+publish = false
+
+[workspace.dependencies]
+amanecer-adapters = { path = "crates/amanecer-adapters" }
+amanecer-fs = { path = "crates/amanecer-fs" }
+amanecer-io = { path = "crates/amanecer-io" }
+amanecer-manifest = { path = "crates/amanecer-manifest" }
+amanecer-mcp = { path = "crates/amanecer-mcp" }
+amanecer-model = { path = "crates/amanecer-model" }
+amanecer-ops = { path = "crates/amanecer-ops" }
+amanecer-native = { package = "amanecer-kernels", path = "crates/amanecer-kernels", default-features = false }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["arbitrary_precision"] }
+sha2 = "0.11"
+zip = { version = "9", default-features = false, features = ["deflate"] }
+pyo3 = { version = "0.29", features = ["abi3-py310", "extension-module"] }

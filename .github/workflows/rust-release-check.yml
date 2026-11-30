@@ -1,0 +1,117 @@
+name: Rust release reproducibility
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  RUST_RELEASE: '1.100.1'
+  CYCLONEDX_VERSION: '0.5.10'
+  MATURIN_RELEASE: '1.16.0'
+
+jobs:
+  release-build:
+    name: ${{ matrix.target }} / ${{ matrix.replica }}
+    strategy:
+      fail-fast: false
+      matrix:
+        target:
+          - x86_64-unknown-linux-musl
+          - aarch64-unknown-linux-musl
+          - x86_64-apple-darwin
+          - aarch64-apple-darwin
+          - x86_64-pc-windows-msvc
+        replica: [first, second]
+        include:
+          - target: x86_64-unknown-linux-musl
+            runner: ubuntu-24.04
+          - target: aarch64-unknown-linux-musl
+            runner: ubuntu-24.04-arm
+          - target: x86_64-apple-darwin
+            runner: macos-15-intel
+          - target: aarch64-apple-darwin
+            runner: macos-15
+          - target: x86_64-pc-windows-msvc
+            runner: windows-2025
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 35
+    env:
+      TARGET: ${{ matrix.target }}
+    steps:
+      - name: Preserve repository line endings
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c # v6.0.0
+        if: runner.os != 'Linux'
+        with:
+          python-version: '3.12'
+      - name: Build and test macOS or Windows release
+        if: runner.os != 'Linux'
+        shell: bash
+        run: |
+          set -euo pipefail
+          rustup toolchain install "$RUST_RELEASE" --profile minimal --target "$TARGET"
+          export RUSTUP_TOOLCHAIN="$RUST_RELEASE"
+          cargo install cargo-cyclonedx --version "$CYCLONEDX_VERSION" --locked
+          cargo fetch --locked --manifest-path rust/Cargo.toml
+          python -m pip install --disable-pip-version-check --only-binary=:all: "maturin==$MATURIN_RELEASE"
+          python tools/check_rust_release.py --target "$TARGET" --single-build --c-api --sbom \
+            --vendor-source --output "$RUNNER_TEMP/amanecer/proof"
+          python tools/check_release_wheel.py "$RUNNER_TEMP/amanecer/proof" --single-build
+      - name: Build and test musl release on Alpine
+        if: runner.os == 'Linux'
+        shell: bash
+        env:
+          RUST_ALPINE: rust@sha256:8d0e82abfdf9a38071e07cabc5afba4ddbe077631a80e4e742a760c38beadc33
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/amanecer"
+          SOURCE_DATE_EPOCH=$(git log -1 --format=%ct)
+          export SOURCE_DATE_EPOCH
+          docker run --rm -e TARGET -e RUST_RELEASE -e CYCLONEDX_VERSION -e MATURIN_RELEASE -e SOURCE_DATE_EPOCH \
+            -v "$GITHUB_WORKSPACE:/workspace:ro" -v "$RUNNER_TEMP/amanecer:/out" -w /workspace \
+            "$RUST_ALPINE" sh -euc '
+              apk add --no-cache build-base binutils patchelf python3 py3-pip
+              rustup toolchain install "$RUST_RELEASE" --profile minimal --target "$TARGET"
+              export RUSTUP_TOOLCHAIN="$RUST_RELEASE"
+              case "$TARGET" in
+                x86_64-unknown-linux-musl)
+                  export CARGO_TARGET_X86_64_UNKNOWN_LINUX_MUSL_LINKER=cc CC_x86_64_unknown_linux_musl=cc ;;
+                aarch64-unknown-linux-musl)
+                  export CARGO_TARGET_AARCH64_UNKNOWN_LINUX_MUSL_LINKER=cc CC_aarch64_unknown_linux_musl=cc ;;
+                *) exit 2 ;;
+              esac
+              cargo install cargo-cyclonedx --version "$CYCLONEDX_VERSION" --locked
+              cargo fetch --locked --manifest-path rust/Cargo.toml
+              python3 -m venv /tmp/amanecer-release-python
+              python=/tmp/amanecer-release-python/bin/python
+              "$python" -m pip install --disable-pip-version-check --only-binary=:all: "maturin==$MATURIN_RELEASE"
+              "$python" tools/check_rust_release.py --target "$TARGET" --single-build --c-api --sbom \
+                --vendor-source --output /out/proof
+              "$python" tools/check_release_wheel.py /out/proof --single-build
+            '
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: proof-${{ matrix.target }}-${{ matrix.replica }}
+          path: ${{ runner.temp }}/amanecer/proof
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 4
+
+  compare:
+    needs: release-build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          pattern: proof-*
+          path: release-proofs
+      - run: python3 tools/compare_rust_release.py release-proofs --with-wheel

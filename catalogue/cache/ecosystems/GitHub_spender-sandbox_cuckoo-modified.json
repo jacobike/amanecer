@@ -1,0 +1,14 @@
+{
+ "api": "ecosystems",
+ "derived": {
+  "archived": false,
+  "latest_tag": null,
+  "latest_tag_at": null,
+  "licence": null,
+  "open_issues": 173,
+  "pushed_at": "2017-11-21T14:35:34.000Z"
+ },
+ "fetched_at": "2026-11-27",
+ "http_status": 200,
+ "key": "GitHub/spender-sandbox/cuckoo-modified"
+}

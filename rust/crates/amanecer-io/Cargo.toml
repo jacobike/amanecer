@@ -1,0 +1,35 @@
+[package]
+name = "amanecer-io"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+amanecer-native = { workspace = true, features = ["salvage-zlib"] }
+adler2 = "2"
+bzip2 = "0.6"
+flate2 = "1"
+md-5 = "0.11"
+sha1 = "0.11"
+sha3 = "0.11"
+argon2 = { version = "0.5", default-features = false, features = ["alloc", "zeroize"] }
+base64 = "0.22"
+ripemd = "0.2"
+pbkdf2 = { version = "0.13", default-features = false, features = ["hmac"] }
+subtle = "2"
+serde.workspace = true
+serde_json.workspace = true
+blake2 = "0.11"
+oxttl = "0.1"
+oxrdf = "0.2"
+percent-encoding = "2"
+sha2.workspace = true
+zip.workspace = true
+zstd-rs = "=0.1.0"
+aes = { version = "0.9.4", features = ["zeroize"] }
+aes-ccm-key = { package = "aes", version = "0.8", features = ["zeroize"] }
+ccm = "0.5"
+cbc = { version = "0.2.1", features = ["zeroize"] }
+xts-mode = "0.6.0"
+zeroize = "1.9.2"

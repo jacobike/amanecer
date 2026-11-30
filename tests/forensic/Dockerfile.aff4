@@ -1,0 +1,6 @@
+# pyaff4 (Apache-2.0, the AFF4 reference implementation in Python) for cross-checking AFF4 input.
+# Its pinned dependencies (PyYAML 5.4, fastchunking, aff4-snappy) need Cython < 3 and a compiler.
+FROM python:3.9
+RUN pip install --no-cache-dir "cython<3" wheel "setuptools<70" \
+ && pip install --no-cache-dir --no-build-isolation "pyyaml==5.4" \
+ && pip install --no-cache-dir --no-build-isolation pyaff4 "pycryptodome<3.21"

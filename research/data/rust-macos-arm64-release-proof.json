@@ -1,0 +1,28 @@
+{
+  "source_sha256": "dd5af3d44578234aaaecf4d12019dbebd7995ed6b0e742371ec77636aeecc586",
+  "archive_sha256": "971e020e69bdacbdd5280c7f26a1dd7da6839ed13261fa1915fcf4315c6cb55d",
+  "target": "aarch64-apple-darwin",
+  "smoke": {
+    "cli_version": "0.2.0-alpha.0",
+    "cli_image_info": true,
+    "cli_provenance_sha256": "b39e8a4819b20168a55e5903e3e6c9d35667f8bb2419035ea31dee134c50b662",
+    "c_api_image_info": true
+  },
+  "engine_wheel": {
+    "engine_sbom_sha256": "d9cfe58550460fda8758ad98aaf18f531c913c4f105b37537b12fdc00eab2d97",
+    "independent_builds": 2,
+    "installed_image_info": true,
+    "installed_image_verify_manifest": true,
+    "maturin": "1.16.0",
+    "target": "aarch64-apple-darwin",
+    "vendored_source_sha256": "a094a3506dd91bd128a35cb8bcfe678b40560b3764d9c1a49906bdd86a969c89",
+    "wheel": "amanecer_engine-0.2.0a0-cp310-abi3-macosx_11_0_arm64.whl",
+    "wheel_sha256": "080bcb8c2699dbcadc0bdc8eee594f77772fdaa4c2ef86891c8522965b8e7578"
+  },
+  "embedded_wheel_sha256": {
+    "licenses/LICENSE": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+    "licenses/NOTICE": "45f811e833d6790248c9b42758c86021bafe08fb19084d162420deed32823ed5",
+    "licenses/zlib-third-party-license.txt": "dfa6a7467a83eee4d0ce8ba52b369043620966d8a5f91539db073f61d01616e2",
+    "sboms/amanecer-engine-wheel.cdx.json": "d9cfe58550460fda8758ad98aaf18f531c913c4f105b37537b12fdc00eab2d97"
+  }
+}

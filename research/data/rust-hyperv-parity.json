@@ -1,0 +1,38 @@
+{
+ "match": true,
+ "python": {
+  "exit": 0,
+  "seconds": 100.5,
+  "outputs": 575,
+  "best": {
+   "hv-vhdx-dynamic": "140/140 in vhdx00_1058b000",
+   "hv-vhd-dynamic": "100/100 in vhd00_f18d000",
+   "hv-avhdx-checkpoint": "112/120 in chain-vhdx03_474bd000",
+   "hv-vhdx-fixed": "80/80 in vhdx01_2048b000"
+  },
+  "vouched_but_unknown_content": 15,
+  "containers_exact": [
+   "hv-vhdx-fixed"
+  ]
+ },
+ "rust": {
+  "exit": 0,
+  "seconds": 22.0,
+  "outputs": 575,
+  "best": {
+   "hv-vhdx-dynamic": "140/140 in vhdx00_1058b000",
+   "hv-vhd-dynamic": "100/100 in vhd00_f18d000",
+   "hv-avhdx-checkpoint": "112/120 in chain-vhdx03_474bd000",
+   "hv-vhdx-fixed": "80/80 in vhdx01_2048b000"
+  },
+  "vouched_but_unknown_content": 15,
+  "containers_exact": [
+   "hv-vhdx-fixed"
+  ]
+ },
+ "difference": {
+  "only_python": [],
+  "only_rust": [],
+  "changed": []
+ }
+}

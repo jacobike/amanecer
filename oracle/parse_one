@@ -1,0 +1,182 @@
+#!/usr/bin/env python3
+"""Compare independent parser outcomes on a raw file or the checked-in disk and codec corpus."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import random
+import struct
+import subprocess
+import sys
+import tempfile
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+os.environ["AMANECER_NATIVE"] = "0"
+WHOLE_GUEST = 64 << 20
+DAMAGED = 16          # damaged copies replayed per container seed
+ENTRY_NOTES = 1024    # warnings about single table entries the Rust reader keeps
+
+
+def entry_notes(notes):
+    """The notes with at most ENTRY_NOTES warnings about single table entries, as Rust keeps them."""
+    out, seen = [], 0
+    for note in notes:
+        if " grain directory names grain table " in note and note.endswith(" twice"):
+            seen += 1
+            if seen > ENTRY_NOTES:
+                continue
+        out.append(note)
+    return out
+
+
+def damage(rng, data, extents):
+    """One to three small changes to the metadata of a container: a byte, a field, a zeroed run or a cut."""
+    data = bytearray(data)
+    for _ in range(rng.choice((1, 1, 1, 2, 3))):
+        if rng.random() < 0.6:
+            lo, hi = 0, min(len(data), 4096)
+        else:
+            offset, piece = rng.choice(extents)
+            lo, hi = offset, min(len(data), offset + min(len(piece), 8192))
+        if hi - lo < 16:
+            continue
+        style = rng.randrange(5)
+        if style == 0:
+            data[rng.randrange(lo, hi)] = rng.randrange(256)
+        elif style in (1, 2):
+            width = rng.choice((2, 4, 8))
+            at = rng.randrange(lo, hi - width) // width * width
+            data[at:at + width] = rng.choice((b"\xff" * width, bytes(width), b"\x7f" + b"\xff" * (width - 1),
+                                              b"\xff" * (width - 1) + b"\x7f", b"\x00" * (width - 1) + b"\x01",
+                                              b"\x01" + b"\x00" * (width - 1), rng.randbytes(width)))
+        elif style == 3:
+            at = rng.randrange(lo, hi)
+            length = min(rng.choice((16, 64, 512)), hi - at)
+            data[at:at + length] = bytes(length)
+        else:
+            del data[rng.randrange(lo, hi) if rng.random() < 0.3 else rng.randrange(len(data)):]
+    return bytes(data)
+
+
+def python_parse(target, path):
+    if target == "vdisk":
+        from amanecer.core.imageformats.vdisk import VDiskImage
+        stage = "open"
+        try:
+            with VDiskImage(str(path)) as image:
+                info = image.info()
+                stage = "read"
+                offsets = (0, image.size // 2, max(0, image.size - 4096))
+                hashes = [hashlib.sha256(image.read(p, min(4096, image.size - p))).hexdigest()
+                          for p in offsets]
+                whole = None
+                if image.size <= WHOLE_GUEST:      # the whole guest, when it is small enough to read
+                    whole = hashlib.sha256()
+                    for p in range(0, image.size, 1 << 20):
+                        whole.update(image.read(p, min(1 << 20, image.size - p)))
+                    whole = whole.hexdigest()
+                return {k: info[k] for k in ("kind", "size", "block_size", "stored_blocks")} | {
+                    "notes": entry_notes(info["notes"]), "samples": hashes, "sha256": whole}
+        except ValueError as err:
+            if str(err) == "not a VMDK, VHD, VHDX, qcow2 or VDI file":
+                return {"stage": stage, "error": "unrecognized"}
+            return {"stage": stage, "error": "invalid-layout"}
+        except NotImplementedError:
+            return {"stage": stage, "error": "unsupported"}
+        except (struct.error, IndexError, ZeroDivisionError, OverflowError, OSError):
+            # damage the reference meets with an uncaught error is refused all the same
+            return {"stage": stage, "error": "invalid-layout"}
+    from amanecer.core.imageformats.compress import _lz4_py, _snappy_py
+    try:
+        data = path.read_bytes()
+        decoded = _lz4_py(data, 65536) if target == "lz4" else _snappy_py(data)
+    except (ValueError, IndexError):
+        # The public wrappers convert a short input's IndexError to ValueError.
+        return {"stage": "decode", "error": "invalid-block"}
+    return {"size": len(decoded), "sha256": hashlib.sha256(decoded).hexdigest()}
+
+
+def corpus(tmp):
+    sys.path.insert(0, str(ROOT / "tests/fuzz"))
+    from sparse import unpack
+    for seed in sorted((ROOT / "tests/fuzz/corpus").glob("c*.seed")):
+        size, extents = unpack(seed.read_bytes())
+        path = tmp / seed.stem
+        with path.open("wb") as f:
+            f.truncate(size)
+            for offset, data in extents:
+                f.seek(offset)
+                f.write(data)
+        yield "vdisk", path, "ok"
+        short = path.with_suffix(path.suffix + ".header-only")
+        with path.open("rb") as f:
+            short.write_bytes(f.read(96))
+        yield "vdisk", short, "reject"
+        if "qcow2" in seed.name:
+            continue
+        # Damaged and cut copies: both readers must read, or refuse, alike.
+        rng = random.Random(seed.name)
+        whole = path.read_bytes()
+        for index in range(DAMAGED):
+            bad = path.with_suffix(path.suffix + f".damaged-{index}")
+            bad.write_bytes(damage(rng, whole, extents))
+            yield "vdisk", bad, None
+            bad.unlink()
+    for target, cases in {
+        "vdisk": [(bytes(512), "unrecognized")],
+        "snappy": [(b"\x05\x10hello", "ok"), (b"", "invalid-block")],
+        "lz4": [(b"\x50hello", "ok"), (b"\xf0", "invalid-block")],
+    }.items():
+        for i, (data, expected) in enumerate(cases):
+            path = tmp / f"{target}-{i}"
+            path.write_bytes(data)
+            yield target, path, expected
+    # cargo-fuzz keeps raw bytes in corpus and minimized crash artifacts.
+    for tree in ("corpus", "artifacts"):
+        folder = ROOT / "native/fuzz" / tree / "decompress"
+        for path in sorted(folder.glob("*")):
+            if path.is_file():
+                for codec in ("snappy", "lz4"):
+                    yield codec, path, None
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("target", choices=("vdisk", "snappy", "lz4"), nargs="?")
+    parser.add_argument("inputs", nargs="*", type=Path)
+    parser.add_argument("--corpus", action="store_true")
+    parser.add_argument("--rust", type=Path, default=ROOT / ("rust/target/debug/examples/parse_one" +
+                        (".exe" if os.name == "nt" else "")))
+    parser.add_argument("--python-worker", action="store_true", help=argparse.SUPPRESS)
+    args = parser.parse_args()
+    if args.python_worker:
+        print(json.dumps(python_parse(args.target, args.inputs[0])))
+        return 0
+    if args.corpus == bool(args.target) or bool(args.inputs) != bool(args.target):
+        parser.error("supply --corpus or TARGET INPUT [INPUT ...]")
+    failures = count = 0
+    with tempfile.TemporaryDirectory() as folder:
+        inputs = corpus(Path(folder)) if args.corpus else ((args.target, p, None) for p in args.inputs)
+        for target, path, expected in inputs:
+            count += 1
+            result = {}
+            for key, command in (("python", [sys.executable, __file__, "--python-worker"]), ("rust", [args.rust])):
+                try:
+                    child = subprocess.run([*command, target, path], capture_output=True, timeout=15, check=True)
+                    result[key] = json.loads(child.stdout)
+                except (subprocess.SubprocessError, ValueError, OSError) as err:
+                    result[key] = {"worker_failure": str(err), "stderr": (getattr(err, "stderr", b"") or b"").decode(errors="replace")[-1500:]}
+            py, rs = result.values()
+            outcome = py.get("error", "ok")
+            ok = "worker_failure" not in py and py == rs and (
+                expected is None or outcome == expected or (expected == "reject" and outcome != "ok"))
+            print(json.dumps({"input": path.name, "target": target, "match": ok, **result}))
+            failures += not ok
+    print(f"{count - failures}/{count} parser replays matched", file=sys.stderr)
+    return int(bool(failures))
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,39 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: [redacted]
+Username: WINDOWS-TEST-A\tester
+RunAs User: WINDOWS-TEST-A\tester
+Configuration Name: 
+Machine: WINDOWS-TEST-A (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\WINDOWS\system32\WindowsPowerShell\v1.0\PowerShell.exe
+Process ID: 4568
+PSVersion: 5.1.26100.9444
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9444
+BuildVersion: 10.0.26100.9444
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is O:\bitlocker-transcript.txt
+WARNING: ACTIONS REQUIRED:
+
+1. Save this numerical recovery password in a secure location away from your computer:
+
+383130-466158-207152-115852-281699-108933-159390-316789
+
+To prevent data loss, save this password immediately. This password helps ensure that you can unlock the encrypted volume.
+WARNING: ACTIONS REQUIRED:
+
+1. Save this numerical recovery password in a secure location away from your computer:
+
+253638-240669-204919-551221-259842-410839-261866-549483
+
+To prevent data loss, save this password immediately. This password helps ensure that you can unlock the encrypted volume.
+X: 100%
+Y: 100%
+**********************
+Windows PowerShell transcript end
+End time: [redacted]
+**********************

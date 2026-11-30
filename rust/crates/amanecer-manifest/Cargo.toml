@@ -1,0 +1,13 @@
+[package]
+name = "amanecer-manifest"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+md-5 = "0.11"
+sha1 = "0.11"
+sha2.workspace = true
+serde.workspace = true
+serde_json.workspace = true

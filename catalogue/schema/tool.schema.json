@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://amanecer.invalid/schemas/catalogue-tool.json",
+  "title": "amanecer capability catalogue: tool entry",
+  "description": "From docs/design/0.2-architecture.md section 5.2. Additions over the abridged design: closed_basis, provenance, nist_functions, links, turbinia_jobs, kape_modules.",
+  "type": "object",
+  "required": ["id", "name", "tier", "licence", "source", "capabilities", "maintenance"],
+  "additionalProperties": false,
+  "properties": {
+    "id":   { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$" },
+    "name": { "type": "string" },
+    "tier": { "enum": ["absorbed", "adapter", "reference", "absorb-candidate"],
+              "description": "reference = catalogued, not integrated (open or closed; see `closed`). Not the same as the coverage-mapping status `reference`, which means closed-only, verified." },
+    "closed": { "type": "boolean", "default": false },
+    "closed_basis": { "type": "string", "description": "why closed is set (curated, or no public source found)" },
+    "licence": {
+      "type": "object",
+      "required": ["spdx", "verified"],
+      "additionalProperties": false,
+      "properties": {
+        "spdx": { "type": "string", "description": "SPDX expression for the project as a whole; NOASSERTION when unknown" },
+        "verified": { "enum": ["per-file", "repo-licence-file", "readme-claim", "none"] },
+        "files": {
+          "type": "array",
+          "items": {
+            "type": "object", "required": ["path", "spdx", "copyable"],
+            "properties": {
+              "path": { "type": "string" },
+              "spdx": { "type": "string" },
+              "copyable": { "type": "boolean", "description": "compatible with GPL-3.0-or-later for porting" },
+              "checked_at_commit": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "source": {
+      "type": "object", "required": ["forge", "url"],
+      "additionalProperties": false,
+      "properties": {
+        "forge": { "enum": ["github", "gitlab", "sourceforge", "savannah", "codeberg", "other", "none"] },
+        "url": { "type": "string", "format": "uri" }
+      }
+    },
+    "maintenance": {
+      "type": "object",
+      "required": ["refreshed_at"],
+      "additionalProperties": false,
+      "properties": {
+        "last_commit": { "type": ["string", "null"], "format": "date" },
+        "last_release": { "type": ["string", "null"], "format": "date" },
+        "last_release_version": { "type": ["string", "null"] },
+        "open_issues": { "type": ["integer", "null"] },
+        "archived": { "type": "boolean" },
+        "refreshed_at": { "type": "string", "format": "date-time" },
+        "status": { "enum": ["active", "quiet", "stale", "archived", "unknown"] }
+      }
+    },
+    "adapter": {
+      "type": "object",
+      "description": "present when tier = adapter",
+      "required": ["pinned_version", "invocation", "install"],
+      "additionalProperties": false,
+      "properties": {
+        "pinned_version": { "type": "string" },
+        "pinned_sha256": { "type": "object", "additionalProperties": { "type": "string" } },
+        "install": { "type": "object", "additionalProperties": { "type": "string" },
+                     "description": "keys: apt, dnf, brew, winget, source" },
+        "invocation": { "enum": ["subprocess", "library"] },
+        "manifest": { "type": "string", "description": "path to adapters/<id>.json" }
+      }
+    },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["format", "operation", "damage", "validation"],
+        "additionalProperties": false,
+        "properties": {
+          "format": { "type": "string" },
+          "operation": { "enum": ["detect", "read", "list", "extract", "carve", "reassemble", "repair", "decrypt", "convert", "verify"] },
+          "damage": { "enum": ["intact", "deleted", "fragmented", "truncated", "head-encrypted", "intermittent-encrypted", "metadata-lost", "member-missing", "chain-broken", "fake-capacity"] },
+          "validation": {
+            "type": "object", "required": ["status"],
+            "properties": {
+              "status": { "enum": ["passed", "failed", "partial", "not-run", "unverified-claim"] },
+              "cases": { "type": "array", "items": { "type": "string" } },
+              "amanecer_version": { "type": "string" },
+              "run_manifest_sha256": { "type": "string" }
+            }
+          },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "nist_functions": { "type": "array", "items": { "type": "integer" }, "description": "NIST CFTC ff_ids listing this tool" },
+    "turbinia_jobs": { "type": "array", "items": { "type": "string" } },
+    "kape_modules": { "type": "array", "items": { "type": "string" }, "description": "paths in catalogue/sources/kape/modules.json" },
+    "links": { "type": "array", "items": { "type": "string", "format": "uri" } },
+    "provenance": {
+      "type": "array",
+      "description": "where each fact in this entry came from",
+      "items": {
+        "type": "object", "required": ["fact", "source", "licence"],
+        "additionalProperties": false,
+        "properties": {
+          "fact": { "type": "string" },
+          "source": { "type": "string" },
+          "licence": { "type": "string" },
+          "commit": { "type": "string" }
+        }
+      }
+    },
+    "sources": { "type": "array", "items": { "type": "string" }, "description": "URLs or research/*.md anchors that support the entry" }
+  }
+}

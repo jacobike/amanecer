@@ -1,0 +1,4136 @@
+{
+ "cache_dates": [
+  "2026-11-27"
+ ],
+ "generated_by": "tools/catalogue/enrich.py",
+ "note": "Derived facts only. Maintenance from repos.ecosyste.ms; licence from deps.dev, ecosyste.ms and ClearlyDefined. Cache: catalogue/cache/.",
+ "tools": {
+  "achoir": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "gpl-2.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "gpl-2.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2022-06-20",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 1,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "stale"
+   },
+   "repo": "GitHub/OMENScan/AChoir"
+  },
+  "acquire": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "agpl-3.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "agpl-3.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-08-12",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 59,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/fox-it/acquire"
+  },
+  "aift": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "agpl-3.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "agpl-3.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-06-13",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 0,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/FlipForensics/AIFT"
+  },
+  "aircrack-ng": {
+   "ecosystems_http": 200,
+   "licence_depsdev": "GPL-2.0",
+   "licence_ecosystems": "gpl-2.0",
+   "licence_matches_entry": true,
+   "licence_spdx_observed": "GPL-2.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-10-09",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 452,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/aircrack-ng/aircrack-ng"
+  },
+  "aleapp": {
+   "ecosystems_http": 200,
+   "licence_depsdev": "MIT",
+   "licence_ecosystems": "mit",
+   "licence_matches_entry": true,
+   "licence_spdx_observed": "MIT",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-11-23",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 34,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/abrignoni/ALEAPP"
+  },
+  "aletheia": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "mit",
+   "licence_matches_entry": true,
+   "licence_spdx_observed": "mit",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-11-12",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 6,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/daniellerch/aletheia"
+  },
+  "alex": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "gpl-3.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "gpl-3.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-11-21",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 1,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/prosch88/ALEX"
+  },
+  "apfs-fuse": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "gpl-2.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "gpl-2.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2024-08-13",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 132,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "quiet"
+   },
+   "repo": "GitHub/sgan81/apfs-fuse"
+  },
+  "appcompatprocessor": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "apache-2.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "apache-2.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2021-09-15",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 6,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "stale"
+   },
+   "repo": "GitHub/mbevilacqua/appcompatprocessor"
+  },
+  "apt-hunter": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "gpl-3.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "gpl-3.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-09-20",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 15,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/ahmedkhlief/APT-Hunter"
+  },
+  "aptsimulator": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "mit",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "mit",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2025-09-23",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 4,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "quiet"
+   },
+   "repo": "GitHub/NextronSystems/APTSimulator"
+  },
+  "artifactcollector": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "mit",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "mit",
+   "maintenance": {
+    "archived": true,
+    "last_commit": "2025-05-07",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 0,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "archived"
+   },
+   "repo": "GitHub/forensicanalysis/artifactcollector"
+  },
+  "atomic-red-team-art": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "mit",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "mit",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-11-09",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 33,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/redcanaryco/atomic-red-team"
+  },
+  "aurora-incident-response": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "apache-2.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "apache-2.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2023-10-05",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 41,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "stale"
+   },
+   "repo": "GitHub/cyb3rfox/Aurora-Incident-Response"
+  },
+  "autottp": {
+   "ecosystems_http": 200,
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2023-05-26",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 0,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "stale"
+   },
+   "repo": "GitHub/jymcheong/AutoTTP"
+  },
+  "avml": {
+   "ecosystems_http": 200,
+   "licence_depsdev": "MIT",
+   "licence_ecosystems": "mit",
+   "licence_matches_entry": true,
+   "licence_spdx_observed": "MIT",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-11-20",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 7,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/microsoft/avml"
+  },
+  "backstageparser": {
+   "ecosystems_http": 404,
+   "repo": "GitHub/Beercow/BackstageParser"
+  },
+  "bitscout": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "gpl-2.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "gpl-2.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2025-03-21",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 4,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "quiet"
+   },
+   "repo": "GitHub/vitaly-kamluk/bitscout"
+  },
+  "bitsparser": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "apache-2.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "apache-2.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2022-11-29",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 0,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "stale"
+   },
+   "repo": "GitHub/conexioninversa/BitsParser"
+  },
+  "blauhaunt": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "mit",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "mit",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-08-18",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 0,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/cgosec/Blauhaunt"
+  },
+  "block-parser": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "apache-2.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "apache-2.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2025-11-04",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 0,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "quiet"
+   },
+   "repo": "GitHub/randomaccess3/block-parser"
+  },
+  "bmc-tools": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "cecill-2.1",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "cecill-2.1",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2023-08-02",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 0,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "stale"
+   },
+   "repo": "GitHub/Qazeer/bmc-tools-compiled"
+  },
+  "bpfvol3": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "mit",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "mit",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2024-01-19",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 8,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "quiet"
+   },
+   "repo": "GitHub/vobst/BPFVol3"
+  },
+  "browserparser": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "gpl-3.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "gpl-3.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2025-01-04",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 0,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "quiet"
+   },
+   "repo": "GitHub/seba7236/BrowserParser"
+  },
+  "bstrings": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "mit",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "mit",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-10-25",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 0,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/EricZimmerman/bstrings"
+  },
+  "btf2json": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "mit",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "mit",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2024-12-21",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 0,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "quiet"
+   },
+   "repo": "GitHub/vobst/btf2json"
+  },
+  "bulk_extractor": {
+   "ecosystems_http": 200,
+   "licence_depsdev": "non-standard",
+   "licence_ecosystems": "other",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "non-standard",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-10-12",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 69,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/simsong/bulk_extractor"
+  },
+  "caldera": {
+   "ecosystems_http": 404,
+   "repo": "GitHub/mitre/caldera"
+  },
+  "capa": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "apache-2.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "apache-2.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-11-25",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 332,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/mandiant/capa"
+  },
+  "capev2": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "other",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-11-21",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 24,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/kevoreilly/CAPEv2"
+  },
+  "catalyst": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "agpl-3.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "agpl-3.0",
+   "maintenance": {
+    "archived": true,
+    "last_commit": "2026-07-18",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 3,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "archived"
+   },
+   "repo": "GitHub/SecurityBrewery/catalyst"
+  },
+  "ccf-vm": {
+   "ecosystems_http": 404,
+   "repo": "GitHub/rough007/CCF-VM"
+  },
+  "ccm-rua-finder": {
+   "ecosystems_http": 200,
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2018-11-23",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 0,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "stale"
+   },
+   "repo": "GitHub/esecrpm/WMI_Forensics"
+  },
+  "chainsaw": {
+   "ecosystems_http": 404,
+   "repo": "GitHub/countercept/chainsaw"
+  },
+  "chrome-thief": {
+   "ecosystems_http": 200,
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2017-08-07",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 0,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "stale"
+   },
+   "repo": "GitHub/bluedangerforyou/python-Windows-Chrome-Forensics"
+  },
+  "cimsweep": {
+   "ecosystems_http": 404,
+   "repo": "GitHub/PowerShellMafia/CimSweep"
+  },
+  "circl-drone-forensic": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "agpl-3.0",
+   "licence_matches_entry": true,
+   "licence_spdx_observed": "agpl-3.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-04-27",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 1,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/CIRCL/Drone-Forensic"
+  },
+  "cirtkit": {
+   "ecosystems_http": 404,
+   "repo": "GitHub/byt3smith/CIRTKit"
+  },
+  "cold-disk-quick-response": {
+   "ecosystems_http": 404,
+   "repo": "GitHub/rough007/CDQR"
+  },
+  "cryptneturlcacheparser": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "mit",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "mit",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2024-08-03",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 0,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "quiet"
+   },
+   "repo": "GitHub/AbdulRhmanAlfaifi/CryptnetURLCacheParser"
+  },
+  "cuckoo": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "other",
+   "maintenance": {
+    "archived": true,
+    "last_commit": "2022-05-03",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 959,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "archived"
+   },
+   "repo": "GitHub/cuckoosandbox/cuckoo"
+  },
+  "cuckoo-modified": {
+   "ecosystems_http": 200,
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2017-11-21",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 173,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "stale"
+   },
+   "repo": "GitHub/spender-sandbox/cuckoo-modified"
+  },
+  "cuckoo-modified-api": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "other",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2016-10-31",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 0,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "stale"
+   },
+   "repo": "GitHub/keithjjones/cuckoo-modified-api"
+  },
+  "cutter": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "gpl-3.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "gpl-3.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-11-23",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 503,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/rizinorg/cutter"
+  },
+  "cylr": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "gpl-3.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "gpl-3.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2022-06-01",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 21,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "stale"
+   },
+   "repo": "GitHub/orlikoski/CyLR"
+  },
+  "cynative": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "apache-2.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "apache-2.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-11-08",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 29,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/cynative/cynative"
+  },
+  "dfirtrack": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "other",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-01-13",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 7,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/dfirtrack/dfirtrack"
+  },
+  "dftimewolf": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "apache-2.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "apache-2.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-11-23",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 6,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/log2timeline/dftimewolf"
+  },
+  "dhparser": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "gpl-3.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "gpl-3.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2022-01-26",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 2,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "stale"
+   },
+   "repo": "GitHub/jklepsercyber/defender-detectionhistory-parser"
+  },
+  "diffy": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "apache-2.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "apache-2.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2024-01-11",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 3,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "quiet"
+   },
+   "repo": "GitHub/Netflix-Skunkworks/diffy"
+  },
+  "disk-arbitrator": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "bsd-3-clause",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "bsd-3-clause",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2025-08-25",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 31,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "quiet"
+   },
+   "repo": "GitHub/aburgh/Disk-Arbitrator"
+  },
+  "dissect": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "agpl-3.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "agpl-3.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-11-01",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 10,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/fox-it/dissect"
+  },
+  "dji-log-parser": {
+   "ecosystems_http": 200,
+   "licence_depsdev": "MIT",
+   "licence_ecosystems": "mit",
+   "licence_matches_entry": true,
+   "licence_spdx_observed": "MIT",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2025-06-07",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 21,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "quiet"
+   },
+   "repo": "GitHub/lvauvillier/dji-log-parser"
+  },
+  "domfind": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "other",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2019-05-18",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 0,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "stale"
+   },
+   "repo": "GitHub/diogo-fernan/domfind"
+  },
+  "doorman": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "mit",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "mit",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2022-12-08",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 29,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "stale"
+   },
+   "repo": "GitHub/mwielgoszewski/doorman"
+  },
+  "dumpsterfire": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "mit",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "mit",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2020-05-27",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 5,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "stale"
+   },
+   "repo": "GitHub/TryCatchHCF/DumpsterFire"
+  },
+  "dwarf2json": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "other",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2024-10-09",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 14,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "quiet"
+   },
+   "repo": "GitHub/volatilityfoundation/dwarf2json"
+  },
+  "erip": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "gpl-3.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "gpl-3.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2025-02-09",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 0,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "quiet"
+   },
+   "repo": "GitHub/keydet89/Events-Ripper"
+  },
+  "ese2csv": {
+   "ecosystems_http": 200,
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2022-01-31",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 2,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "stale"
+   },
+   "repo": "GitHub/MarkBaggett/ese-analyst"
+  },
+  "etw-scan": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "other",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2024-11-15",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 1,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "quiet"
+   },
+   "repo": "GitHub/JPCERTCC/etw-scan"
+  },
+  "events-ripper-all-mkape": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "gpl-3.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "gpl-3.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2025-02-09",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 0,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "quiet"
+   },
+   "repo": "GitHub/keydet89/Events-Ripper"
+  },
+  "events-ripper-eventfile-mkape": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "gpl-3.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "gpl-3.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2025-02-09",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 0,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "quiet"
+   },
+   "repo": "GitHub/keydet89/Events-Ripper"
+  },
+  "evolve": {
+   "ecosystems_http": 200,
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2017-11-21",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 12,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "stale"
+   },
+   "repo": "GitHub/JamesHabben/evolve"
+  },
+  "evtxhussar": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "mit",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "mit",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2024-06-16",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 1,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "quiet"
+   },
+   "repo": "GitHub/yarox24/EvtxHussar"
+  },
+  "evtxtract": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "apache-2.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "apache-2.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2025-03-12",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 4,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "quiet"
+   },
+   "repo": "GitHub/williballenthin/EVTXtract"
+  },
+  "exif-hound": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "mit",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "mit",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-10-14",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 0,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/minimallyexceptional/exif-hound"
+  },
+  "exiftool": {
+   "ecosystems_http": 200,
+   "licence_depsdev": "GPL-3.0",
+   "licence_ecosystems": "gpl-3.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "GPL-3.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-11-16",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 19,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/exiftool/exiftool"
+  },
+  "fast-incident-response-fir": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "gpl-3.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "gpl-3.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-09-14",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 13,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/certsocietegenerale/FIR"
+  },
+  "fastfinder": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "other",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-01-24",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 0,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/codeyourweb/fastfinder"
+  },
+  "fastir-collector": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "gpl-3.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "gpl-3.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2021-01-26",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 11,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "stale"
+   },
+   "repo": "GitHub/SekoiaLab/Fastir_Collector"
+  },
+  "fastir-collector-linux": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "gpl-3.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "gpl-3.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2021-01-26",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 1,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "stale"
+   },
+   "repo": "GitHub/SekoiaLab/Fastir_Collector_Linux"
+  },
+  "fenrir": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "mit",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "mit",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2022-02-12",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 1,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "stale"
+   },
+   "repo": "GitHub/Neo23x0/Fenrir"
+  },
+  "ffmpeg": {
+   "ecosystems_http": 200,
+   "licence_depsdev": "non-standard",
+   "licence_ecosystems": "other",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "non-standard",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-11-24",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 3,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/FFmpeg/FFmpeg"
+  },
+  "fibratus": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "other",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-11-17",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 45,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/rabbitstack/fibratus"
+  },
+  "fileintel": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "other",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2020-12-04",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 0,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "stale"
+   },
+   "repo": "GitHub/keithjjones/fileintel"
+  },
+  "fit": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "gpl-3.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "gpl-3.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-03-06",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 1,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/fit-project/fit"
+  },
+  "flare": {
+   "ecosystems_http": 404,
+   "repo": "GitHub/fireeye/flare-vm"
+  },
+  "fleetdm": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "other",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-11-20",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 4092,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/fleetdm/fleet"
+  },
+  "floss": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "apache-2.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "apache-2.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-11-15",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 124,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/mandiant/flare-floss"
+  },
+  "fmem": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "gpl-2.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "gpl-2.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-01-17",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 2,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/NateBrune/fmem"
+  },
+  "forensic-artifacts": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "apache-2.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "apache-2.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-11-01",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 38,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/ForensicArtifacts/artifacts"
+  },
+  "forensicminer": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "mit",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "mit",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2025-04-06",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 2,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "quiet"
+   },
+   "repo": "GitHub/securityjoes/ForensicMiner"
+  },
+  "forensictimeliner": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "other",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-02-26",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 5,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/acquiredsecurity/forensic-timeliner"
+  },
+  "fuji": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "gpl-3.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "gpl-3.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-06-02",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 13,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/Lazza/Fuji"
+  },
+  "ghidra": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "apache-2.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "apache-2.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-11-20",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 2200,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/NationalSecurityAgency/ghidra"
+  },
+  "gpsbabel": {
+   "ecosystems_http": 200,
+   "licence_depsdev": "GPL-2.0",
+   "licence_ecosystems": "gpl-2.0",
+   "licence_matches_entry": true,
+   "licence_spdx_observed": "GPL-2.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-11-18",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 94,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/GPSBabel/gpsbabel"
+  },
+  "grr": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "apache-2.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "apache-2.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-10-01",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 189,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/google/grr"
+  },
+  "hashcat": {
+   "ecosystems_http": 200,
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-11-26",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 21,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/hashcat/hashcat"
+  },
+  "hashdeep": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "other",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2025-09-20",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 135,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "quiet"
+   },
+   "repo": "GitHub/jessek/hashdeep"
+  },
+  "hat-trick-freenet-parser": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "other",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2023-05-01",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 0,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "stale"
+   },
+   "repo": "GitHub/northloopforensics/Hat-Trick-Freenet-Parser"
+  },
+  "hayabusa": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "agpl-3.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "agpl-3.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-10-28",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 19,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/Yamato-Security/hayabusa"
+  },
+  "hayabusa-eventstatistics-mkape": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "agpl-3.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "agpl-3.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-10-28",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 19,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/Yamato-Security/hayabusa"
+  },
+  "hayabusa-liveresponse-mkape": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "agpl-3.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "agpl-3.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-10-28",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 19,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/Yamato-Security/hayabusa"
+  },
+  "hayabusa-logonsummary-mkape": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "agpl-3.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "agpl-3.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-10-28",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 19,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/Yamato-Security/hayabusa"
+  },
+  "helk": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "gpl-3.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "gpl-3.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2024-06-01",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 60,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "quiet"
+   },
+   "repo": "GitHub/Cyb3rWard0g/HELK"
+  },
+  "hindsight": {
+   "ecosystems_http": 404,
+   "licence_depsdev": "Apache-2.0",
+   "licence_matches_entry": true,
+   "licence_spdx_observed": "Apache-2.0",
+   "repo": "GitHub/obsidianforensics/hindsight"
+  },
+  "hoarder": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "gpl-3.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "gpl-3.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2020-10-19",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 3,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "stale"
+   },
+   "repo": "GitHub/muteb/Hoarder"
+  },
+  "hollows-hunter": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "bsd-2-clause",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "bsd-2-clause",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-11-08",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 2,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/hasherezade/hollows_hunter"
+  },
+  "hostintel": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "other",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2021-04-13",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 1,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "stale"
+   },
+   "repo": "GitHub/keithjjones/hostintel"
+  },
+  "hypoxia": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "gpl-3.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "gpl-3.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-04-09",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 0,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/xinitd/hypoxia"
+  },
+  "ie10analyzer": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "mit",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "mit",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2021-03-09",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 0,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "stale"
+   },
+   "repo": "GitHub/moaistory/IE10Analyzer"
+  },
+  "ileapp": {
+   "ecosystems_http": 200,
+   "licence_depsdev": "MIT",
+   "licence_ecosystems": "mit",
+   "licence_matches_entry": true,
+   "licence_spdx_observed": "MIT",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-11-24",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 50,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/abrignoni/iLEAPP"
+  },
+  "imagemounter": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "mit",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "mit",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2023-02-09",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 6,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "stale"
+   },
+   "repo": "GitHub/ralphje/imagemounter"
+  },
+  "indxripper": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "mit",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "mit",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-05-25",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 0,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/harelsegev/INDXRipper"
+  },
+  "intelmq": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "agpl-3.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "agpl-3.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-04-28",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 262,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/certtools/intelmq"
+  },
+  "invoke-liveresponse": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "mit",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "mit",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2022-02-22",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 0,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "stale"
+   },
+   "repo": "GitHub/mgreen27/Invoke-LiveResponse"
+  },
+  "invtero-net": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "agpl-3.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "agpl-3.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2023-09-30",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 2,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "stale"
+   },
+   "repo": "GitHub/ShaneK2/inVtero.net"
+  },
+  "iped-indexador-e-processador-de-evid-ncias-digitais": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "other",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-11-16",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 395,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/sepinf-inc/IPED"
+  },
+  "ir-rescue": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "other",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2021-02-21",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 4,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "stale"
+   },
+   "repo": "GitHub/diogo-fernan/ir-rescue"
+  },
+  "iris": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "lgpl-3.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "lgpl-3.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-11-08",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 441,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/dfir-iris/iris-web"
+  },
+  "irtriage": {
+   "ecosystems_http": 200,
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2016-04-21",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 0,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "stale"
+   },
+   "repo": "GitHub/AJMartel/IRTriage"
+  },
+  "itunes-backup-reader": {
+   "ecosystems_http": 404,
+   "repo": "GitHub/jfarley248/iTunes_Backup_Analyzer"
+  },
+  "jadx": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "apache-2.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "apache-2.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-11-20",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 465,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/skylot/jadx"
+  },
+  "john": {
+   "ecosystems_http": 200,
+   "licence_depsdev": "non-standard",
+   "licence_ecosystems": "other",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "non-standard",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-11-16",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 526,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/openwall/john"
+  },
+  "kansa": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "apache-2.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "apache-2.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2022-11-22",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 46,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "stale"
+   },
+   "repo": "GitHub/davehull/Kansa"
+  },
+  "kelora": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "mit",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "mit",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-10-25",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 0,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/dloss/kelora"
+  },
+  "kismet": {
+   "ecosystems_http": 200,
+   "licence_depsdev": "non-standard",
+   "licence_ecosystems": "other",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "non-standard",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-10-28",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 210,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/kismetwireless/kismet"
+  },
+  "kuiper": {
+   "ecosystems_http": 200,
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2024-10-12",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 12,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "quiet"
+   },
+   "repo": "GitHub/DFIRKuiper/Kuiper"
+  },
+  "laika-boss": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "apache-2.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "apache-2.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2024-12-16",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 26,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "quiet"
+   },
+   "repo": "GitHub/lmco/laikaboss"
+  },
+  "lemon": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "gpl-2.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "gpl-2.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-10-20",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 1,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/eurecom-s3/lemon"
+  },
+  "leveldbdumper": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "gpl-3.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "gpl-3.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2025-12-12",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 11,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/mdawsonuk/LevelDBDumper"
+  },
+  "libewf": {
+   "ecosystems_http": 200,
+   "licence_depsdev": "LGPL-3.0",
+   "licence_ecosystems": "lgpl-3.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "LGPL-3.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-11-25",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 12,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/libyal/libewf"
+  },
+  "libpff": {
+   "ecosystems_http": 200,
+   "licence_depsdev": "LGPL-3.0",
+   "licence_ecosystems": "lgpl-3.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "LGPL-3.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-11-08",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 16,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/libyal/libpff"
+  },
+  "libpst": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "gpl-2.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "gpl-2.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2025-02-09",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 19,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "quiet"
+   },
+   "repo": "GitHub/pst-format/libpst"
+  },
+  "libregf": {
+   "ecosystems_http": 200,
+   "licence_depsdev": "LGPL-3.0",
+   "licence_ecosystems": "lgpl-3.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "LGPL-3.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-11-07",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 3,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/libyal/libregf"
+  },
+  "lime": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "gpl-2.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "gpl-2.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-04-05",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 36,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/jtsylve/LiME"
+  },
+  "linux-memory-grabber": {
+   "ecosystems_http": 200,
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2020-02-01",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 1,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "stale"
+   },
+   "repo": "GitHub/halpomeranz/lmg"
+  },
+  "log4j2-scan": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "apache-2.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "apache-2.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2022-04-07",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 48,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "stale"
+   },
+   "repo": "GitHub/logpresso/CVE-2021-44228-Scanner"
+  },
+  "logdissect": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "mit",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "mit",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2024-08-07",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 3,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "quiet"
+   },
+   "repo": "GitHub/dogoncouch/logdissect"
+  },
+  "logontracer": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "other",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-08-02",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 23,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/JPCERTCC/LogonTracer"
+  },
+  "loki": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "gpl-3.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "gpl-3.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-01-12",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 17,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/Neo23x0/Loki"
+  },
+  "loldriverscan": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "mit",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "mit",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2023-09-11",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 5,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "stale"
+   },
+   "repo": "GitHub/FourCoreLabs/LolDriverScan"
+  },
+  "lorg": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "gpl-2.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "gpl-2.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2019-02-22",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 6,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "stale"
+   },
+   "repo": "GitHub/jensvoid/lorg"
+  },
+  "mac-apt-macos-artifact-parsing-tool": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "mit",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "mit",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-11-09",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 8,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/ydkhatri/mac_apt"
+  },
+  "magnet-dumpit": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "apache-2.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "apache-2.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2023-11-21",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 3,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "stale"
+   },
+   "repo": "GitHub/MagnetForensics/dumpit-linux"
+  },
+  "malconfscan": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "other",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2023-12-22",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 4,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "quiet"
+   },
+   "repo": "GitHub/JPCERTCC/MalConfScan"
+  },
+  "margarita-shotgun": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "mit",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "mit",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2020-09-22",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 13,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "stale"
+   },
+   "repo": "GitHub/ThreatResponse/margaritashotgun"
+  },
+  "mastiff": {
+   "ecosystems_http": 200,
+   "maintenance": {
+    "archived": true,
+    "last_commit": "2020-04-01",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 2,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "archived"
+   },
+   "repo": "GitHub/KoreLogicSecurity/mastiff"
+  },
+  "mat2": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "lgpl-3.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "lgpl-3.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-11-15",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 2,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/jvoisin/mat2"
+  },
+  "matano": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "apache-2.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "apache-2.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2025-01-08",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 55,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "quiet"
+   },
+   "repo": "GitHub/matanolabs/matano"
+  },
+  "meerkat": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "gpl-3.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "gpl-3.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2024-11-15",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 0,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "quiet"
+   },
+   "repo": "GitHub/TonyPhipps/Meerkat"
+  },
+  "memflow": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "mit",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "mit",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-04-24",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 51,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/memflow/memflow"
+  },
+  "memprocfs": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "agpl-3.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "agpl-3.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-11-14",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 13,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/ufrisk/MemProcFS"
+  },
+  "memprocfs-analyzer": {
+   "ecosystems_http": 404,
+   "repo": "GitHub/evild3ad/MemProcFS-Analyzer"
+  },
+  "metta": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "mit",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "mit",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2019-04-01",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 13,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "stale"
+   },
+   "repo": "GitHub/uber-common/metta"
+  },
+  "mft-browser": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "mit",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "mit",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2024-10-07",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 0,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "quiet"
+   },
+   "repo": "GitHub/kacos2000/MFT_Browser"
+  },
+  "mftextractor": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "other",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-11-10",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 0,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/aarsakian/FileSystemForensics"
+  },
+  "mimikatz": {
+   "ecosystems_http": 200,
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-10-30",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 199,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/gentilkiwi/mimikatz"
+  },
+  "mmdbcmd": {
+   "ecosystems_http": 200,
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2023-07-02",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 0,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "stale"
+   },
+   "repo": "GitHub/nisargsuthar/MMDBCmd"
+  },
+  "mobsf": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "gpl-3.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "gpl-3.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-11-25",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 6,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/MobSF/Mobile-Security-Framework-MobSF"
+  },
+  "morgue": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "mit",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "mit",
+   "maintenance": {
+    "archived": true,
+    "last_commit": "2019-10-01",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 25,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "archived"
+   },
+   "repo": "GitHub/etsy/morgue"
+  },
+  "mozdef": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "mpl-2.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "mpl-2.0",
+   "maintenance": {
+    "archived": true,
+    "last_commit": "2021-11-02",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 0,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "archived"
+   },
+   "repo": "GitHub/mozilla/MozDef"
+  },
+  "mplog-parser": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "mit",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "mit",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2024-01-31",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 0,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "quiet"
+   },
+   "repo": "GitHub/Qazeer/mplog_parser-compiled"
+  },
+  "mquire": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "apache-2.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "apache-2.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-11-19",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 6,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/trailofbits/mquire"
+  },
+  "ms-teams-parser": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "mit",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "mit",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-10-26",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 8,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/lxndrblz/forensicsim"
+  },
+  "munin": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "apache-2.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "apache-2.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-11-25",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 27,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/Neo23x0/munin"
+  },
+  "mutablesecurity": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "mit",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "mit",
+   "maintenance": {
+    "archived": true,
+    "last_commit": "2023-02-12",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 7,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "archived"
+   },
+   "repo": "GitHub/MutableSecurity/mutablesecurity"
+  },
+  "network-flight-simulator": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "other",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2024-04-04",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 24,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "quiet"
+   },
+   "repo": "GitHub/alphasoc/flightsim"
+  },
+  "nighthawk": {
+   "ecosystems_http": 200,
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2019-11-20",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 23,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "stale"
+   },
+   "repo": "GitHub/biggiesmallsAG/nightHawkResponse"
+  },
+  "ntfstool": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "mit",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "mit",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-06-26",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 7,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/thewhiteninja/ntfstool"
+  },
+  "nullsec-linux": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "mit",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "mit",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-04-17",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 2,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/bad-antics/nullsec-linux"
+  },
+  "nullsec-logreaper": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "mit",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "mit",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-04-16",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 6,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/bad-antics/nullsec-logreaper"
+  },
+  "oletools": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "other",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-02-14",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 525,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/decalage2/oletools"
+  },
+  "onedriveexplorer": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "mit",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "mit",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-09-15",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 0,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/Beercow/OneDriveExplorer"
+  },
+  "orochi": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "mit",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "mit",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-11-23",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 55,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/LDO-CERT/orochi"
+  },
+  "osquery": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "other",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-11-24",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 504,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/osquery/osquery"
+  },
+  "osx-auditor": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "other",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2020-07-27",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 9,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "stale"
+   },
+   "repo": "GitHub/jipegit/OSXAuditor"
+  },
+  "osx-collector": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "other",
+   "maintenance": {
+    "archived": true,
+    "last_commit": "2019-06-19",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 18,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "archived"
+   },
+   "repo": "GitHub/yelp/osxcollector"
+  },
+  "panorama": {
+   "ecosystems_http": 200,
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2017-02-11",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 1,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "stale"
+   },
+   "repo": "GitHub/AlmCo/Panorama"
+  },
+  "pcileech": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "agpl-3.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "agpl-3.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-10-05",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 10,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/ufrisk/pcileech"
+  },
+  "persisthunt": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "mit",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "mit",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-05-20",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 0,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/raj3shp/persisthunt"
+  },
+  "plaso": {
+   "ecosystems_http": 200,
+   "licence_depsdev": "Apache-2.0",
+   "licence_ecosystems": "apache-2.0",
+   "licence_matches_entry": true,
+   "licence_spdx_observed": "Apache-2.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-11-22",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 374,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/log2timeline/plaso"
+  },
+  "pofr": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "gpl-2.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "gpl-2.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-03-27",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 1,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/gmagklaras/pofr"
+  },
+  "powerforensics": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "mit",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "mit",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2023-11-16",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 64,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "stale"
+   },
+   "repo": "GitHub/Invoke-IR/PowerForensics"
+  },
+  "powersponse": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "mit",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "mit",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2022-03-18",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 10,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "stale"
+   },
+   "repo": "GitHub/swisscom/PowerSponse"
+  },
+  "prefetchdecompressionenmasse": {
+   "ecosystems_http": 200,
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2023-07-07",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 0,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "stale"
+   },
+   "repo": "GitHub/nisargsuthar/PrefetchDecompressionEnMasse"
+  },
+  "psrecon": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "apache-2.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "apache-2.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2017-07-29",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 4,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "stale"
+   },
+   "repo": "GitHub/gfoss/PSRecon"
+  },
+  "psteal": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "apache-2.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "apache-2.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-11-22",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 374,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/log2timeline/plaso"
+  },
+  "pyarascanner": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "apache-2.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "apache-2.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2018-06-03",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 0,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "stale"
+   },
+   "repo": "GitHub/nogoodconfig/pyarascanner"
+  },
+  "qnxprobe": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "mit",
+   "licence_matches_entry": true,
+   "licence_spdx_observed": "mit",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-11-24",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 13,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/abrignoni/qnxprobe"
+  },
+  "raccine": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "unlicense",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "unlicense",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2023-11-08",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 21,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "stale"
+   },
+   "repo": "GitHub/Neo23x0/Raccine"
+  },
+  "radare2": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "other",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-11-21",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 821,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/radareorg/radare2"
+  },
+  "rastrea2r": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "mit",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "mit",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-10-12",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 9,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/rastrea2r/rastrea2r"
+  },
+  "rea": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "mit",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "mit",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-11-26",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 1195,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/morluto/rea"
+  },
+  "recuperabit": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "gpl-3.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "gpl-3.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-07-26",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 36,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/Lazza/RecuperaBit"
+  },
+  "red-team-automation-rta": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "other",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2019-05-01",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 7,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "stale"
+   },
+   "repo": "GitHub/endgameinc/RTA"
+  },
+  "redhunt-os": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "bsd-3-clause",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "bsd-3-clause",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2025-01-22",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 7,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "quiet"
+   },
+   "repo": "GitHub/redhuntlabs/RedHunt-OS"
+  },
+  "reg-hunter-64": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "mit",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "mit",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2025-09-02",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 20,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "quiet"
+   },
+   "repo": "GitHub/theflakes/reg_hunter"
+  },
+  "regripper": {
+   "ecosystems_http": 200,
+   "licence_depsdev": "non-standard",
+   "licence_ecosystems": "other",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "non-standard",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-05-27",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 10,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/keydet89/RegRipper3.0"
+  },
+  "regripper-ntuser-mkape": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "other",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-05-27",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 10,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/keydet89/RegRipper3.0"
+  },
+  "regripper-sam-mkape": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "other",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-05-27",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 10,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/keydet89/RegRipper3.0"
+  },
+  "regripper-security-mkape": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "other",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-05-27",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 10,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/keydet89/RegRipper3.0"
+  },
+  "regripper-software-mkape": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "other",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-05-27",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 10,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/keydet89/RegRipper3.0"
+  },
+  "regripper-system-mkape": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "other",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-05-27",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 10,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/keydet89/RegRipper3.0"
+  },
+  "regripper-usrclass-mkape": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "other",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-05-27",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 10,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/keydet89/RegRipper3.0"
+  },
+  "regrippy": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "apache-2.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "apache-2.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-05-12",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 3,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/airbus-cert/regrippy"
+  },
+  "rip": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "other",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-05-27",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 10,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/keydet89/RegRipper3.0"
+  },
+  "rizin": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "lgpl-3.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "lgpl-3.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-11-22",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 660,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/rizinorg/rizin"
+  },
+  "rustnet": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "apache-2.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "apache-2.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-11-20",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 22,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/domcyrus/rustnet"
+  },
+  "sandia-cyber-omni-tracker-scot": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "other",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2024-11-04",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 12,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "quiet"
+   },
+   "repo": "GitHub/sandialabs/scot"
+  },
+  "security-onion": {
+   "ecosystems_http": 200,
+   "maintenance": {
+    "archived": true,
+    "last_commit": "2021-04-16",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 0,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "archived"
+   },
+   "repo": "GitHub/Security-Onion-Solutions/security-onion"
+  },
+  "sepparser": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "mit",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "mit",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2022-12-21",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 1,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "stale"
+   },
+   "repo": "GitHub/Beercow/SEPparser"
+  },
+  "sherloq": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "gpl-3.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "gpl-3.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-07-16",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 24,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/GuidoBartoli/sherloq"
+  },
+  "shuffle": {
+   "ecosystems_http": 404,
+   "repo": "GitHub/frikky/Shuffle"
+  },
+  "sidr": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "other",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2025-10-28",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 2,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "quiet"
+   },
+   "repo": "GitHub/strozfriedberg/sidr"
+  },
+  "sigma": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "other",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-11-25",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 392,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/SigmaHQ/sigma"
+  },
+  "sleuthkit": {
+   "ecosystems_http": 200,
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-10-27",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 497,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/sleuthkit/sleuthkit"
+  },
+  "soc-multi-tool": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "mit",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "mit",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2025-05-13",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 1,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "quiet"
+   },
+   "repo": "GitHub/zdhenard42/SOC-Multitool"
+  },
+  "spectr3": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "lgpl-3.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "lgpl-3.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2024-10-25",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 0,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "quiet"
+   },
+   "repo": "GitHub/alpine-sec/SPECTR3"
+  },
+  "spyre": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "lgpl-3.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "lgpl-3.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-10-25",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 13,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/spyre-project/spyre"
+  },
+  "sqhunter": {
+   "ecosystems_http": 404,
+   "repo": "GitHub/0x4d31/sqhunter"
+  },
+  "srum-dump": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "gpl-3.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "gpl-3.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2025-06-05",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 3,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "quiet"
+   },
+   "repo": "GitHub/MarkBaggett/srum-dump"
+  },
+  "ssdeep": {
+   "ecosystems_http": 200,
+   "licence_depsdev": "GPL-2.0",
+   "licence_ecosystems": "gpl-2.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "GPL-2.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-08-13",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 11,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/ssdeep-project/ssdeep"
+  },
+  "stegseek": {
+   "ecosystems_http": 200,
+   "licence_depsdev": "GPL-2.0",
+   "licence_ecosystems": "gpl-2.0",
+   "licence_matches_entry": true,
+   "licence_spdx_observed": "GPL-2.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2023-10-10",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 9,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "stale"
+   },
+   "repo": "GitHub/RickdeJager/stegseek"
+  },
+  "stenographer": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "apache-2.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "apache-2.0",
+   "maintenance": {
+    "archived": true,
+    "last_commit": "2021-07-26",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 50,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "archived"
+   },
+   "repo": "GitHub/google/stenographer"
+  },
+  "streamalert": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "apache-2.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "apache-2.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2023-10-23",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 89,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "stale"
+   },
+   "repo": "GitHub/airbnb/streamalert"
+  },
+  "stringsifter": {
+   "ecosystems_http": 404,
+   "repo": "GitHub/fireeye/stringsifter"
+  },
+  "super-drive-wipe": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "gpl-2.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "gpl-2.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2022-10-27",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 1,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "stale"
+   },
+   "repo": "GitHub/sensei-hacker/super_drive_wipe"
+  },
+  "sysmon-config": {
+   "ecosystems_http": 200,
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2024-07-03",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 83,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "quiet"
+   },
+   "repo": "GitHub/SwiftOnSecurity/sysmon-config"
+  },
+  "sysmon-modular": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "mit",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "mit",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-10-14",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 52,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/olafhartong/sysmon-modular"
+  },
+  "sysmonsearch": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "other",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2023-12-22",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 15,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "quiet"
+   },
+   "repo": "GitHub/JPCERTCC/SysmonSearch"
+  },
+  "testdisk": {
+   "ecosystems_http": 200,
+   "licence_depsdev": "GPL-2.0",
+   "licence_ecosystems": "gpl-2.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "GPL-2.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-10-25",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 96,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/cgsecurity/testdisk"
+  },
+  "threat-note": {
+   "ecosystems_http": 404,
+   "repo": "GitHub/defpoint/threat_note"
+  },
+  "thumbcache-viewer-cmd": {
+   "ecosystems_http": 200,
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2023-10-25",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 6,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "stale"
+   },
+   "repo": "GitHub/thumbcacheviewer/thumbcacheviewer"
+  },
+  "timeliner": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "apache-2.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "apache-2.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2024-08-05",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 0,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "quiet"
+   },
+   "repo": "GitHub/airbus-cert/timeliner"
+  },
+  "timesketch": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "apache-2.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "apache-2.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-11-12",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 253,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/google/timesketch"
+  },
+  "traceroute-circl": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "gpl-3.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "gpl-3.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2024-10-09",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 2,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "quiet"
+   },
+   "repo": "GitHub/CIRCL/traceroute-circl"
+  },
+  "triagehasher": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "gpl-3.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "gpl-3.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2025-08-22",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 0,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "quiet"
+   },
+   "repo": "GitHub/FlipForensics/TriageHasher"
+  },
+  "trufflehog": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "agpl-3.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "agpl-3.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-11-25",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 633,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/trufflesecurity/trufflehog"
+  },
+  "turbinia": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "apache-2.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "apache-2.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-11-07",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 100,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/google/turbinia"
+  },
+  "uac": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "apache-2.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "apache-2.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-11-11",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 6,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/tclahr/uac"
+  },
+  "ufade": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "gpl-3.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "gpl-3.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-11-18",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 3,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/prosch88/UFADE"
+  },
+  "unfurl": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "apache-2.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "apache-2.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-11-21",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 32,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/RyanDFIR/unfurl"
+  },
+  "unix-collector": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "gpl-3.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "gpl-3.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-06-18",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 0,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/op7ic/unix_collector"
+  },
+  "vanguard": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "mit",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "mit",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-07-28",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 0,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/ridgelinecyberdefence/vanguard"
+  },
+  "varc": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "gpl-3.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "gpl-3.0",
+   "maintenance": {
+    "archived": true,
+    "last_commit": "2024-11-18",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 4,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "archived"
+   },
+   "repo": "GitHub/cado-security/varc"
+  },
+  "velociraptor": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "other",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-11-21",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 65,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/Velocidex/velociraptor"
+  },
+  "viper": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "other",
+   "maintenance": {
+    "archived": true,
+    "last_commit": "2023-06-07",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 58,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "archived"
+   },
+   "repo": "GitHub/viper-framework/viper"
+  },
+  "visualize-logs": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "other",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2022-12-27",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 3,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "stale"
+   },
+   "repo": "GitHub/keithjjones/visualize_logs"
+  },
+  "vl-see-recent": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "other",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2021-12-11",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 0,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "stale"
+   },
+   "repo": "GitHub/northloopforensics/VL_See_Recent"
+  },
+  "volafox": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "gpl-2.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "gpl-2.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2016-07-25",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 1,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "stale"
+   },
+   "repo": "GitHub/n0fate/volafox"
+  },
+  "volatility-mcp-server": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "mit",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "mit",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2025-07-07",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 4,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "quiet"
+   },
+   "repo": "GitHub/bornpresident/Volatility-MCP-Server"
+  },
+  "volatility3": {
+   "ecosystems_http": 200,
+   "licence_depsdev": "non-standard",
+   "licence_ecosystems": "other",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "non-standard",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-10-12",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 182,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/volatilityfoundation/volatility3"
+  },
+  "volatility3-inodes-plugin": {
+   "ecosystems_http": 200,
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2024-07-23",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 0,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "quiet"
+   },
+   "repo": "GitHub/forensicxlab/volatility3_plugins"
+  },
+  "volatility3-symbols": {
+   "ecosystems_http": 200,
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-10-20",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 0,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/Abyss-W4tcher/volatility3-symbols"
+  },
+  "volatilitybot": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "mit",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "mit",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2021-06-15",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 1,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "stale"
+   },
+   "repo": "GitHub/mkorman90/VolatilityBot"
+  },
+  "voldiff": {
+   "ecosystems_http": 404,
+   "repo": "GitHub/aim4r/VolDiff"
+  },
+  "volutility": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "gpl-3.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "gpl-3.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-01-13",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 40,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/kevthehermit/VolUtility"
+  },
+  "volweb": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "gpl-3.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "gpl-3.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-09-29",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 6,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/k1nd0ne/VolWeb"
+  },
+  "wela": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "mit",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "mit",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-09-20",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 36,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/Yamato-Security/WELA"
+  },
+  "wevtx": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "gpl-3.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "gpl-3.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2025-02-09",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 0,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "quiet"
+   },
+   "repo": "GitHub/keydet89/Events-Ripper"
+  },
+  "windowsnotepadparser-minimal": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "mit",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "mit",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2025-10-30",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 0,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "quiet"
+   },
+   "repo": "GitHub/ogmini/Notepad-State-Library"
+  },
+  "winhello2hashcat": {
+   "ecosystems_http": 200,
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2022-04-22",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 1,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "stale"
+   },
+   "repo": "GitHub/Banaanhangwagen/WINHELLO2hashcat"
+  },
+  "winpmem": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "apache-2.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "apache-2.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-10-21",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 27,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/Velocidex/WinPmem"
+  },
+  "winsearchdbanalyzer": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "mit",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "mit",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2021-03-09",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 2,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "stale"
+   },
+   "repo": "GitHub/moaistory/WinSearchDBAnalyzer"
+  },
+  "wireshark": {
+   "ecosystems_http": 200,
+   "licence_depsdev": "GPL-2.0",
+   "licence_ecosystems": "gpl-2.0",
+   "licence_matches_entry": true,
+   "licence_spdx_observed": "GPL-2.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-11-21",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 2,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/wireshark/wireshark"
+  },
+  "wiretap": {
+   "ecosystems_http": 404,
+   "repo": "GitHub/aixisstudio/Wiretap"
+  },
+  "wmi-parser": {
+   "ecosystems_http": 200,
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2024-04-18",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 1,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "quiet"
+   },
+   "repo": "GitHub/AndrewRathbun/WMI-Parser"
+  },
+  "wombat-forensics": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "gpl-2.0",
+   "licence_matches_entry": false,
+   "licence_spdx_observed": "gpl-2.0",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2024-07-19",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 58,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "quiet"
+   },
+   "repo": "GitHub/pjrinaldi/wombatforensics"
+  },
+  "yara": {
+   "ecosystems_http": 200,
+   "licence_depsdev": "BSD-3-Clause",
+   "licence_ecosystems": "bsd-3-clause",
+   "licence_matches_entry": true,
+   "licence_spdx_observed": "BSD-3-Clause",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-10-27",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 172,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/VirusTotal/yara"
+  },
+  "zentral": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "other",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-11-25",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 36,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/zentralopensource/zentral"
+  },
+  "zircolite": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "other",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-11-02",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 0,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/wagga40/Zircolite"
+  },
+  "zircolite-win10": {
+   "ecosystems_http": 200,
+   "licence_ecosystems": "other",
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-11-02",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 0,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/wagga40/Zircolite"
+  },
+  "zsteg": {
+   "ecosystems_http": 200,
+   "maintenance": {
+    "archived": false,
+    "last_commit": "2026-01-28",
+    "last_release": null,
+    "last_release_version": null,
+    "open_issues": 6,
+    "refreshed_at": "2026-11-27T00:00:00Z",
+    "source": "repos.ecosyste.ms (derived facts)",
+    "status": "active"
+   },
+   "repo": "GitHub/zed-0xff/zsteg"
+  }
+ }
+}

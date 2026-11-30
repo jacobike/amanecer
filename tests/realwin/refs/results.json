@@ -1,0 +1,5338 @@
+{
+ "after": {
+  "basic-2frag/oracle": {
+   "mounted": true,
+   "total": 80,
+   "correct": 80,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 80
+  },
+  "basic-2frag/oracle-discard": {
+   "correct": 12,
+   "total": 80,
+   "real_capacity": 134217728
+  },
+  "basic-2frag/oracle-wrap": {
+   "correct": 80,
+   "total": 80,
+   "real_capacity": 134217728
+  },
+  "basic-2frag/host-nomft.raw": {
+   "mounted": true,
+   "total": 80,
+   "correct": 80,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 80,
+   "false_intact": 0,
+   "container_identical": true,
+   "fragments_true": 2,
+   "fragments_found": 2,
+   "seconds": 1.0,
+   "notes": [
+    "host MFT records start at the header, but none fits the container's size (1 checked); not used"
+   ]
+  },
+  "basic-2frag/host.raw": {
+   "mounted": true,
+   "total": 80,
+   "correct": 80,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 80,
+   "false_intact": 0,
+   "container_identical": true,
+   "fragments_true": 2,
+   "fragments_found": 2,
+   "seconds": 0.7,
+   "notes": [
+    "host MFT record 'guest.vhdx' of the deleted file survives: 2 of its 2 extents kept"
+   ]
+  },
+  "basic-2frag/host-discard.raw": {
+   "mounted": false,
+   "error": "ntfs_mst_post_read_fixup_warn: magic: 0x00000000  size: 1024   usa_ofs: 0  usa_count: 0: Invalid argument\nntfs_mst_post_read_fixup_warn: magic: 0x00000000  size: 1024   usa_ofs: 0  usa_count: 0: Invalid argument\nntfs_mst_post_read_fixup_warn: magic: 0x00000000  size: 1024   usa_ofs: 0  usa_count: 0:",
+   "total": 80,
+   "correct": 0,
+   "extracted_correct": 12,
+   "false_intact": 0,
+   "capacity_detected": 134217728,
+   "capacity_true": 134217728,
+   "capacity_mode": "discard",
+   "container_identical": false,
+   "fragments_true": 2,
+   "fragments_found": 2,
+   "seconds": 0.6,
+   "notes": [
+    "host MFT record 'guest.vhdx' of the deleted file survives: 2 of its 2 extents kept",
+    "31.5 MiB of the container lie at fragment edges that no anchor or free-space boundary fixes; files there are marked 'unconfirmed'",
+    "medium stores only the first 128 MiB; 52.6 MiB of the container lies beyond it and reads as zeros"
+   ]
+  },
+  "basic-2frag/host-wrap.raw": {
+   "mounted": true,
+   "total": 80,
+   "correct": 79,
+   "wrong": 1,
+   "missing": 0,
+   "wrong_examples": [
+    "Alpha/One/jpg_0070.jpg"
+   ],
+   "missing_examples": [],
+   "extracted_correct": 79,
+   "false_intact": 0,
+   "capacity_detected": 134217728,
+   "capacity_true": 134217728,
+   "capacity_mode": "wrap",
+   "container_identical": false,
+   "fragments_true": 2,
+   "fragments_found": 2,
+   "seconds": 1.3,
+   "notes": [
+    "1.5 MiB of the container lie at fragment edges that no anchor or free-space boundary fixes; files there are marked 'unconfirmed'",
+    "medium wraps every 128 MiB; container ranges past it were read modulo the capacity and kept only where anchors confirm them"
+   ]
+  },
+  "basic-2frag/headerless": {
+   "oracle": 80,
+   "extracted_correct": 64,
+   "false_intact": 0,
+   "false_intact_any_candidate": 0,
+   "candidates": 1,
+   "total": 80,
+   "how": "container metadata [0, 4.00 MiB) overwritten with random bytes",
+   "block_size": [
+    16777216
+   ],
+   "true_block_size": 1048576,
+   "seconds": 2.5,
+   "mounted": 0
+  },
+  "gpt-4frag/oracle": {
+   "mounted": true,
+   "total": 80,
+   "correct": 80,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 80
+  },
+  "gpt-4frag/oracle-discard": {
+   "correct": 28,
+   "total": 80,
+   "real_capacity": 134217728
+  },
+  "gpt-4frag/oracle-wrap": {
+   "correct": 80,
+   "total": 80,
+   "real_capacity": 134217728
+  },
+  "gpt-4frag/host-nomft.raw": {
+   "mounted": true,
+   "total": 80,
+   "correct": 80,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 80,
+   "false_intact": 0,
+   "container_identical": true,
+   "fragments_true": 3,
+   "fragments_found": 3,
+   "seconds": 1.4,
+   "notes": []
+  },
+  "gpt-4frag/host.raw": {
+   "mounted": true,
+   "total": 80,
+   "correct": 80,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 80,
+   "false_intact": 0,
+   "container_identical": true,
+   "fragments_true": 3,
+   "fragments_found": 3,
+   "seconds": 1.0,
+   "notes": [
+    "host MFT record 'guest.vhdx' of the deleted file survives: 3 of its 3 extents kept"
+   ]
+  },
+  "gpt-4frag/host-discard.raw": {
+   "mounted": true,
+   "total": 80,
+   "correct": 19,
+   "wrong": 33,
+   "missing": 28,
+   "wrong_examples": [
+    "Alpha/Two/2026/pdf_0005.pdf",
+    "Alpha/Two/2026/txt_0006.txt",
+    "Notes/Long Name/pdf_0007.pdf",
+    "Notes/Long Name/docx_0009.docx",
+    "Notes/Long Name/pdf_0013.pdf"
+   ],
+   "missing_examples": [
+    "Alpha/One/txt_0000.txt",
+    "Media/Set/txt_0001.txt",
+    "Alpha/One/txt_0008.txt",
+    "Alpha/One/txt_0010.txt",
+    "Alpha/One/txt_0011.txt"
+   ],
+   "extracted_correct": 28,
+   "false_intact": 0,
+   "capacity_detected": 134217728,
+   "capacity_true": 134217728,
+   "capacity_mode": "discard",
+   "container_identical": false,
+   "fragments_true": 3,
+   "fragments_found": 3,
+   "seconds": 0.9,
+   "notes": [
+    "host MFT record 'guest.vhdx' of the deleted file survives: 3 of its 3 extents kept",
+    "46.0 MiB of the container lie at fragment edges that no anchor or free-space boundary fixes; files there are marked 'unconfirmed'",
+    "medium stores only the first 128 MiB; 48.5 MiB of the container lies beyond it and reads as zeros"
+   ]
+  },
+  "gpt-4frag/host-wrap.raw": {
+   "mounted": true,
+   "total": 80,
+   "correct": 79,
+   "wrong": 1,
+   "missing": 0,
+   "wrong_examples": [
+    "Notes/Long Name/jpg_0034.jpg"
+   ],
+   "missing_examples": [],
+   "extracted_correct": 79,
+   "false_intact": 0,
+   "capacity_detected": 134217728,
+   "capacity_true": 134217728,
+   "capacity_mode": "wrap",
+   "container_identical": false,
+   "fragments_true": 3,
+   "fragments_found": 3,
+   "seconds": 1.9,
+   "notes": [
+    "4.0 MiB of the container lie at fragment edges that no anchor or free-space boundary fixes; files there are marked 'unconfirmed'",
+    "medium wraps every 128 MiB; container ranges past it were read modulo the capacity and kept only where anchors confirm them"
+   ]
+  },
+  "gpt-4frag/headerless": {
+   "oracle": 80,
+   "extracted_correct": 39,
+   "false_intact": 0,
+   "false_intact_any_candidate": 0,
+   "candidates": 1,
+   "total": 80,
+   "how": "container metadata [0, 4.00 MiB) overwritten with random bytes",
+   "block_size": [
+    null
+   ],
+   "true_block_size": 1048576,
+   "seconds": 2.1,
+   "mounted": 0
+  },
+  "8frag-32M-blocks/oracle": {
+   "mounted": true,
+   "total": 80,
+   "correct": 80,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 80
+  },
+  "8frag-32M-blocks/oracle-discard": {
+   "correct": 0,
+   "total": 80,
+   "real_capacity": 536870912
+  },
+  "8frag-32M-blocks/oracle-wrap": {
+   "correct": 80,
+   "total": 80,
+   "real_capacity": 536870912
+  },
+  "8frag-32M-blocks/host-nomft.raw": {
+   "mounted": true,
+   "total": 80,
+   "correct": 80,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 80,
+   "false_intact": 0,
+   "container_identical": true,
+   "fragments_true": 9,
+   "fragments_found": 9,
+   "seconds": 3.9,
+   "notes": [
+    "14.3 MiB of the container lie at fragment edges that no anchor or free-space boundary fixes; files there are marked 'unconfirmed'"
+   ]
+  },
+  "8frag-32M-blocks/host.raw": {
+   "mounted": true,
+   "total": 80,
+   "correct": 80,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 80,
+   "false_intact": 0,
+   "container_identical": true,
+   "fragments_true": 9,
+   "fragments_found": 9,
+   "seconds": 2.1,
+   "notes": [
+    "host MFT record 'guest.vhdx' of the deleted file survives: 9 of its 9 extents kept",
+    "14.3 MiB of the container lie at fragment edges that no anchor or free-space boundary fixes; files there are marked 'unconfirmed'"
+   ]
+  },
+  "8frag-32M-blocks/host-discard.raw": {
+   "correct": 0,
+   "total": 80,
+   "note": "no vhdx header stored",
+   "capacity_mode": "discard",
+   "capacity_detected": 498073600
+  },
+  "8frag-32M-blocks/host-wrap.raw": {
+   "mounted": true,
+   "total": 80,
+   "correct": 75,
+   "wrong": 5,
+   "missing": 0,
+   "wrong_examples": [
+    "Notes/Long Name/txt_0012.txt",
+    "Media/Set/txt_0025.txt",
+    "Alpha/Two/2026/txt_0040.txt",
+    "Media/Set/csv_0048.csv",
+    "Media/Set/csv_0067.csv"
+   ],
+   "missing_examples": [],
+   "extracted_correct": 75,
+   "false_intact": 0,
+   "capacity_detected": 536870912,
+   "capacity_true": 536870912,
+   "capacity_mode": "wrap",
+   "container_identical": false,
+   "fragments_true": 9,
+   "fragments_found": 7,
+   "seconds": 5.7,
+   "notes": [
+    "no placement found for file range [282.562, 282.715) MiB",
+    "335.2 MiB of the container lie at fragment edges that no anchor or free-space boundary fixes; files there are marked 'unconfirmed'",
+    "medium wraps every 512 MiB; container ranges past it were read modulo the capacity and kept only where anchors confirm them"
+   ]
+  },
+  "8frag-32M-blocks/headerless": {
+   "oracle": 80,
+   "extracted_correct": 80,
+   "false_intact": 0,
+   "false_intact_any_candidate": 0,
+   "candidates": 1,
+   "total": 80,
+   "how": "container metadata [0, 4.00 MiB) overwritten with random bytes",
+   "block_size": [
+    null
+   ],
+   "true_block_size": 33554432,
+   "seconds": 4.1,
+   "mounted": 80
+  },
+  "8frag-32M-blocks/repair/head:4K": {
+   "pattern": "head:4K",
+   "oracle": 80,
+   "extracted_correct": 80,
+   "false_intact": 0,
+   "total": 80,
+   "encrypted_bytes": 4096,
+   "bat_unknown": 0,
+   "bat_known": 15,
+   "bat_recovered_right": 0,
+   "bat_recovered_wrong": 0,
+   "seconds": 0.9
+  },
+  "8frag-32M-blocks/repair/head:1M": {
+   "pattern": "head:1M",
+   "oracle": 80,
+   "extracted_correct": 80,
+   "false_intact": 0,
+   "total": 80,
+   "encrypted_bytes": 1048576,
+   "bat_unknown": 0,
+   "bat_known": 15,
+   "bat_recovered_right": 0,
+   "bat_recovered_wrong": 0,
+   "seconds": 2.1
+  },
+  "8frag-32M-blocks/repair/head:8M+footer:512": {
+   "pattern": "head:8M+footer:512",
+   "oracle": 80,
+   "extracted_correct": 80,
+   "false_intact": 0,
+   "total": 80,
+   "encrypted_bytes": 8388608,
+   "bat_unknown": 0,
+   "bat_known": 0,
+   "bat_recovered_right": 0,
+   "bat_recovered_wrong": 0,
+   "seconds": 2.8
+  },
+  "8frag-32M-blocks/repair/head-half": {
+   "pattern": "head-half",
+   "oracle": 0,
+   "extracted_correct": 0,
+   "false_intact": 0,
+   "total": 80,
+   "encrypted_bytes": 255852544,
+   "bat_unknown": 0,
+   "bat_known": 0,
+   "bat_recovered_right": 0,
+   "bat_recovered_wrong": 0,
+   "seconds": 4.2
+  },
+  "8frag-32M-blocks/repair/dot:64:256": {
+   "pattern": "dot:64:256",
+   "oracle": 0,
+   "extracted_correct": 0,
+   "false_intact": 0,
+   "total": 80,
+   "encrypted_bytes": 127926272,
+   "bat_unknown": 0,
+   "bat_known": 0,
+   "bat_recovered_right": 0,
+   "bat_recovered_wrong": 0,
+   "seconds": 18.9
+  },
+  "8frag-32M-blocks/repair/dot:4K:64K": {
+   "pattern": "dot:4K:64K",
+   "oracle": 0,
+   "extracted_correct": 5,
+   "false_intact": 0,
+   "total": 80,
+   "encrypted_bytes": 31981568,
+   "bat_unknown": 0,
+   "bat_known": 0,
+   "bat_recovered_right": 0,
+   "bat_recovered_wrong": 0,
+   "seconds": 5.2
+  },
+  "8frag-32M-blocks/repair/dot:1M:2M": {
+   "pattern": "dot:1M:2M",
+   "oracle": 0,
+   "extracted_correct": 0,
+   "false_intact": 0,
+   "total": 80,
+   "encrypted_bytes": 255852544,
+   "bat_unknown": 0,
+   "bat_known": 0,
+   "bat_recovered_right": 0,
+   "bat_recovered_wrong": 0,
+   "seconds": 4.5
+  },
+  "8frag-32M-blocks/repair/dot:1M:4M": {
+   "pattern": "dot:1M:4M",
+   "oracle": 0,
+   "extracted_correct": 0,
+   "false_intact": 0,
+   "total": 80,
+   "encrypted_bytes": 127926272,
+   "bat_unknown": 0,
+   "bat_known": 15,
+   "bat_recovered_right": 0,
+   "bat_recovered_wrong": 0,
+   "seconds": 3.1
+  },
+  "8frag-32M-blocks/repair/hybrid:5000:64:128": {
+   "pattern": "hybrid:5000:64:128",
+   "oracle": 0,
+   "extracted_correct": 0,
+   "false_intact": 0,
+   "total": 80,
+   "encrypted_bytes": 255855048,
+   "bat_unknown": 0,
+   "bat_known": 0,
+   "bat_recovered_right": 0,
+   "bat_recovered_wrong": 0,
+   "seconds": 25.3
+  },
+  "8frag-32M-blocks/repair/smart:1M:20": {
+   "pattern": "smart:1M:20",
+   "oracle": 0,
+   "extracted_correct": 0,
+   "false_intact": 0,
+   "total": 80,
+   "encrypted_bytes": 103179876,
+   "bat_unknown": 0,
+   "bat_known": 0,
+   "bat_recovered_right": 0,
+   "bat_recovered_wrong": 0,
+   "seconds": 2.8
+  },
+  "8frag-32M-blocks/repair/blocks:1M:8:10": {
+   "pattern": "blocks:1M:8:10",
+   "oracle": 73,
+   "extracted_correct": 73,
+   "false_intact": 0,
+   "total": 80,
+   "encrypted_bytes": 52114224,
+   "bat_unknown": 0,
+   "bat_known": 0,
+   "bat_recovered_right": 0,
+   "bat_recovered_wrong": 0,
+   "seconds": 4.4
+  },
+  "8frag-32M-blocks/repair/spread:4:1M": {
+   "pattern": "spread:4:1M",
+   "oracle": 80,
+   "extracted_correct": 80,
+   "false_intact": 0,
+   "total": 80,
+   "encrypted_bytes": 4194304,
+   "bat_unknown": 0,
+   "bat_known": 15,
+   "bat_recovered_right": 0,
+   "bat_recovered_wrong": 0,
+   "seconds": 2.1
+  },
+  "8frag-32M-blocks/repair/grid:100:64K": {
+   "pattern": "grid:100:64K",
+   "oracle": 71,
+   "extracted_correct": 71,
+   "false_intact": 0,
+   "total": 80,
+   "encrypted_bytes": 6553600,
+   "bat_unknown": 0,
+   "bat_known": 15,
+   "bat_recovered_right": 0,
+   "bat_recovered_wrong": 0,
+   "seconds": 1.1
+  },
+  "8frag-32M-blocks/repair/growing:1M": {
+   "pattern": "growing:1M",
+   "oracle": 74,
+   "extracted_correct": 74,
+   "false_intact": 0,
+   "total": 80,
+   "encrypted_bytes": 31457280,
+   "bat_unknown": 0,
+   "bat_known": 0,
+   "bat_recovered_right": 0,
+   "bat_recovered_wrong": 0,
+   "seconds": 3.4
+  },
+  "8frag-32M-blocks/repair/tiered:1M:16M": {
+   "pattern": "tiered:1M:16M",
+   "oracle": 72,
+   "extracted_correct": 72,
+   "false_intact": 0,
+   "total": 80,
+   "encrypted_bytes": 30408704,
+   "bat_unknown": 0,
+   "bat_known": 15,
+   "bat_recovered_right": 0,
+   "bat_recovered_wrong": 0,
+   "seconds": 2.3
+  },
+  "8frag-32M-blocks/repair/random:64K:0.1": {
+   "pattern": "random:64K:0.1",
+   "oracle": 52,
+   "extracted_correct": 52,
+   "false_intact": 0,
+   "total": 80,
+   "encrypted_bytes": 51183616,
+   "bat_unknown": 0,
+   "bat_known": 15,
+   "bat_recovered_right": 0,
+   "bat_recovered_wrong": 0,
+   "seconds": 1.4
+  },
+  "8frag-32M-blocks/repair/random:1M:0.25": {
+   "pattern": "random:1M:0.25",
+   "oracle": 56,
+   "extracted_correct": 56,
+   "false_intact": 0,
+   "total": 80,
+   "encrypted_bytes": 127926272,
+   "bat_unknown": 16,
+   "bat_known": 0,
+   "bat_recovered_right": 8,
+   "bat_recovered_wrong": 0,
+   "seconds": 3.4
+  },
+  "8frag-32M-blocks/repair/head-percent:60:8M": {
+   "pattern": "head-percent:60:8M",
+   "oracle": 0,
+   "extracted_correct": 0,
+   "false_intact": 0,
+   "total": 80,
+   "encrypted_bytes": 307023052,
+   "bat_unknown": 0,
+   "bat_known": 0,
+   "bat_recovered_right": 0,
+   "bat_recovered_wrong": 0,
+   "seconds": 4.6
+  },
+  "6frag-overwritten/oracle": {
+   "mounted": true,
+   "total": 80,
+   "correct": 41,
+   "wrong": 25,
+   "missing": 14,
+   "wrong_examples": [
+    "Media/Set/txt_0008.txt",
+    "Ledger/jpg_0010.jpg",
+    "Media/Set/csv_0013.csv",
+    "Alpha/Two/2026/pdf_0014.pdf",
+    "Media/Set/docx_0019.docx"
+   ],
+   "missing_examples": [
+    "Notes/Long Name/txt_0009.txt",
+    "Notes/Long Name/txt_0015.txt",
+    "Notes/Long Name/csv_0024.csv",
+    "Notes/Long Name/csv_0025.csv",
+    "Notes/Long Name/txt_0034.txt"
+   ],
+   "extracted_correct": 49
+  },
+  "6frag-overwritten/oracle-discard": {
+   "correct": 0,
+   "total": 80,
+   "real_capacity": 134217728
+  },
+  "6frag-overwritten/oracle-wrap": {
+   "correct": 49,
+   "total": 80,
+   "real_capacity": 134217728
+  },
+  "6frag-overwritten/host-nomft.raw": {
+   "mounted": true,
+   "total": 80,
+   "correct": 41,
+   "wrong": 25,
+   "missing": 14,
+   "wrong_examples": [
+    "Media/Set/txt_0008.txt",
+    "Ledger/jpg_0010.jpg",
+    "Media/Set/csv_0013.csv",
+    "Alpha/Two/2026/pdf_0014.pdf",
+    "Media/Set/docx_0019.docx"
+   ],
+   "missing_examples": [
+    "Notes/Long Name/txt_0009.txt",
+    "Notes/Long Name/txt_0015.txt",
+    "Notes/Long Name/csv_0024.csv",
+    "Notes/Long Name/csv_0025.csv",
+    "Notes/Long Name/txt_0034.txt"
+   ],
+   "extracted_correct": 49,
+   "false_intact": 0,
+   "container_identical": false,
+   "fragments_true": 3,
+   "fragments_found": 3,
+   "seconds": 1.2,
+   "notes": [
+    "no placement found for file range [46.273, 70.000) MiB"
+   ]
+  },
+  "6frag-overwritten/host.raw": {
+   "mounted": true,
+   "total": 80,
+   "correct": 41,
+   "wrong": 25,
+   "missing": 14,
+   "wrong_examples": [
+    "Media/Set/txt_0008.txt",
+    "Ledger/jpg_0010.jpg",
+    "Media/Set/csv_0013.csv",
+    "Alpha/Two/2026/pdf_0014.pdf",
+    "Media/Set/docx_0019.docx"
+   ],
+   "missing_examples": [
+    "Notes/Long Name/txt_0009.txt",
+    "Notes/Long Name/txt_0015.txt",
+    "Notes/Long Name/csv_0024.csv",
+    "Notes/Long Name/csv_0025.csv",
+    "Notes/Long Name/txt_0034.txt"
+   ],
+   "extracted_correct": 49,
+   "false_intact": 0,
+   "container_identical": false,
+   "fragments_true": 3,
+   "fragments_found": 3,
+   "seconds": 1.2,
+   "notes": [
+    "no placement found for file range [46.273, 70.000) MiB"
+   ]
+  },
+  "6frag-overwritten/host-discard.raw": {
+   "correct": 0,
+   "total": 80,
+   "note": "no vhdx header stored",
+   "capacity_mode": "discard",
+   "capacity_detected": 134217728
+  },
+  "6frag-overwritten/host-wrap.raw": {
+   "mounted": true,
+   "total": 80,
+   "correct": 40,
+   "wrong": 26,
+   "missing": 14,
+   "wrong_examples": [
+    "Media/Set/txt_0008.txt",
+    "Ledger/jpg_0010.jpg",
+    "Media/Set/csv_0013.csv",
+    "Alpha/Two/2026/pdf_0014.pdf",
+    "Media/Set/docx_0019.docx"
+   ],
+   "missing_examples": [
+    "Notes/Long Name/txt_0009.txt",
+    "Notes/Long Name/txt_0015.txt",
+    "Notes/Long Name/csv_0024.csv",
+    "Notes/Long Name/csv_0025.csv",
+    "Notes/Long Name/txt_0034.txt"
+   ],
+   "extracted_correct": 48,
+   "false_intact": 0,
+   "capacity_detected": 134217728,
+   "capacity_true": 134217728,
+   "capacity_mode": "wrap",
+   "container_identical": false,
+   "fragments_true": 3,
+   "fragments_found": 14,
+   "seconds": 2.2,
+   "notes": [
+    "region table failed its CRC-32C check",
+    "no placement found for file range [46.281, 46.707) MiB",
+    "no placement found for file range [48.949, 48.961) MiB",
+    "no placement found for file range [53.961, 54.305) MiB",
+    "no placement found for file range [54.727, 54.742) MiB"
+   ]
+  },
+  "6frag-overwritten/headerless": {
+   "oracle": 49,
+   "extracted_correct": 37,
+   "false_intact": 0,
+   "false_intact_any_candidate": 0,
+   "candidates": 1,
+   "total": 80,
+   "how": "container metadata [0, 4.00 MiB) overwritten with random bytes",
+   "block_size": [
+    8388608
+   ],
+   "true_block_size": 1048576,
+   "seconds": 2.0,
+   "mounted": 0
+  },
+  "hyperv-10frag/oracle": {
+   "mounted": true,
+   "total": 80,
+   "correct": 80,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 80
+  },
+  "hyperv-10frag/oracle-discard": {
+   "correct": 0,
+   "total": 80,
+   "real_capacity": 536870912
+  },
+  "hyperv-10frag/oracle-wrap": {
+   "correct": 76,
+   "total": 80,
+   "real_capacity": 536870912
+  },
+  "hyperv-10frag/host-nomft.raw": {
+   "mounted": true,
+   "total": 80,
+   "correct": 80,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 80,
+   "false_intact": 0,
+   "container_identical": false,
+   "fragments_true": 9,
+   "fragments_found": 13,
+   "seconds": 4.6,
+   "notes": [
+    "host MFT records start at the header, but none fits the container's size (1 checked); not used",
+    "guest file system located by host-wide search (blocks out of virtual order)",
+    "no placement found for file range [118.074, 140.547) MiB",
+    "no placement found for file range [253.984, 296.168) MiB",
+    "165.4 MiB of the container lie at fragment edges that no anchor or free-space boundary fixes; files there are marked 'unconfirmed'"
+   ]
+  },
+  "hyperv-10frag/host.raw": {
+   "mounted": true,
+   "total": 80,
+   "correct": 80,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 80,
+   "false_intact": 0,
+   "container_identical": true,
+   "fragments_true": 9,
+   "fragments_found": 10,
+   "seconds": 2.5,
+   "notes": [
+    "host MFT record 'guest.vhdx' of the deleted file survives: 10 of its 10 extents kept",
+    "131.5 MiB of the container lie at fragment edges that no anchor or free-space boundary fixes; files there are marked 'unconfirmed'"
+   ]
+  },
+  "hyperv-10frag/host-discard.raw": {
+   "correct": 0,
+   "total": 80,
+   "note": "no vhdx header stored",
+   "capacity_mode": "discard",
+   "capacity_detected": 523239424
+  },
+  "hyperv-10frag/host-wrap.raw": {
+   "mounted": true,
+   "total": 80,
+   "correct": 75,
+   "wrong": 5,
+   "missing": 0,
+   "wrong_examples": [
+    "Alpha/One/pdf_0010.pdf",
+    "Alpha/One/pdf_0027.pdf",
+    "Notes/Long Name/pdf_0040.pdf",
+    "Ledger/pdf_0042.pdf",
+    "Ledger/pdf_0054.pdf"
+   ],
+   "missing_examples": [],
+   "extracted_correct": 75,
+   "false_intact": 0,
+   "capacity_detected": 536870912,
+   "capacity_true": 536870912,
+   "capacity_mode": "wrap",
+   "container_identical": false,
+   "fragments_true": 9,
+   "fragments_found": 13,
+   "seconds": 10.0,
+   "notes": [
+    "region table failed its CRC-32C check",
+    "guest file system located by host-wide search (blocks out of virtual order)",
+    "426.9 MiB of the container lie at fragment edges that no anchor or free-space boundary fixes; files there are marked 'unconfirmed'",
+    "medium wraps every 512 MiB; container ranges past it were read modulo the capacity and kept only where anchors confirm them"
+   ]
+  },
+  "hyperv-10frag/headerless": {
+   "oracle": 80,
+   "extracted_correct": 80,
+   "false_intact": 0,
+   "false_intact_any_candidate": 0,
+   "candidates": 2,
+   "total": 80,
+   "how": "container metadata [0, 4.00 MiB) overwritten with random bytes",
+   "block_size": [
+    null,
+    33554432
+   ],
+   "true_block_size": 33554432,
+   "seconds": 7.1,
+   "mounted": 0
+  },
+  "hyperv-10frag/repair/head:4K": {
+   "pattern": "head:4K",
+   "oracle": 80,
+   "extracted_correct": 80,
+   "false_intact": 0,
+   "total": 80,
+   "encrypted_bytes": 4096,
+   "bat_unknown": 0,
+   "bat_known": 15,
+   "bat_recovered_right": 0,
+   "bat_recovered_wrong": 0,
+   "seconds": 1.1
+  },
+  "hyperv-10frag/repair/head:1M": {
+   "pattern": "head:1M",
+   "oracle": 80,
+   "extracted_correct": 80,
+   "false_intact": 0,
+   "total": 80,
+   "encrypted_bytes": 1048576,
+   "bat_unknown": 0,
+   "bat_known": 15,
+   "bat_recovered_right": 0,
+   "bat_recovered_wrong": 0,
+   "seconds": 2.2
+  },
+  "hyperv-10frag/repair/head:8M+footer:512": {
+   "pattern": "head:8M+footer:512",
+   "oracle": 80,
+   "extracted_correct": 80,
+   "false_intact": 0,
+   "total": 80,
+   "encrypted_bytes": 8388608,
+   "bat_unknown": 0,
+   "bat_known": 0,
+   "bat_recovered_right": 0,
+   "bat_recovered_wrong": 0,
+   "seconds": 4.9
+  },
+  "hyperv-10frag/repair/head-half": {
+   "pattern": "head-half",
+   "oracle": 41,
+   "extracted_correct": 41,
+   "false_intact": 0,
+   "total": 80,
+   "encrypted_bytes": 255852544,
+   "bat_unknown": 0,
+   "bat_known": 0,
+   "bat_recovered_right": 0,
+   "bat_recovered_wrong": 0,
+   "seconds": 8.8
+  },
+  "hyperv-10frag/repair/dot:64:256": {
+   "pattern": "dot:64:256",
+   "oracle": 0,
+   "extracted_correct": 0,
+   "false_intact": 0,
+   "total": 80,
+   "encrypted_bytes": 127926272,
+   "bat_unknown": 0,
+   "bat_known": 0,
+   "bat_recovered_right": 0,
+   "bat_recovered_wrong": 0,
+   "seconds": 18.3
+  },
+  "hyperv-10frag/repair/dot:4K:64K": {
+   "pattern": "dot:4K:64K",
+   "oracle": 0,
+   "extracted_correct": 27,
+   "false_intact": 0,
+   "total": 80,
+   "encrypted_bytes": 31981568,
+   "bat_unknown": 0,
+   "bat_known": 0,
+   "bat_recovered_right": 0,
+   "bat_recovered_wrong": 0,
+   "seconds": 10.7
+  },
+  "hyperv-10frag/repair/dot:1M:2M": {
+   "pattern": "dot:1M:2M",
+   "oracle": 39,
+   "extracted_correct": 34,
+   "false_intact": 0,
+   "total": 80,
+   "encrypted_bytes": 255852544,
+   "bat_unknown": 0,
+   "bat_known": 0,
+   "bat_recovered_right": 0,
+   "bat_recovered_wrong": 0,
+   "seconds": 7.9
+  },
+  "hyperv-10frag/repair/dot:1M:4M": {
+   "pattern": "dot:1M:4M",
+   "oracle": 60,
+   "extracted_correct": 60,
+   "false_intact": 0,
+   "total": 80,
+   "encrypted_bytes": 127926272,
+   "bat_unknown": 0,
+   "bat_known": 15,
+   "bat_recovered_right": 0,
+   "bat_recovered_wrong": 0,
+   "seconds": 3.3
+  },
+  "hyperv-10frag/repair/hybrid:5000:64:128": {
+   "pattern": "hybrid:5000:64:128",
+   "oracle": 0,
+   "extracted_correct": 0,
+   "false_intact": 0,
+   "total": 80,
+   "encrypted_bytes": 255855048,
+   "bat_unknown": 0,
+   "bat_known": 0,
+   "bat_recovered_right": 0,
+   "bat_recovered_wrong": 0,
+   "seconds": 25.2
+  },
+  "hyperv-10frag/repair/smart:1M:20": {
+   "pattern": "smart:1M:20",
+   "oracle": 67,
+   "extracted_correct": 65,
+   "false_intact": 0,
+   "total": 80,
+   "encrypted_bytes": 103179876,
+   "bat_unknown": 0,
+   "bat_known": 0,
+   "bat_recovered_right": 0,
+   "bat_recovered_wrong": 0,
+   "seconds": 6.7
+  },
+  "hyperv-10frag/repair/blocks:1M:8:10": {
+   "pattern": "blocks:1M:8:10",
+   "oracle": 73,
+   "extracted_correct": 73,
+   "false_intact": 0,
+   "total": 80,
+   "encrypted_bytes": 52114224,
+   "bat_unknown": 0,
+   "bat_known": 0,
+   "bat_recovered_right": 0,
+   "bat_recovered_wrong": 0,
+   "seconds": 5.9
+  },
+  "hyperv-10frag/repair/spread:4:1M": {
+   "pattern": "spread:4:1M",
+   "oracle": 79,
+   "extracted_correct": 79,
+   "false_intact": 0,
+   "total": 80,
+   "encrypted_bytes": 4194304,
+   "bat_unknown": 0,
+   "bat_known": 15,
+   "bat_recovered_right": 0,
+   "bat_recovered_wrong": 0,
+   "seconds": 2.2
+  },
+  "hyperv-10frag/repair/grid:100:64K": {
+   "pattern": "grid:100:64K",
+   "oracle": 71,
+   "extracted_correct": 71,
+   "false_intact": 0,
+   "total": 80,
+   "encrypted_bytes": 6553600,
+   "bat_unknown": 0,
+   "bat_known": 15,
+   "bat_recovered_right": 0,
+   "bat_recovered_wrong": 0,
+   "seconds": 1.3
+  },
+  "hyperv-10frag/repair/growing:1M": {
+   "pattern": "growing:1M",
+   "oracle": 74,
+   "extracted_correct": 69,
+   "false_intact": 0,
+   "total": 80,
+   "encrypted_bytes": 31457280,
+   "bat_unknown": 0,
+   "bat_known": 0,
+   "bat_recovered_right": 0,
+   "bat_recovered_wrong": 0,
+   "seconds": 6.3
+  },
+  "hyperv-10frag/repair/tiered:1M:16M": {
+   "pattern": "tiered:1M:16M",
+   "oracle": 76,
+   "extracted_correct": 76,
+   "false_intact": 0,
+   "total": 80,
+   "encrypted_bytes": 30408704,
+   "bat_unknown": 0,
+   "bat_known": 15,
+   "bat_recovered_right": 0,
+   "bat_recovered_wrong": 0,
+   "seconds": 2.5
+  },
+  "hyperv-10frag/repair/random:64K:0.1": {
+   "pattern": "random:64K:0.1",
+   "oracle": 51,
+   "extracted_correct": 51,
+   "false_intact": 0,
+   "total": 80,
+   "encrypted_bytes": 51183616,
+   "bat_unknown": 0,
+   "bat_known": 15,
+   "bat_recovered_right": 0,
+   "bat_recovered_wrong": 0,
+   "seconds": 1.7
+  },
+  "hyperv-10frag/repair/random:1M:0.25": {
+   "pattern": "random:1M:0.25",
+   "oracle": 71,
+   "extracted_correct": 71,
+   "false_intact": 0,
+   "total": 80,
+   "encrypted_bytes": 127926272,
+   "bat_unknown": 18,
+   "bat_known": 0,
+   "bat_recovered_right": 10,
+   "bat_recovered_wrong": 1,
+   "seconds": 4.7
+  },
+  "hyperv-10frag/repair/head-percent:60:8M": {
+   "pattern": "head-percent:60:8M",
+   "oracle": 41,
+   "extracted_correct": 41,
+   "false_intact": 0,
+   "total": 80,
+   "encrypted_bytes": 307023052,
+   "bat_unknown": 0,
+   "bat_known": 0,
+   "bat_recovered_right": 0,
+   "bat_recovered_wrong": 0,
+   "seconds": 8.4
+  },
+  "hyperv-overwritten/oracle": {
+   "mounted": true,
+   "total": 80,
+   "correct": 76,
+   "wrong": 4,
+   "missing": 0,
+   "wrong_examples": [
+    "Ledger/txt_0002.txt",
+    "Notes/Long Name/txt_0005.txt",
+    "Ledger/jpg_0017.jpg",
+    "Media/Set/pdf_0039.pdf"
+   ],
+   "missing_examples": [],
+   "extracted_correct": 76
+  },
+  "hyperv-overwritten/oracle-discard": {
+   "correct": 0,
+   "total": 80,
+   "real_capacity": 536870912
+  },
+  "hyperv-overwritten/oracle-wrap": {
+   "correct": 70,
+   "total": 80,
+   "real_capacity": 536870912
+  },
+  "hyperv-overwritten/host-nomft.raw": {
+   "mounted": true,
+   "total": 80,
+   "correct": 76,
+   "wrong": 4,
+   "missing": 0,
+   "wrong_examples": [
+    "Ledger/txt_0002.txt",
+    "Notes/Long Name/txt_0005.txt",
+    "Ledger/jpg_0017.jpg",
+    "Media/Set/pdf_0039.pdf"
+   ],
+   "missing_examples": [],
+   "extracted_correct": 76,
+   "false_intact": 0,
+   "container_identical": false,
+   "fragments_true": 6,
+   "fragments_found": 10,
+   "seconds": 5.6,
+   "notes": [
+    "guest file system located by host-wide search (blocks out of virtual order)",
+    "no placement found for file range [147.809, 187.809) MiB",
+    "no placement found for file range [443.938, 456.000) MiB",
+    "139.4 MiB of the container lie at fragment edges that no anchor or free-space boundary fixes; files there are marked 'unconfirmed'"
+   ]
+  },
+  "hyperv-overwritten/host.raw": {
+   "mounted": true,
+   "total": 80,
+   "correct": 76,
+   "wrong": 4,
+   "missing": 0,
+   "wrong_examples": [
+    "Ledger/txt_0002.txt",
+    "Notes/Long Name/txt_0005.txt",
+    "Ledger/jpg_0017.jpg",
+    "Media/Set/pdf_0039.pdf"
+   ],
+   "missing_examples": [],
+   "extracted_correct": 76,
+   "false_intact": 0,
+   "container_identical": false,
+   "fragments_true": 6,
+   "fragments_found": 6,
+   "seconds": 2.7,
+   "notes": [
+    "host MFT record 'guest.vhdx' of the deleted file survives: 6 of its 6 extents kept",
+    "74.6 MiB of the container lie at fragment edges that no anchor or free-space boundary fixes; files there are marked 'unconfirmed'"
+   ]
+  },
+  "hyperv-overwritten/host-discard.raw": {
+   "correct": 0,
+   "total": 80,
+   "note": "no vhdx header stored",
+   "capacity_mode": "discard",
+   "capacity_detected": 527433728
+  },
+  "hyperv-overwritten/host-wrap.raw": {
+   "mounted": false,
+   "error": "ntfs_mst_post_read_fixup_warn: magic: 0x00000000  size: 1024   usa_ofs: 0  usa_count: 0: Invalid argument\nntfs_mst_post_read_fixup_warn: magic: 0x00000000  size: 1024   usa_ofs: 0  usa_count: 0: Invalid argument\nntfs_mst_post_read_fixup_warn: magic: 0x00000000  size: 1024   usa_ofs: 0  usa_count: 0:",
+   "total": 80,
+   "correct": 0,
+   "extracted_correct": 70,
+   "false_intact": 0,
+   "capacity_detected": 536870912,
+   "capacity_true": 536870912,
+   "capacity_mode": "wrap",
+   "container_identical": false,
+   "fragments_true": 6,
+   "fragments_found": 15,
+   "seconds": 11.1,
+   "notes": [
+    "guest file system located by host-wide search (blocks out of virtual order)",
+    "no placement found for file range [162.066, 174.102) MiB",
+    "no placement found for file range [348.996, 349.000) MiB",
+    "no placement found for file range [398.906, 399.223) MiB",
+    "no placement found for file range [399.348, 399.355) MiB"
+   ]
+  },
+  "hyperv-overwritten/headerless": {
+   "oracle": 76,
+   "extracted_correct": 76,
+   "false_intact": 0,
+   "false_intact_any_candidate": 0,
+   "candidates": 2,
+   "total": 80,
+   "how": "container metadata [0, 4.00 MiB) overwritten with random bytes",
+   "block_size": [
+    33554432,
+    null
+   ],
+   "true_block_size": 33554432,
+   "seconds": 7.9,
+   "mounted": 76
+  },
+  "vhd-dynamic-4frag/oracle": {
+   "mounted": true,
+   "total": 80,
+   "correct": 80,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 80
+  },
+  "vhd-dynamic-4frag/oracle-discard": {
+   "correct": 0,
+   "total": 80,
+   "real_capacity": 134217728
+  },
+  "vhd-dynamic-4frag/oracle-wrap": {
+   "correct": 69,
+   "total": 80,
+   "real_capacity": 134217728
+  },
+  "vhd-dynamic-4frag/host-nomft.raw": {
+   "mounted": true,
+   "total": 80,
+   "correct": 80,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 80,
+   "false_intact": 0,
+   "container_identical": true,
+   "fragments_true": 4,
+   "fragments_found": 4,
+   "seconds": 1.3,
+   "notes": []
+  },
+  "vhd-dynamic-4frag/host.raw": {
+   "mounted": true,
+   "total": 80,
+   "correct": 80,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 80,
+   "false_intact": 0,
+   "container_identical": true,
+   "fragments_true": 4,
+   "fragments_found": 4,
+   "seconds": 0.6,
+   "notes": [
+    "host MFT record 'guest.vhd' of the deleted file survives: 4 of its 4 extents kept"
+   ]
+  },
+  "vhd-dynamic-4frag/host-discard.raw": {
+   "correct": 0,
+   "total": 80,
+   "note": "no vhd header stored",
+   "capacity_mode": "discard",
+   "capacity_detected": 134217728
+  },
+  "vhd-dynamic-4frag/host-wrap.raw": {
+   "mounted": true,
+   "total": 80,
+   "correct": 69,
+   "wrong": 11,
+   "missing": 0,
+   "wrong_examples": [
+    "Ledger/jpg_0017.jpg",
+    "Notes/Long Name/pdf_0025.pdf",
+    "Ledger/jpg_0035.jpg",
+    "Alpha/Two/2026/docx_0040.docx",
+    "Media/Set/txt_0046.txt"
+   ],
+   "missing_examples": [],
+   "extracted_correct": 69,
+   "false_intact": 0,
+   "capacity_detected": 134217728,
+   "capacity_true": 134217728,
+   "capacity_mode": "wrap",
+   "container_identical": false,
+   "fragments_true": 4,
+   "fragments_found": 7,
+   "seconds": 5.2,
+   "notes": [
+    "header read at physical 308.188 MiB placed at logical alias 52.188 MiB (wrapping medium)",
+    "no placement found for file range [72.125, 72.234) MiB",
+    "no placement found for file range [76.824, 76.844) MiB",
+    "no placement found for file range [78.273, 80.352) MiB",
+    "35.5 MiB of the container lie at fragment edges that no anchor or free-space boundary fixes; files there are marked 'unconfirmed'"
+   ]
+  },
+  "vhd-dynamic-4frag/headerless": {
+   "oracle": 80,
+   "extracted_correct": 55,
+   "false_intact": 0,
+   "false_intact_any_candidate": 0,
+   "candidates": 1,
+   "total": 80,
+   "how": "container metadata [0, 0.00 MiB) overwritten with random bytes",
+   "block_size": [
+    2097152
+   ],
+   "true_block_size": 2097152,
+   "seconds": 3.4,
+   "mounted": 55
+  },
+  "vhd-fixed-3frag/oracle": {
+   "mounted": true,
+   "total": 80,
+   "correct": 80,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 80
+  },
+  "vhd-fixed-3frag/oracle-discard": {
+   "correct": 0,
+   "total": 80,
+   "real_capacity": 268435456
+  },
+  "vhd-fixed-3frag/oracle-wrap": {
+   "correct": 73,
+   "total": 80,
+   "real_capacity": 268435456
+  },
+  "vhd-fixed-3frag/host-nomft.raw": {
+   "mounted": true,
+   "total": 80,
+   "correct": 80,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 80,
+   "false_intact": 0,
+   "container_identical": true,
+   "fragments_true": 3,
+   "fragments_found": 4,
+   "seconds": 2.0,
+   "notes": [
+    "1.0 MiB of the container lie at fragment edges that no anchor or free-space boundary fixes; files there are marked 'unconfirmed'"
+   ]
+  },
+  "vhd-fixed-3frag/host.raw": {
+   "mounted": true,
+   "total": 80,
+   "correct": 80,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 80,
+   "false_intact": 0,
+   "container_identical": true,
+   "fragments_true": 3,
+   "fragments_found": 4,
+   "seconds": 2.1,
+   "notes": [
+    "1.0 MiB of the container lie at fragment edges that no anchor or free-space boundary fixes; files there are marked 'unconfirmed'"
+   ]
+  },
+  "vhd-fixed-3frag/host-discard.raw": {
+   "correct": 0,
+   "total": 80,
+   "note": "no vhd header stored",
+   "capacity_mode": "discard",
+   "capacity_detected": 264241152
+  },
+  "vhd-fixed-3frag/host-wrap.raw": {
+   "mounted": true,
+   "total": 80,
+   "correct": 73,
+   "wrong": 7,
+   "missing": 0,
+   "wrong_examples": [
+    "Alpha/One/jpg_0026.jpg",
+    "Media/Set/jpg_0054.jpg",
+    "Media/Set/jpg_0058.jpg",
+    "Ledger/docx_0059.docx",
+    "Alpha/Two/2026/jpg_0065.jpg"
+   ],
+   "missing_examples": [],
+   "extracted_correct": 73,
+   "false_intact": 0,
+   "capacity_detected": 268435456,
+   "capacity_true": 268435456,
+   "capacity_mode": "wrap",
+   "container_identical": false,
+   "fragments_true": 3,
+   "fragments_found": 7,
+   "seconds": 7.5,
+   "notes": [
+    "no placement found for file range [245.336, 245.566) MiB",
+    "no placement found for file range [246.820, 251.141) MiB",
+    "115.6 MiB of the container lie at fragment edges that no anchor or free-space boundary fixes; files there are marked 'unconfirmed'",
+    "medium wraps every 256 MiB; container ranges past it were read modulo the capacity and kept only where anchors confirm them"
+   ]
+  },
+  "vhd-fixed-3frag/headerless": {
+   "oracle": 80,
+   "extracted_correct": 80,
+   "false_intact": 0,
+   "false_intact_any_candidate": 0,
+   "candidates": 1,
+   "total": 80,
+   "how": "container metadata already destroyed on the host",
+   "block_size": [
+    null
+   ],
+   "true_block_size": 2097152,
+   "seconds": 2.1,
+   "mounted": 80
+  },
+  "vmdk-5frag/oracle": {
+   "mounted": true,
+   "total": 80,
+   "correct": 80,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 80
+  },
+  "vmdk-5frag/oracle-discard": {
+   "correct": 0,
+   "total": 80,
+   "real_capacity": 134217728
+  },
+  "vmdk-5frag/oracle-wrap": {
+   "correct": 79,
+   "total": 80,
+   "real_capacity": 134217728
+  },
+  "vmdk-5frag/host-nomft.raw": {
+   "mounted": true,
+   "total": 80,
+   "correct": 80,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 80,
+   "false_intact": 0,
+   "container_identical": true,
+   "fragments_true": 3,
+   "fragments_found": 3,
+   "seconds": 1.0,
+   "notes": []
+  },
+  "vmdk-5frag/host.raw": {
+   "mounted": true,
+   "total": 80,
+   "correct": 80,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 80,
+   "false_intact": 0,
+   "container_identical": true,
+   "fragments_true": 3,
+   "fragments_found": 3,
+   "seconds": 0.5,
+   "notes": [
+    "host MFT record 'guest.vmdk' of the deleted file survives: 3 of its 3 extents kept"
+   ]
+  },
+  "vmdk-5frag/host-discard.raw": {
+   "correct": 0,
+   "total": 80,
+   "note": "no vmdk header stored",
+   "capacity_mode": "unknown",
+   "capacity_detected": null
+  },
+  "vmdk-5frag/host-wrap.raw": {
+   "mounted": true,
+   "total": 80,
+   "correct": 78,
+   "wrong": 2,
+   "missing": 0,
+   "wrong_examples": [
+    "Ledger/jpg_0019.jpg",
+    "Notes/Long Name/pdf_0078.pdf"
+   ],
+   "missing_examples": [],
+   "extracted_correct": 78,
+   "false_intact": 0,
+   "capacity_detected": 134217728,
+   "capacity_true": 134217728,
+   "capacity_mode": "wrap",
+   "container_identical": false,
+   "fragments_true": 3,
+   "fragments_found": 4,
+   "seconds": 2.1,
+   "notes": [
+    "header read at physical 160.562 MiB placed at logical alias 32.562 MiB (wrapping medium)",
+    "9.6 MiB of the container lie at fragment edges that no anchor or free-space boundary fixes; files there are marked 'unconfirmed'",
+    "medium wraps every 128 MiB; container ranges past it were read modulo the capacity and kept only where anchors confirm them"
+   ]
+  },
+  "vmdk-5frag/headerless": {
+   "oracle": 80,
+   "extracted_correct": 51,
+   "false_intact": 0,
+   "false_intact_any_candidate": 0,
+   "candidates": 1,
+   "total": 80,
+   "how": "container metadata [0, 0.06 MiB) overwritten with random bytes",
+   "block_size": [
+    16777216
+   ],
+   "true_block_size": 65536,
+   "seconds": 2.2,
+   "mounted": 0
+  },
+  "vmdk-contiguous/oracle": {
+   "mounted": true,
+   "total": 80,
+   "correct": 80,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 80
+  },
+  "vmdk-contiguous/oracle-discard": {
+   "correct": 26,
+   "total": 80,
+   "real_capacity": 134217728
+  },
+  "vmdk-contiguous/oracle-wrap": {
+   "correct": 80,
+   "total": 80,
+   "real_capacity": 134217728
+  },
+  "vmdk-contiguous/host-nomft.raw": {
+   "mounted": true,
+   "total": 80,
+   "correct": 80,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 80,
+   "false_intact": 0,
+   "container_identical": true,
+   "fragments_true": 1,
+   "fragments_found": 1,
+   "seconds": 0.6,
+   "notes": []
+  },
+  "vmdk-contiguous/host.raw": {
+   "mounted": true,
+   "total": 80,
+   "correct": 80,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 80,
+   "false_intact": 0,
+   "container_identical": true,
+   "fragments_true": 1,
+   "fragments_found": 1,
+   "seconds": 0.6,
+   "notes": [
+    "host MFT record 'guest.vmdk' of the deleted file survives: 1 of its 1 extents kept"
+   ]
+  },
+  "vmdk-contiguous/host-discard.raw": {
+   "mounted": true,
+   "total": 80,
+   "correct": 6,
+   "wrong": 28,
+   "missing": 46,
+   "wrong_examples": [
+    "Alpha/One/jpg_0004.jpg",
+    "Alpha/One/jpg_0006.jpg",
+    "Alpha/One/jpg_0008.jpg",
+    "Notes/Long Name/pdf_0016.pdf",
+    "Alpha/One/pdf_0019.pdf"
+   ],
+   "missing_examples": [
+    "Media/Set/pdf_0000.pdf",
+    "Alpha/Two/2026/txt_0002.txt",
+    "Ledger/csv_0003.csv",
+    "Alpha/Two/2026/csv_0005.csv",
+    "Alpha/Two/2026/docx_0007.docx"
+   ],
+   "extracted_correct": 26,
+   "false_intact": 0,
+   "capacity_detected": null,
+   "capacity_true": 134217728,
+   "capacity_mode": "unknown",
+   "container_identical": false,
+   "fragments_true": 1,
+   "fragments_found": 1,
+   "seconds": 0.6,
+   "notes": [
+    "host MFT record 'guest.vmdk' of the deleted file survives: 1 of its 1 extents kept"
+   ]
+  },
+  "vmdk-contiguous/host-wrap.raw": {
+   "mounted": true,
+   "total": 80,
+   "correct": 80,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 80,
+   "false_intact": 0,
+   "capacity_detected": 134217728,
+   "capacity_true": 134217728,
+   "capacity_mode": "wrap",
+   "container_identical": false,
+   "fragments_true": 1,
+   "fragments_found": 1,
+   "seconds": 0.6,
+   "notes": [
+    "medium wraps every 128 MiB; container ranges past it were read modulo the capacity and kept only where anchors confirm them"
+   ]
+  },
+  "vmdk-contiguous/headerless": {
+   "oracle": 80,
+   "extracted_correct": 19,
+   "false_intact": 0,
+   "false_intact_any_candidate": 0,
+   "candidates": 1,
+   "total": 80,
+   "how": "container metadata [0, 0.06 MiB) overwritten with random bytes",
+   "block_size": [
+    null
+   ],
+   "true_block_size": 65536,
+   "seconds": 1.7,
+   "mounted": 0
+  },
+  "vhdx-contiguous/oracle": {
+   "mounted": true,
+   "total": 80,
+   "correct": 80,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 80
+  },
+  "vhdx-contiguous/oracle-discard": {
+   "correct": 0,
+   "total": 80,
+   "real_capacity": 134217728
+  },
+  "vhdx-contiguous/oracle-wrap": {
+   "correct": 80,
+   "total": 80,
+   "real_capacity": 134217728
+  },
+  "vhdx-contiguous/host-nomft.raw": {
+   "mounted": true,
+   "total": 80,
+   "correct": 80,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 80,
+   "false_intact": 0,
+   "container_identical": true,
+   "fragments_true": 1,
+   "fragments_found": 1,
+   "seconds": 0.7,
+   "notes": []
+  },
+  "vhdx-contiguous/host.raw": {
+   "mounted": true,
+   "total": 80,
+   "correct": 80,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 80,
+   "false_intact": 0,
+   "container_identical": true,
+   "fragments_true": 1,
+   "fragments_found": 1,
+   "seconds": 0.7,
+   "notes": [
+    "host MFT record 'guest.vhdx' of the deleted file survives: 1 of its 1 extents kept"
+   ]
+  },
+  "vhdx-contiguous/host-discard.raw": {
+   "mounted": false,
+   "error": "NTFS signature is missing.\nFailed to mount '/w/vhdx-contiguous/out-host-discard/guest.raw': Invalid argument\nThe device '/w/vhdx-contiguous/out-host-discard/guest.raw' doesn't seem to have a valid NTFS.\nMaybe the wrong device is used? Or the whole disk instead of a\npartition (e.g. /dev/sda, not /dev",
+   "total": 80,
+   "correct": 0,
+   "extracted_correct": 0,
+   "false_intact": 0,
+   "capacity_detected": null,
+   "capacity_true": 134217728,
+   "capacity_mode": "unknown",
+   "container_identical": false,
+   "fragments_true": 1,
+   "fragments_found": 1,
+   "seconds": 0.7,
+   "notes": [
+    "host MFT record 'guest.vhdx' of the deleted file survives: 1 of its 1 extents kept",
+    "guest file system not readable from fragment 0 and no seed found",
+    "67.0 MiB of the container lie at fragment edges that no anchor or free-space boundary fixes; files there are marked 'unconfirmed'"
+   ]
+  },
+  "vhdx-contiguous/host-wrap.raw": {
+   "mounted": true,
+   "total": 80,
+   "correct": 80,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 80,
+   "false_intact": 0,
+   "capacity_detected": 134217728,
+   "capacity_true": 134217728,
+   "capacity_mode": "wrap",
+   "container_identical": false,
+   "fragments_true": 1,
+   "fragments_found": 1,
+   "seconds": 0.9,
+   "notes": [
+    "host MFT record 'guest.vhdx' of the deleted file survives: 1 of its 1 extents kept",
+    "medium wraps every 128 MiB; container ranges past it were read modulo the capacity and kept only where anchors confirm them"
+   ]
+  },
+  "vhdx-contiguous/headerless": {
+   "oracle": 80,
+   "extracted_correct": 43,
+   "false_intact": 0,
+   "false_intact_any_candidate": 0,
+   "candidates": 1,
+   "total": 80,
+   "how": "container metadata [0, 4.00 MiB) overwritten with random bytes",
+   "block_size": [
+    16777216
+   ],
+   "true_block_size": 1048576,
+   "seconds": 2.3,
+   "mounted": 0
+  },
+  "ext4-gpt-4frag/oracle": {
+   "mounted": true,
+   "total": 1584,
+   "correct": 1584,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 1584
+  },
+  "ext4-gpt-4frag/oracle-discard": {
+   "correct": 0,
+   "total": 1584,
+   "real_capacity": 134217728
+  },
+  "ext4-gpt-4frag/oracle-wrap": {
+   "correct": 1543,
+   "total": 1584,
+   "real_capacity": 134217728
+  },
+  "ext4-gpt-4frag/host-nomft.raw": {
+   "mounted": true,
+   "total": 1584,
+   "correct": 1584,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 1584,
+   "false_intact": 0,
+   "container_identical": true,
+   "fragments_true": 4,
+   "fragments_found": 4,
+   "seconds": 4.6,
+   "notes": []
+  },
+  "ext4-gpt-4frag/host.raw": {
+   "mounted": true,
+   "total": 1584,
+   "correct": 1584,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 1584,
+   "false_intact": 0,
+   "container_identical": true,
+   "fragments_true": 4,
+   "fragments_found": 4,
+   "seconds": 1.8,
+   "notes": [
+    "host MFT record 'guest.vhdx' of the deleted file survives: 4 of its 4 extents kept"
+   ]
+  },
+  "ext4-gpt-4frag/host-discard.raw": {
+   "correct": 0,
+   "total": 1584,
+   "note": "no vhdx header stored",
+   "capacity_mode": "discard",
+   "capacity_detected": 134217728
+  },
+  "ext4-gpt-4frag/host-wrap.raw": {
+   "mounted": true,
+   "total": 1584,
+   "correct": 994,
+   "wrong": 590,
+   "missing": 0,
+   "wrong_examples": [
+    "Media/Set/jpg_0013.jpg",
+    "Notes/Long Name/jpg_0018.jpg",
+    "Alpha/One/jpg_0021.jpg",
+    "Ledger/docx_0028.docx",
+    "Ledger/jpg_0029.jpg"
+   ],
+   "missing_examples": [],
+   "extracted_correct": 994,
+   "false_intact": 0,
+   "capacity_detected": 134217728,
+   "capacity_true": 134217728,
+   "capacity_mode": "wrap",
+   "container_identical": false,
+   "fragments_true": 4,
+   "fragments_found": 7,
+   "seconds": 10.1,
+   "notes": [
+    "region table failed its CRC-32C check",
+    "no placement found for file range [73.707, 73.824) MiB",
+    "no placement found for file range [73.965, 76.262) MiB",
+    "no placement found for file range [79.188, 85.660) MiB",
+    "46.6 MiB of the container lie at fragment edges that no anchor or free-space boundary fixes; files there are marked 'unconfirmed'"
+   ]
+  },
+  "ext4-gpt-4frag/headerless": {
+   "oracle": 1584,
+   "extracted_correct": 0,
+   "false_intact": 0,
+   "false_intact_any_candidate": 0,
+   "candidates": 0,
+   "total": 1584,
+   "how": "container metadata [0, 4.00 MiB) overwritten with random bytes",
+   "block_size": [],
+   "true_block_size": 1048576,
+   "seconds": 0.9
+  },
+  "ext4-vmdk-overwritten/oracle": {
+   "mounted": true,
+   "total": 1584,
+   "correct": 1576,
+   "wrong": 8,
+   "missing": 0,
+   "wrong_examples": [
+    "Ledger/jpg_0053.jpg",
+    "Alpha/Two/2026/jpg_0059.jpg",
+    "Ledger/docx_0063.docx",
+    "Ledger/pdf_0065.pdf",
+    "Notes/Long Name/jpg_0068.jpg"
+   ],
+   "missing_examples": [],
+   "extracted_correct": 1576
+  },
+  "ext4-vmdk-overwritten/oracle-discard": {
+   "correct": 0,
+   "total": 1584,
+   "real_capacity": 134217728
+  },
+  "ext4-vmdk-overwritten/oracle-wrap": {
+   "correct": 1576,
+   "total": 1584,
+   "real_capacity": 134217728
+  },
+  "ext4-vmdk-overwritten/host-nomft.raw": {
+   "mounted": true,
+   "total": 1584,
+   "correct": 1576,
+   "wrong": 8,
+   "missing": 0,
+   "wrong_examples": [
+    "Ledger/jpg_0053.jpg",
+    "Alpha/Two/2026/jpg_0059.jpg",
+    "Ledger/docx_0063.docx",
+    "Ledger/pdf_0065.pdf",
+    "Notes/Long Name/jpg_0068.jpg"
+   ],
+   "missing_examples": [],
+   "extracted_correct": 1576,
+   "false_intact": 0,
+   "container_identical": false,
+   "fragments_true": 4,
+   "fragments_found": 3,
+   "seconds": 2.0,
+   "notes": [
+    "host MFT records start at the header, but none fits the container's size (1 checked); not used",
+    "no placement found for file range [69.586, 84.125) MiB"
+   ]
+  },
+  "ext4-vmdk-overwritten/host.raw": {
+   "mounted": true,
+   "total": 1584,
+   "correct": 1576,
+   "wrong": 8,
+   "missing": 0,
+   "wrong_examples": [
+    "Ledger/jpg_0053.jpg",
+    "Alpha/Two/2026/jpg_0059.jpg",
+    "Ledger/docx_0063.docx",
+    "Ledger/pdf_0065.pdf",
+    "Notes/Long Name/jpg_0068.jpg"
+   ],
+   "missing_examples": [],
+   "extracted_correct": 1576,
+   "false_intact": 0,
+   "container_identical": false,
+   "fragments_true": 4,
+   "fragments_found": 3,
+   "seconds": 1.9,
+   "notes": [
+    "host MFT records start at the header, but none fits the container's size (1 checked); not used",
+    "no placement found for file range [69.586, 84.125) MiB"
+   ]
+  },
+  "ext4-vmdk-overwritten/host-discard.raw": {
+   "correct": 0,
+   "total": 1584,
+   "note": "no vmdk header stored",
+   "capacity_mode": "discard",
+   "capacity_detected": 134217728
+  },
+  "ext4-vmdk-overwritten/host-wrap.raw": {
+   "mounted": true,
+   "total": 1584,
+   "correct": 1575,
+   "wrong": 9,
+   "missing": 0,
+   "wrong_examples": [
+    "Alpha/Two/2026/jpg_0027.jpg",
+    "Ledger/jpg_0053.jpg",
+    "Alpha/Two/2026/jpg_0059.jpg",
+    "Ledger/docx_0063.docx",
+    "Ledger/pdf_0065.pdf"
+   ],
+   "missing_examples": [],
+   "extracted_correct": 1575,
+   "false_intact": 0,
+   "capacity_detected": 134217728,
+   "capacity_true": 134217728,
+   "capacity_mode": "wrap",
+   "container_identical": false,
+   "fragments_true": 4,
+   "fragments_found": 6,
+   "seconds": 6.4,
+   "notes": [
+    "header read at physical 140.090 MiB placed at logical alias 12.090 MiB (wrapping medium)",
+    "no placement found for file range [72.902, 76.133) MiB",
+    "no placement found for file range [80.066, 80.539) MiB",
+    "no placement found for file range [84.051, 84.125) MiB",
+    "18.8 MiB of the container lie at fragment edges that no anchor or free-space boundary fixes; files there are marked 'unconfirmed'"
+   ]
+  },
+  "ext4-vmdk-overwritten/headerless": {
+   "oracle": 1576,
+   "extracted_correct": 0,
+   "false_intact": 0,
+   "false_intact_any_candidate": 0,
+   "candidates": 0,
+   "total": 1584,
+   "how": "container metadata [0, 0.06 MiB) overwritten with random bytes",
+   "block_size": [],
+   "true_block_size": 65536,
+   "seconds": 0.5
+  },
+  "xfs-5frag/oracle": {
+   "mounted": true,
+   "total": 1584,
+   "correct": 1584,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 1584
+  },
+  "xfs-5frag/oracle-discard": {
+   "correct": 15,
+   "total": 1584,
+   "real_capacity": 134217728
+  },
+  "xfs-5frag/oracle-wrap": {
+   "correct": 0,
+   "total": 1584,
+   "real_capacity": 134217728
+  },
+  "xfs-5frag/host-nomft.raw": {
+   "mounted": true,
+   "total": 1584,
+   "correct": 1584,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 1584,
+   "false_intact": 0,
+   "container_identical": true,
+   "fragments_true": 5,
+   "fragments_found": 5,
+   "seconds": 1.8,
+   "notes": [
+    "3.7 MiB of the container lie at fragment edges that no anchor or free-space boundary fixes; files there are marked 'unconfirmed'"
+   ]
+  },
+  "xfs-5frag/host.raw": {
+   "mounted": true,
+   "total": 1584,
+   "correct": 1584,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 1584,
+   "false_intact": 0,
+   "container_identical": true,
+   "fragments_true": 5,
+   "fragments_found": 5,
+   "seconds": 1.2,
+   "notes": [
+    "host MFT record 'guest.vhdx' of the deleted file survives: 5 of its 5 extents kept",
+    "3.7 MiB of the container lie at fragment edges that no anchor or free-space boundary fixes; files there are marked 'unconfirmed'"
+   ]
+  },
+  "xfs-5frag/host-discard.raw": {
+   "mounted": false,
+   "error": "mount: /mnt/g: mount(2) system call failed: Structure needs cleaning.\n       dmesg(1) may have more information after failed mount system call.",
+   "total": 1584,
+   "correct": 0,
+   "extracted_correct": 15,
+   "false_intact": 0,
+   "capacity_detected": 134217728,
+   "capacity_true": 134217728,
+   "capacity_mode": "discard",
+   "container_identical": false,
+   "fragments_true": 5,
+   "fragments_found": 5,
+   "seconds": 0.7,
+   "notes": [
+    "host MFT record 'guest.vhdx' of the deleted file survives: 5 of its 5 extents kept",
+    "46.7 MiB of the container lie at fragment edges that no anchor or free-space boundary fixes; files there are marked 'unconfirmed'",
+    "medium stores only the first 128 MiB; 56.2 MiB of the container lies beyond it and reads as zeros"
+   ]
+  },
+  "xfs-5frag/host-wrap.raw": {
+   "correct": 0,
+   "total": 1584,
+   "note": "no vhdx header stored",
+   "capacity_mode": "wrap",
+   "capacity_detected": 134217728
+  },
+  "xfs-5frag/headerless": {
+   "oracle": 1584,
+   "extracted_correct": 0,
+   "false_intact": 0,
+   "false_intact_any_candidate": 0,
+   "candidates": 0,
+   "total": 1584,
+   "how": "container metadata [0, 4.00 MiB) overwritten with random bytes",
+   "block_size": [],
+   "true_block_size": 1048576,
+   "seconds": 0.7
+  },
+  "xfs-vhd-gpt-6frag/oracle": {
+   "mounted": true,
+   "total": 1584,
+   "correct": 1584,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 1584
+  },
+  "xfs-vhd-gpt-6frag/oracle-discard": {
+   "correct": 2,
+   "total": 1584,
+   "real_capacity": 134217728
+  },
+  "xfs-vhd-gpt-6frag/oracle-wrap": {
+   "correct": 1584,
+   "total": 1584,
+   "real_capacity": 134217728
+  },
+  "xfs-vhd-gpt-6frag/host-nomft.raw": {
+   "mounted": true,
+   "total": 1584,
+   "correct": 1584,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 1584,
+   "false_intact": 0,
+   "container_identical": true,
+   "fragments_true": 4,
+   "fragments_found": 4,
+   "seconds": 1.8,
+   "notes": []
+  },
+  "xfs-vhd-gpt-6frag/host.raw": {
+   "mounted": true,
+   "total": 1584,
+   "correct": 1584,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 1584,
+   "false_intact": 0,
+   "container_identical": true,
+   "fragments_true": 4,
+   "fragments_found": 4,
+   "seconds": 1.1,
+   "notes": [
+    "host MFT record 'guest.vhd' of the deleted file survives: 4 of its 4 extents kept"
+   ]
+  },
+  "xfs-vhd-gpt-6frag/host-discard.raw": {
+   "mounted": false,
+   "error": "mount: /mnt/g: mount(2) system call failed: Structure needs cleaning.\n       dmesg(1) may have more information after failed mount system call.",
+   "total": 1584,
+   "correct": 0,
+   "extracted_correct": 2,
+   "false_intact": 0,
+   "capacity_detected": 134217728,
+   "capacity_true": 134217728,
+   "capacity_mode": "discard",
+   "container_identical": false,
+   "fragments_true": 4,
+   "fragments_found": 4,
+   "seconds": 0.9,
+   "notes": [
+    "host MFT record 'guest.vhd' of the deleted file survives: 4 of its 4 extents kept",
+    "50.2 MiB of the container lie at fragment edges that no anchor or free-space boundary fixes; files there are marked 'unconfirmed'",
+    "medium stores only the first 128 MiB; 69.2 MiB of the container lies beyond it and reads as zeros"
+   ]
+  },
+  "xfs-vhd-gpt-6frag/host-wrap.raw": {
+   "mounted": true,
+   "total": 1584,
+   "correct": 1582,
+   "wrong": 2,
+   "missing": 0,
+   "wrong_examples": [
+    "Alpha/Two/2026/pdf_0006.pdf",
+    "Media/Set/jpg_0070.jpg"
+   ],
+   "missing_examples": [],
+   "extracted_correct": 1582,
+   "false_intact": 0,
+   "capacity_detected": 134217728,
+   "capacity_true": 134217728,
+   "capacity_mode": "wrap",
+   "container_identical": false,
+   "fragments_true": 4,
+   "fragments_found": 5,
+   "seconds": 3.7,
+   "notes": [
+    "header read at physical 235.188 MiB placed at logical alias 107.188 MiB (wrapping medium)",
+    "18.4 MiB of the container lie at fragment edges that no anchor or free-space boundary fixes; files there are marked 'unconfirmed'",
+    "medium wraps every 128 MiB; container ranges past it were read modulo the capacity and kept only where anchors confirm them"
+   ]
+  },
+  "xfs-vhd-gpt-6frag/headerless": {
+   "oracle": 1584,
+   "extracted_correct": 0,
+   "false_intact": 0,
+   "false_intact_any_candidate": 0,
+   "candidates": 0,
+   "total": 1584,
+   "how": "container metadata [0, 0.00 MiB) overwritten with random bytes",
+   "block_size": [],
+   "true_block_size": 2097152,
+   "seconds": 0.4
+  },
+  "ext4-shuffled-gpt/oracle": {
+   "mounted": true,
+   "total": 1584,
+   "correct": 1584,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 1584
+  },
+  "ext4-shuffled-gpt/oracle-discard": {
+   "correct": 0,
+   "total": 1584,
+   "real_capacity": 134217728
+  },
+  "ext4-shuffled-gpt/oracle-wrap": {
+   "correct": 0,
+   "total": 1584,
+   "real_capacity": 134217728
+  },
+  "ext4-shuffled-gpt/host-nomft.raw": {
+   "mounted": true,
+   "total": 1584,
+   "correct": 1584,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 1584,
+   "false_intact": 0,
+   "container_identical": true,
+   "fragments_true": 3,
+   "fragments_found": 8,
+   "seconds": 3.0,
+   "notes": [
+    "guest file system located by host-wide search (blocks out of virtual order)",
+    "no placement found for file range [90.090, 91.000) MiB",
+    "8.5 MiB of the container lie at fragment edges that no anchor or free-space boundary fixes; files there are marked 'unconfirmed'"
+   ]
+  },
+  "ext4-shuffled-gpt/host.raw": {
+   "mounted": true,
+   "total": 1584,
+   "correct": 1584,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 1584,
+   "false_intact": 0,
+   "container_identical": true,
+   "fragments_true": 3,
+   "fragments_found": 4,
+   "seconds": 1.6,
+   "notes": [
+    "host MFT record 'guest.vhdx' of the deleted file survives: 4 of its 4 extents kept",
+    "0.9 MiB of the container lie at fragment edges that no anchor or free-space boundary fixes; files there are marked 'unconfirmed'"
+   ]
+  },
+  "ext4-shuffled-gpt/host-discard.raw": {
+   "mounted": false,
+   "error": "mount: /mnt/g: wrong fs type, bad option, bad superblock on /dev/loop2, missing codepage or helper program, or other error.\n       dmesg(1) may have more information after failed mount system call.",
+   "total": 1584,
+   "correct": 0,
+   "extracted_correct": 0,
+   "false_intact": 0,
+   "capacity_detected": 134217728,
+   "capacity_true": 134217728,
+   "capacity_mode": "discard",
+   "container_identical": false,
+   "fragments_true": 3,
+   "fragments_found": 4,
+   "seconds": 1.0,
+   "notes": [
+    "host MFT record 'guest.vhdx' of the deleted file survives: 4 of its 4 extents kept",
+    "guest file system not readable from fragment 0 and no seed found",
+    "91.0 MiB of the container lie at fragment edges that no anchor or free-space boundary fixes; files there are marked 'unconfirmed'",
+    "medium stores only the first 128 MiB; 66.4 MiB of the container lies beyond it and reads as zeros"
+   ]
+  },
+  "ext4-shuffled-gpt/host-wrap.raw": {
+   "correct": 0,
+   "total": 1584,
+   "note": "no vhdx header stored",
+   "capacity_mode": "wrap",
+   "capacity_detected": 134217728
+  },
+  "ext4-shuffled-gpt/headerless": {
+   "oracle": 1584,
+   "extracted_correct": 0,
+   "false_intact": 0,
+   "false_intact_any_candidate": 0,
+   "candidates": 0,
+   "total": 1584,
+   "how": "container metadata [0, 4.00 MiB) overwritten with random bytes",
+   "block_size": [],
+   "true_block_size": 1048576,
+   "seconds": 0.7
+  },
+  "xfs-shuffled-gpt/oracle": {
+   "mounted": true,
+   "total": 1584,
+   "correct": 1584,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 1584
+  },
+  "xfs-shuffled-gpt/oracle-discard": {
+   "correct": 0,
+   "total": 1584,
+   "real_capacity": 134217728
+  },
+  "xfs-shuffled-gpt/oracle-wrap": {
+   "correct": 1086,
+   "total": 1584,
+   "real_capacity": 134217728
+  },
+  "xfs-shuffled-gpt/host-nomft.raw": {
+   "mounted": true,
+   "total": 1584,
+   "correct": 1584,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 1584,
+   "false_intact": 0,
+   "container_identical": true,
+   "fragments_true": 4,
+   "fragments_found": 13,
+   "seconds": 3.0,
+   "notes": [
+    "guest file system located by host-wide search (blocks out of virtual order)",
+    "12.1 MiB of the container lie at fragment edges that no anchor or free-space boundary fixes; files there are marked 'unconfirmed'"
+   ]
+  },
+  "xfs-shuffled-gpt/host.raw": {
+   "mounted": true,
+   "total": 1584,
+   "correct": 1584,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 1584,
+   "false_intact": 0,
+   "container_identical": true,
+   "fragments_true": 4,
+   "fragments_found": 4,
+   "seconds": 1.5,
+   "notes": [
+    "host MFT record 'guest.vhdx' of the deleted file survives: 4 of its 4 extents kept"
+   ]
+  },
+  "xfs-shuffled-gpt/host-discard.raw": {
+   "correct": 0,
+   "total": 1584,
+   "note": "no vhdx header stored",
+   "capacity_mode": "discard",
+   "capacity_detected": 134217728
+  },
+  "xfs-shuffled-gpt/host-wrap.raw": {
+   "mounted": true,
+   "total": 1584,
+   "correct": 1056,
+   "wrong": 528,
+   "missing": 0,
+   "wrong_examples": [
+    "Alpha/Two/2026/jpg_0004.jpg",
+    "Ledger/jpg_0006.jpg",
+    "Notes/Long Name/jpg_0007.jpg",
+    "Media/Set/pdf_0013.pdf",
+    "Notes/Long Name/pdf_0016.pdf"
+   ],
+   "missing_examples": [],
+   "extracted_correct": 1056,
+   "false_intact": 0,
+   "capacity_detected": 134217728,
+   "capacity_true": 134217728,
+   "capacity_mode": "wrap",
+   "container_identical": false,
+   "fragments_true": 4,
+   "fragments_found": 14,
+   "seconds": 5.3,
+   "notes": [
+    "region table failed its CRC-32C check",
+    "guest file system located by host-wide search (blocks out of virtual order)",
+    "no placement found for file range [64.766, 65.129) MiB",
+    "no placement found for file range [67.207, 75.219) MiB",
+    "no placement found for file range [80.152, 80.199) MiB"
+   ]
+  },
+  "xfs-shuffled-gpt/headerless": {
+   "oracle": 1584,
+   "extracted_correct": 0,
+   "false_intact": 0,
+   "false_intact_any_candidate": 0,
+   "candidates": 0,
+   "total": 1584,
+   "how": "container metadata [0, 4.00 MiB) overwritten with random bytes",
+   "block_size": [],
+   "true_block_size": 1048576,
+   "seconds": 0.8
+  },
+  "fat32-gpt-4frag/oracle": {
+   "mounted": true,
+   "total": 1584,
+   "correct": 1584,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 1584
+  },
+  "fat32-gpt-4frag/oracle-discard": {
+   "correct": 28,
+   "total": 1584,
+   "real_capacity": 134217728
+  },
+  "fat32-gpt-4frag/oracle-wrap": {
+   "correct": 0,
+   "total": 1584,
+   "real_capacity": 134217728
+  },
+  "fat32-gpt-4frag/host-nomft.raw": {
+   "mounted": true,
+   "total": 1584,
+   "correct": 1584,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 1584,
+   "false_intact": 0,
+   "container_identical": false,
+   "fragments_true": 4,
+   "fragments_found": 3,
+   "seconds": 1.9,
+   "notes": [
+    "no placement found for file range [91.965, 93.000) MiB"
+   ]
+  },
+  "fat32-gpt-4frag/host.raw": {
+   "mounted": true,
+   "total": 1584,
+   "correct": 1584,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 1584,
+   "false_intact": 0,
+   "container_identical": true,
+   "fragments_true": 4,
+   "fragments_found": 4,
+   "seconds": 1.5,
+   "notes": [
+    "host MFT record 'guest.vhdx' of the deleted file survives: 4 of its 4 extents kept",
+    "1.0 MiB of the container lie at fragment edges that no anchor or free-space boundary fixes; files there are marked 'unconfirmed'"
+   ]
+  },
+  "fat32-gpt-4frag/host-discard.raw": {
+   "mounted": true,
+   "total": 1584,
+   "correct": 28,
+   "wrong": 52,
+   "missing": 1504,
+   "wrong_examples": [
+    "Notes/Long Name/jpg_0028.jpg",
+    "Media/Set/jpg_0029.jpg",
+    "Notes/Long Name/txt_0030.txt",
+    "Ledger/txt_0031.txt",
+    "Alpha/One/docx_0032.docx"
+   ],
+   "missing_examples": [
+    "Logs/many/entry_00000.log",
+    "Logs/many/entry_00001.log",
+    "Logs/many/entry_00002.log",
+    "Logs/many/entry_00003.log",
+    "Logs/many/entry_00004.log"
+   ],
+   "extracted_correct": 28,
+   "false_intact": 0,
+   "capacity_detected": 134217728,
+   "capacity_true": 134217728,
+   "capacity_mode": "discard",
+   "container_identical": false,
+   "fragments_true": 4,
+   "fragments_found": 4,
+   "seconds": 0.9,
+   "notes": [
+    "host MFT record 'guest.vhdx' of the deleted file survives: 4 of its 4 extents kept",
+    "53.5 MiB of the container lie at fragment edges that no anchor or free-space boundary fixes; files there are marked 'unconfirmed'",
+    "medium stores only the first 128 MiB; 70.0 MiB of the container lies beyond it and reads as zeros"
+   ]
+  },
+  "fat32-gpt-4frag/host-wrap.raw": {
+   "correct": 0,
+   "total": 1584,
+   "note": "no vhdx header stored",
+   "capacity_mode": "wrap",
+   "capacity_detected": 134217728
+  },
+  "fat32-gpt-4frag/headerless": {
+   "oracle": 1584,
+   "extracted_correct": 0,
+   "false_intact": 0,
+   "false_intact_any_candidate": 0,
+   "candidates": 0,
+   "total": 1584,
+   "how": "container metadata [0, 4.00 MiB) overwritten with random bytes",
+   "block_size": [],
+   "true_block_size": 1048576,
+   "seconds": 0.7
+  },
+  "fat32-shuffled/oracle": {
+   "mounted": true,
+   "total": 1584,
+   "correct": 1584,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 1584
+  },
+  "fat32-shuffled/oracle-discard": {
+   "correct": 0,
+   "total": 1584,
+   "real_capacity": 134217728
+  },
+  "fat32-shuffled/oracle-wrap": {
+   "correct": 0,
+   "total": 1584,
+   "real_capacity": 134217728
+  },
+  "fat32-shuffled/host-nomft.raw": {
+   "mounted": true,
+   "total": 1584,
+   "correct": 1584,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 1584,
+   "false_intact": 0,
+   "container_identical": true,
+   "fragments_true": 4,
+   "fragments_found": 7,
+   "seconds": 2.7,
+   "notes": [
+    "guest file system located by host-wide search (blocks out of virtual order)",
+    "10.7 MiB of the container lie at fragment edges that no anchor or free-space boundary fixes; files there are marked 'unconfirmed'"
+   ]
+  },
+  "fat32-shuffled/host.raw": {
+   "mounted": true,
+   "total": 1584,
+   "correct": 1584,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 1584,
+   "false_intact": 0,
+   "container_identical": true,
+   "fragments_true": 4,
+   "fragments_found": 4,
+   "seconds": 1.5,
+   "notes": [
+    "host MFT record 'guest.vhdx' of the deleted file survives: 4 of its 4 extents kept"
+   ]
+  },
+  "fat32-shuffled/host-discard.raw": {
+   "mounted": false,
+   "error": "mount: /mnt/g: wrong fs type, bad option, bad superblock on /dev/loop2, missing codepage or helper program, or other error.\n       dmesg(1) may have more information after failed mount system call.",
+   "total": 1584,
+   "correct": 0,
+   "extracted_correct": 0,
+   "false_intact": 0,
+   "capacity_detected": 134217728,
+   "capacity_true": 134217728,
+   "capacity_mode": "discard",
+   "container_identical": false,
+   "fragments_true": 4,
+   "fragments_found": 4,
+   "seconds": 1.0,
+   "notes": [
+    "host MFT record 'guest.vhdx' of the deleted file survives: 4 of its 4 extents kept",
+    "guest file system not readable from fragment 0 and no seed found",
+    "89.0 MiB of the container lie at fragment edges that no anchor or free-space boundary fixes; files there are marked 'unconfirmed'",
+    "medium stores only the first 128 MiB; 62.8 MiB of the container lies beyond it and reads as zeros"
+   ]
+  },
+  "fat32-shuffled/host-wrap.raw": {
+   "correct": 0,
+   "total": 1584,
+   "note": "no vhdx header stored",
+   "capacity_mode": "wrap",
+   "capacity_detected": 134217728
+  },
+  "fat32-shuffled/headerless": {
+   "oracle": 1584,
+   "extracted_correct": 0,
+   "false_intact": 0,
+   "false_intact_any_candidate": 0,
+   "candidates": 0,
+   "total": 1584,
+   "how": "container metadata [0, 4.00 MiB) overwritten with random bytes",
+   "block_size": [],
+   "true_block_size": 1048576,
+   "seconds": 0.8
+  },
+  "exfat-vmdk-5frag/oracle": {
+   "mounted": true,
+   "total": 1584,
+   "correct": 1584,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 1584
+  },
+  "exfat-vmdk-5frag/oracle-discard": {
+   "correct": 53,
+   "total": 1584,
+   "real_capacity": 268435456
+  },
+  "exfat-vmdk-5frag/oracle-wrap": {
+   "correct": 1235,
+   "total": 1584,
+   "real_capacity": 268435456
+  },
+  "exfat-vmdk-5frag/host-nomft.raw": {
+   "mounted": true,
+   "total": 1584,
+   "correct": 1584,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 1584,
+   "false_intact": 0,
+   "container_identical": true,
+   "fragments_true": 5,
+   "fragments_found": 5,
+   "seconds": 1.7,
+   "notes": [
+    "43.9 MiB of the container lie at fragment edges that no anchor or free-space boundary fixes; files there are marked 'unconfirmed'"
+   ]
+  },
+  "exfat-vmdk-5frag/host.raw": {
+   "mounted": true,
+   "total": 1584,
+   "correct": 1584,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 1584,
+   "false_intact": 0,
+   "container_identical": true,
+   "fragments_true": 5,
+   "fragments_found": 5,
+   "seconds": 1.3,
+   "notes": [
+    "host MFT record 'guest.vmdk' of the deleted file survives: 5 of its 5 extents kept",
+    "43.9 MiB of the container lie at fragment edges that no anchor or free-space boundary fixes; files there are marked 'unconfirmed'"
+   ]
+  },
+  "exfat-vmdk-5frag/host-discard.raw": {
+   "mounted": true,
+   "total": 1584,
+   "correct": 53,
+   "wrong": 27,
+   "missing": 1504,
+   "wrong_examples": [
+    "Alpha/One/pdf_0053.pdf",
+    "Alpha/Two/2026/docx_0054.docx",
+    "Ledger/txt_0055.txt",
+    "Notes/Long Name/jpg_0056.jpg",
+    "Alpha/One/txt_0057.txt"
+   ],
+   "missing_examples": [
+    "Logs/many/entry_00000.log",
+    "Logs/many/entry_00001.log",
+    "Logs/many/entry_00002.log",
+    "Logs/many/entry_00003.log",
+    "Logs/many/entry_00004.log"
+   ],
+   "extracted_correct": 53,
+   "false_intact": 0,
+   "capacity_detected": 268435456,
+   "capacity_true": 268435456,
+   "capacity_mode": "discard",
+   "container_identical": false,
+   "fragments_true": 5,
+   "fragments_found": 5,
+   "seconds": 0.8,
+   "notes": [
+    "host MFT record 'guest.vmdk' of the deleted file survives: 5 of its 5 extents kept",
+    "73.0 MiB of the container lie at fragment edges that no anchor or free-space boundary fixes; files there are marked 'unconfirmed'",
+    "medium stores only the first 256 MiB; 49.2 MiB of the container lies beyond it and reads as zeros"
+   ]
+  },
+  "exfat-vmdk-5frag/host-wrap.raw": {
+   "mounted": true,
+   "total": 1584,
+   "correct": 78,
+   "wrong": 2,
+   "missing": 1504,
+   "wrong_examples": [
+    "Alpha/One/jpg_0031.jpg",
+    "Media/Set/jpg_0068.jpg"
+   ],
+   "missing_examples": [
+    "Logs/many/entry_00000.log",
+    "Logs/many/entry_00001.log",
+    "Logs/many/entry_00002.log",
+    "Logs/many/entry_00003.log",
+    "Logs/many/entry_00004.log"
+   ],
+   "extracted_correct": 584,
+   "false_intact": 0,
+   "capacity_detected": 268435456,
+   "capacity_true": 268435456,
+   "capacity_mode": "wrap",
+   "container_identical": false,
+   "fragments_true": 5,
+   "fragments_found": 3,
+   "seconds": 1.7,
+   "notes": [
+    "no placement found for file range [85.844, 129.750) MiB",
+    "7.9 MiB of the container lie at fragment edges that no anchor or free-space boundary fixes; files there are marked 'unconfirmed'",
+    "medium wraps every 256 MiB; container ranges past it were read modulo the capacity and kept only where anchors confirm them"
+   ]
+  },
+  "exfat-vmdk-5frag/headerless": {
+   "oracle": 1584,
+   "extracted_correct": 0,
+   "false_intact": 0,
+   "false_intact_any_candidate": 0,
+   "candidates": 0,
+   "total": 1584,
+   "how": "container metadata [0, 0.06 MiB) overwritten with random bytes",
+   "block_size": [],
+   "true_block_size": 65536,
+   "seconds": 0.6
+  },
+  "exfat-shuffled-gpt/oracle": {
+   "mounted": true,
+   "total": 1584,
+   "correct": 1584,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 1584
+  },
+  "exfat-shuffled-gpt/oracle-discard": {
+   "correct": 0,
+   "total": 1584,
+   "real_capacity": 268435456
+  },
+  "exfat-shuffled-gpt/oracle-wrap": {
+   "correct": 1560,
+   "total": 1584,
+   "real_capacity": 268435456
+  },
+  "exfat-shuffled-gpt/host-nomft.raw": {
+   "mounted": true,
+   "total": 1584,
+   "correct": 1583,
+   "wrong": 1,
+   "missing": 0,
+   "wrong_examples": [
+    "Media/Set/jpg_0005.jpg"
+   ],
+   "missing_examples": [],
+   "extracted_correct": 1583,
+   "false_intact": 0,
+   "container_identical": false,
+   "fragments_true": 4,
+   "fragments_found": 8,
+   "seconds": 6.1,
+   "notes": [
+    "guest file system located by host-wide search (blocks out of virtual order)",
+    "no placement found for file range [141.000, 142.000) MiB",
+    "no placement found for file range [143.539, 144.000) MiB",
+    "3.6 MiB of the container lie at fragment edges that no anchor or free-space boundary fixes; files there are marked 'unconfirmed'"
+   ]
+  },
+  "exfat-shuffled-gpt/host.raw": {
+   "mounted": true,
+   "total": 1584,
+   "correct": 1584,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 1584,
+   "false_intact": 0,
+   "container_identical": true,
+   "fragments_true": 4,
+   "fragments_found": 5,
+   "seconds": 1.8,
+   "notes": [
+    "host MFT record 'guest.vhdx' of the deleted file survives: 5 of its 5 extents kept",
+    "0.5 MiB of the container lie at fragment edges that no anchor or free-space boundary fixes; files there are marked 'unconfirmed'"
+   ]
+  },
+  "exfat-shuffled-gpt/host-discard.raw": {
+   "correct": 0,
+   "total": 1584,
+   "note": "no vhdx header stored",
+   "capacity_mode": "discard",
+   "capacity_detected": 268435456
+  },
+  "exfat-shuffled-gpt/host-wrap.raw": {
+   "mounted": true,
+   "total": 1584,
+   "correct": 70,
+   "wrong": 10,
+   "missing": 1504,
+   "wrong_examples": [
+    "Media/Set/jpg_0003.jpg",
+    "Ledger/jpg_0016.jpg",
+    "Ledger/docx_0017.docx",
+    "Ledger/txt_0018.txt",
+    "Alpha/One/pdf_0020.pdf"
+   ],
+   "missing_examples": [
+    "Logs/many/entry_00000.log",
+    "Logs/many/entry_00001.log",
+    "Logs/many/entry_00002.log",
+    "Logs/many/entry_00003.log",
+    "Logs/many/entry_00004.log"
+   ],
+   "extracted_correct": 1542,
+   "false_intact": 0,
+   "capacity_detected": 268435456,
+   "capacity_true": 268435456,
+   "capacity_mode": "wrap",
+   "container_identical": false,
+   "fragments_true": 4,
+   "fragments_found": 10,
+   "seconds": 9.7,
+   "notes": [
+    "region table failed its CRC-32C check",
+    "guest file system located by host-wide search (blocks out of virtual order)",
+    "no placement found for file range [62.918, 64.129) MiB",
+    "26.6 MiB of the container lie at fragment edges that no anchor or free-space boundary fixes; files there are marked 'unconfirmed'",
+    "medium wraps every 256 MiB; container ranges past it were read modulo the capacity and kept only where anchors confirm them"
+   ]
+  },
+  "exfat-shuffled-gpt/headerless": {
+   "oracle": 1584,
+   "extracted_correct": 0,
+   "false_intact": 0,
+   "false_intact_any_candidate": 0,
+   "candidates": 0,
+   "total": 1584,
+   "how": "container metadata [0, 4.00 MiB) overwritten with random bytes",
+   "block_size": [],
+   "true_block_size": 1048576,
+   "seconds": 0.9
+  },
+  "xfs4-5frag/oracle": {
+   "mounted": true,
+   "via": "xfs_db",
+   "total": 1584,
+   "correct": 1584,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 1584
+  },
+  "xfs4-5frag/oracle-discard": {
+   "correct": 1513,
+   "total": 1584,
+   "real_capacity": 134217728
+  },
+  "xfs4-5frag/oracle-wrap": {
+   "correct": 1573,
+   "total": 1584,
+   "real_capacity": 134217728
+  },
+  "xfs4-5frag/host-nomft.raw": {
+   "mounted": true,
+   "via": "xfs_db",
+   "total": 1584,
+   "correct": 1584,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 1584,
+   "false_intact": 0,
+   "container_identical": true,
+   "fragments_true": 3,
+   "fragments_found": 3,
+   "seconds": 1.8,
+   "notes": []
+  },
+  "xfs4-5frag/host.raw": {
+   "mounted": true,
+   "via": "xfs_db",
+   "total": 1584,
+   "correct": 1584,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 1584,
+   "false_intact": 0,
+   "container_identical": true,
+   "fragments_true": 3,
+   "fragments_found": 3,
+   "seconds": 1.4,
+   "notes": [
+    "host MFT record 'guest.vhdx' of the deleted file survives: 3 of its 3 extents kept"
+   ]
+  },
+  "xfs4-5frag/host-discard.raw": {
+   "mounted": true,
+   "via": "xfs_db",
+   "total": 1584,
+   "correct": 0,
+   "wrong": 0,
+   "missing": 1584,
+   "wrong_examples": [],
+   "missing_examples": [
+    "Notes/Case_Notes/csv_0000.csv",
+    "Notes/Case_Notes/csv_0001.csv",
+    "Ledger/jpg_0002.jpg",
+    "Notes/Case_Notes/csv_0003.csv",
+    "Notes/Case_Notes/pdf_0004.pdf"
+   ],
+   "extracted_correct": 1513,
+   "false_intact": 0,
+   "capacity_detected": 134217728,
+   "capacity_true": 134217728,
+   "capacity_mode": "discard",
+   "container_identical": false,
+   "fragments_true": 3,
+   "fragments_found": 3,
+   "seconds": 1.0,
+   "notes": [
+    "host MFT record 'guest.vhdx' of the deleted file survives: 3 of its 3 extents kept",
+    "33.5 MiB of the container lie at fragment edges that no anchor or free-space boundary fixes; files there are marked 'unconfirmed'",
+    "medium stores only the first 128 MiB; 33.5 MiB of the container lies beyond it and reads as zeros"
+   ]
+  },
+  "xfs4-5frag/host-wrap.raw": {
+   "mounted": true,
+   "via": "xfs_db",
+   "total": 1584,
+   "correct": 1571,
+   "wrong": 13,
+   "missing": 0,
+   "wrong_examples": [
+    "Alpha/One/txt_0016.txt",
+    "Alpha/One/txt_0017.txt",
+    "Alpha/One/txt_0018.txt",
+    "Alpha/One/txt_0020.txt",
+    "Alpha/One/txt_0027.txt"
+   ],
+   "missing_examples": [],
+   "extracted_correct": 1571,
+   "false_intact": 0,
+   "capacity_detected": 134217728,
+   "capacity_true": 134217728,
+   "capacity_mode": "wrap",
+   "container_identical": false,
+   "fragments_true": 3,
+   "fragments_found": 4,
+   "seconds": 2.0,
+   "notes": [
+    "no placement found for file range [17.195, 22.551) MiB",
+    "15.1 MiB of the container lie at fragment edges that no anchor or free-space boundary fixes; files there are marked 'unconfirmed'",
+    "medium wraps every 128 MiB; container ranges past it were read modulo the capacity and kept only where anchors confirm them"
+   ]
+  },
+  "xfs4-5frag/headerless": {
+   "oracle": 1584,
+   "extracted_correct": 0,
+   "false_intact": 0,
+   "false_intact_any_candidate": 0,
+   "candidates": 0,
+   "total": 1584,
+   "how": "container metadata [0, 4.00 MiB) overwritten with random bytes",
+   "block_size": [],
+   "true_block_size": 1048576,
+   "seconds": 0.7
+  },
+  "ext3-vmdk-5frag/oracle": {
+   "mounted": true,
+   "total": 1584,
+   "correct": 1584,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 1584
+  },
+  "ext3-vmdk-5frag/oracle-discard": {
+   "correct": 0,
+   "total": 1584,
+   "real_capacity": 134217728
+  },
+  "ext3-vmdk-5frag/oracle-wrap": {
+   "correct": 1574,
+   "total": 1584,
+   "real_capacity": 134217728
+  },
+  "ext3-vmdk-5frag/host-nomft.raw": {
+   "mounted": true,
+   "total": 1584,
+   "correct": 1584,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 1584,
+   "false_intact": 0,
+   "container_identical": true,
+   "fragments_true": 4,
+   "fragments_found": 4,
+   "seconds": 2.0,
+   "notes": [
+    "host MFT records start at the header, but none fits the container's size (1 checked); not used"
+   ]
+  },
+  "ext3-vmdk-5frag/host.raw": {
+   "mounted": true,
+   "total": 1584,
+   "correct": 1584,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 1584,
+   "false_intact": 0,
+   "container_identical": true,
+   "fragments_true": 4,
+   "fragments_found": 4,
+   "seconds": 1.0,
+   "notes": [
+    "host MFT record 'guest.vmdk' of the deleted file survives: 4 of its 4 extents kept"
+   ]
+  },
+  "ext3-vmdk-5frag/host-discard.raw": {
+   "correct": 0,
+   "total": 1584,
+   "note": "no vmdk header stored",
+   "capacity_mode": "discard",
+   "capacity_detected": 124780544
+  },
+  "ext3-vmdk-5frag/host-wrap.raw": {
+   "mounted": true,
+   "total": 1584,
+   "correct": 1552,
+   "wrong": 32,
+   "missing": 0,
+   "wrong_examples": [
+    "Media/Set/jpg_0015.jpg",
+    "Alpha/Two/2026/pdf_0018.pdf",
+    "Notes/Long Name/docx_0019.docx",
+    "Alpha/Two/2026/docx_0020.docx",
+    "Alpha/One/docx_0021.docx"
+   ],
+   "missing_examples": [],
+   "extracted_correct": 1552,
+   "false_intact": 0,
+   "capacity_detected": 134217728,
+   "capacity_true": 134217728,
+   "capacity_mode": "wrap",
+   "container_identical": false,
+   "fragments_true": 4,
+   "fragments_found": 4,
+   "seconds": 7.1,
+   "notes": [
+    "header read at physical 130.289 MiB placed at logical alias 2.289 MiB (wrapping medium)",
+    "no placement found for file range [74.195, 89.562) MiB",
+    "22.1 MiB of the container lie at fragment edges that no anchor or free-space boundary fixes; files there are marked 'unconfirmed'",
+    "medium wraps every 128 MiB; container ranges past it were read modulo the capacity and kept only where anchors confirm them"
+   ]
+  },
+  "ext3-vmdk-5frag/headerless": {
+   "oracle": 1584,
+   "extracted_correct": 0,
+   "false_intact": 0,
+   "false_intact_any_candidate": 0,
+   "candidates": 0,
+   "total": 1584,
+   "how": "container metadata [0, 0.06 MiB) overwritten with random bytes",
+   "block_size": [],
+   "true_block_size": 65536,
+   "seconds": 0.4
+  },
+  "ext2-gpt-4frag/oracle": {
+   "mounted": true,
+   "total": 1584,
+   "correct": 1584,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 1584
+  },
+  "ext2-gpt-4frag/oracle-discard": {
+   "correct": 0,
+   "total": 1584,
+   "real_capacity": 134217728
+  },
+  "ext2-gpt-4frag/oracle-wrap": {
+   "correct": 1461,
+   "total": 1584,
+   "real_capacity": 134217728
+  },
+  "ext2-gpt-4frag/host-nomft.raw": {
+   "mounted": true,
+   "total": 1584,
+   "correct": 1584,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 1584,
+   "false_intact": 0,
+   "container_identical": true,
+   "fragments_true": 4,
+   "fragments_found": 4,
+   "seconds": 2.1,
+   "notes": [
+    "21.9 MiB of the container lie at fragment edges that no anchor or free-space boundary fixes; files there are marked 'unconfirmed'"
+   ]
+  },
+  "ext2-gpt-4frag/host.raw": {
+   "mounted": true,
+   "total": 1584,
+   "correct": 1584,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 1584,
+   "false_intact": 0,
+   "container_identical": true,
+   "fragments_true": 4,
+   "fragments_found": 4,
+   "seconds": 1.5,
+   "notes": [
+    "host MFT record 'guest.vhdx' of the deleted file survives: 4 of its 4 extents kept",
+    "21.9 MiB of the container lie at fragment edges that no anchor or free-space boundary fixes; files there are marked 'unconfirmed'"
+   ]
+  },
+  "ext2-gpt-4frag/host-discard.raw": {
+   "correct": 0,
+   "total": 1584,
+   "note": "no vhdx header stored",
+   "capacity_mode": "discard",
+   "capacity_detected": 134217728
+  },
+  "ext2-gpt-4frag/host-wrap.raw": {
+   "mounted": true,
+   "total": 1584,
+   "correct": 1440,
+   "wrong": 144,
+   "missing": 0,
+   "wrong_examples": [
+    "Alpha/One/txt_0015.txt",
+    "Alpha/One/pdf_0021.pdf",
+    "Alpha/One/jpg_0023.jpg",
+    "Alpha/One/pdf_0028.pdf",
+    "Ledger/jpg_0029.jpg"
+   ],
+   "missing_examples": [],
+   "extracted_correct": 1440,
+   "false_intact": 0,
+   "capacity_detected": 134217728,
+   "capacity_true": 134217728,
+   "capacity_mode": "wrap",
+   "container_identical": false,
+   "fragments_true": 4,
+   "fragments_found": 16,
+   "seconds": 9.6,
+   "notes": [
+    "no placement found for file range [62.000, 62.090) MiB",
+    "no placement found for file range [69.652, 69.719) MiB",
+    "no placement found for file range [70.695, 70.793) MiB",
+    "no placement found for file range [71.555, 71.562) MiB",
+    "no placement found for file range [71.625, 106.000) MiB"
+   ]
+  },
+  "ext2-gpt-4frag/headerless": {
+   "oracle": 1584,
+   "extracted_correct": 0,
+   "false_intact": 0,
+   "false_intact_any_candidate": 0,
+   "candidates": 0,
+   "total": 1584,
+   "how": "container metadata [0, 4.00 MiB) overwritten with random bytes",
+   "block_size": [],
+   "true_block_size": 1048576,
+   "seconds": 0.8
+  },
+  "ext4-nocsum-shuffled/oracle": {
+   "mounted": true,
+   "total": 1584,
+   "correct": 1584,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 1584
+  },
+  "ext4-nocsum-shuffled/oracle-discard": {
+   "correct": 0,
+   "total": 1584,
+   "real_capacity": 134217728
+  },
+  "ext4-nocsum-shuffled/oracle-wrap": {
+   "correct": 836,
+   "total": 1584,
+   "real_capacity": 134217728
+  },
+  "ext4-nocsum-shuffled/host-nomft.raw": {
+   "mounted": true,
+   "total": 1584,
+   "correct": 1584,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 1584,
+   "false_intact": 0,
+   "container_identical": true,
+   "fragments_true": 4,
+   "fragments_found": 9,
+   "seconds": 2.6,
+   "notes": [
+    "guest file system located by host-wide search (blocks out of virtual order)",
+    "5.7 MiB of the container lie at fragment edges that no anchor or free-space boundary fixes; files there are marked 'unconfirmed'"
+   ]
+  },
+  "ext4-nocsum-shuffled/host.raw": {
+   "mounted": true,
+   "total": 1584,
+   "correct": 1584,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 1584,
+   "false_intact": 0,
+   "container_identical": true,
+   "fragments_true": 4,
+   "fragments_found": 4,
+   "seconds": 1.4,
+   "notes": [
+    "host MFT record 'guest.vhdx' of the deleted file survives: 4 of its 4 extents kept"
+   ]
+  },
+  "ext4-nocsum-shuffled/host-discard.raw": {
+   "correct": 0,
+   "total": 1584,
+   "note": "no vhdx header stored",
+   "capacity_mode": "discard",
+   "capacity_detected": 134217728
+  },
+  "ext4-nocsum-shuffled/host-wrap.raw": {
+   "mounted": true,
+   "total": 1584,
+   "correct": 798,
+   "wrong": 786,
+   "missing": 0,
+   "wrong_examples": [
+    "Notes/Long Name/pdf_0000.pdf",
+    "Notes/Long Name/jpg_0002.jpg",
+    "Notes/Long Name/jpg_0006.jpg",
+    "Alpha/Two/2026/jpg_0007.jpg",
+    "Media/Set/jpg_0009.jpg"
+   ],
+   "missing_examples": [],
+   "extracted_correct": 798,
+   "false_intact": 0,
+   "capacity_detected": 134217728,
+   "capacity_true": 134217728,
+   "capacity_mode": "wrap",
+   "container_identical": false,
+   "fragments_true": 4,
+   "fragments_found": 12,
+   "seconds": 8.1,
+   "notes": [
+    "region table failed its CRC-32C check",
+    "guest file system located by host-wide search (blocks out of virtual order)",
+    "no placement found for file range [64.805, 65.246) MiB",
+    "no placement found for file range [68.480, 71.156) MiB",
+    "no placement found for file range [74.480, 75.000) MiB"
+   ]
+  },
+  "ext4-nocsum-shuffled/headerless": {
+   "oracle": 1584,
+   "extracted_correct": 0,
+   "false_intact": 0,
+   "false_intact_any_candidate": 0,
+   "candidates": 0,
+   "total": 1584,
+   "how": "container metadata [0, 4.00 MiB) overwritten with random bytes",
+   "block_size": [],
+   "true_block_size": 1048576,
+   "seconds": 0.8
+  },
+  "qcow2-v3-4frag/oracle": {
+   "mounted": true,
+   "total": 80,
+   "correct": 80,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 80
+  },
+  "qcow2-v3-4frag/oracle-discard": {
+   "correct": 32,
+   "total": 80,
+   "real_capacity": 134217728
+  },
+  "qcow2-v3-4frag/oracle-wrap": {
+   "correct": 70,
+   "total": 80,
+   "real_capacity": 134217728
+  },
+  "qcow2-v3-4frag/host-nomft.raw": {
+   "mounted": true,
+   "total": 80,
+   "correct": 80,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 80,
+   "false_intact": 0,
+   "container_identical": true,
+   "fragments_true": 4,
+   "fragments_found": 4,
+   "seconds": 1.1,
+   "notes": []
+  },
+  "qcow2-v3-4frag/host.raw": {
+   "mounted": true,
+   "total": 80,
+   "correct": 80,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 80,
+   "false_intact": 0,
+   "container_identical": true,
+   "fragments_true": 4,
+   "fragments_found": 4,
+   "seconds": 0.6,
+   "notes": [
+    "host MFT record 'guest.qcow2' of the deleted file survives: 4 of its 4 extents kept"
+   ]
+  },
+  "qcow2-v3-4frag/host-discard.raw": {
+   "mounted": false,
+   "error": "ntfs_mst_post_read_fixup_warn: magic: 0x00000000  size: 1024   usa_ofs: 0  usa_count: 0: Invalid argument\nntfs_mst_post_read_fixup_warn: magic: 0x00000000  size: 1024   usa_ofs: 0  usa_count: 0: Invalid argument\nntfs_mst_post_read_fixup_warn: magic: 0x00000000  size: 1024   usa_ofs: 0  usa_count: 0:",
+   "total": 80,
+   "correct": 0,
+   "extracted_correct": 32,
+   "false_intact": 0,
+   "capacity_detected": 134217728,
+   "capacity_true": 134217728,
+   "capacity_mode": "discard",
+   "container_identical": false,
+   "fragments_true": 4,
+   "fragments_found": 4,
+   "seconds": 0.5,
+   "notes": [
+    "host MFT record 'guest.qcow2' of the deleted file survives: 4 of its 4 extents kept",
+    "33.6 MiB of the container lie at fragment edges that no anchor or free-space boundary fixes; files there are marked 'unconfirmed'",
+    "medium stores only the first 128 MiB; 33.6 MiB of the container lies beyond it and reads as zeros"
+   ]
+  },
+  "qcow2-v3-4frag/host-wrap.raw": {
+   "mounted": true,
+   "total": 80,
+   "correct": 68,
+   "wrong": 12,
+   "missing": 0,
+   "wrong_examples": [
+    "Notes/Long Name/jpg_0035.jpg",
+    "Alpha/One/docx_0038.docx",
+    "Ledger/txt_0041.txt",
+    "Alpha/Two/2026/txt_0044.txt",
+    "Media/Set/pdf_0047.pdf"
+   ],
+   "missing_examples": [],
+   "extracted_correct": 68,
+   "false_intact": 0,
+   "capacity_detected": 134217728,
+   "capacity_true": 134217728,
+   "capacity_mode": "wrap",
+   "container_identical": false,
+   "fragments_true": 4,
+   "fragments_found": 5,
+   "seconds": 2.2,
+   "notes": [
+    "no placement found for file range [57.781, 59.074) MiB",
+    "no placement found for file range [59.664, 60.055) MiB",
+    "no placement found for file range [60.828, 60.938) MiB",
+    "8.7 MiB of the container lie at fragment edges that no anchor or free-space boundary fixes; files there are marked 'unconfirmed'",
+    "medium wraps every 128 MiB; container ranges past it were read modulo the capacity and kept only where anchors confirm them"
+   ]
+  },
+  "qcow2-v3-4frag/headerless": {
+   "oracle": 80,
+   "extracted_correct": 29,
+   "false_intact": 0,
+   "false_intact_any_candidate": 0,
+   "candidates": 1,
+   "total": 80,
+   "how": "container metadata [0, 0.19 MiB) overwritten with random bytes",
+   "block_size": [
+    268435456
+   ],
+   "true_block_size": 65536,
+   "seconds": 2.7,
+   "mounted": 0
+  },
+  "qcow2-v2-compressed/oracle": {
+   "mounted": true,
+   "total": 80,
+   "correct": 80,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 80
+  },
+  "qcow2-v2-compressed/oracle-discard": {
+   "correct": 62,
+   "total": 80,
+   "real_capacity": 134217728
+  },
+  "qcow2-v2-compressed/oracle-wrap": {
+   "correct": 80,
+   "total": 80,
+   "real_capacity": 134217728
+  },
+  "qcow2-v2-compressed/host-nomft.raw": {
+   "mounted": true,
+   "total": 80,
+   "correct": 80,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 80,
+   "false_intact": 0,
+   "container_identical": true,
+   "fragments_true": 3,
+   "fragments_found": 3,
+   "seconds": 0.7,
+   "notes": []
+  },
+  "qcow2-v2-compressed/host.raw": {
+   "mounted": true,
+   "total": 80,
+   "correct": 80,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 80,
+   "false_intact": 0,
+   "container_identical": true,
+   "fragments_true": 3,
+   "fragments_found": 3,
+   "seconds": 0.6,
+   "notes": [
+    "host MFT record 'guest.qcow2' of the deleted file survives: 3 of its 3 extents kept"
+   ]
+  },
+  "qcow2-v2-compressed/host-discard.raw": {
+   "mounted": true,
+   "total": 80,
+   "correct": 53,
+   "wrong": 15,
+   "missing": 12,
+   "wrong_examples": [
+    "Alpha/One/pdf_0010.pdf",
+    "Notes/Long Name/csv_0019.csv",
+    "Alpha/One/txt_0026.txt",
+    "Alpha/One/pdf_0029.pdf",
+    "Notes/Long Name/jpg_0032.jpg"
+   ],
+   "missing_examples": [
+    "Media/Set/docx_0003.docx",
+    "Media/Set/csv_0009.csv",
+    "Media/Set/txt_0011.txt",
+    "Media/Set/txt_0014.txt",
+    "Media/Set/docx_0015.docx"
+   ],
+   "extracted_correct": 62,
+   "false_intact": 0,
+   "capacity_detected": 134217728,
+   "capacity_true": 134217728,
+   "capacity_mode": "discard",
+   "container_identical": false,
+   "fragments_true": 3,
+   "fragments_found": 3,
+   "seconds": 0.6,
+   "notes": [
+    "host MFT record 'guest.qcow2' of the deleted file survives: 3 of its 3 extents kept",
+    "12.4 MiB of the container lie at fragment edges that no anchor or free-space boundary fixes; files there are marked 'unconfirmed'",
+    "medium stores only the first 128 MiB; 12.4 MiB of the container lies beyond it and reads as zeros"
+   ]
+  },
+  "qcow2-v2-compressed/host-wrap.raw": {
+   "mounted": true,
+   "total": 80,
+   "correct": 36,
+   "wrong": 11,
+   "missing": 33,
+   "wrong_examples": [
+    "Media/Set/csv_0009.csv",
+    "Media/Set/txt_0014.txt",
+    "Alpha/Two/2026/txt_0018.txt",
+    "Alpha/Two/2026/txt_0028.txt",
+    "Alpha/Two/2026/docx_0031.docx"
+   ],
+   "missing_examples": [
+    "Notes/Long Name/pdf_0004.pdf",
+    "Notes/Long Name/csv_0005.csv",
+    "Notes/Long Name/jpg_0007.jpg",
+    "Ledger/docx_0008.docx",
+    "Ledger/pdf_0012.pdf"
+   ],
+   "extracted_correct": 59,
+   "false_intact": 0,
+   "capacity_detected": 134217728,
+   "capacity_true": 134217728,
+   "capacity_mode": "wrap",
+   "container_identical": false,
+   "fragments_true": 3,
+   "fragments_found": 2,
+   "seconds": 0.7,
+   "notes": [
+    "no placement found for file range [27.062, 38.066) MiB",
+    "medium wraps every 128 MiB; container ranges past it were read modulo the capacity and kept only where anchors confirm them"
+   ]
+  },
+  "qcow2-v2-compressed/headerless": {
+   "oracle": 80,
+   "extracted_correct": 0,
+   "false_intact": 0,
+   "false_intact_any_candidate": 0,
+   "candidates": 0,
+   "total": 80,
+   "how": "container metadata [0, 0.19 MiB) overwritten with random bytes",
+   "block_size": [],
+   "true_block_size": 65536,
+   "seconds": 0.2
+  },
+  "qcow2-extl2-3frag/oracle": {
+   "mounted": true,
+   "total": 80,
+   "correct": 80,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 80
+  },
+  "qcow2-extl2-3frag/oracle-discard": {
+   "correct": 58,
+   "total": 80,
+   "real_capacity": 134217728
+  },
+  "qcow2-extl2-3frag/oracle-wrap": {
+   "correct": 80,
+   "total": 80,
+   "real_capacity": 134217728
+  },
+  "qcow2-extl2-3frag/host-nomft.raw": {
+   "mounted": true,
+   "total": 80,
+   "correct": 80,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 80,
+   "false_intact": 0,
+   "container_identical": true,
+   "fragments_true": 3,
+   "fragments_found": 3,
+   "seconds": 0.9,
+   "notes": []
+  },
+  "qcow2-extl2-3frag/host.raw": {
+   "mounted": true,
+   "total": 80,
+   "correct": 80,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 80,
+   "false_intact": 0,
+   "container_identical": true,
+   "fragments_true": 3,
+   "fragments_found": 3,
+   "seconds": 0.7,
+   "notes": [
+    "host MFT record 'guest.qcow2' of the deleted file survives: 3 of its 3 extents kept"
+   ]
+  },
+  "qcow2-extl2-3frag/host-discard.raw": {
+   "mounted": true,
+   "total": 80,
+   "correct": 58,
+   "wrong": 22,
+   "missing": 0,
+   "wrong_examples": [
+    "Ledger/txt_0010.txt",
+    "Notes/Long Name/jpg_0015.jpg",
+    "Alpha/One/txt_0019.txt",
+    "Alpha/One/docx_0022.docx",
+    "Alpha/Two/2026/csv_0023.csv"
+   ],
+   "missing_examples": [],
+   "extracted_correct": 58,
+   "false_intact": 0,
+   "capacity_detected": 134217728,
+   "capacity_true": 134217728,
+   "capacity_mode": "discard",
+   "container_identical": false,
+   "fragments_true": 3,
+   "fragments_found": 3,
+   "seconds": 0.6,
+   "notes": [
+    "host MFT record 'guest.qcow2' of the deleted file survives: 3 of its 3 extents kept",
+    "4.6 MiB of the container lie at fragment edges that no anchor or free-space boundary fixes; files there are marked 'unconfirmed'",
+    "medium stores only the first 128 MiB; 18.8 MiB of the container lies beyond it and reads as zeros"
+   ]
+  },
+  "qcow2-extl2-3frag/host-wrap.raw": {
+   "mounted": true,
+   "total": 80,
+   "correct": 78,
+   "wrong": 2,
+   "missing": 0,
+   "wrong_examples": [
+    "Media/Set/pdf_0026.pdf",
+    "Ledger/jpg_0028.jpg"
+   ],
+   "missing_examples": [],
+   "extracted_correct": 78,
+   "false_intact": 0,
+   "capacity_detected": 134217728,
+   "capacity_true": 134217728,
+   "capacity_mode": "wrap",
+   "container_identical": false,
+   "fragments_true": 3,
+   "fragments_found": 3,
+   "seconds": 0.9,
+   "notes": [
+    "3.8 MiB of the container lie at fragment edges that no anchor or free-space boundary fixes; files there are marked 'unconfirmed'",
+    "medium wraps every 128 MiB; container ranges past it were read modulo the capacity and kept only where anchors confirm them"
+   ]
+  },
+  "qcow2-extl2-3frag/headerless": {
+   "oracle": 80,
+   "extracted_correct": 44,
+   "false_intact": 0,
+   "false_intact_any_candidate": 0,
+   "candidates": 1,
+   "total": 80,
+   "how": "container metadata [0, 0.38 MiB) overwritten with random bytes",
+   "block_size": [
+    16777216
+   ],
+   "true_block_size": 131072,
+   "seconds": 2.1,
+   "mounted": 0
+  },
+  "qcow2-zstd-3frag/oracle": {
+   "mounted": true,
+   "total": 80,
+   "correct": 80,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 80
+  },
+  "qcow2-zstd-3frag/oracle-discard": {
+   "correct": 80,
+   "total": 80,
+   "real_capacity": 134217728
+  },
+  "qcow2-zstd-3frag/oracle-wrap": {
+   "correct": 80,
+   "total": 80,
+   "real_capacity": 134217728
+  },
+  "qcow2-zstd-3frag/host-nomft.raw": {
+   "mounted": true,
+   "total": 80,
+   "correct": 80,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 80,
+   "false_intact": 0,
+   "container_identical": true,
+   "fragments_true": 2,
+   "fragments_found": 2,
+   "seconds": 0.7,
+   "notes": []
+  },
+  "qcow2-zstd-3frag/host.raw": {
+   "mounted": true,
+   "total": 80,
+   "correct": 80,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 80,
+   "false_intact": 0,
+   "container_identical": true,
+   "fragments_true": 2,
+   "fragments_found": 2,
+   "seconds": 0.6,
+   "notes": [
+    "host MFT record 'guest.qcow2' of the deleted file survives: 2 of its 2 extents kept"
+   ]
+  },
+  "qcow2-zstd-3frag/host-discard.raw": {
+   "mounted": true,
+   "total": 80,
+   "correct": 80,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 80,
+   "false_intact": 0,
+   "capacity_detected": 134217728,
+   "capacity_true": 134217728,
+   "capacity_mode": "discard",
+   "container_identical": true,
+   "fragments_true": 2,
+   "fragments_found": 2,
+   "seconds": 0.6,
+   "notes": [
+    "host MFT record 'guest.qcow2' of the deleted file survives: 2 of its 2 extents kept",
+    "medium stores only the first 128 MiB; 0.0 MiB of the container lies beyond it and reads as zeros"
+   ]
+  },
+  "qcow2-zstd-3frag/host-wrap.raw": {
+   "mounted": true,
+   "total": 80,
+   "correct": 78,
+   "wrong": 2,
+   "missing": 0,
+   "wrong_examples": [
+    "Alpha/One/docx_0014.docx",
+    "Media/Set/pdf_0053.pdf"
+   ],
+   "missing_examples": [],
+   "extracted_correct": 78,
+   "false_intact": 0,
+   "capacity_detected": 134217728,
+   "capacity_true": 134217728,
+   "capacity_mode": "wrap",
+   "container_identical": false,
+   "fragments_true": 2,
+   "fragments_found": 2,
+   "seconds": 0.8,
+   "notes": [
+    "1.6 MiB of the container lie at fragment edges that no anchor or free-space boundary fixes; files there are marked 'unconfirmed'",
+    "medium wraps every 128 MiB; container ranges past it were read modulo the capacity and kept only where anchors confirm them"
+   ]
+  },
+  "qcow2-zstd-3frag/headerless": {
+   "oracle": 80,
+   "extracted_correct": 0,
+   "false_intact": 0,
+   "false_intact_any_candidate": 0,
+   "candidates": 0,
+   "total": 80,
+   "how": "container metadata [0, 0.19 MiB) overwritten with random bytes",
+   "block_size": [],
+   "true_block_size": 65536,
+   "seconds": 0.2
+  },
+  "vdi-4frag/oracle": {
+   "mounted": true,
+   "total": 80,
+   "correct": 80,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 80
+  },
+  "vdi-4frag/oracle-discard": {
+   "correct": 64,
+   "total": 80,
+   "real_capacity": 134217728
+  },
+  "vdi-4frag/oracle-wrap": {
+   "correct": 80,
+   "total": 80,
+   "real_capacity": 134217728
+  },
+  "vdi-4frag/host-nomft.raw": {
+   "mounted": true,
+   "total": 80,
+   "correct": 80,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 80,
+   "false_intact": 0,
+   "container_identical": true,
+   "fragments_true": 2,
+   "fragments_found": 2,
+   "seconds": 0.8,
+   "notes": []
+  },
+  "vdi-4frag/host.raw": {
+   "mounted": true,
+   "total": 80,
+   "correct": 80,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 80,
+   "false_intact": 0,
+   "container_identical": true,
+   "fragments_true": 2,
+   "fragments_found": 2,
+   "seconds": 0.5,
+   "notes": [
+    "host MFT record 'guest.vdi' of the deleted file survives: 2 of its 2 extents kept"
+   ]
+  },
+  "vdi-4frag/host-discard.raw": {
+   "mounted": true,
+   "total": 80,
+   "correct": 64,
+   "wrong": 16,
+   "missing": 0,
+   "wrong_examples": [
+    "Alpha/One/docx_0010.docx",
+    "Alpha/Two/2026/pdf_0017.pdf",
+    "Media/Set/txt_0022.txt",
+    "Ledger/jpg_0027.jpg",
+    "Notes/Long Name/txt_0033.txt"
+   ],
+   "missing_examples": [],
+   "extracted_correct": 64,
+   "false_intact": 0,
+   "capacity_detected": 134217728,
+   "capacity_true": 134217728,
+   "capacity_mode": "discard",
+   "container_identical": false,
+   "fragments_true": 2,
+   "fragments_found": 2,
+   "seconds": 0.6,
+   "notes": [
+    "host MFT record 'guest.vdi' of the deleted file survives: 2 of its 2 extents kept",
+    "14.1 MiB of the container lie at fragment edges that no anchor or free-space boundary fixes; files there are marked 'unconfirmed'",
+    "medium stores only the first 128 MiB; 11.5 MiB of the container lies beyond it and reads as zeros"
+   ]
+  },
+  "vdi-4frag/host-wrap.raw": {
+   "mounted": true,
+   "total": 80,
+   "correct": 79,
+   "wrong": 1,
+   "missing": 0,
+   "wrong_examples": [
+    "Notes/Long Name/jpg_0045.jpg"
+   ],
+   "missing_examples": [],
+   "extracted_correct": 79,
+   "false_intact": 0,
+   "capacity_detected": 134217728,
+   "capacity_true": 134217728,
+   "capacity_mode": "wrap",
+   "container_identical": false,
+   "fragments_true": 2,
+   "fragments_found": 2,
+   "seconds": 1.3,
+   "notes": [
+    "header read at physical 177.094 MiB placed at logical alias 49.094 MiB (wrapping medium)",
+    "4.6 MiB of the container lie at fragment edges that no anchor or free-space boundary fixes; files there are marked 'unconfirmed'",
+    "medium wraps every 128 MiB; container ranges past it were read modulo the capacity and kept only where anchors confirm them"
+   ]
+  },
+  "vdi-4frag/headerless": {
+   "oracle": 80,
+   "extracted_correct": 45,
+   "false_intact": 0,
+   "false_intact_any_candidate": 0,
+   "candidates": 1,
+   "total": 80,
+   "how": "container metadata [0, 0.00 MiB) overwritten with random bytes",
+   "block_size": [
+    33554432
+   ],
+   "true_block_size": 1048576,
+   "seconds": 2.3,
+   "mounted": 0
+  },
+  "vmdk-stream-4frag/oracle": {
+   "mounted": true,
+   "total": 80,
+   "correct": 80,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 80
+  },
+  "vmdk-stream-4frag/oracle-discard": {
+   "correct": 0,
+   "total": 80,
+   "real_capacity": 67108864
+  },
+  "vmdk-stream-4frag/oracle-wrap": {
+   "correct": 80,
+   "total": 80,
+   "real_capacity": 67108864
+  },
+  "vmdk-stream-4frag/host-nomft.raw": {
+   "mounted": true,
+   "total": 80,
+   "correct": 80,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 80,
+   "false_intact": 0,
+   "container_identical": false,
+   "fragments_true": 2,
+   "fragments_found": 3,
+   "seconds": 1.0,
+   "notes": [
+    "grain directory lists 752 grains; 752 placed"
+   ]
+  },
+  "vmdk-stream-4frag/host.raw": {
+   "mounted": true,
+   "total": 80,
+   "correct": 80,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 80,
+   "false_intact": 0,
+   "container_identical": false,
+   "fragments_true": 2,
+   "fragments_found": 3,
+   "seconds": 1.2,
+   "notes": [
+    "grain directory lists 752 grains; 752 placed"
+   ]
+  },
+  "vmdk-stream-4frag/host-discard.raw": {
+   "correct": 0,
+   "total": 80,
+   "note": "no vmdk header stored",
+   "capacity_mode": "discard",
+   "capacity_detected": 65011712
+  },
+  "vmdk-stream-4frag/host-wrap.raw": {
+   "mounted": true,
+   "total": 80,
+   "correct": 80,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 80,
+   "false_intact": 0,
+   "capacity_detected": 67108864,
+   "capacity_true": 67108864,
+   "capacity_mode": "wrap",
+   "container_identical": false,
+   "fragments_true": 2,
+   "fragments_found": 3,
+   "seconds": 1.8,
+   "notes": [
+    "grain directory lists 752 grains; 752 placed"
+   ]
+  },
+  "vmdk-stream-4frag/headerless": {
+   "oracle": 80,
+   "extracted_correct": 0,
+   "false_intact": 0,
+   "false_intact_any_candidate": 0,
+   "candidates": 0,
+   "total": 80,
+   "how": "container metadata [0, 0.06 MiB) overwritten with random bytes",
+   "block_size": [],
+   "true_block_size": 65536,
+   "seconds": 0.2
+  },
+  "vmdk-stream-vmware/oracle": {
+   "mounted": true,
+   "total": 80,
+   "correct": 80,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 80
+  },
+  "vmdk-stream-vmware/oracle-discard": {
+   "correct": 0,
+   "total": 80,
+   "real_capacity": 67108864
+  },
+  "vmdk-stream-vmware/oracle-wrap": {
+   "correct": 80,
+   "total": 80,
+   "real_capacity": 67108864
+  },
+  "vmdk-stream-vmware/host-nomft.raw": {
+   "mounted": true,
+   "total": 80,
+   "correct": 80,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 80,
+   "false_intact": 0,
+   "container_identical": true,
+   "fragments_true": 3,
+   "fragments_found": 4,
+   "seconds": 1.7,
+   "notes": []
+  },
+  "vmdk-stream-vmware/host.raw": {
+   "mounted": true,
+   "total": 80,
+   "correct": 80,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 80,
+   "false_intact": 0,
+   "container_identical": true,
+   "fragments_true": 3,
+   "fragments_found": 4,
+   "seconds": 1.6,
+   "notes": []
+  },
+  "vmdk-stream-vmware/host-discard.raw": {
+   "mounted": false,
+   "error": "NTFS signature is missing.\nFailed to mount '/w/vmdk-stream-vmware/out-host-discard/guest.raw': Invalid argument\nThe device '/w/vmdk-stream-vmware/out-host-discard/guest.raw' doesn't seem to have a valid NTFS.\nMaybe the wrong device is used? Or the whole disk instead of a\npartition (e.g. /dev/sda, no",
+   "total": 80,
+   "correct": 0,
+   "extracted_correct": 0,
+   "false_intact": 0,
+   "capacity_detected": 67108864,
+   "capacity_true": 67108864,
+   "capacity_mode": "discard",
+   "container_identical": false,
+   "fragments_true": 3,
+   "fragments_found": 2,
+   "seconds": 0.6,
+   "notes": [
+    "1 stretch(es) of the stream could not be followed (overwritten or missing); later grains were placed by their markers, their file offsets are approximate"
+   ]
+  },
+  "vmdk-stream-vmware/host-wrap.raw": {
+   "mounted": true,
+   "total": 80,
+   "correct": 80,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 80,
+   "false_intact": 0,
+   "capacity_detected": 67108864,
+   "capacity_true": 67108864,
+   "capacity_mode": "wrap",
+   "container_identical": false,
+   "fragments_true": 3,
+   "fragments_found": 4,
+   "seconds": 3.3,
+   "notes": []
+  },
+  "vmdk-stream-vmware/headerless": {
+   "oracle": 80,
+   "extracted_correct": 0,
+   "false_intact": 0,
+   "false_intact_any_candidate": 0,
+   "candidates": 0,
+   "total": 80,
+   "how": "container metadata [0, 0.06 MiB) overwritten with random bytes",
+   "block_size": [],
+   "true_block_size": 65536,
+   "seconds": 0.2
+  },
+  "ova-3frag-overwritten/oracle": {
+   "mounted": true,
+   "total": 80,
+   "correct": 80,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 80
+  },
+  "ova-3frag-overwritten/oracle-discard": {
+   "correct": 20,
+   "total": 80,
+   "real_capacity": 67108864
+  },
+  "ova-3frag-overwritten/oracle-wrap": {
+   "correct": 80,
+   "total": 80,
+   "real_capacity": 67108864
+  },
+  "ova-3frag-overwritten/host-nomft.raw": {
+   "mounted": true,
+   "total": 80,
+   "correct": 80,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 80,
+   "false_intact": 0,
+   "container_identical": true,
+   "fragments_true": 2,
+   "fragments_found": 3,
+   "seconds": 1.7,
+   "notes": []
+  },
+  "ova-3frag-overwritten/host.raw": {
+   "mounted": true,
+   "total": 80,
+   "correct": 80,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 80,
+   "false_intact": 0,
+   "container_identical": true,
+   "fragments_true": 2,
+   "fragments_found": 3,
+   "seconds": 1.7,
+   "notes": []
+  },
+  "ova-3frag-overwritten/host-discard.raw": {
+   "mounted": true,
+   "total": 80,
+   "correct": 11,
+   "wrong": 27,
+   "missing": 42,
+   "wrong_examples": [
+    "Alpha/Two/2026/txt_0007.txt",
+    "Media/Set/csv_0008.csv",
+    "Media/Set/txt_0010.txt",
+    "Alpha/Two/2026/txt_0016.txt",
+    "Alpha/Two/2026/pdf_0017.pdf"
+   ],
+   "missing_examples": [
+    "Ledger/csv_0002.csv",
+    "Notes/Long Name/txt_0004.txt",
+    "Ledger/txt_0005.txt",
+    "Ledger/txt_0006.txt",
+    "Ledger/csv_0009.csv"
+   ],
+   "extracted_correct": 20,
+   "false_intact": 0,
+   "capacity_detected": 67108864,
+   "capacity_true": 67108864,
+   "capacity_mode": "discard",
+   "container_identical": false,
+   "fragments_true": 2,
+   "fragments_found": 2,
+   "seconds": 0.6,
+   "notes": [
+    "stream ends without an end-of-stream marker at file offset 0xad2400: no continuation found"
+   ]
+  },
+  "ova-3frag-overwritten/host-wrap.raw": {
+   "mounted": true,
+   "total": 80,
+   "correct": 80,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 80,
+   "false_intact": 0,
+   "capacity_detected": 67108864,
+   "capacity_true": 67108864,
+   "capacity_mode": "wrap",
+   "container_identical": true,
+   "fragments_true": 2,
+   "fragments_found": 3,
+   "seconds": 3.2,
+   "notes": []
+  },
+  "ova-3frag-overwritten/headerless": {
+   "oracle": 0,
+   "extracted_correct": 0,
+   "false_intact": 0,
+   "false_intact_any_candidate": 0,
+   "candidates": 0,
+   "total": 80,
+   "how": "container metadata already destroyed on the host",
+   "block_size": [],
+   "true_block_size": 65536,
+   "seconds": 0.1
+  },
+  "avhdx-chain/cross_check": {
+   "libvhdi_merge_matches": true
+  },
+  "avhdx-chain/oracle": {
+   "mounted": true,
+   "total": 92,
+   "correct": 92,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 92
+  },
+  "avhdx-chain/oracle-discard": {
+   "correct": 0,
+   "total": 92,
+   "real_capacity": 134217728
+  },
+  "avhdx-chain/oracle-wrap": {
+   "correct": 0,
+   "total": 92,
+   "real_capacity": 134217728
+  },
+  "avhdx-chain/host-nomft.raw": {
+   "mounted": true,
+   "total": 92,
+   "correct": 55,
+   "wrong": 4,
+   "missing": 33,
+   "wrong_examples": [
+    "Alpha/Two/2026/csv_0004.csv",
+    "Alpha/Two/2026/txt_0015.txt",
+    "Checkpoint/new_003.txt",
+    "Checkpoint/new_007.txt"
+   ],
+   "missing_examples": [
+    "Alpha/One/txt_0001.txt",
+    "Media/Set/docx_0006.docx",
+    "Alpha/One/jpg_0007.jpg",
+    "Media/Set/txt_0009.txt",
+    "Alpha/One/docx_0012.docx"
+   ],
+   "extracted_correct": 85,
+   "false_intact": 0,
+   "container_identical": false,
+   "fragments_true": 4,
+   "fragments_found": 4,
+   "seconds": 1.6,
+   "notes": [
+    "17 partially present block(s) whose sector bitmap is not readable: taken whole, and reported unconfirmed",
+    "host MFT records start at the header, but none fits the container's size (1 checked); not used",
+    "no placement found for file range [23.207, 29.398) MiB",
+    "7.2 MiB of the container lie at fragment edges that no anchor or free-space boundary fixes; files there are marked 'unconfirmed'"
+   ],
+   "chain": [
+    [
+     "child",
+     "top"
+    ],
+    [
+     "parent",
+     "vhdx_data_write_guid"
+    ]
+   ]
+  },
+  "avhdx-chain/host.raw": {
+   "mounted": true,
+   "total": 92,
+   "correct": 92,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 92,
+   "false_intact": 0,
+   "container_identical": true,
+   "fragments_true": 4,
+   "fragments_found": 6,
+   "seconds": 0.9,
+   "notes": [
+    "17 partially present block(s) whose sector bitmap is not readable: taken whole, and reported unconfirmed",
+    "host MFT record 'guest.avhdx' of the deleted file survives: 6 of its 6 extents kept",
+    "9.4 MiB of the container lie at fragment edges that no anchor or free-space boundary fixes; files there are marked 'unconfirmed'"
+   ],
+   "chain": [
+    [
+     "child",
+     "top"
+    ],
+    [
+     "parent",
+     "vhdx_data_write_guid"
+    ]
+   ]
+  },
+  "avhdx-chain/host-discard.raw": {
+   "correct": 0,
+   "total": 92,
+   "note": "child container header not found"
+  },
+  "avhdx-chain/host-wrap.raw": {
+   "mounted": false,
+   "error": "NTFS signature is missing.\nFailed to mount '/w/avhdx-chain/out-host-wrap/guest.raw': Invalid argument\nThe device '/w/avhdx-chain/out-host-wrap/guest.raw' doesn't seem to have a valid NTFS.\nMaybe the wrong device is used? Or the whole disk instead of a\npartition (e.g. /dev/sda, not /dev/sda1)? Or the",
+   "total": 92,
+   "correct": 0,
+   "extracted_correct": 0,
+   "false_intact": 0,
+   "capacity_detected": 134217728,
+   "capacity_true": 134217728,
+   "capacity_mode": "wrap",
+   "container_identical": false,
+   "fragments_true": 4,
+   "fragments_found": 1,
+   "seconds": 1.9,
+   "notes": [
+    "region table failed its CRC-32C check",
+    "guest file system not readable from fragment 0 and no seed found",
+    "medium wraps every 128 MiB; container ranges past it were read modulo the capacity and kept only where anchors confirm them"
+   ],
+   "chain": [
+    [
+     "child",
+     "top"
+    ]
+   ]
+  },
+  "vhd-diff-chain/cross_check": {
+   "libvhdi_merge_matches": true
+  },
+  "vhd-diff-chain/oracle": {
+   "mounted": true,
+   "total": 92,
+   "correct": 92,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 92
+  },
+  "vhd-diff-chain/oracle-discard": {
+   "correct": 0,
+   "total": 92,
+   "real_capacity": 134217728
+  },
+  "vhd-diff-chain/oracle-wrap": {
+   "correct": 42,
+   "total": 92,
+   "real_capacity": 134217728
+  },
+  "vhd-diff-chain/host-nomft.raw": {
+   "mounted": true,
+   "total": 92,
+   "correct": 92,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 92,
+   "false_intact": 0,
+   "container_identical": false,
+   "fragments_true": 1,
+   "fragments_found": 1,
+   "seconds": 1.6,
+   "notes": [
+    "differencing disk; parent 'base.vhd' is needed for unchanged blocks",
+    "host MFT record 'filler_05.bin' of the deleted file survives: 1 of its 1 extents kept",
+    "no placement found for file range [31.008, 32.011) MiB"
+   ],
+   "chain": [
+    [
+     "child",
+     "top"
+    ],
+    [
+     "parent",
+     "vhd_uuid"
+    ]
+   ]
+  },
+  "vhd-diff-chain/host.raw": {
+   "mounted": true,
+   "total": 92,
+   "correct": 92,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 92,
+   "false_intact": 0,
+   "container_identical": true,
+   "fragments_true": 1,
+   "fragments_found": 2,
+   "seconds": 0.9,
+   "notes": [
+    "differencing disk; parent 'base.vhd' is needed for unchanged blocks",
+    "host MFT record 'guest.vhd' of the deleted file survives: 2 of its 2 extents kept",
+    "1.0 MiB of the container lie at fragment edges that no anchor or free-space boundary fixes; files there are marked 'unconfirmed'"
+   ],
+   "chain": [
+    [
+     "child",
+     "top"
+    ],
+    [
+     "parent",
+     "vhd_uuid"
+    ]
+   ]
+  },
+  "vhd-diff-chain/host-discard.raw": {
+   "correct": 0,
+   "total": 92,
+   "note": "no vhd header stored",
+   "capacity_mode": "discard",
+   "capacity_detected": 134217728
+  },
+  "vhd-diff-chain/host-wrap.raw": {
+   "mounted": true,
+   "total": 92,
+   "correct": 42,
+   "wrong": 50,
+   "missing": 0,
+   "wrong_examples": [
+    "Alpha/Two/2026/csv_0001.csv",
+    "Alpha/One/csv_0002.csv",
+    "Alpha/Two/2026/jpg_0004.jpg",
+    "Notes/Long Name/pdf_0005.pdf",
+    "Ledger/jpg_0006.jpg"
+   ],
+   "missing_examples": [],
+   "extracted_correct": 42,
+   "false_intact": 0,
+   "capacity_detected": 134217728,
+   "capacity_true": 134217728,
+   "capacity_mode": "wrap",
+   "container_identical": false,
+   "fragments_true": 1,
+   "fragments_found": 1,
+   "seconds": 7.9,
+   "notes": [
+    "differencing disk; parent 'base.vhd' is needed for unchanged blocks",
+    "medium wraps every 128 MiB; container ranges past it were read modulo the capacity and kept only where anchors confirm them"
+   ],
+   "chain": [
+    [
+     "child",
+     "top"
+    ],
+    [
+     "parent",
+     "vhd_uuid"
+    ]
+   ]
+  },
+  "vmdk-delta-chain/oracle": {
+   "mounted": true,
+   "total": 92,
+   "correct": 92,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 92
+  },
+  "vmdk-delta-chain/oracle-discard": {
+   "correct": 0,
+   "total": 92,
+   "real_capacity": 268435456
+  },
+  "vmdk-delta-chain/oracle-wrap": {
+   "correct": 92,
+   "total": 92,
+   "real_capacity": 268435456
+  },
+  "vmdk-delta-chain/host-nomft.raw": {
+   "mounted": true,
+   "total": 92,
+   "correct": 92,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 92,
+   "false_intact": 0,
+   "container_identical": true,
+   "fragments_true": 4,
+   "fragments_found": 4,
+   "seconds": 3.0,
+   "notes": [
+    "delta link; parent '/tmp/case/base.vmdk' (CID 60e7132c) is needed for unchanged grains",
+    "host MFT records start at the header, but none fits the container's size (1 checked); not used"
+   ],
+   "chain": [
+    [
+     "child",
+     "top"
+    ],
+    [
+     "parent",
+     "vmdk_cid"
+    ]
+   ]
+  },
+  "vmdk-delta-chain/host.raw": {
+   "mounted": true,
+   "total": 92,
+   "correct": 92,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 92,
+   "false_intact": 0,
+   "container_identical": true,
+   "fragments_true": 4,
+   "fragments_found": 4,
+   "seconds": 1.0,
+   "notes": [
+    "delta link; parent '/tmp/case/base.vmdk' (CID 60e7132c) is needed for unchanged grains",
+    "host MFT record 'guest.vmdk' of the deleted file survives: 4 of its 4 extents kept"
+   ],
+   "chain": [
+    [
+     "child",
+     "top"
+    ],
+    [
+     "parent",
+     "vmdk_cid"
+    ]
+   ]
+  },
+  "vmdk-delta-chain/host-discard.raw": {
+   "correct": 0,
+   "total": 92,
+   "note": "no vmdk header stored",
+   "capacity_mode": "discard",
+   "capacity_detected": 268435456
+  },
+  "vmdk-delta-chain/host-wrap.raw": {
+   "mounted": true,
+   "total": 92,
+   "correct": 90,
+   "wrong": 2,
+   "missing": 0,
+   "wrong_examples": [
+    "Notes/Long Name/jpg_0017.jpg",
+    "Notes/Long Name/jpg_0048.jpg"
+   ],
+   "missing_examples": [],
+   "extracted_correct": 90,
+   "false_intact": 0,
+   "capacity_detected": 268435456,
+   "capacity_true": 268435456,
+   "capacity_mode": "wrap",
+   "container_identical": false,
+   "fragments_true": 4,
+   "fragments_found": 4,
+   "seconds": 13.8,
+   "notes": [
+    "delta link; parent '/tmp/case/base.vmdk' (CID 60e7132c) is needed for unchanged grains",
+    "45.2 MiB of the container lie at fragment edges that no anchor or free-space boundary fixes; files there are marked 'unconfirmed'",
+    "medium wraps every 256 MiB; container ranges past it were read modulo the capacity and kept only where anchors confirm them"
+   ],
+   "chain": [
+    [
+     "child",
+     "top"
+    ],
+    [
+     "parent",
+     "vmdk_cid"
+    ]
+   ]
+  },
+  "qcow2-backing-chain/oracle": {
+   "mounted": true,
+   "total": 92,
+   "correct": 92,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 92
+  },
+  "qcow2-backing-chain/oracle-discard": {
+   "correct": 0,
+   "total": 92,
+   "real_capacity": 268435456
+  },
+  "qcow2-backing-chain/oracle-wrap": {
+   "correct": 92,
+   "total": 92,
+   "real_capacity": 268435456
+  },
+  "qcow2-backing-chain/host-nomft.raw": {
+   "mounted": true,
+   "total": 92,
+   "correct": 92,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 92,
+   "false_intact": 0,
+   "container_identical": true,
+   "fragments_true": 3,
+   "fragments_found": 3,
+   "seconds": 2.5,
+   "notes": [
+    "backing file '/tmp/case/base.qcow2' is needed for unallocated clusters",
+    "host MFT records start at the header, but none fits the container's size (1 checked); not used"
+   ],
+   "chain": [
+    [
+     "child",
+     "top"
+    ],
+    [
+     "parent",
+     "name+size"
+    ]
+   ]
+  },
+  "qcow2-backing-chain/host.raw": {
+   "mounted": true,
+   "total": 92,
+   "correct": 92,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 92,
+   "false_intact": 0,
+   "container_identical": true,
+   "fragments_true": 3,
+   "fragments_found": 3,
+   "seconds": 0.7,
+   "notes": [
+    "backing file '/tmp/case/base.qcow2' is needed for unallocated clusters",
+    "host MFT record 'guest.qcow2' of the deleted file survives: 3 of its 3 extents kept"
+   ],
+   "chain": [
+    [
+     "child",
+     "top"
+    ],
+    [
+     "parent",
+     "name"
+    ]
+   ]
+  },
+  "qcow2-backing-chain/host-discard.raw": {
+   "correct": 0,
+   "total": 92,
+   "note": "no qcow2 header stored",
+   "capacity_mode": "discard",
+   "capacity_detected": 268435456
+  },
+  "qcow2-backing-chain/host-wrap.raw": {
+   "mounted": true,
+   "total": 92,
+   "correct": 90,
+   "wrong": 2,
+   "missing": 0,
+   "wrong_examples": [
+    "Alpha/Two/2026/pdf_0015.pdf",
+    "Media/Set/pdf_0028.pdf"
+   ],
+   "missing_examples": [],
+   "extracted_correct": 90,
+   "false_intact": 0,
+   "capacity_detected": 268435456,
+   "capacity_true": 268435456,
+   "capacity_mode": "wrap",
+   "container_identical": false,
+   "fragments_true": 3,
+   "fragments_found": 3,
+   "seconds": 6.1,
+   "notes": [
+    "backing file '/tmp/case/base.qcow2' is needed for unallocated clusters",
+    "2.4 MiB of the container lie at fragment edges that no anchor or free-space boundary fixes; files there are marked 'unconfirmed'",
+    "medium wraps every 256 MiB; container ranges past it were read modulo the capacity and kept only where anchors confirm them"
+   ],
+   "chain": [
+    [
+     "child",
+     "top"
+    ]
+   ]
+  },
+  "vhdx-log-replay/cross_check": {
+   "qemu_log_replay_matches": true
+  },
+  "vhdx-log-replay/oracle": {
+   "mounted": true,
+   "total": 92,
+   "correct": 92,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 92
+  },
+  "vhdx-log-replay/oracle-discard": {
+   "correct": 0,
+   "total": 92,
+   "real_capacity": 134217728
+  },
+  "vhdx-log-replay/oracle-wrap": {
+   "correct": 92,
+   "total": 92,
+   "real_capacity": 134217728
+  },
+  "vhdx-log-replay/host-nomft.raw": {
+   "mounted": true,
+   "total": 92,
+   "correct": 92,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 92,
+   "false_intact": 0,
+   "container_identical": true,
+   "fragments_true": 3,
+   "fragments_found": 3,
+   "seconds": 1.7,
+   "notes": [
+    "log replayed: 21 entries (sequence 627039833781..627039833801), 1324 sectors written, 0 bytes zeroed"
+   ],
+   "log_replay": {
+    "log_guid": "438af97b-3b6a-9803-25e5-062636e81207",
+    "entries_replayed": 21,
+    "sequence": [
+     627039833781,
+     627039833801
+    ],
+    "sectors_written": 1324,
+    "bytes_zeroed": 0,
+    "last_file_offset": 106954752,
+    "log_offset": 1048576,
+    "notes": []
+   }
+  },
+  "vhdx-log-replay/host.raw": {
+   "mounted": true,
+   "total": 92,
+   "correct": 92,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 92,
+   "false_intact": 0,
+   "container_identical": true,
+   "fragments_true": 3,
+   "fragments_found": 3,
+   "seconds": 1.3,
+   "notes": [
+    "log replayed: 21 entries (sequence 627039833781..627039833801), 1324 sectors written, 0 bytes zeroed",
+    "host MFT record 'guest.vhdx' of the deleted file survives: 3 of its 3 extents kept"
+   ],
+   "log_replay": {
+    "log_guid": "438af97b-3b6a-9803-25e5-062636e81207",
+    "entries_replayed": 21,
+    "sequence": [
+     627039833781,
+     627039833801
+    ],
+    "sectors_written": 1324,
+    "bytes_zeroed": 0,
+    "last_file_offset": 106954752,
+    "log_offset": 1048576,
+    "notes": []
+   }
+  },
+  "vhdx-log-replay/host-discard.raw": {
+   "correct": 0,
+   "total": 92,
+   "note": "no vhdx header stored",
+   "capacity_mode": "discard",
+   "capacity_detected": 134217728
+  },
+  "vhdx-log-replay/host-wrap.raw": {
+   "mounted": false,
+   "error": "Corrupted file $UpCase\nFailed to mount '/w/vhdx-log-replay/out-host-wrap/guest.raw': Input/output error\nNTFS is either inconsistent, or there is a hardware fault, or it's a\nSoftRAID/FakeRAID hardware. In the first case run chkdsk /f on Windows\nthen reboot into Windows twice. The usage of the /f para",
+   "total": 92,
+   "correct": 0,
+   "extracted_correct": 91,
+   "false_intact": 0,
+   "capacity_detected": 134217728,
+   "capacity_true": 134217728,
+   "capacity_mode": "wrap",
+   "container_identical": false,
+   "fragments_true": 3,
+   "fragments_found": 2,
+   "seconds": 2.7,
+   "notes": [
+    "region table failed its CRC-32C check",
+    "log replayed: 21 entries (sequence 627039833781..627039833801), 1324 sectors written, 0 bytes zeroed",
+    "4.1 MiB of the container lie at fragment edges that no anchor or free-space boundary fixes; files there are marked 'unconfirmed'",
+    "medium wraps every 128 MiB; container ranges past it were read modulo the capacity and kept only where anchors confirm them"
+   ],
+   "log_replay": {
+    "log_guid": "438af97b-3b6a-9803-25e5-062636e81207",
+    "entries_replayed": 21,
+    "sequence": [
+     627039833781,
+     627039833801
+    ],
+    "sectors_written": 1324,
+    "bytes_zeroed": 0,
+    "last_file_offset": 106954752,
+    "log_offset": 1048576,
+    "notes": []
+   }
+  },
+  "vhdx-log-replay/headerless": {
+   "oracle": 92,
+   "extracted_correct": 41,
+   "false_intact": 2,
+   "false_intact_any_candidate": 2,
+   "candidates": 1,
+   "total": 92,
+   "how": "container metadata [0, 19.00 MiB) overwritten with random bytes",
+   "block_size": [
+    33554432
+   ],
+   "true_block_size": 1048576,
+   "seconds": 3.3,
+   "mounted": 0
+  },
+  "win-refs4k-vhdx-dynamic/oracle": {
+   "mounted": true,
+   "total": 120,
+   "correct": 120,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 120
+  },
+  "win-refs4k-vhdx-dynamic/oracle-discard": {
+   "correct": 120,
+   "total": 120,
+   "real_capacity": 2147483648
+  },
+  "win-refs4k-vhdx-dynamic/oracle-wrap": {
+   "correct": 120,
+   "total": 120,
+   "real_capacity": 2147483648
+  },
+  "win-refs4k-vhdx-dynamic/host.raw": {
+   "mounted": true,
+   "total": 120,
+   "correct": 120,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 120,
+   "false_intact": 0,
+   "older_version_intact": 0,
+   "older_version_labelled": 0,
+   "older_version_unlabelled": 0,
+   "older_version_other": 0,
+   "complete_unchecked": 44,
+   "complete_unchecked_wrong": 0,
+   "container_identical": true,
+   "fragments_true": 23,
+   "fragments_found": 66,
+   "seconds": 4.2,
+   "notes": [
+    "host MFT record 'disk.vhdx' of the deleted file survives: 66 of its 66 extents kept",
+    "163.7 MiB of the container lie at fragment edges that no anchor or free-space boundary fixes; files there are marked 'unconfirmed'"
+   ]
+  },
+  "win-refs4k-vhd-fixed/oracle": {
+   "mounted": true,
+   "total": 70,
+   "correct": 70,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 70
+  },
+  "win-refs4k-vhd-fixed/oracle-discard": {
+   "correct": 70,
+   "total": 70,
+   "real_capacity": 2147483648
+  },
+  "win-refs4k-vhd-fixed/oracle-wrap": {
+   "correct": 70,
+   "total": 70,
+   "real_capacity": 2147483648
+  },
+  "win-refs4k-vhd-fixed/host.raw": {
+   "mounted": true,
+   "total": 70,
+   "correct": 70,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 70,
+   "false_intact": 0,
+   "older_version_intact": 0,
+   "older_version_labelled": 0,
+   "older_version_unlabelled": 0,
+   "older_version_other": 0,
+   "complete_unchecked": 18,
+   "complete_unchecked_wrong": 0,
+   "container_identical": false,
+   "fragments_true": 33,
+   "fragments_found": 45,
+   "seconds": 2.4,
+   "notes": [
+    "host MFT record 'fixed.vhd' of the deleted file survives: 45 of its 45 extents kept",
+    "no placement found for file range [0.121, 15.988) MiB",
+    "no placement found for file range [128.000, 198.910) MiB",
+    "101.4 MiB of the container lie at fragment edges that no anchor or free-space boundary fixes; files there are marked 'unconfirmed'"
+   ]
+  },
+  "win-refs64k-vhdx-dynamic/oracle": {
+   "mounted": true,
+   "total": 120,
+   "correct": 120,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 120
+  },
+  "win-refs64k-vhdx-dynamic/oracle-discard": {
+   "correct": 120,
+   "total": 120,
+   "real_capacity": 8589934592
+  },
+  "win-refs64k-vhdx-dynamic/oracle-wrap": {
+   "correct": 120,
+   "total": 120,
+   "real_capacity": 8589934592
+  },
+  "win-refs64k-vhdx-dynamic/host.raw": {
+   "mounted": false,
+   "error": "Failed to read bootsector (size=0)\nFailed to mount '/tmp/part.raw': Invalid argument\nThe device '/tmp/part.raw' doesn't seem to have a valid NTFS.\nMaybe the wrong device is used? Or the whole disk instead of a\npartition (e.g. /dev/sda, not /dev/sda1)? Or the other way around?",
+   "total": 120,
+   "correct": 0,
+   "extracted_correct": 0,
+   "false_intact": 0,
+   "older_version_intact": 0,
+   "older_version_labelled": 0,
+   "older_version_unlabelled": 0,
+   "older_version_other": 0,
+   "complete_unchecked": 0,
+   "complete_unchecked_wrong": 0,
+   "container_identical": false,
+   "fragments_true": 21,
+   "fragments_found": 0,
+   "seconds": 9.4,
+   "notes": [
+    "cannot interpret container metadata; nothing assembled"
+   ]
+  },
+  "win-refs64k-vhd-dynamic/oracle": {
+   "mounted": true,
+   "total": 90,
+   "correct": 90,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 90
+  },
+  "win-refs64k-vhd-dynamic/oracle-discard": {
+   "correct": 90,
+   "total": 90,
+   "real_capacity": 8589934592
+  },
+  "win-refs64k-vhd-dynamic/oracle-wrap": {
+   "correct": 90,
+   "total": 90,
+   "real_capacity": 8589934592
+  },
+  "win-refs64k-vhd-dynamic/host.raw": {
+   "mounted": true,
+   "total": 90,
+   "correct": 90,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 90,
+   "false_intact": 0,
+   "older_version_intact": 0,
+   "older_version_labelled": 0,
+   "older_version_unlabelled": 0,
+   "older_version_other": 0,
+   "complete_unchecked": 0,
+   "complete_unchecked_wrong": 0,
+   "container_identical": false,
+   "fragments_true": 25,
+   "fragments_found": 396,
+   "seconds": 6.2,
+   "notes": [
+    "host MFT record 'dyn.vhd' of the deleted file survives: 396 of its 396 extents kept",
+    "74.0 MiB of the container lie at fragment edges that no anchor or free-space boundary fixes; files there are marked 'unconfirmed'"
+   ]
+  },
+  "win-devdrv-vhdx-dynamic/oracle": {
+   "mounted": true,
+   "total": 120,
+   "correct": 120,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 120
+  },
+  "win-devdrv-vhdx-dynamic/oracle-discard": {
+   "correct": 120,
+   "total": 120,
+   "real_capacity": 34359738368
+  },
+  "win-devdrv-vhdx-dynamic/oracle-wrap": {
+   "correct": 120,
+   "total": 120,
+   "real_capacity": 34359738368
+  },
+  "win-devdrv-vhdx-dynamic/host.raw": {
+   "mounted": true,
+   "total": 120,
+   "correct": 120,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 120,
+   "false_intact": 0,
+   "older_version_intact": 0,
+   "older_version_labelled": 0,
+   "older_version_unlabelled": 0,
+   "older_version_other": 0,
+   "complete_unchecked": 40,
+   "complete_unchecked_wrong": 0,
+   "container_identical": false,
+   "fragments_true": 23,
+   "fragments_found": 86,
+   "seconds": 108.5,
+   "notes": [
+    "host MFT record 'disk.vhdx' of the deleted file survives: 86 of its 86 extents kept",
+    "168.7 MiB of the container lie at fragment edges that no anchor or free-space boundary fixes; files there are marked 'unconfirmed'"
+   ]
+  },
+  "win-refs4k-vhdx-live/live": {
+   "header_found": true,
+   "live_skipped": true,
+   "host_fs": "refs"
+  },
+  "win-refs64k-vhdx-live/live": {
+   "header_found": true,
+   "live_skipped": true,
+   "host_fs": "refs"
+  },
+  "win-devdrv-vhdx-live/live": {
+   "header_found": true,
+   "live_skipped": true,
+   "host_fs": "refs"
+  }
+ },
+ "before": {
+  "win-refs4k-vhdx-dynamic/oracle": {
+   "mounted": true,
+   "total": 120,
+   "correct": 120,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 120
+  },
+  "win-refs4k-vhdx-dynamic/oracle-discard": {
+   "correct": 120,
+   "total": 120,
+   "real_capacity": 2147483648
+  },
+  "win-refs4k-vhdx-dynamic/oracle-wrap": {
+   "correct": 120,
+   "total": 120,
+   "real_capacity": 2147483648
+  },
+  "win-refs4k-vhdx-dynamic/host.raw": {
+   "mounted": true,
+   "total": 120,
+   "correct": 0,
+   "wrong": 0,
+   "missing": 120,
+   "wrong_examples": [],
+   "missing_examples": [
+    "data/f31_0049.bin",
+    "photos/2024/f31_0102.txt",
+    "docs/f31_0092.dat",
+    "archive/old/f31_0059.dat",
+    "photos/2024/f31_0062.dat"
+   ],
+   "extracted_correct": 0,
+   "false_intact": 0,
+   "older_version_intact": 0,
+   "older_version_labelled": 0,
+   "older_version_unlabelled": 0,
+   "older_version_other": 0,
+   "complete_unchecked": 0,
+   "complete_unchecked_wrong": 0,
+   "container_identical": false,
+   "fragments_true": 23,
+   "fragments_found": 3,
+   "seconds": 6.3,
+   "notes": [
+    "no placement found for file range [100.738, 196.000) MiB",
+    "47.8 MiB of the container lie at fragment edges that no anchor or free-space boundary fixes; files there are marked 'unconfirmed'"
+   ]
+  },
+  "win-refs4k-vhd-fixed/oracle": {
+   "mounted": true,
+   "total": 70,
+   "correct": 70,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 70
+  },
+  "win-refs4k-vhd-fixed/oracle-discard": {
+   "correct": 70,
+   "total": 70,
+   "real_capacity": 2147483648
+  },
+  "win-refs4k-vhd-fixed/oracle-wrap": {
+   "correct": 70,
+   "total": 70,
+   "real_capacity": 2147483648
+  },
+  "win-refs4k-vhd-fixed/host.raw": {
+   "mounted": false,
+   "error": "Error reading $MFT: Input/output error\nFailed to load $MFT: Input/output error\nFailed to mount '/tmp/part.raw': Input/output error\nNTFS is either inconsistent, or there is a hardware fault, or it's a\nSoftRAID/FakeRAID hardware. In the first case run chkdsk /f on Windows\nthen reboot into Windows twic",
+   "total": 70,
+   "correct": 0,
+   "extracted_correct": 0,
+   "false_intact": 0,
+   "older_version_intact": 0,
+   "older_version_labelled": 0,
+   "older_version_unlabelled": 0,
+   "older_version_other": 0,
+   "complete_unchecked": 0,
+   "complete_unchecked_wrong": 0,
+   "container_identical": false,
+   "fragments_true": 33,
+   "fragments_found": 1,
+   "seconds": 2.1,
+   "notes": []
+  },
+  "win-refs64k-vhdx-dynamic/oracle": {
+   "mounted": true,
+   "total": 120,
+   "correct": 120,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 120
+  },
+  "win-refs64k-vhdx-dynamic/oracle-discard": {
+   "correct": 120,
+   "total": 120,
+   "real_capacity": 8589934592
+  },
+  "win-refs64k-vhdx-dynamic/oracle-wrap": {
+   "correct": 120,
+   "total": 120,
+   "real_capacity": 8589934592
+  },
+  "win-refs64k-vhdx-dynamic/host.raw": {
+   "mounted": false,
+   "error": "Failed to read bootsector (size=0)\nFailed to mount '/tmp/part.raw': Invalid argument\nThe device '/tmp/part.raw' doesn't seem to have a valid NTFS.\nMaybe the wrong device is used? Or the whole disk instead of a\npartition (e.g. /dev/sda, not /dev/sda1)? Or the other way around?",
+   "total": 120,
+   "correct": 0,
+   "extracted_correct": 0,
+   "false_intact": 0,
+   "older_version_intact": 0,
+   "older_version_labelled": 0,
+   "older_version_unlabelled": 0,
+   "older_version_other": 0,
+   "complete_unchecked": 0,
+   "complete_unchecked_wrong": 0,
+   "container_identical": false,
+   "fragments_true": 21,
+   "fragments_found": 0,
+   "seconds": 9.5,
+   "notes": [
+    "cannot interpret container metadata; nothing assembled"
+   ]
+  },
+  "win-refs64k-vhd-dynamic/oracle": {
+   "mounted": true,
+   "total": 90,
+   "correct": 90,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 90
+  },
+  "win-refs64k-vhd-dynamic/oracle-discard": {
+   "correct": 90,
+   "total": 90,
+   "real_capacity": 8589934592
+  },
+  "win-refs64k-vhd-dynamic/oracle-wrap": {
+   "correct": 90,
+   "total": 90,
+   "real_capacity": 8589934592
+  },
+  "win-refs64k-vhd-dynamic/host.raw": {
+   "mounted": true,
+   "total": 90,
+   "correct": 28,
+   "wrong": 62,
+   "missing": 0,
+   "wrong_examples": [
+    "data/f72_0089.dat",
+    "photos/2024/f72_0034.bin",
+    "archive/old/f72_0043.bin",
+    "photos/2024/f72_0042.txt",
+    "archive/old/f72_0079.bin"
+   ],
+   "missing_examples": [],
+   "extracted_correct": 28,
+   "false_intact": 0,
+   "older_version_intact": 0,
+   "older_version_labelled": 0,
+   "older_version_unlabelled": 0,
+   "older_version_other": 0,
+   "complete_unchecked": 30,
+   "complete_unchecked_wrong": 2,
+   "container_identical": false,
+   "fragments_true": 25,
+   "fragments_found": 8,
+   "seconds": 23.8,
+   "notes": [
+    "guest file system located by host-wide search (blocks out of virtual order)",
+    "no placement found for file range [33.148, 74.149) MiB",
+    "15.6 MiB of the container lie at fragment edges that no anchor or free-space boundary fixes; files there are marked 'unconfirmed'"
+   ]
+  },
+  "win-devdrv-vhdx-dynamic/oracle": {
+   "mounted": true,
+   "total": 120,
+   "correct": 120,
+   "wrong": 0,
+   "missing": 0,
+   "wrong_examples": [],
+   "missing_examples": [],
+   "extracted_correct": 120
+  },
+  "win-devdrv-vhdx-dynamic/oracle-discard": {
+   "correct": 120,
+   "total": 120,
+   "real_capacity": 34359738368
+  },
+  "win-devdrv-vhdx-dynamic/oracle-wrap": {
+   "correct": 120,
+   "total": 120,
+   "real_capacity": 34359738368
+  },
+  "win-devdrv-vhdx-dynamic/host.raw": {
+   "mounted": false,
+   "error": "NTFS signature is missing.\nFailed to mount '/tmp/part.raw': Invalid argument\nThe device '/tmp/part.raw' doesn't seem to have a valid NTFS.\nMaybe the wrong device is used? Or the whole disk instead of a\npartition (e.g. /dev/sda, not /dev/sda1)? Or the other way around?",
+   "total": 120,
+   "correct": 0,
+   "extracted_correct": 0,
+   "false_intact": 0,
+   "older_version_intact": 0,
+   "older_version_labelled": 0,
+   "older_version_unlabelled": 0,
+   "older_version_other": 0,
+   "complete_unchecked": 0,
+   "complete_unchecked_wrong": 0,
+   "container_identical": false,
+   "fragments_true": 23,
+   "fragments_found": 1,
+   "seconds": 240.9,
+   "notes": [
+    "guest file system not readable from fragment 0 and no seed found"
+   ]
+  }
+ }
+}

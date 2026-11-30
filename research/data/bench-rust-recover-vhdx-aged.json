@@ -1,0 +1,86 @@
+{
+  "workload": "generated real-1 aged NTFS host without its VHDX MFT runlist",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "python_version": "3.12.13",
+  "versions": {
+    "python": "0.1.0",
+    "rust": "0.2.0-alpha.0"
+  },
+  "input_file": "host-nomft.raw",
+  "image_bytes": 2726297600,
+  "generation_parameters": {
+    "out": "/w/real-1",
+    "seed": 101,
+    "host_mb": 2600,
+    "guest_mb": 640,
+    "files": 260,
+    "block_mb": 32,
+    "overwrite_mb": 60,
+    "no_decoys": false,
+    "age_files": 140,
+    "age_max_kb": 6144
+  },
+  "recovery_options": [
+    "--format",
+    "vhdx",
+    "--only",
+    "800804864",
+    "--capacity",
+    "none",
+    "--shadows",
+    "none",
+    "--no-headerless",
+    "--no-hash-inputs",
+    "--no-guest",
+    "--extract",
+    "--json"
+  ],
+  "python_environment": {
+    "AMANECER_IMPL": "python",
+    "AMANECER_NATIVE": "1"
+  },
+  "reproduction": "python oracle/recover_vhdx_aged.py --image REAL_1/host-nomft.raw --truth REAL_1/truth.json --rust rust/target/release/amanecer --repeats 3 --output research/data/bench-rust-recover-vhdx-aged.json",
+  "repeats": 3,
+  "sample_order": [
+    [
+      "python",
+      "rust"
+    ],
+    [
+      "rust",
+      "python"
+    ],
+    [
+      "python",
+      "rust"
+    ]
+  ],
+  "wall_seconds": {
+    "python": [
+      13.3006,
+      13.8135,
+      15.7853
+    ],
+    "rust": [
+      3.4387,
+      2.768,
+      3.3206
+    ]
+  },
+  "median_wall_seconds": {
+    "python": 13.8135,
+    "rust": 3.3206
+  },
+  "median_speedup": 4.1599,
+  "truth": {
+    "known": 168,
+    "extracted": 152,
+    "exact": 144,
+    "false_intact": 0
+  },
+  "guest_volume": 1048576,
+  "fragments": 26,
+  "sha256_recovered_vhdx": "c053cc6eb5f761e45ee69f815f662e999d2a69f342aed9161497a99551c98ef9",
+  "sha256_verdict_csv": "4b9d3710074bf92a94009baf88e2b7dd2739ec5384edc6bd697a92fa30aa8bf1",
+  "sha256_extraction_report": "1aeb6efcc54ccde73a82e81b0dd600d737cc65e88e15292e8af7126d834312b8"
+}

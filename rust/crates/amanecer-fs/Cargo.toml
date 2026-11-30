@@ -1,0 +1,22 @@
+[package]
+name = "amanecer-fs"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+amanecer-io.workspace = true
+amanecer-model.workspace = true
+amanecer-native = { workspace = true, features = ["salvage-zlib"] }
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+crc32fast = "1"
+bzip2 = "0.6"
+expat-rs = "=0.3.0"
+flate2 = "1"
+xz-native = "=1.1.0"
+regex = "1"
+zip.workspace = true
+xml = "1"

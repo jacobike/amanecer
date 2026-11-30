@@ -1,0 +1,93 @@
+{
+ "source": "Windows (real software): {\"Caption\": \"Microsoft Windows 11 Enterprise Evaluation\", \"Version\": \"10.0.26200\", \"BuildNumber\": \"26200\", \"OSArchitecture\": \"64-bit\"}",
+ "host_fs": "ReFS",
+ "host_dev_drive": false,
+ "host_cluster": 65536,
+ "container_name": "live.vhdx",
+ "host_volume_offset": 16777216,
+ "format": "vhdx",
+ "container_size": 138412032,
+ "container_sha256": "97a74d6c8831bc101f6403af2b9e248344c7ad09656216fcc372a516d68e5f98",
+ "partition_offset": 16777216,
+ "files": {
+  "photos/2024/f42_0002.dat": "fe13d3278a12575e8df84a4206762e99ec1cc864ab061950f135189d36f14e7e",
+  "archive/old/f42_0015.txt": "523268bdcb38e29dc1ac7125c003ccd3da6ec7262375c3c3f9bea8cccf1708a8",
+  "photos/2024/f42_0006.txt": "8340231b6dd6f94c03de9a16f96c649811868c6d0b1ead3ebc596c9577278db4",
+  "data/f42_0005.dat": "e6ec343697dbb17ad5b602d3082f3d1707dec8ae63f2cc2bf788ca046e8cfc81",
+  "archive/old/f42_0007.bin": "2b5c3c526f3ca10a19ce318dfa1b008be6a84f6a6ac482bd6f394ccc9ebb8f44",
+  "data/f42_0017.dat": "1b4f8bc857d8661d9c7d367d4d3bda8cb07efb1ccbe7c93a5dfb8531b4760f5e",
+  "data/f42_0001.bin": "81b7b0997c710e500cf96a3f2f980a1a55eb93ada2a4e03b38dc74dd5dcb2e49",
+  "docs/f42_0004.bin": "6ddade41cf469818adcb17465335e05956221699e1a23a43980646cce382d527",
+  "archive/old/f42_0019.bin": "58e3ecd552e1c70c86e94c9d39ad37b307702935532b69a76d0f507e94fedd3b",
+  "data/f42_0009.txt": "75922ee7a1b928165f25843fc23fc179389370b064eff4396f5640cdd5e47bb6",
+  "data/f42_0013.bin": "e06f34d7ff2d718cc9619c179c60b7cde337ef4942b31e21d82c70d1e2358658",
+  "photos/2024/f42_0010.bin": "09c7af15294ef301e931f20220afd23bfcad409a40f0f6cac334db27de277980",
+  "archive/old/f42_0003.txt": "609e346d17246742c14b21e483b656bdd8a445ad0487c725b34dc68b16bdb28e",
+  "docs/f42_0008.dat": "dc1a06c0a3806fe4c5262f27de6e3262f562eaf79f0d172483ee034132a2d93a",
+  "docs/f42_0012.txt": "46991711f23c2ca859c5b59ee2e1c1a5b9a369a617b14f8de726cc22be9f25d6",
+  "docs/f42_0016.bin": "4f96aed35af35bbca1ffc017586d7f54de1e9ef2bc06b9c9a4a6ddbe18f6668b",
+  "photos/2024/f42_0018.txt": "f377e6971c53e0703777feaf47910f2a97d09d45f45e1a0e133886979e0c16ca",
+  "docs/f42_0000.txt": "e0e0671cd3535d15ca04ccfd5e98abc9b2ce6bcd60d65e56b612cbb768a4056f",
+  "archive/old/f42_0011.dat": "81035bcc9d4710dd63832d30949c653386c056ab1faa2b40c1cc380735c196f1",
+  "photos/2024/f42_0014.dat": "7972695d3e031c92dceace219bef0d89319af8b80b7d533a0dcb73d7dcaebeee"
+ },
+ "fragments": [
+  [
+   1616838656,
+   4259840
+  ],
+  [
+   1621098496,
+   16711680
+  ],
+  [
+   1637810176,
+   196608
+  ],
+  [
+   1638006784,
+   2031616
+  ],
+  [
+   1640038400,
+   65536
+  ],
+  [
+   1640103936,
+   196608
+  ],
+  [
+   1640300544,
+   196608
+  ],
+  [
+   1640497152,
+   196608
+  ],
+  [
+   1640693760,
+   13303808
+  ],
+  [
+   1653997568,
+   34013184
+  ],
+  [
+   1688010752,
+   131072
+  ],
+  [
+   1688141824,
+   30932992
+  ],
+  [
+   1719074816,
+   2686976
+  ],
+  [
+   1721761792,
+   33488896
+  ]
+ ],
+ "live_container": true
+}

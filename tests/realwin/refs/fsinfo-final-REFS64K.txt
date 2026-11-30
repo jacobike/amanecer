@@ -1,0 +1,16 @@
+﻿REFS Volume Serial Number :                0xde3853053852dc59
+REFS Volume Version :                      3.14
+REFS Driver Maximum Supported Version :    3.14
+Number Sectors :                           0x00000000017e0000
+Total Clusters :                           0x000000000002fc00
+Free Clusters  :                           0x000000000002877a
+Total Reserved :                           0x0000000000002504
+Bytes Per Sector  :                        512
+Bytes Per Physical Sector :                512
+Bytes Per Cluster :                        65536
+Fast Tier Data Fill Percentage :           0.0%
+Slow Tier Data Fill Percentage :           0.0%
+Fast Tier to Slow Tier Rate (Clusters/s) : 0
+Metadata Checksum Type :                   CHECKSUM_TYPE_CRC64
+Data Checksum Type :                       CHECKSUM_TYPE_NONE
+

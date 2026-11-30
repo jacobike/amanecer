@@ -1,0 +1,112 @@
+{
+  "aarch64-apple-darwin": {
+    "source_sha256": "dd5af3d44578234aaaecf4d12019dbebd7995ed6b0e742371ec77636aeecc586",
+    "archive_sha256": "971e020e69bdacbdd5280c7f26a1dd7da6839ed13261fa1915fcf4315c6cb55d",
+    "runtime": "native",
+    "cli_sha256": "b39e8a4819b20168a55e5903e3e6c9d35667f8bb2419035ea31dee134c50b662",
+    "wheel_sha256": "080bcb8c2699dbcadc0bdc8eee594f77772fdaa4c2ef86891c8522965b8e7578",
+    "fixture_sha256": "8ee32cd332355b0b9745e8abca59804d3c53394fa004bdb5ef79ac3803000f73",
+    "interpreters": [
+      {
+        "python": "3.10.20",
+        "machine": "arm64",
+        "logged_raw_verified": true,
+        "ewf_stored_hashes": {
+          "md5": true,
+          "sha1": true
+        }
+      },
+      {
+        "python": "3.11.15",
+        "machine": "arm64",
+        "logged_raw_verified": true,
+        "ewf_stored_hashes": {
+          "md5": true,
+          "sha1": true
+        }
+      },
+      {
+        "python": "3.12.13",
+        "machine": "arm64",
+        "logged_raw_verified": true,
+        "ewf_stored_hashes": {
+          "md5": true,
+          "sha1": true
+        }
+      },
+      {
+        "python": "3.13.14",
+        "machine": "arm64",
+        "logged_raw_verified": true,
+        "ewf_stored_hashes": {
+          "md5": true,
+          "sha1": true
+        }
+      },
+      {
+        "python": "3.14.6",
+        "machine": "arm64",
+        "logged_raw_verified": true,
+        "ewf_stored_hashes": {
+          "md5": true,
+          "sha1": true
+        }
+      }
+    ]
+  },
+  "x86_64-apple-darwin": {
+    "source_sha256": "dd5af3d44578234aaaecf4d12019dbebd7995ed6b0e742371ec77636aeecc586",
+    "archive_sha256": "a77fb8f89bd56c74a3e6461a5a5978f4ac97d30e4d8bca340bf8f074cd81b013",
+    "runtime": "Rosetta",
+    "cli_sha256": "7cd2261ccb68bb453d5b92fab4d78c0a481a0d394c872401aabe93610f09fdb6",
+    "wheel_sha256": "531742a092bbe6c6e7da5ad048434e437070f450464b4d2061d8c680e8302f9c",
+    "fixture_sha256": "8ee32cd332355b0b9745e8abca59804d3c53394fa004bdb5ef79ac3803000f73",
+    "interpreters": [
+      {
+        "python": "3.10.20",
+        "machine": "x86_64",
+        "logged_raw_verified": true,
+        "ewf_stored_hashes": {
+          "md5": true,
+          "sha1": true
+        }
+      },
+      {
+        "python": "3.11.15",
+        "machine": "x86_64",
+        "logged_raw_verified": true,
+        "ewf_stored_hashes": {
+          "md5": true,
+          "sha1": true
+        }
+      },
+      {
+        "python": "3.12.13",
+        "machine": "x86_64",
+        "logged_raw_verified": true,
+        "ewf_stored_hashes": {
+          "md5": true,
+          "sha1": true
+        }
+      },
+      {
+        "python": "3.13.14",
+        "machine": "x86_64",
+        "logged_raw_verified": true,
+        "ewf_stored_hashes": {
+          "md5": true,
+          "sha1": true
+        }
+      },
+      {
+        "python": "3.14.6",
+        "machine": "x86_64",
+        "logged_raw_verified": true,
+        "ewf_stored_hashes": {
+          "md5": true,
+          "sha1": true
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,38 @@
+{
+ "awesome-forensics": {
+  "commit": "24375c45723b922a6a9be3eace9ae3658ccad3fd",
+  "commit_date": "2026-11-24T08:15:08Z",
+  "licence": "CC0-1.0",
+  "repo": "cugu/awesome-forensics"
+ },
+ "awesome-incident-response": {
+  "commit": "c5ee993e5cea1b2a3d6cad701de278d29e5428d6",
+  "commit_date": "2026-11-26T11:28:53Z",
+  "licence": "Apache-2.0",
+  "repo": "meirwah/awesome-incident-response"
+ },
+ "awesome-memory-forensics": {
+  "commit": "c6ed344115661de213efbaacb8f345a8eb9721d8",
+  "commit_date": "2026-10-20T19:23:49Z",
+  "licence": "CC0-1.0",
+  "repo": "digitalisx/awesome-memory-forensics"
+ },
+ "forensicswiki": {
+  "commit": "9ae93306f2238eb66eec9747cde2872864fdf61d",
+  "commit_date": "2026-11-21T06:00:36Z",
+  "licence": "CC-BY-SA-2.5",
+  "repo": "forensicswiki/wiki"
+ },
+ "kapefiles": {
+  "commit": "fee80dafa89d80818084337f70e03ad983772cf1",
+  "commit_date": "2026-11-14T12:46:16Z",
+  "licence": "MIT",
+  "repo": "EricZimmerman/KapeFiles"
+ },
+ "turbinia": {
+  "commit": "e5b7dd48f7c0a4c4e81327fb2e008daaef7198d2",
+  "commit_date": "2026-11-24T03:23:54Z",
+  "licence": "Apache-2.0",
+  "repo": "google/turbinia"
+ }
+}

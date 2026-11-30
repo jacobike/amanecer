@@ -1,0 +1,9 @@
+﻿{
+    "dev_drive":  true,
+    "label":  "DEVDRV",
+    "partition_offset":  16777216,
+    "disk_size":  53687091200,
+    "cluster":  4096,
+    "fs":  "ReFS",
+    "letter":  "V"
+}

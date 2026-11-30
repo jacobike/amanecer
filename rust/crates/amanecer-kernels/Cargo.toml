@@ -1,0 +1,17 @@
+[package]
+name = "amanecer-kernels"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[features]
+salvage-zlib = ["dep:adler2"]
+
+[dependencies]
+crc32c = "0.6"
+crc32fast = "1.4"
+snap = "1"
+memchr = "2"
+lz4_flex = { version = "0.11", default-features = false, features = ["safe-encode", "safe-decode", "std"] }
+adler2 = { version = "2", optional = true }

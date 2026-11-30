@@ -1,0 +1,9 @@
+{
+ "api": "depsdev",
+ "derived": {
+  "licence": "GPL-3.0"
+ },
+ "fetched_at": "2026-11-27",
+ "http_status": 200,
+ "key": "github.com/exiftool/exiftool"
+}

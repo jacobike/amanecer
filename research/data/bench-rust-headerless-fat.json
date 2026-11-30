@@ -1,0 +1,151 @@
+{
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "python": "3.12.13",
+  "repeats": 5,
+  "workloads": [
+    {
+      "workload": "FAT32 boot with backup and two allocation tables",
+      "input_bytes": 6291456,
+      "median_ms": {
+        "python": 111.45,
+        "rust": 28.281
+      },
+      "samples_ms": {
+        "python": [
+          108.917,
+          111.45,
+          113.761,
+          116.325,
+          111.403
+        ],
+        "rust": [
+          27.938,
+          28.538,
+          28.281,
+          30.421,
+          28.246
+        ]
+      }
+    },
+    {
+      "workload": "contiguous exFAT with a backup boot region",
+      "input_bytes": 6291456,
+      "median_ms": {
+        "python": 314.914,
+        "rust": 39.124
+      },
+      "samples_ms": {
+        "python": [
+          314.914,
+          321.063,
+          342.272,
+          292.803,
+          253.32
+        ],
+        "rust": [
+          39.176,
+          45.612,
+          39.124,
+          30.943,
+          35.617
+        ]
+      }
+    },
+    {
+      "workload": "fragmented exFAT with independently placed file content",
+      "input_bytes": 12582912,
+      "median_ms": {
+        "python": 387.642,
+        "rust": 45.177
+      },
+      "samples_ms": {
+        "python": [
+          393.635,
+          386.473,
+          397.995,
+          387.642,
+          366.251
+        ],
+        "rust": [
+          38.529,
+          42.404,
+          72.062,
+          60.125,
+          45.177
+        ]
+      }
+    },
+    {
+      "workload": "exFAT root independently seeded from the allocation entry",
+      "input_bytes": 12582912,
+      "median_ms": {
+        "python": 353.558,
+        "rust": 40.871
+      },
+      "samples_ms": {
+        "python": [
+          353.558,
+          363.042,
+          356.779,
+          348.482,
+          341.775
+        ],
+        "rust": [
+          40.871,
+          40.658,
+          57.558,
+          50.965,
+          40.421
+        ]
+      }
+    },
+    {
+      "workload": "exFAT data partition placed by GPT",
+      "input_bytes": 8388608,
+      "median_ms": {
+        "python": 333.854,
+        "rust": 45.261
+      },
+      "samples_ms": {
+        "python": [
+          323.283,
+          333.854,
+          342.189,
+          334.673,
+          322.922
+        ],
+        "rust": [
+          45.261,
+          35.592,
+          60.139,
+          39.681,
+          52.752
+        ]
+      }
+    },
+    {
+      "workload": "QCOW2 with readable FAT32 EFI and disconnected exFAT data partition",
+      "input_bytes": 8388608,
+      "median_ms": {
+        "python": 214.747,
+        "rust": 38.992
+      },
+      "samples_ms": {
+        "python": [
+          224.787,
+          218.418,
+          214.747,
+          214.307,
+          213.143
+        ],
+        "rust": [
+          53.5,
+          35.939,
+          36.981,
+          53.548,
+          38.992
+        ]
+      }
+    }
+  ]
+}

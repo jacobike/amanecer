@@ -1,0 +1,6 @@
+﻿This is a trusted developer volume.
+
+Developer volumes are protected by antivirus filter.
+
+Filters currently attached to this developer volume:
+    WdFilter

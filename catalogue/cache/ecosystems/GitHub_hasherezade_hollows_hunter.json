@@ -1,0 +1,14 @@
+{
+ "api": "ecosystems",
+ "derived": {
+  "archived": false,
+  "latest_tag": null,
+  "latest_tag_at": null,
+  "licence": "bsd-2-clause",
+  "open_issues": 2,
+  "pushed_at": "2026-11-08T19:24:06.000Z"
+ },
+ "fetched_at": "2026-11-27",
+ "http_status": 200,
+ "key": "GitHub/hasherezade/hollows_hunter"
+}

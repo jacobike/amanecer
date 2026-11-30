@@ -1,0 +1,72 @@
+[
+ {
+  "file_offset": 0,
+  "length": 4259840,
+  "host_offset": 1616838656
+ },
+ {
+  "file_offset": 4259840,
+  "length": 16711680,
+  "host_offset": 1621098496
+ },
+ {
+  "file_offset": 20971520,
+  "length": 196608,
+  "host_offset": 1637810176
+ },
+ {
+  "file_offset": 21168128,
+  "length": 2031616,
+  "host_offset": 1638006784
+ },
+ {
+  "file_offset": 23199744,
+  "length": 65536,
+  "host_offset": 1640038400
+ },
+ {
+  "file_offset": 23265280,
+  "length": 196608,
+  "host_offset": 1640103936
+ },
+ {
+  "file_offset": 23461888,
+  "length": 196608,
+  "host_offset": 1640300544
+ },
+ {
+  "file_offset": 23658496,
+  "length": 196608,
+  "host_offset": 1640497152
+ },
+ {
+  "file_offset": 23855104,
+  "length": 13303808,
+  "host_offset": 1640693760
+ },
+ {
+  "file_offset": 37158912,
+  "length": 34013184,
+  "host_offset": 1653997568
+ },
+ {
+  "file_offset": 71172096,
+  "length": 131072,
+  "host_offset": 1688010752
+ },
+ {
+  "file_offset": 71303168,
+  "length": 30932992,
+  "host_offset": 1688141824
+ },
+ {
+  "file_offset": 102236160,
+  "length": 2686976,
+  "host_offset": 1719074816
+ },
+ {
+  "file_offset": 104923136,
+  "length": 33488896,
+  "host_offset": 1721761792
+ }
+]

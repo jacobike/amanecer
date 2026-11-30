@@ -1,0 +1,86 @@
+{
+  "baseline": {
+    "version": "0.1.0",
+    "python": "3.12.13",
+    "native": true
+  },
+  "rust_version": "0.2.0-alpha.0",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "repeats": 11,
+  "media_mib": 64,
+  "qemu_version": "qemu-img version 11.1.3",
+  "compressed_clusters": 768,
+  "input_bytes": 3491328,
+  "workloads": [
+    {
+      "workload": "sequential read + SHA-256, qcow2 zstd",
+      "python_ms": 65.239,
+      "rust_ms": 25.719,
+      "speedup": 2.537,
+      "python_samples_ms": [
+        61.383,
+        61.618,
+        62.036,
+        67.661,
+        70.397,
+        65.239,
+        63.816,
+        65.488,
+        65.696,
+        65.504,
+        61.621
+      ],
+      "rust_samples_ms": [
+        25.245,
+        25.367,
+        27.883,
+        26.985,
+        26.109,
+        25.746,
+        26.098,
+        25.397,
+        25.719,
+        25.459,
+        25.649
+      ],
+      "media_bytes": 67108864,
+      "python_mib_s": 981.0,
+      "rust_mib_s": 2488.4
+    },
+    {
+      "workload": "image convert, qcow2 zstd + manifest",
+      "python_ms": 134.746,
+      "rust_ms": 66.924,
+      "speedup": 2.013,
+      "python_samples_ms": [
+        135.84,
+        135.273,
+        134.773,
+        135.923,
+        134.746,
+        133.217,
+        133.982,
+        133.766,
+        134.752,
+        134.568,
+        133.279
+      ],
+      "rust_samples_ms": [
+        65.156,
+        64.681,
+        65.904,
+        66.981,
+        67.74,
+        65.729,
+        64.934,
+        67.036,
+        67.714,
+        66.924,
+        68.848
+      ],
+      "media_bytes": 67108864,
+      "python_mib_s": 475.0,
+      "rust_mib_s": 956.3
+    }
+  ]
+}

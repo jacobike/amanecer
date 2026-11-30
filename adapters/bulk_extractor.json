@@ -1,0 +1,54 @@
+{
+  "binaries": {
+    "bulk_extractor": {
+      "pinned": {
+        "note": "unpinned: no installed binary to take a version and hash from",
+        "sha256": {},
+        "status": "unpinned",
+        "version": null
+      },
+      "version_cmd": [
+        "bulk_extractor",
+        "-V"
+      ],
+      "version_regex": "bulk_extractor (\\S+)"
+    }
+  },
+  "catalogue": "bulk_extractor",
+  "id": "bulk_extractor",
+  "manifest_version": 1,
+  "operations": {
+    "scan": {
+      "argv": [
+        "bulk_extractor",
+        "-q",
+        "-o",
+        "{output}/features",
+        "{input}"
+      ],
+      "input_types": [
+        "image/raw"
+      ],
+      "output_types": [
+        "features/bulk_extractor"
+      ],
+      "params": {
+        "threads": {
+          "argv": [
+            "-j",
+            "{threads}"
+          ],
+          "type": "integer"
+        }
+      },
+      "parser": "bulk-extractor-dir-v1",
+      "stdout_to": null
+    }
+  },
+  "sandbox": {
+    "container_image": null,
+    "max_runtime_s": 172800,
+    "network": false
+  },
+  "summary": "bulk_extractor: feature extraction (e-mail addresses, URLs, ...) without parsing the file system"
+}

@@ -1,0 +1,915 @@
+{
+  "ok": true,
+  "pairs": 3,
+  "python": "3.12.13 (main, Jul 23 2026, 14:33:47) [Clang 22.1.3 ]",
+  "rust_sha256": "4c278e17336bd06bec3541fa6b429571b7f8f0bd11ee4a9405a0aad399ea362a",
+  "windows": {
+    "Caption": "Microsoft Windows 11 Enterprise Evaluation",
+    "Version": "10.0.26200",
+    "BuildNumber": "26200",
+    "OSArchitecture": "64-bit"
+  },
+  "captures": {
+    "REFS4K": {
+      "path": "<capture>/refs4k.raw",
+      "sha256": "14ff8417777ceab142c5ff56d199cf015bd072ba67eded1a82ce897db612e280",
+      "size": 4294967296,
+      "jobs": [
+        {
+          "job": "win-refs4k-vhd-fixed",
+          "operation": "recover",
+          "options": [
+            "--format",
+            "vhd",
+            "--only",
+            "1563668480",
+            "--host-offset",
+            "16777216",
+            "--capacity",
+            "none",
+            "--shadows",
+            "none",
+            "--no-headerless",
+            "--no-guest",
+            "--extract"
+          ],
+          "modes": {
+            "python": {
+              "wall_seconds": 1.5016,
+              "exit_code": 0,
+              "skipped_live": false,
+              "guest": {
+                "expected": 70,
+                "exact": 70,
+                "missing": [],
+                "wrong": [],
+                "false_intact": []
+              },
+              "container_sha256": "000dd49d72fbe883285772c5eee8d545bc908be624bc5b05fde1cc285fa3fc03",
+              "container_exact": false,
+              "samples_seconds": [
+                3.1705,
+                1.5016,
+                1.468
+              ]
+            },
+            "rust": {
+              "wall_seconds": 0.5956,
+              "exit_code": 0,
+              "skipped_live": false,
+              "guest": {
+                "expected": 70,
+                "exact": 70,
+                "missing": [],
+                "wrong": [],
+                "false_intact": []
+              },
+              "container_sha256": "000dd49d72fbe883285772c5eee8d545bc908be624bc5b05fde1cc285fa3fc03",
+              "container_exact": false,
+              "samples_seconds": [
+                0.7764,
+                0.586,
+                0.5956
+              ]
+            }
+          },
+          "recorded_minimum": null,
+          "different_artifacts": [],
+          "parity": true,
+          "problems": []
+        },
+        {
+          "job": "win-refs4k-vhdx-dynamic",
+          "operation": "recover",
+          "options": [
+            "--format",
+            "vhdx",
+            "--only",
+            "419463168",
+            "--host-offset",
+            "16777216",
+            "--capacity",
+            "none",
+            "--shadows",
+            "none",
+            "--no-headerless",
+            "--no-guest",
+            "--extract"
+          ],
+          "modes": {
+            "python": {
+              "wall_seconds": 3.3066,
+              "exit_code": 0,
+              "skipped_live": false,
+              "guest": {
+                "expected": 120,
+                "exact": 120,
+                "missing": [],
+                "wrong": [],
+                "false_intact": []
+              },
+              "container_sha256": "d75c047355bb7486cf7616dc98a9b2d479be621030aa387637cc83cc1f8e5ba3",
+              "container_exact": false,
+              "samples_seconds": [
+                3.5018,
+                3.1738,
+                3.3066
+              ]
+            },
+            "rust": {
+              "wall_seconds": 0.6224,
+              "exit_code": 0,
+              "skipped_live": false,
+              "guest": {
+                "expected": 120,
+                "exact": 120,
+                "missing": [],
+                "wrong": [],
+                "false_intact": []
+              },
+              "container_sha256": "d75c047355bb7486cf7616dc98a9b2d479be621030aa387637cc83cc1f8e5ba3",
+              "container_exact": false,
+              "samples_seconds": [
+                0.6258,
+                0.613,
+                0.6224
+              ]
+            }
+          },
+          "recorded_minimum": null,
+          "different_artifacts": [],
+          "parity": true,
+          "problems": []
+        },
+        {
+          "job": "win-refs4k-vhdx-live",
+          "operation": "recover",
+          "options": [
+            "--format",
+            "vhdx",
+            "--only",
+            "1327955968",
+            "--host-offset",
+            "16777216",
+            "--capacity",
+            "none",
+            "--shadows",
+            "none",
+            "--no-headerless",
+            "--no-guest",
+            "--extract"
+          ],
+          "modes": {
+            "python": {
+              "wall_seconds": 2.8853,
+              "exit_code": 3,
+              "skipped_live": true,
+              "samples_seconds": [
+                2.9667,
+                2.8853,
+                2.8299
+              ]
+            },
+            "rust": {
+              "wall_seconds": 0.2994,
+              "exit_code": 3,
+              "skipped_live": true,
+              "samples_seconds": [
+                0.3055,
+                0.2994,
+                0.295
+              ]
+            }
+          },
+          "recorded_minimum": null,
+          "different_artifacts": [],
+          "parity": true,
+          "problems": []
+        },
+        {
+          "job": "REFS4K deleted ReFS files",
+          "operation": "undelete",
+          "options": [
+            "--volume-offset",
+            "16777216"
+          ],
+          "modes": {
+            "python": {
+              "wall_seconds": 0.3404,
+              "exit_code": 0,
+              "deleted": {
+                "expected": 12,
+                "exact": 0,
+                "missing": [
+                  "p51_00.dat",
+                  "p51_01.dat",
+                  "p51_02.dat",
+                  "p51_03.dat",
+                  "p51_04.dat",
+                  "p51_05.dat",
+                  "p51_06.dat",
+                  "p51_07.dat",
+                  "p51_08.dat",
+                  "p51_09.dat",
+                  "p51_10.dat",
+                  "p51_11.dat"
+                ],
+                "wrong": [],
+                "false_intact": []
+              },
+              "samples_seconds": [
+                0.3404,
+                0.3436,
+                0.3359
+              ]
+            },
+            "rust": {
+              "wall_seconds": 0.2505,
+              "exit_code": 0,
+              "deleted": {
+                "expected": 12,
+                "exact": 0,
+                "missing": [
+                  "p51_00.dat",
+                  "p51_01.dat",
+                  "p51_02.dat",
+                  "p51_03.dat",
+                  "p51_04.dat",
+                  "p51_05.dat",
+                  "p51_06.dat",
+                  "p51_07.dat",
+                  "p51_08.dat",
+                  "p51_09.dat",
+                  "p51_10.dat",
+                  "p51_11.dat"
+                ],
+                "wrong": [],
+                "false_intact": []
+              },
+              "samples_seconds": [
+                0.2357,
+                0.2505,
+                0.3519
+              ]
+            }
+          },
+          "recorded_minimum": null,
+          "different_artifacts": [],
+          "parity": true,
+          "problems": []
+        }
+      ]
+    },
+    "REFS64K": {
+      "path": "<capture>/refs64k.raw",
+      "sha256": "60c0225ab43d60372800d82b2c704f4f64a30b5fe483325cb96963209ff030da",
+      "size": 12884901888,
+      "jobs": [
+        {
+          "job": "win-refs64k-vhd-dynamic",
+          "operation": "recover",
+          "options": [
+            "--format",
+            "vhd",
+            "--only",
+            "1901133824",
+            "--host-offset",
+            "16777216",
+            "--capacity",
+            "none",
+            "--shadows",
+            "none",
+            "--no-headerless",
+            "--no-guest",
+            "--extract"
+          ],
+          "modes": {
+            "python": {
+              "wall_seconds": 25.43,
+              "exit_code": 0,
+              "skipped_live": false,
+              "guest": {
+                "expected": 90,
+                "exact": 90,
+                "missing": [],
+                "wrong": [],
+                "false_intact": []
+              },
+              "container_sha256": "a96a59d2b76ba83291ce12175125146f97c1a0fda7cfcd243ea1acd5d973da11",
+              "container_exact": true,
+              "samples_seconds": [
+                25.43,
+                23.6484,
+                27.6505
+              ]
+            },
+            "rust": {
+              "wall_seconds": 6.2836,
+              "exit_code": 0,
+              "skipped_live": false,
+              "guest": {
+                "expected": 90,
+                "exact": 90,
+                "missing": [],
+                "wrong": [],
+                "false_intact": []
+              },
+              "container_sha256": "a96a59d2b76ba83291ce12175125146f97c1a0fda7cfcd243ea1acd5d973da11",
+              "container_exact": true,
+              "samples_seconds": [
+                6.2836,
+                6.9662,
+                6.1307
+              ]
+            }
+          },
+          "recorded_minimum": null,
+          "different_artifacts": [],
+          "parity": true,
+          "problems": []
+        },
+        {
+          "job": "win-refs64k-vhdx-dynamic",
+          "operation": "recover",
+          "options": [
+            "--format",
+            "vhdx",
+            "--only",
+            "755171328",
+            "--host-offset",
+            "16777216",
+            "--capacity",
+            "none",
+            "--shadows",
+            "none",
+            "--no-headerless",
+            "--no-guest",
+            "--extract"
+          ],
+          "modes": {
+            "python": {
+              "wall_seconds": 9.2156,
+              "exit_code": 0,
+              "skipped_live": false,
+              "guest": {
+                "expected": 120,
+                "exact": 120,
+                "missing": [],
+                "wrong": [],
+                "false_intact": []
+              },
+              "container_sha256": "2cd40fa68476d6d1a71212811e3ccc40d66952a7a36dc1a9e3e19fdc908a00f2",
+              "container_exact": true,
+              "samples_seconds": [
+                9.2156,
+                10.11,
+                9.1262
+              ]
+            },
+            "rust": {
+              "wall_seconds": 1.1794,
+              "exit_code": 0,
+              "skipped_live": false,
+              "guest": {
+                "expected": 120,
+                "exact": 120,
+                "missing": [],
+                "wrong": [],
+                "false_intact": []
+              },
+              "container_sha256": "2cd40fa68476d6d1a71212811e3ccc40d66952a7a36dc1a9e3e19fdc908a00f2",
+              "container_exact": true,
+              "samples_seconds": [
+                1.1794,
+                1.1871,
+                1.1551
+              ]
+            }
+          },
+          "recorded_minimum": null,
+          "different_artifacts": [],
+          "parity": true,
+          "problems": []
+        },
+        {
+          "job": "win-refs64k-vhdx-live",
+          "operation": "recover",
+          "options": [
+            "--format",
+            "vhdx",
+            "--only",
+            "1672413184",
+            "--host-offset",
+            "16777216",
+            "--capacity",
+            "none",
+            "--shadows",
+            "none",
+            "--no-headerless",
+            "--no-guest",
+            "--extract"
+          ],
+          "modes": {
+            "python": {
+              "wall_seconds": 7.7759,
+              "exit_code": 3,
+              "skipped_live": true,
+              "samples_seconds": [
+                8.4326,
+                7.7759,
+                7.773
+              ]
+            },
+            "rust": {
+              "wall_seconds": 0.8278,
+              "exit_code": 3,
+              "skipped_live": true,
+              "samples_seconds": [
+                0.7886,
+                0.8278,
+                0.8385
+              ]
+            }
+          },
+          "recorded_minimum": null,
+          "different_artifacts": [],
+          "parity": true,
+          "problems": []
+        },
+        {
+          "job": "REFS64K deleted ReFS files",
+          "operation": "undelete",
+          "options": [
+            "--volume-offset",
+            "16777216"
+          ],
+          "modes": {
+            "python": {
+              "wall_seconds": 0.2781,
+              "exit_code": 0,
+              "deleted": {
+                "expected": 12,
+                "exact": 12,
+                "missing": [],
+                "wrong": [],
+                "false_intact": []
+              },
+              "samples_seconds": [
+                0.273,
+                0.2781,
+                0.2825
+              ]
+            },
+            "rust": {
+              "wall_seconds": 0.1811,
+              "exit_code": 0,
+              "deleted": {
+                "expected": 12,
+                "exact": 12,
+                "missing": [],
+                "wrong": [],
+                "false_intact": []
+              },
+              "samples_seconds": [
+                0.1811,
+                0.1815,
+                0.181
+              ]
+            }
+          },
+          "recorded_minimum": null,
+          "different_artifacts": [],
+          "parity": true,
+          "problems": []
+        }
+      ]
+    },
+    "DEVDRV": {
+      "path": "<capture>/devdrv.raw",
+      "sha256": "4996d4681272b48e94f4aef818b0c07d924aa867e92b59c9cde0a4a76d8504c4",
+      "size": 53687091200,
+      "jobs": [
+        {
+          "job": "win-devdrv-vhdx-dynamic",
+          "operation": "recover",
+          "options": [
+            "--format",
+            "vhdx",
+            "--only",
+            "5922357248",
+            "--host-offset",
+            "16777216",
+            "--capacity",
+            "none",
+            "--shadows",
+            "none",
+            "--no-headerless",
+            "--no-guest",
+            "--extract"
+          ],
+          "modes": {
+            "python": {
+              "wall_seconds": 68.236,
+              "exit_code": 3,
+              "skipped_live": false,
+              "guest": {
+                "expected": 120,
+                "exact": 0,
+                "missing": [
+                  "archive/old/f33_0003.txt",
+                  "archive/old/f33_0007.bin",
+                  "archive/old/f33_0011.dat",
+                  "archive/old/f33_0015.txt",
+                  "archive/old/f33_0019.bin",
+                  "archive/old/f33_0023.dat",
+                  "archive/old/f33_0027.txt",
+                  "archive/old/f33_0031.bin",
+                  "archive/old/f33_0035.dat",
+                  "archive/old/f33_0039.txt",
+                  "archive/old/f33_0043.bin",
+                  "archive/old/f33_0047.dat",
+                  "archive/old/f33_0051.txt",
+                  "archive/old/f33_0055.bin",
+                  "archive/old/f33_0059.dat",
+                  "archive/old/f33_0063.txt",
+                  "archive/old/f33_0067.bin",
+                  "archive/old/f33_0071.dat",
+                  "archive/old/f33_0075.txt",
+                  "archive/old/f33_0079.bin",
+                  "archive/old/f33_0083.dat",
+                  "archive/old/f33_0087.txt",
+                  "archive/old/f33_0091.bin",
+                  "archive/old/f33_0095.dat",
+                  "archive/old/f33_0099.txt",
+                  "archive/old/f33_0103.bin",
+                  "archive/old/f33_0107.dat",
+                  "archive/old/f33_0111.txt",
+                  "archive/old/f33_0115.bin",
+                  "archive/old/f33_0119.dat",
+                  "data/f33_0001.bin",
+                  "data/f33_0005.dat",
+                  "data/f33_0009.txt",
+                  "data/f33_0013.bin",
+                  "data/f33_0017.dat",
+                  "data/f33_0021.txt",
+                  "data/f33_0025.bin",
+                  "data/f33_0029.dat",
+                  "data/f33_0033.txt",
+                  "data/f33_0037.bin",
+                  "data/f33_0041.dat",
+                  "data/f33_0045.txt",
+                  "data/f33_0049.bin",
+                  "data/f33_0053.dat",
+                  "data/f33_0057.txt",
+                  "data/f33_0061.bin",
+                  "data/f33_0065.dat",
+                  "data/f33_0069.txt",
+                  "data/f33_0073.bin",
+                  "data/f33_0077.dat",
+                  "data/f33_0081.txt",
+                  "data/f33_0085.bin",
+                  "data/f33_0089.dat",
+                  "data/f33_0093.txt",
+                  "data/f33_0097.bin",
+                  "data/f33_0101.dat",
+                  "data/f33_0105.txt",
+                  "data/f33_0109.bin",
+                  "data/f33_0113.dat",
+                  "data/f33_0117.txt",
+                  "docs/f33_0000.txt",
+                  "docs/f33_0004.bin",
+                  "docs/f33_0008.dat",
+                  "docs/f33_0012.txt",
+                  "docs/f33_0016.bin",
+                  "docs/f33_0020.dat",
+                  "docs/f33_0024.txt",
+                  "docs/f33_0028.bin",
+                  "docs/f33_0032.dat",
+                  "docs/f33_0036.txt",
+                  "docs/f33_0040.bin",
+                  "docs/f33_0044.dat",
+                  "docs/f33_0048.txt",
+                  "docs/f33_0052.bin",
+                  "docs/f33_0056.dat",
+                  "docs/f33_0060.txt",
+                  "docs/f33_0064.bin",
+                  "docs/f33_0068.dat",
+                  "docs/f33_0072.txt",
+                  "docs/f33_0076.bin",
+                  "docs/f33_0080.dat",
+                  "docs/f33_0084.txt",
+                  "docs/f33_0088.bin",
+                  "docs/f33_0092.dat",
+                  "docs/f33_0096.txt",
+                  "docs/f33_0100.bin",
+                  "docs/f33_0104.dat",
+                  "docs/f33_0108.txt",
+                  "docs/f33_0112.bin",
+                  "docs/f33_0116.dat",
+                  "photos/2024/f33_0002.dat",
+                  "photos/2024/f33_0006.txt",
+                  "photos/2024/f33_0010.bin",
+                  "photos/2024/f33_0014.dat",
+                  "photos/2024/f33_0018.txt",
+                  "photos/2024/f33_0022.bin",
+                  "photos/2024/f33_0026.dat",
+                  "photos/2024/f33_0030.txt",
+                  "photos/2024/f33_0034.bin",
+                  "photos/2024/f33_0038.dat",
+                  "photos/2024/f33_0042.txt",
+                  "photos/2024/f33_0046.bin",
+                  "photos/2024/f33_0050.dat",
+                  "photos/2024/f33_0054.txt",
+                  "photos/2024/f33_0058.bin",
+                  "photos/2024/f33_0062.dat",
+                  "photos/2024/f33_0066.txt",
+                  "photos/2024/f33_0070.bin",
+                  "photos/2024/f33_0074.dat",
+                  "photos/2024/f33_0078.txt",
+                  "photos/2024/f33_0082.bin",
+                  "photos/2024/f33_0086.dat",
+                  "photos/2024/f33_0090.txt",
+                  "photos/2024/f33_0094.bin",
+                  "photos/2024/f33_0098.dat",
+                  "photos/2024/f33_0102.txt",
+                  "photos/2024/f33_0106.bin",
+                  "photos/2024/f33_0110.dat",
+                  "photos/2024/f33_0114.txt",
+                  "photos/2024/f33_0118.bin"
+                ],
+                "wrong": [],
+                "false_intact": []
+              },
+              "container_sha256": null,
+              "samples_seconds": [
+                64.9101,
+                68.236,
+                73.354
+              ]
+            },
+            "rust": {
+              "wall_seconds": 5.7479,
+              "exit_code": 3,
+              "skipped_live": false,
+              "guest": {
+                "expected": 120,
+                "exact": 0,
+                "missing": [
+                  "archive/old/f33_0003.txt",
+                  "archive/old/f33_0007.bin",
+                  "archive/old/f33_0011.dat",
+                  "archive/old/f33_0015.txt",
+                  "archive/old/f33_0019.bin",
+                  "archive/old/f33_0023.dat",
+                  "archive/old/f33_0027.txt",
+                  "archive/old/f33_0031.bin",
+                  "archive/old/f33_0035.dat",
+                  "archive/old/f33_0039.txt",
+                  "archive/old/f33_0043.bin",
+                  "archive/old/f33_0047.dat",
+                  "archive/old/f33_0051.txt",
+                  "archive/old/f33_0055.bin",
+                  "archive/old/f33_0059.dat",
+                  "archive/old/f33_0063.txt",
+                  "archive/old/f33_0067.bin",
+                  "archive/old/f33_0071.dat",
+                  "archive/old/f33_0075.txt",
+                  "archive/old/f33_0079.bin",
+                  "archive/old/f33_0083.dat",
+                  "archive/old/f33_0087.txt",
+                  "archive/old/f33_0091.bin",
+                  "archive/old/f33_0095.dat",
+                  "archive/old/f33_0099.txt",
+                  "archive/old/f33_0103.bin",
+                  "archive/old/f33_0107.dat",
+                  "archive/old/f33_0111.txt",
+                  "archive/old/f33_0115.bin",
+                  "archive/old/f33_0119.dat",
+                  "data/f33_0001.bin",
+                  "data/f33_0005.dat",
+                  "data/f33_0009.txt",
+                  "data/f33_0013.bin",
+                  "data/f33_0017.dat",
+                  "data/f33_0021.txt",
+                  "data/f33_0025.bin",
+                  "data/f33_0029.dat",
+                  "data/f33_0033.txt",
+                  "data/f33_0037.bin",
+                  "data/f33_0041.dat",
+                  "data/f33_0045.txt",
+                  "data/f33_0049.bin",
+                  "data/f33_0053.dat",
+                  "data/f33_0057.txt",
+                  "data/f33_0061.bin",
+                  "data/f33_0065.dat",
+                  "data/f33_0069.txt",
+                  "data/f33_0073.bin",
+                  "data/f33_0077.dat",
+                  "data/f33_0081.txt",
+                  "data/f33_0085.bin",
+                  "data/f33_0089.dat",
+                  "data/f33_0093.txt",
+                  "data/f33_0097.bin",
+                  "data/f33_0101.dat",
+                  "data/f33_0105.txt",
+                  "data/f33_0109.bin",
+                  "data/f33_0113.dat",
+                  "data/f33_0117.txt",
+                  "docs/f33_0000.txt",
+                  "docs/f33_0004.bin",
+                  "docs/f33_0008.dat",
+                  "docs/f33_0012.txt",
+                  "docs/f33_0016.bin",
+                  "docs/f33_0020.dat",
+                  "docs/f33_0024.txt",
+                  "docs/f33_0028.bin",
+                  "docs/f33_0032.dat",
+                  "docs/f33_0036.txt",
+                  "docs/f33_0040.bin",
+                  "docs/f33_0044.dat",
+                  "docs/f33_0048.txt",
+                  "docs/f33_0052.bin",
+                  "docs/f33_0056.dat",
+                  "docs/f33_0060.txt",
+                  "docs/f33_0064.bin",
+                  "docs/f33_0068.dat",
+                  "docs/f33_0072.txt",
+                  "docs/f33_0076.bin",
+                  "docs/f33_0080.dat",
+                  "docs/f33_0084.txt",
+                  "docs/f33_0088.bin",
+                  "docs/f33_0092.dat",
+                  "docs/f33_0096.txt",
+                  "docs/f33_0100.bin",
+                  "docs/f33_0104.dat",
+                  "docs/f33_0108.txt",
+                  "docs/f33_0112.bin",
+                  "docs/f33_0116.dat",
+                  "photos/2024/f33_0002.dat",
+                  "photos/2024/f33_0006.txt",
+                  "photos/2024/f33_0010.bin",
+                  "photos/2024/f33_0014.dat",
+                  "photos/2024/f33_0018.txt",
+                  "photos/2024/f33_0022.bin",
+                  "photos/2024/f33_0026.dat",
+                  "photos/2024/f33_0030.txt",
+                  "photos/2024/f33_0034.bin",
+                  "photos/2024/f33_0038.dat",
+                  "photos/2024/f33_0042.txt",
+                  "photos/2024/f33_0046.bin",
+                  "photos/2024/f33_0050.dat",
+                  "photos/2024/f33_0054.txt",
+                  "photos/2024/f33_0058.bin",
+                  "photos/2024/f33_0062.dat",
+                  "photos/2024/f33_0066.txt",
+                  "photos/2024/f33_0070.bin",
+                  "photos/2024/f33_0074.dat",
+                  "photos/2024/f33_0078.txt",
+                  "photos/2024/f33_0082.bin",
+                  "photos/2024/f33_0086.dat",
+                  "photos/2024/f33_0090.txt",
+                  "photos/2024/f33_0094.bin",
+                  "photos/2024/f33_0098.dat",
+                  "photos/2024/f33_0102.txt",
+                  "photos/2024/f33_0106.bin",
+                  "photos/2024/f33_0110.dat",
+                  "photos/2024/f33_0114.txt",
+                  "photos/2024/f33_0118.bin"
+                ],
+                "wrong": [],
+                "false_intact": []
+              },
+              "container_sha256": null,
+              "samples_seconds": [
+                5.7479,
+                5.7156,
+                5.7615
+              ]
+            }
+          },
+          "recorded_minimum": null,
+          "different_artifacts": [],
+          "parity": true,
+          "problems": []
+        },
+        {
+          "job": "win-devdrv-vhdx-live",
+          "operation": "recover",
+          "options": [
+            "--format",
+            "vhdx",
+            "--only",
+            "6379536384",
+            "--host-offset",
+            "16777216",
+            "--capacity",
+            "none",
+            "--shadows",
+            "none",
+            "--no-headerless",
+            "--no-guest",
+            "--extract"
+          ],
+          "modes": {
+            "python": {
+              "wall_seconds": 71.0868,
+              "exit_code": 3,
+              "skipped_live": true,
+              "samples_seconds": [
+                78.7886,
+                64.1263,
+                71.0868
+              ]
+            },
+            "rust": {
+              "wall_seconds": 5.9117,
+              "exit_code": 3,
+              "skipped_live": true,
+              "samples_seconds": [
+                5.9542,
+                5.8507,
+                5.9117
+              ]
+            }
+          },
+          "recorded_minimum": null,
+          "different_artifacts": [],
+          "parity": true,
+          "problems": []
+        },
+        {
+          "job": "DEVDRV deleted ReFS files",
+          "operation": "undelete",
+          "options": [
+            "--volume-offset",
+            "16777216"
+          ],
+          "modes": {
+            "python": {
+              "wall_seconds": 0.2772,
+              "exit_code": 0,
+              "deleted": {
+                "expected": 12,
+                "exact": 0,
+                "missing": [
+                  "p53_00.dat",
+                  "p53_01.dat",
+                  "p53_02.dat",
+                  "p53_03.dat",
+                  "p53_04.dat",
+                  "p53_05.dat",
+                  "p53_06.dat",
+                  "p53_07.dat",
+                  "p53_08.dat",
+                  "p53_09.dat",
+                  "p53_10.dat",
+                  "p53_11.dat"
+                ],
+                "wrong": [],
+                "false_intact": []
+              },
+              "samples_seconds": [
+                0.6952,
+                0.2766,
+                0.2772
+              ]
+            },
+            "rust": {
+              "wall_seconds": 0.2589,
+              "exit_code": 0,
+              "deleted": {
+                "expected": 12,
+                "exact": 0,
+                "missing": [
+                  "p53_00.dat",
+                  "p53_01.dat",
+                  "p53_02.dat",
+                  "p53_03.dat",
+                  "p53_04.dat",
+                  "p53_05.dat",
+                  "p53_06.dat",
+                  "p53_07.dat",
+                  "p53_08.dat",
+                  "p53_09.dat",
+                  "p53_10.dat",
+                  "p53_11.dat"
+                ],
+                "wrong": [],
+                "false_intact": []
+              },
+              "samples_seconds": [
+                0.2626,
+                0.2589,
+                0.2494
+              ]
+            }
+          },
+          "recorded_minimum": null,
+          "different_artifacts": [],
+          "parity": true,
+          "problems": []
+        }
+      ]
+    }
+  }
+}

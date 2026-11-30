@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# docker build --platform linux/arm64 --pull=false -t amanecer-pinned-adapters:noble - < tests/forensic/Dockerfile.pinned-adapters
+FROM ubuntu@sha256:562111b88caa79c71391c0c4d3c2114a7d5c35915c20561fd893cb1e07929e6b
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+    ewf-tools=20140814-1build3 libvshadow-utils=20190323-2.1build1 pff-tools=20180714-3.1build1 \
+    sleuthkit=4.12.1+dfsg-1.1ubuntu2 testdisk=7.1-5+nmu1build2 qemu-utils=1:8.2.2+ds-0ubuntu1.18 \
+    && rm -rf /var/lib/apt/lists/*

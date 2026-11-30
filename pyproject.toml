@@ -1,0 +1,52 @@
+[build-system]
+# SPDX `license` + `license-files` (PEP 639) need setuptools >= 77
+requires = ["setuptools>=77", "setuptools-rust>=1.13,<2"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "amanecer"
+version = "0.2.0a1"
+description = "Recover data inside damaged or deleted containers: fragmented deleted VHDX/VHD/VMDK files, counterfeit-capacity drive images, PST/OST files with a destroyed header."
+readme = "README.md"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.10"
+authors = [{ name = "amanecer maintainer" }]
+keywords = ["data recovery", "forensics", "vhdx", "vmdk", "ntfs", "pst"]
+dependencies = []
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: System Administrators",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: System :: Recovery Tools",
+    "Topic :: Security",
+]
+
+[project.urls]
+Repository = "https://github.com/jacobike/amanecer"
+Documentation = "https://github.com/jacobike/amanecer/tree/main/docs"
+Issues = "https://github.com/jacobike/amanecer/issues"
+Changelog = "https://github.com/jacobike/amanecer/blob/main/CHANGELOG.md"
+
+[project.optional-dependencies]
+fast = ["numpy>=1.22"]
+native = ["amanecer-native==0.2.0a1"]
+crypto = ["cryptography>=42"]
+
+[tool.setuptools.packages.find]
+include = ["amanecer*"]
+
+[[tool.setuptools-rust.bins]]
+target = "amanecer"
+path = "rust/crates/amanecer-cli/Cargo.toml"
+cargo-manifest-args = ["--locked"]
+rust-version = "1.100.1"

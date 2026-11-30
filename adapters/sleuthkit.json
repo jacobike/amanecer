@@ -1,0 +1,147 @@
+{
+  "binaries": {
+    "fls": {
+      "pinned": {
+        "note": "pinned for linux-aarch64 (linux-aarch64: Ubuntu 24.04 package binary, measured in a container); other platforms are unpinned",
+        "sha256": {
+          "linux-aarch64": "7bb1b1f207d8fae2fe0d8742e35d8b615f27085491ede56984d19a6d7de45854"
+        },
+        "status": "pinned",
+        "version": {
+          "linux-aarch64": "4.12.1"
+        }
+      },
+      "version_cmd": [
+        "fls",
+        "-V"
+      ],
+      "version_regex": "The Sleuth Kit ver (\\S+)"
+    },
+    "icat": {
+      "pinned": {
+        "note": "pinned for linux-aarch64 (linux-aarch64: Ubuntu 24.04 package binary, measured in a container); other platforms are unpinned",
+        "sha256": {
+          "linux-aarch64": "9c49823e4c7a9d98f98493dd433622fce379fa910997e3cfecb772ef8de5446a"
+        },
+        "status": "pinned",
+        "version": {
+          "linux-aarch64": "4.12.1"
+        }
+      },
+      "version_cmd": [
+        "icat",
+        "-V"
+      ],
+      "version_regex": "The Sleuth Kit ver (\\S+)"
+    },
+    "mmls": {
+      "pinned": {
+        "note": "pinned for linux-aarch64 (linux-aarch64: Ubuntu 24.04 package binary, measured in a container); other platforms are unpinned",
+        "sha256": {
+          "linux-aarch64": "ef84509eb2379499f8b80c8741eda071a9c8a258575297dacdf36341d5f2fee9"
+        },
+        "status": "pinned",
+        "version": {
+          "linux-aarch64": "4.12.1"
+        }
+      },
+      "version_cmd": [
+        "mmls",
+        "-V"
+      ],
+      "version_regex": "The Sleuth Kit ver (\\S+)"
+    }
+  },
+  "catalogue": "sleuthkit",
+  "id": "sleuthkit",
+  "manifest_version": 1,
+  "operations": {
+    "extract": {
+      "argv": [
+        "icat",
+        "{input}",
+        "{inode}"
+      ],
+      "input_types": [
+        "fs/ntfs",
+        "fs/fat",
+        "fs/ext"
+      ],
+      "output_types": [
+        "file/extracted"
+      ],
+      "params": {
+        "inode": {
+          "argv": [],
+          "description": "inode or NTFS address, e.g. 64-128-1",
+          "required": true,
+          "type": "name"
+        },
+        "offset": {
+          "argv": [
+            "-o",
+            "{offset}"
+          ],
+          "description": "sector offset of the volume",
+          "type": "integer"
+        }
+      },
+      "parser": "icat-v1",
+      "stdout_to": "extracted.bin"
+    },
+    "list": {
+      "argv": [
+        "fls",
+        "-r",
+        "-p",
+        "-m",
+        "/",
+        "{input}"
+      ],
+      "input_types": [
+        "fs/ntfs",
+        "fs/fat",
+        "fs/ext",
+        "fs/hfsplus",
+        "fs/iso9660",
+        "fs/ufs"
+      ],
+      "output_types": [
+        "listing/bodyfile"
+      ],
+      "params": {
+        "offset": {
+          "argv": [
+            "-o",
+            "{offset}"
+          ],
+          "description": "sector offset of the volume",
+          "type": "integer"
+        }
+      },
+      "parser": "tsk-bodyfile-v1",
+      "stdout_to": "bodyfile.txt"
+    },
+    "partitions": {
+      "argv": [
+        "mmls",
+        "{input}"
+      ],
+      "input_types": [
+        "image/raw"
+      ],
+      "output_types": [
+        "volume/partition-table"
+      ],
+      "params": {},
+      "parser": "mmls-text-v1",
+      "stdout_to": "mmls.txt"
+    }
+  },
+  "sandbox": {
+    "container_image": null,
+    "max_runtime_s": 86400,
+    "network": false
+  },
+  "summary": "The Sleuth Kit: partition table (mmls), file listing (fls), file extraction by inode (icat)"
+}
