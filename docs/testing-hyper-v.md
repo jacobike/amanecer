@@ -10,7 +10,8 @@ the host disk. The result tests recovery of disks created by `New-VHD` and of a 
 - A Windows Server host with the Hyper-V role installed. Nested virtualisation works: the host
   can itself be a virtual machine.
 - One empty, uninitialised data disk of exactly `-HostGiB` GiB (default 8). The script takes the
-  first disk of that size with no partition table and stops if there is none.
+  first disk of that size with no partition table and stops if there is none. It zeroes the
+  whole disk before formatting it, so the compressed image is about the size of the data written.
 - An administrator or SYSTEM session.
 - An output folder (`-Out`, default `C:\cap`) on another disk, with room for the compressed
   image of the data disk.

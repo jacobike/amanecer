@@ -20,6 +20,15 @@ Save "hyperv" @{ module = (Get-Module -ListAvailable Hyper-V | Select-Object -Fi
 # --- host volume ---
 $d = Get-Disk | Where-Object { $_.Size -eq $HostGiB * 1GB -and $_.PartitionStyle -eq "RAW" } | Select-Object -First 1
 if (-not $d) { throw "no empty $HostGiB GiB disk" }
+# Zero the disk first. A disk that held other data keeps it in the space this script never
+# writes, and that data does not compress: the image would be close to the full disk size.
+$z = [IO.File]::Open("\\.\PhysicalDrive$($d.Number)", "Open", "Write", "ReadWrite")
+$zero = New-Object byte[] (4MB); [long]$done = 0
+while ($done -lt $d.Size) {
+    $n = [int][Math]::Min([long]$zero.Length, [long]$d.Size - $done)
+    $z.Write($zero, 0, $n); $done += $n
+}
+$z.Flush(); $z.Close()
 Initialize-Disk -Number $d.Number -PartitionStyle GPT
 $p = New-Partition -DiskNumber $d.Number -UseMaximumSize -DriveLetter H
 Format-Volume -DriveLetter H -FileSystem NTFS -NewFileSystemLabel HOSTHV -Confirm:$false -Force | Out-Null
