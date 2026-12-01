@@ -26,6 +26,7 @@ from amanecer.carve.cli import unallocated_runs
 from amanecer.fs import ntfs
 from carve_samples import samples
 from sparse import unpack
+from test_carve_containers import asf, au, mp3_cut, mpeg, pcx, tar_v7, wav_whole_size, wim
 from test_carve_fragments import flv, pdf, png, qt
 
 SAMPLES = (
@@ -125,6 +126,15 @@ def fixture(path, size):
         f.write(gap)
         f.write(movie[split:])
         known[52 * MIB] = movie
+        rand = random.Random(53)
+        record = tar_v7(rand)
+        for i, data in enumerate((au(rand), asf(rand), asf(rand, video=True, index=False), mpeg(rand),
+                                  mpeg(rand, end=False), wim(rand), pcx(rand), pcx(rand, planes=3, palette=False),
+                                  record + bytes(-len(record) % 10240), wav_whole_size(rand), mp3_cut(rand)), 53):
+            start = i * MIB
+            f.seek(start)
+            f.write(data)
+            known[start] = data
         archive = io.BytesIO()
         rand = random.Random(78)
         with zipfile.ZipFile(archive, "w", zipfile.ZIP_STORED) as zipout:

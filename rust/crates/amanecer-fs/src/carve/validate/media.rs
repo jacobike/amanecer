@@ -138,6 +138,34 @@ pub(super) fn ebml(r: &mut impl Reader) -> io::Result<Option<Verdict>> {
     }))
 }
 
+const ID3V1: u64 = 128; // 'TAG', title 30, artist 30, album 30, year 4, comment 30, genre 1
+
+/// The fields of an ID3v1 tag: text padded with NUL or spaces, so no control characters; a year
+/// of digits, spaces or NULs. ID3v1.1 keeps a track number in the last byte of the comment when
+/// the byte before it is NUL.
+fn id3v1(tag: &[u8]) -> bool {
+    tag.len() >= ID3V1 as usize
+        && tag.starts_with(b"TAG")
+        && tag[93..97]
+            .iter()
+            .all(|&byte| matches!(byte, 0 | b' ' | b'0'..=b'9'))
+        && tag[3..93]
+            .iter()
+            .chain(&tag[97..126])
+            .chain(&tag[126..if tag[125] != 0 { 127 } else { 126 }])
+            .all(|&byte| byte == 0 || byte >= 32)
+}
+
+/// Offset of a whole ID3v1 tag that starts inside `[from + 4, to)`, the body of the frame at
+/// `from`.
+fn id3v1_cut(r: &mut impl Reader, from: u64, to: u64) -> io::Result<Option<u64>> {
+    let span = (to - from) as usize;
+    let data = r.bytes(from, span + ID3V1 as usize)?;
+    Ok((4..span.min(data.len().saturating_sub(ID3V1 as usize - 1)))
+        .find(|&i| id3v1(&data[i..i + ID3V1 as usize]))
+        .map(|i| from + i as u64))
+}
+
 pub(super) fn mp3(r: &mut impl Reader) -> io::Result<Option<Verdict>> {
     use crate::recovered::length::media::mpeg_frame;
     let h = r.bytes(0, 10)?;
@@ -186,6 +214,13 @@ pub(super) fn mp3(r: &mut impl Reader) -> io::Result<Option<Verdict>> {
         last = p;
         p += length;
         frames += 1;
+    }
+    // An ID3v1 tag is the last 128 bytes of a file: one inside the span of the last frame means
+    // the audio was cut inside that frame and the tag ends the file.
+    if frames >= 8 && (p > r.limit() || r.bytes(p, 3)? != b"TAG") {
+        if let Some(tag) = id3v1_cut(r, last, p.min(r.limit()))? {
+            return Ok(Some(Verdict::structure(tag + ID3V1, "mp3").meta(metadata)));
+        }
     }
     let verdict = if frames < 8 {
         if !id3 {

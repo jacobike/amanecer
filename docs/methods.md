@@ -497,19 +497,19 @@ False success (`intact` but not byte-exact): 0 in every run. The original path i
 
 `amanecer carve IMAGE -o DIR` writes `carved/<type>/<offset>.<ext>` and `carved.csv` (offset, length, type, status, check level, fragments, source extents, embedded metadata). `recover --carve` carves the unallocated clusters of each guest into `carved-<offset>/`. Code: `carve/signatures.py` (the table), `carve/validators.py`, `carve/carver.py`.
 
-**Search space.** When a supported file system is found on the image, only its free clusters (and the space outside every volume) are carved; `--all-space` carves everything. The free ranges are concatenated into one stream, so a deleted file whose neighbours are still allocated is contiguous in the stream even when it is fragmented on disk. Header patterns are searched with the `core.native` `find_all` when the image is a raw file and the extension is built, with `bytes.find` otherwise. Files start on 512-byte boundaries.
+**Search space.** When a supported file system is found on the image, only its free clusters (and the space outside every volume) are carved; `--all-space` carves everything. The free ranges are concatenated into one stream, so a deleted file whose neighbours are still allocated is contiguous in the stream even when it is fragmented on disk. Header patterns are searched with the `core.native` `find_all` when the image is a raw file and the extension is built, with `bytes.find` otherwise. A V7 tar header has no magic, so every sector is also tested for one (octal fields and a matching checksum). Files start on 512-byte boundaries.
 
 **Signature table.** One data row per family: header patterns (with their offset in the file), validator, maximum size, and whether fragment search applies. Families:
-- images: JPEG, PNG, GIF, BMP, TIFF and the TIFF-based raw formats (CR2, NEF, ARW, DNG), WebP, HEIC/AVIF;
-- audio and video: RIFF (WAV, AVI), ISO BMFF (MP4, MOV, 3GP, M4A), Matroska/WebM, MP3, FLAC;
-- archives: ZIP (and DOCX/XLSX/PPTX, ODF, JAR, EPUB, APK, told apart by member names), 7z, RAR 4 and 5, gzip, bzip2, xz, tar;
+- images: JPEG, PNG, GIF, BMP, TIFF and the TIFF-based raw formats (CR2, NEF, ARW, DNG), WebP, HEIC/AVIF, PCX;
+- audio and video: RIFF (WAV, AVI), ISO BMFF (MP4, MOV, 3GP, M4A), Matroska/WebM, ASF (WMA, WMV), MPEG program streams (MPG, VOB), MP3, FLAC, Sun AU;
+- archives: ZIP (and DOCX/XLSX/PPTX, ODF, JAR, EPUB, APK, told apart by member names), 7z, RAR 4 and 5, gzip, bzip2, xz, tar (ustar and V7), WIM;
 - documents, mail and databases: OLE/CFB (DOC, XLS, PPT, MSG), PDF, PST/OST, EML, mbox, SQLite;
 - executables: PE, ELF, Mach-O;
 - text: HTML, XML/SVG, JSON, and plain-text runs that no signature claims (`--no-text` skips them);
 - certificates and keys: PEM, DER certificates;
 - virtual disks (VHD, VHDX, VMDK, qcow2, VDI): listed as `handoff`, since `amanecer recover` reassembles them through their own tables.
 
-**Validators** walk each format's structure to its true end, following the specification cited in each function: the ZIP end-of-central-directory record whose directory lies right before it; the PDF `startxref` chain and xref entries; PNG chunks; ISO BMFF boxes; JPEG markers and the restart cycle; TIFF IFDs (strips, tiles, SubIFDs); the OLE FAT; RIFF chunks; the EBML segment size; MPEG audio frames; FLAC frames; tar headers; RAR blocks; PE sections and certificate table; ELF and Mach-O tables; the SQLite in-header size. Each reports a level:
+**Validators** walk each format's structure to its true end, following the specification cited in each function: the ZIP end-of-central-directory record whose directory lies right before it; the PDF `startxref` chain and xref entries; PNG chunks; ISO BMFF boxes; JPEG markers and the restart cycle; TIFF IFDs (strips, tiles, SubIFDs); the OLE FAT; RIFF chunks; the EBML segment size; the ASF header, data packets and index objects; MPEG program stream packs and packets; MPEG audio frames and the ID3v1 tag; FLAC frames; the Sun AU data size; tar headers; the WIM header and lookup table ranges; PCX scan lines; RAR blocks; PE sections and certificate table; ELF and Mach-O tables; the SQLite in-header size. Each reports a level:
 - `checked`: a check over every byte passed (PNG chunk CRCs, ZIP member CRCs over a directory that ends the file, gzip CRC-32 and ISIZE, the bzip2 and xz checks, a non-zero PE checksum). Status `intact`.
 - `structure`: the framing gives a consistent end; the content is not verified. Status `complete (unchecked)`. JPEG, PDF, MP4 and the other families without a whole-content check are never `intact`.
 - `partial`: a valid start whose walk breaks. Written up to the last good offset (at least 4 KiB). Status `partial`.

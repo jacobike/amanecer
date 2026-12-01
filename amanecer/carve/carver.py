@@ -5,7 +5,8 @@
      contiguous in this stream even though it is fragmented on disk, which is how allocated-space
      exclusion and fragmentation help each other.
   2. Every header pattern of the signature table is searched (core.native find_all when the source
-     is an mmap-able image and the extension is built; bytes.find in windows otherwise).
+     is an mmap-able image and the extension is built; bytes.find in windows otherwise). A family
+     whose header has no fixed bytes names a probe that is run over every sector instead.
   3. Candidates are validated in order; a file accepted as `checked` or `structure` claims its
      range, and later candidates inside it are skipped (embedded thumbnails, archive members).
   4. When a fragment-capable validator breaks (a CRC fails, JPEG restart markers jump), bifragment
@@ -120,6 +121,16 @@ def _search(stream, sigs, find_all=None, log=None):
                         if st >= o and st < pos + m and st % s.align == 0:
                             out.append((base + st - o, s))
                         i = buf.find(pat, i + 1)
+                pos += m
+    for s in sigs:
+        if not s.probe:
+            continue
+        probe = getattr(VAL, s.probe)
+        for (o, n), base in zip(stream.runs, stream.starts):
+            pos = o + -o % 512
+            while pos + 512 <= o + n:
+                m = min(W, (o + n - pos) // 512 * 512)
+                out += [(base + pos + i - o, s) for i in probe(stream.src(pos, m))]
                 pos += m
     out = sorted(set((a, s.name) for a, s in out))
     from .signatures import BY_NAME

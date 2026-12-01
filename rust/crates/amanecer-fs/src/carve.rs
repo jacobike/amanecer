@@ -27,11 +27,13 @@ pub struct Signature {
     offsets: &'static [(u64, &'static [u8])],
     limit: u64,
     fragments: bool,
+    /// Test of one sector for a header that has no fixed bytes.
+    probe: Option<fn(&[u8]) -> bool>,
 }
 
 macro_rules! signature {
     ($family:literal, $extension:literal, $limit:expr, $fragments:literal; $(($offset:literal, $bytes:expr)),+ $(,)?) => {
-        Signature { name: $family, extension: $extension, offsets: &[$(($offset, $bytes)),+], limit: $limit, fragments: $fragments }
+        Signature { name: $family, extension: $extension, offsets: &[$(($offset, $bytes)),+], limit: $limit, fragments: $fragments, probe: None }
     };
 }
 
@@ -42,20 +44,35 @@ const SIGNATURES: &[Signature] = &[
     signature!("gif", "gif", 64*MIB, false; (0, b"GIF87a"), (0, b"GIF89a")),
     signature!("bmp", "bmp", 256*MIB, false; (0, b"BM")),
     signature!("tiff", "tif", 512*MIB, false; (0,b"II*\0"), (0,b"MM\0*")),
+    signature!("pcx", "pcx", 256*MIB, false;
+        (0,b"\x0a\x00\x01\x01"), (0,b"\x0a\x00\x01\x02"), (0,b"\x0a\x00\x01\x04"), (0,b"\x0a\x00\x01\x08"),
+        (0,b"\x0a\x02\x01\x01"), (0,b"\x0a\x02\x01\x02"), (0,b"\x0a\x02\x01\x04"), (0,b"\x0a\x02\x01\x08"),
+        (0,b"\x0a\x03\x01\x01"), (0,b"\x0a\x03\x01\x02"), (0,b"\x0a\x03\x01\x04"), (0,b"\x0a\x03\x01\x08"),
+        (0,b"\x0a\x04\x01\x01"), (0,b"\x0a\x04\x01\x02"), (0,b"\x0a\x04\x01\x04"), (0,b"\x0a\x04\x01\x08"),
+        (0,b"\x0a\x05\x01\x01"), (0,b"\x0a\x05\x01\x02"), (0,b"\x0a\x05\x01\x04"), (0,b"\x0a\x05\x01\x08")),
     signature!("riff", "riff", 4*GIB, false; (0, b"RIFF")),
     signature!("bmff", "mp4", 16*GIB, false; (4,b"ftyp")),
     signature!("qt", "mov", 16*GIB, false; (4,b"mdat"), (4,b"moov"), (4,b"wide"), (4,b"pnot"), (4,b"free"), (4,b"skip")),
     signature!("flv", "flv", 4*GIB, true; (0, b"FLV\x01")),
     signature!("ebml", "mkv", 16*GIB, false; (0,b"\x1a\x45\xdf\xa3")),
+    signature!("asf", "asf", 16*GIB, false;
+        (0,b"\x30\x26\xb2\x75\x8e\x66\xcf\x11\xa6\xd9\x00\xaa\x00\x62\xce\x6c")),
+    signature!("mpegps", "mpg", 16*GIB, false; (0,b"\0\0\x01\xba")),
     signature!("mp3", "mp3", 512*MIB, false; (0,b"ID3")),
     signature!("flac", "flac", 2*GIB, false; (0,b"fLaC")),
+    signature!("au", "au", 4*GIB, false; (0,b".snd")),
     signature!("zip", "zip", 4*GIB, true; (0, b"PK\x03\x04")),
     signature!("7z", "7z", 16*GIB, false; (0, b"7z\xbc\xaf\x27\x1c")),
     signature!("rar", "rar", 16*GIB, false; (0, b"Rar!\x1a\x07\0"), (0, b"Rar!\x1a\x07\x01\0")),
     signature!("gzip", "gz", 4*GIB, true; (0, b"\x1f\x8b\x08")),
     signature!("bzip2", "bz2", 4*GIB, false; (0, b"BZh")),
     signature!("xz", "xz", 4*GIB, false; (0,b"\xfd7zXZ\0")),
-    signature!("tar", "tar", 16*GIB, false; (257, b"ustar")),
+    // The probe finds V7 headers, which have no magic.
+    Signature {
+        probe: Some(validate::tar_v7),
+        ..signature!("tar", "tar", 16*GIB, false; (257, b"ustar"))
+    },
+    signature!("wim", "wim", 64*GIB, false; (0,b"MSWIM\0\0\0")),
     signature!("ole", "ole", 2*GIB, false; (0,b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1")),
     signature!("pdf", "pdf", 2*GIB, true; (0,b"%PDF-")),
     signature!("pst", "pst", 64*GIB, false; (0, b"!BDN")),
@@ -234,6 +251,10 @@ impl<'a> Stream<'a> {
                             window
                                 .get((start + shift) as usize..)
                                 .is_some_and(|buf| buf.starts_with(pattern))
+                        }) || sig.probe.is_some_and(|probe| {
+                            window
+                                .get(start as usize..start as usize + 512)
+                                .is_some_and(probe)
                         }) {
                             let stream = run.start + offset - run.source + start;
                             hits.insert((stream, sig.name, i));
@@ -783,7 +804,8 @@ pub fn external_verdict(
         | "odp" | "jar" | "epub" | "apk" | "7z" | "rar" | "gz" | "tgz" | "bz2" | "xz" | "tar"
         | "pdf" | "doc" | "xls" | "ppt" | "msg" | "pst" | "ost" | "sqlite" | "db" | "exe"
         | "dll" | "elf" | "so" | "txt" | "log" | "csv" | "html" | "htm" | "xml" | "json"
-        | "eml" | "mbox" | "pem" | "crt" | "key" | "cer" | "der" => file_verdict(ext, size, read)?,
+        | "eml" | "mbox" | "pem" | "crt" | "key" | "cer" | "der" | "au" | "snd" | "asf" | "wma"
+        | "wmv" | "mpg" | "mpeg" | "vob" | "wim" | "pcx" => file_verdict(ext, size, read)?,
         _ => None,
     };
     Ok(match verdict {
@@ -835,6 +857,9 @@ fn file_verdict(
         "svg" => "xml",
         "webm" => "ebml",
         "doc" | "xls" | "ppt" | "msg" => "ole",
+        "snd" => "au",
+        "wma" | "wmv" => "asf",
+        "mpg" | "mpeg" | "vob" => "mpegps",
         other => other,
     };
     let Some(sig) = SIGNATURES

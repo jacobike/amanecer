@@ -7,6 +7,7 @@ use serde::de::IgnoredAny;
 use serde_json::Value;
 use std::io;
 
+mod container;
 mod document;
 mod executable;
 mod extra;
@@ -132,6 +133,11 @@ pub(super) fn validate(family: &str, r: &mut impl Reader) -> io::Result<Option<V
         "pdf" => document::pdf(r),
         "flv" => extra::flv(r),
         "bzip2" => extra::bzip2(r),
+        "au" => container::au(r),
+        "asf" => container::asf(r),
+        "mpegps" => container::mpeg_ps(r),
+        "wim" => container::wim(r),
+        "pcx" => container::pcx(r),
         "vm" => vm(r),
         _ => Ok(None),
     }
@@ -346,10 +352,17 @@ fn riff(r: &mut impl Reader) -> io::Result<Option<Verdict>> {
     let mut p = 12;
     let mut chunk = [0; 8];
     while p + 8 <= total {
-        if r.read(p, &mut chunk)? < 8 {
+        let got = r.read(p, &mut chunk)?;
+        let named = got == 8 && chunk[..4].iter().all(|&byte| (32..127).contains(&byte));
+        // A size field that counts its own 8-byte header: the chunks tile `size` bytes and no
+        // chunk follows them (the only chunk that fits in the 8 bytes left is an empty one).
+        if p == total - 8 && p > 12 && got == 8 && !(named && chunk[4..] == [0; 4]) {
+            return Ok(Some(Verdict::structure(p, kind)));
+        }
+        if got < 8 {
             return Ok(Some(Verdict::partial(p, p, kind)));
         }
-        if !chunk[..4].iter().all(|&byte| (32..127).contains(&byte)) {
+        if !named {
             return Ok((p < total - 8).then(|| Verdict::partial(p, p, kind)));
         }
         let length = u64::from(le32(&chunk, 4));
@@ -485,32 +498,54 @@ fn deflate(r: &mut impl Reader, offset: u64) -> io::Result<Option<(u64, u32, u32
     }
 }
 
+fn tar_octal(bytes: &[u8], default: i64) -> Option<i64> {
+    let data: Vec<_> = bytes
+        .iter()
+        .map(|&byte| if byte == 0 { b' ' } else { byte })
+        .collect();
+    let text = std::str::from_utf8(&data).ok()?.trim();
+    if text.is_empty() {
+        Some(default)
+    } else {
+        i64::from_str_radix(text, 8).ok()
+    }
+}
+
+fn tar_checksum(header: &[u8]) -> bool {
+    let checksum = header[..148]
+        .iter()
+        .chain(&header[156..512])
+        .copied()
+        .map(i64::from)
+        .sum::<i64>()
+        + 256;
+    tar_octal(&header[148..156], -1) == Some(checksum)
+}
+
+/// A V7 tar header, which has no magic: a name that starts with a printing character, numeric
+/// fields holding nothing but octal digits, spaces and NULs, an octal digit in the sixth place
+/// of the checksum field, and a checksum that matches.
+pub(super) fn tar_v7(sector: &[u8]) -> bool {
+    sector.len() >= 512
+        && sector[0] >= 32
+        && (b'0'..=b'7').contains(&sector[153])
+        && sector[100..156]
+            .iter()
+            .all(|byte| matches!(byte, b'0'..=b'7' | b' ' | 0))
+        && tar_checksum(sector)
+}
+
 fn tar(r: &mut impl Reader) -> io::Result<Option<Verdict>> {
     const KIND: &str = "tar";
-    let octal = |bytes: &[u8], default| {
-        let data: Vec<_> = bytes
-            .iter()
-            .map(|&byte| if byte == 0 { b' ' } else { byte })
-            .collect();
-        let text = std::str::from_utf8(&data).ok()?.trim();
-        if text.is_empty() {
-            Some(default)
-        } else {
-            i64::from_str_radix(text, 8).ok()
-        }
-    };
-    let valid = |header: &[u8]| {
-        let checksum = header[..148]
-            .iter()
-            .chain(&header[156..])
-            .copied()
-            .map(i64::from)
-            .sum::<i64>()
-            + 256;
-        octal(&header[148..156], -1) == Some(checksum)
-    };
+    let (octal, valid) = (tar_octal, tar_checksum);
     let h = r.bytes(0, 512)?;
-    if h.len() < 512 || &h[257..262] != b"ustar" || !valid(&h) {
+    if h.len() < 512
+        || if &h[257..262] == b"ustar" {
+            !valid(&h)
+        } else {
+            !tar_v7(&h)
+        }
+    {
         return Ok(None);
     }
     let mut pos = 0;
@@ -902,4 +937,176 @@ fn vm(r: &mut impl Reader) -> io::Result<Option<Verdict>> {
         return Ok(None);
     };
     Ok(Some(Verdict::new(0, Level::Handoff, kind)))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    struct Bytes(Vec<u8>);
+    impl Reader for Bytes {
+        fn limit(&self) -> u64 {
+            self.0.len() as u64
+        }
+        fn read(&mut self, at: u64, output: &mut [u8]) -> io::Result<usize> {
+            let rest = self.0.get(at as usize..).unwrap_or_default();
+            let count = rest.len().min(output.len());
+            output[..count].copy_from_slice(&rest[..count]);
+            Ok(count)
+        }
+    }
+
+    type Walk = fn(&mut Bytes) -> io::Result<Option<Verdict>>;
+
+    fn walk(f: Walk, data: &[u8]) -> Option<(Level, &'static str, u64, u64, u64)> {
+        f(&mut Bytes(data.to_vec()))
+            .unwrap()
+            .map(|v| (v.level, v.kind, v.length, v.good, v.fail))
+    }
+
+    fn noise(n: usize, seed: u32) -> Vec<u8> {
+        let mut state = seed;
+        (0..n)
+            .map(|_| {
+                state = state.wrapping_mul(1_103_515_245).wrapping_add(12345);
+                (state >> 16) as u8
+            })
+            .collect()
+    }
+
+    /// A WAV file whose RIFF size field holds the length of the whole file.
+    fn wav_whole_size() -> Vec<u8> {
+        let mut body = b"WAVEfmt ".to_vec();
+        body.extend(16u32.to_le_bytes());
+        body.extend([1, 0, 1, 0, 0x40, 0x1F, 0, 0, 0x40, 0x1F, 0, 0, 1, 0, 8, 0]);
+        body.extend(b"data");
+        body.extend(600u32.to_le_bytes());
+        body.extend(noise(600, 1));
+        let mut out = b"RIFF".to_vec();
+        out.extend((8 + body.len() as u32).to_le_bytes());
+        out.extend(body);
+        out
+    }
+
+    #[test]
+    fn riff_size_that_counts_the_whole_file() {
+        let file = wav_whole_size();
+        let whole = Some((Level::Structure, "wav", file.len() as u64, 0, 0));
+        assert_eq!(walk(riff, &[&file[..], &[0xF1; 300]].concat()), whole);
+        let named = [&file[..], b"LIST", &40u32.to_le_bytes(), &[0; 40]].concat();
+        assert_eq!(walk(riff, &named), whole);
+        // an empty chunk in the last 8 bytes is part of the file
+        let mut empty = file.clone();
+        empty[4..8].copy_from_slice(&(file.len() as u32 - 8).to_le_bytes());
+        empty.truncate(file.len() - 8);
+        empty.extend(b"junk\0\0\0\0");
+        assert_eq!(
+            walk(riff, &empty),
+            Some((Level::Structure, "wav", empty.len() as u64, 0, 0))
+        );
+        // the stated end past the readable bytes stays partial
+        assert_eq!(walk(riff, &file).map(|v| v.0), Some(Level::Partial));
+    }
+
+    fn v7_header(name: &[u8], size: u64) -> Vec<u8> {
+        let mut h = vec![0; 512];
+        h[..name.len()].copy_from_slice(name);
+        for (at, width, value) in [
+            (100, 8, 0o644),
+            (108, 8, 0o1750),
+            (116, 8, 0o1750),
+            (124, 12, size),
+            (136, 12, 0o14000000000),
+        ] {
+            let field = format!("{value:0w$o}\0", w = width - 1);
+            h[at..at + width].copy_from_slice(field.as_bytes());
+        }
+        h[156] = b'0';
+        h[148..156].copy_from_slice(b"        ");
+        let sum: u32 = h.iter().map(|&b| u32::from(b)).sum();
+        h[148..156].copy_from_slice(format!("{sum:06o}\0 ").as_bytes());
+        h
+    }
+
+    #[test]
+    fn tar_without_ustar_magic() {
+        let mut file = Vec::new();
+        for (i, size) in [1500u64, 512, 20].into_iter().enumerate() {
+            file.extend(v7_header(format!("alpha/ledger{i}.dat").as_bytes(), size));
+            file.extend(noise(size as usize, i as u32));
+            file.resize(file.len().div_ceil(512) * 512, 0);
+        }
+        file.extend([0; 1024]);
+        assert!(tar_v7(&file[..512]));
+        assert_eq!(
+            walk(tar, &[&file[..], &noise(600, 9)].concat()).map(|v| (v.0, v.2)),
+            Some((Level::Structure, file.len() as u64))
+        );
+        // a name that starts with a control character, a field that is not octal, a checksum
+        for (at, value) in [(0, 7), (110, b'9'), (1, b'b')] {
+            let mut wrong = file[..512].to_vec();
+            wrong[at] = value;
+            assert!(!tar_v7(&wrong), "{at}");
+            assert_eq!(walk(tar, &wrong), None);
+        }
+        assert!(!tar_v7(&[0; 512]));
+    }
+
+    fn id3v1() -> Vec<u8> {
+        let mut tag = b"TAG".to_vec();
+        for (text, width) in [
+            (&b"alpha"[..], 30),
+            (b"ledger", 30),
+            (b"", 30),
+            (b"2001", 4),
+        ] {
+            tag.extend(text);
+            tag.resize(tag.len() + width - text.len(), 0);
+        }
+        tag.extend([0; 29]);
+        tag.extend([3, 12]);
+        tag
+    }
+
+    /// ID3v2 tag, whole MPEG-1 Layer III frames of 417 bytes, a last frame cut after `cut`
+    /// bytes, an ID3v1 tag.
+    fn mp3_cut(frames: usize, cut: usize) -> Vec<u8> {
+        let mut out = b"ID3\x03\0\0\0\0\0\x10TIT2\0\0\0\x06\0\0\0alpha".to_vec();
+        for i in 0..=frames {
+            let mut frame = b"\xff\xfb\x90\x00".to_vec();
+            frame.extend(noise(413, i as u32));
+            out.extend(&frame[..if i == frames { cut } else { 417 }]);
+        }
+        out.extend(id3v1());
+        out
+    }
+
+    #[test]
+    fn mp3_cut_by_an_id3v1_tag() {
+        let file = mp3_cut(30, 200);
+        let whole = Some((Level::Structure, "mp3", file.len() as u64, 0, 0));
+        assert_eq!(walk(media::mp3, &[&file[..], &[0; 900]].concat()), whole);
+        assert_eq!(
+            walk(media::mp3, &[&file[..], &noise(900, 77)].concat()),
+            whole
+        );
+        // a tag whose text holds a control character is not a tag
+        let mut wrong = file.clone();
+        let at = wrong.len() - 120;
+        wrong[at] = 1;
+        assert_eq!(
+            walk(media::mp3, &[&wrong[..], &[0; 900]].concat()).map(|v| (v.0, v.2)),
+            Some((Level::Structure, file.len() as u64 - 128 - 200 + 417))
+        );
+        // a whole last frame followed by a tag, and a tag cut short
+        let whole_frames = [&file[..file.len() - 128 - 200], &id3v1()].concat();
+        assert_eq!(
+            walk(media::mp3, &[&whole_frames[..], &[0; 900]].concat()),
+            Some((Level::Structure, "mp3", whole_frames.len() as u64, 0, 0))
+        );
+        assert_eq!(
+            walk(media::mp3, &whole_frames[..whole_frames.len() - 20]).map(|v| v.0),
+            Some(Level::Partial)
+        );
+    }
 }

@@ -11,8 +11,8 @@ r.limit) and returns a V or None (not this type). V.level:
   "partial"    the start is valid but the walk fails or runs past the limit; V.good is the last
                offset known good and V.fail where the walk broke (used by fragment search)
 Every validator is written from the format's published specification (cited per function); the
-FLV and QuickTime walks are in carve/media_walks.py. Every length and count read from the data is
-bounds-checked.
+FLV and QuickTime walks are in carve/media_walks.py; the AU, ASF, MPEG program stream, WIM and PCX
+walks are in carve/container_walks.py. Every length and count read from the data is bounds-checked.
 """
 from __future__ import annotations
 
@@ -361,7 +361,12 @@ RIFF_KIND = {b"WAVE": "wav", b"AVI ": "avi", b"WEBP": "webp", b"RMID": "mid", b"
 
 def riff(r, kind="riff"):
     """RIFF (Microsoft/IBM Multimedia Programming Interface 1.0): 'RIFF' size form, then chunks of
-    id, size, data padded to even length, tiling exactly 8 + size bytes."""
+    id, size, data padded to even length, tiling exactly 8 + size bytes.
+
+    Some writers store the length of the whole file in the size field, which then counts its own
+    8-byte header. Such a file is recognised by its chunks: they tile exactly `size` bytes and no
+    chunk follows them (the only chunk that fits in the 8 bytes left is an empty one). The chunks,
+    not the field, give its end."""
     h = r.read(0, 12)
     if len(h) < 12 or h[:4] != b"RIFF" or h[8:12] not in RIFF_KIND:
         return None
@@ -370,9 +375,12 @@ def riff(r, kind="riff"):
     p = 12
     while p + 8 <= total:
         c = r.read(p, 8)
+        named = len(c) == 8 and all(32 <= x < 127 for x in c[:4])
+        if p == total - 8 and p > 12 and len(c) == 8 and not (named and c[4:] == bytes(4)):
+            return V(p, "structure", kind)
         if len(c) < 8:
             return _partial(kind, p, p)
-        if not all(32 <= x < 127 for x in c[:4]):
+        if not named:
             return _partial(kind, p, p) if p < total - 8 else None
         p += 8 + _u32(c, 4) + (_u32(c, 4) & 1)
     if p != total and p != total + 1:
@@ -492,9 +500,38 @@ def mpa_frame_len(h: bytes):
     return 144 * br // sr + pad
 
 
+ID3V1 = 128     # 'TAG', title 30, artist 30, album 30, year 4, comment 30, genre 1
+
+
+def _id3v1_ok(t):
+    """The fields of an ID3v1 tag (id3.org, ID3v1): text padded with NUL or spaces, so no control
+    characters; a year of digits, spaces or NULs. ID3v1.1 keeps a track number in the last byte
+    of the comment when the byte before it is NUL."""
+    if len(t) < ID3V1 or t[:3] != b"TAG":
+        return False
+    if any(x and not (48 <= x <= 57 or x == 32) for x in t[93:97]):
+        return False
+    text = t[3:93] + t[97:126] + (t[126:127] if t[125] else b"")
+    return all(x == 0 or x >= 32 for x in text)
+
+
+def _id3v1_cut(r, a, b):
+    """Offset of a whole ID3v1 tag that starts inside [a + 4, b), the body of the frame at a."""
+    d = r.read(a, b - a + ID3V1)
+    i = d.find(b"TAG", 4)
+    while 0 <= i < b - a:
+        if _id3v1_ok(d[i:i + ID3V1]):
+            return a + i
+        i = d.find(b"TAG", i + 1)
+    return None
+
+
 def mp3(r, kind="mp3"):
     """MP3: optional ID3v2 tag (id3.org ID3v2.4 structure: syncsafe size), then MPEG audio frames
-    each giving its own length, then an optional 128-byte ID3v1 'TAG'. At least 8 frames."""
+    each giving its own length, then an optional 128-byte ID3v1 'TAG'. At least 8 frames.
+
+    An ID3v1 tag is the last 128 bytes of a file, so one found inside the span of the last frame
+    means the audio was cut inside that frame and the tag ends the file (_id3v1_cut)."""
     h = r.read(0, 10)
     p, meta = 0, {}
     if h[:3] == b"ID3":
@@ -509,19 +546,26 @@ def mp3(r, kind="mp3"):
             meta["title"] = tag[i + 11:i + 10 + n].replace(b"\0", b"").decode("latin-1", "replace")[:200]
     elif mpa_frame_len(h) is None:
         return None
-    frames = 0
+    frames, last = 0, p
     while p < r.limit:
         ln = mpa_frame_len(r.read(p, 4))
         if ln is None or ln < 21:
             break
+        last = p
         p += ln
         frames += 1
     if frames < 8:
         return None if not h.startswith(b"ID3") else _partial(kind, p, p, meta)
+    if p > r.limit or r.read(p, 3) != b"TAG":
+        t = _id3v1_cut(r, last, min(p, r.limit))
+        if t is not None:
+            return V(t + ID3V1, "structure", kind, meta)
     if p > r.limit:
         return _partial(kind, p - ln, r.limit, meta)
     if r.read(p, 3) == b"TAG":
-        p += 128
+        if r.limit - p < ID3V1:
+            return _partial(kind, p, r.limit, meta)
+        p += ID3V1
     return V(p, "structure", kind, meta)
 
 
@@ -931,11 +975,39 @@ def xz(r, kind="xz"):
     return V(end, "checked" if h[7] & 0xF else "structure", kind)
 
 
+_TAR_NUMERIC = b"01234567 \0"
+_OCTAL = re.compile(rb"[0-7]")
+
+
+def tar_v7(b):
+    """A V7 tar header (tar(5), "Old-Style Archive Format"), which has no magic: a name that
+    starts with a printing character, the mode, uid, gid, size, mtime and checksum fields holding
+    nothing but octal digits, spaces and NULs, an octal digit in the sixth place of the checksum
+    field (every layout in use writes at least six digits), and a checksum that matches."""
+    if len(b) < 512 or b[0] < 32 or not 48 <= b[153] <= 55 or b[100:156].strip(_TAR_NUMERIC):
+        return False
+    try:
+        want = int(b[148:156].replace(b"\0", b" ").strip() or b"-1", 8)
+    except ValueError:
+        return False
+    return sum(b[:148]) + 256 + sum(b[156:512]) == want
+
+
+def tar_probe(buf):
+    """Offsets of the sectors of buf (a whole number of sectors) that hold a V7 tar header."""
+    for m in _OCTAL.finditer(buf[153::512]):
+        o = m.start() * 512
+        if tar_v7(buf[o:o + 512]):
+            yield o
+
+
 def tar(r, kind="tar"):
-    """POSIX ustar (IEEE 1003.1 pax/ustar): 512-byte headers with an octal checksum, data padded to
-    512, two zero blocks at the end (often then padded to a 10240-byte record)."""
+    """POSIX ustar (IEEE 1003.1 pax/ustar) and the older V7 format it extends: 512-byte headers
+    with an octal checksum, data padded to 512, two zero blocks at the end (often then padded to a
+    10240-byte record). A first header without the 'ustar' magic is taken on the V7 field rules
+    (tar_v7)."""
     h = r.read(0, 512)
-    if len(h) < 512 or h[257:262] != b"ustar":
+    if len(h) < 512 or h[257:262] != b"ustar" and not tar_v7(h):
         return None
 
     def ok(b):
@@ -1712,6 +1784,7 @@ def vm(r, kind="vm"):
 
 # ---------------------------------------------------------------- dispatch ----------------------
 from .media_walks import flv, qt  # noqa: E402  (media_walks imports V from this module)
+from .container_walks import asf, au, mpeg_ps, pcx, wim  # noqa: E402
 
 BY_EXT = {"flv": flv, "jpg": jpeg, "jpeg": jpeg, "png": png, "gif": gif, "bmp": bmp, "tif": tiff, "tiff": tiff, "cr2": tiff,
           "nef": tiff, "arw": tiff, "dng": tiff, "wav": riff, "avi": riff, "webp": riff, "mp4": bmff, "mov": bmff,
@@ -1721,7 +1794,9 @@ BY_EXT = {"flv": flv, "jpg": jpeg, "jpeg": jpeg, "png": png, "gif": gif, "bmp": 
           "bz2": bzip2, "xz": xz, "tar": tar, "pdf": pdf, "doc": ole, "xls": ole, "ppt": ole, "msg": ole,
           "pst": pst, "ost": pst, "sqlite": sqlite, "db": sqlite, "exe": pe, "dll": pe, "elf": elf,
           "so": elf, "txt": text, "log": text, "csv": text, "html": html, "htm": html, "xml": xml,
-          "json": json_, "eml": eml, "mbox": mbox, "pem": pem, "crt": pem, "key": pem, "cer": der, "der": der}
+          "json": json_, "eml": eml, "mbox": mbox, "pem": pem, "crt": pem, "key": pem, "cer": der, "der": der,
+          "au": au, "snd": au, "asf": asf, "wma": asf, "wmv": asf, "mpg": mpeg_ps, "mpeg": mpeg_ps, "vob": mpeg_ps,
+          "wim": wim, "pcx": pcx}
 
 
 def length_of(ext: str, f, size: int):
