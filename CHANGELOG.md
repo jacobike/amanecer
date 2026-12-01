@@ -20,6 +20,10 @@ All notable changes to this project are documented here. The format follows
   the position that reaches the next known piece or the end of the container is chosen. The
   first position tried used to win, which misplaced the tail of a container whose middle was
   overwritten and whose tail held only text files.
+- `recover` (Rust): a VMDK delta link whose `parentCID` is written with fewer than eight
+  digits, as qemu-img writes a CID with a leading zero, is linked to its parent, as the Python
+  reference links it. The child used to be reassembled and listed alone, with the parent's
+  grains read as zeros.
 
 ## [0.2.0-alpha.1] - 2026-11-30
 

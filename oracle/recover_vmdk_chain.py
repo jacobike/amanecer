@@ -46,6 +46,19 @@ def fixtures(root):
             host.write(layer.read_bytes())
     yield ("parents recovered from the same host", stacked, [], "chain-vmdk00_100000", expected)
 
+    # qemu-img writes CIDs without leading zeros; the parent here is also one grain larger
+    short_base = root / "short-cid-base.vmdk"
+    short_top = root / "short-cid-top.vmdk"
+    write_sparse(short_base, [a, b, c, d, b"e" * GRAIN], "97186d5")
+    write_sparse(short_top, [top_data, None, None, None], "af8ba551", ("97186D5", short_base.name))
+    short_host = root / "short-cid-host.raw"
+    with short_host.open("wb") as host:
+        for index, layer in enumerate((short_top, short_base)):
+            host.seek((index + 1) << 20)
+            host.write(layer.read_bytes())
+    yield ("seven-digit parent CID recovered from the same host", short_host, [], "chain-vmdk00_100000",
+           top_data + b + c + d)
+
     compressed_base = root / "base-stream.vmdk"
     compressed_child = root / "child-stream.vmdk"
     stream_over_plain = root / "stream-over-plain.vmdk"

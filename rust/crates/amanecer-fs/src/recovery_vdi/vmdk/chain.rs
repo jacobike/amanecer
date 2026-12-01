@@ -471,15 +471,17 @@ pub struct ParentReference<'a> {
 }
 
 impl<'a> Chain<'a> {
+    /// The chain from `top` down to the last parent found in `pool`. A parent is the first layer
+    /// whose CID equals the child's parentCID as written (both lowercased): tools write CIDs with
+    /// or without leading zeros, so a parentCID of any length links, and the virtual sizes are not
+    /// compared.
     pub fn build(top: Layer<'a>, pool: &[Layer<'a>]) -> Self {
         let mut layers = vec![top];
         let mut current = top;
         let mut seen = HashSet::from([top.label]);
-        while valid_cid(&current.links().parent_cid) {
+        while current.has_parent() {
             let Some(mut parent) = pool.iter().copied().find(|parent| {
-                !seen.contains(parent.label)
-                    && parent.data.len() == current.data.len()
-                    && parent.links().cid == current.links().parent_cid
+                !seen.contains(parent.label) && parent.links().cid == current.links().parent_cid
             }) else {
                 break;
             };
@@ -739,10 +741,6 @@ impl ParentGuest for Chain<'_> {
     }
 }
 
-fn valid_cid(cid: &str) -> bool {
-    cid.len() == 8 && cid.bytes().all(|byte| byte.is_ascii_hexdigit())
-}
-
 struct Guest<'a, 'b, S> {
     chain: &'a Chain<'b>,
     host: &'a mut S,
@@ -755,5 +753,99 @@ impl<S: ByteSource> ByteSource for Guest<'_, '_, S> {
 
     fn read_at(&mut self, offset: u64, out: &mut [u8]) -> io::Result<()> {
         self.chain.read_guest(self.host, offset, out)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const GRAIN: usize = 4096;
+
+    struct Disk(Vec<u8>);
+
+    impl ByteSource for Disk {
+        fn len(&self) -> u64 {
+            self.0.len() as u64
+        }
+
+        fn read_at(&mut self, offset: u64, out: &mut [u8]) -> io::Result<()> {
+            out.fill(0);
+            if let Some(bytes) = usize::try_from(offset).ok().and_then(|at| self.0.get(at..)) {
+                let length = out.len().min(bytes.len());
+                out[..length].copy_from_slice(&bytes[..length]);
+            }
+            Ok(())
+        }
+    }
+
+    /// A monolithic sparse extent: one grain of header, descriptor and tables, then one grain
+    /// per stored entry of `grains`.
+    fn sparse(cid: &str, parent_cid: &str, grains: &[Option<u8>]) -> Vec<u8> {
+        let sectors = (GRAIN / 512) as u64;
+        let mut file = vec![0; GRAIN];
+        file[..4].copy_from_slice(b"KDMV");
+        file[4..8].copy_from_slice(&1u32.to_le_bytes());
+        file[8..12].copy_from_slice(&5u32.to_le_bytes());
+        file[12..20].copy_from_slice(&(grains.len() as u64 * sectors).to_le_bytes());
+        file[20..28].copy_from_slice(&sectors.to_le_bytes());
+        file[28..36].copy_from_slice(&1u64.to_le_bytes());
+        file[36..44].copy_from_slice(&1u64.to_le_bytes());
+        file[44..48].copy_from_slice(&128u32.to_le_bytes());
+        file[56..64].copy_from_slice(&2u64.to_le_bytes());
+        file[64..72].copy_from_slice(&sectors.to_le_bytes());
+        file[73..77].copy_from_slice(b"\n \r\n");
+        let descriptor = format!("# Disk DescriptorFile\nCID={cid}\nparentCID={parent_cid}\n");
+        file[512..512 + descriptor.len()].copy_from_slice(descriptor.as_bytes());
+        file[1024..1028].copy_from_slice(&3u32.to_le_bytes());
+        for (index, grain) in grains.iter().enumerate() {
+            if let Some(fill) = grain {
+                let sector = (file.len() / 512) as u32;
+                file[1536 + index * 4..1540 + index * 4].copy_from_slice(&sector.to_le_bytes());
+                file.extend([*fill; GRAIN]);
+            }
+        }
+        file
+    }
+
+    fn recovery(host: &mut Disk, at: u64, length: u64) -> SparseRecovery {
+        let map = vec![Extent {
+            file: 0,
+            length,
+            host: Some(at),
+            source: "test",
+            weight: 0.,
+        }];
+        let layout = SparseLayout::parse(host, &map, false).unwrap();
+        empty_recovery(layout, map)
+    }
+
+    #[test]
+    fn parent_cid_without_leading_zeros_links_a_parent_of_another_size() {
+        // A CID written without its leading zero, in another case in the child, and a parent one
+        // grain larger than the child: the reference links them by the CID text alone.
+        let parent = sparse(
+            "97186d5",
+            "ffffffff",
+            &[Some(b'a'), Some(b'b'), Some(b'c'), Some(b'd'), Some(b'e')],
+        );
+        let child = sparse("af8ba551", "97186D5", &[Some(b'T'), None, None, None]);
+        let mut bytes = child.clone();
+        bytes.resize(1 << 20, 0);
+        bytes.extend(&parent);
+        let mut host = Disk(bytes);
+        let top = recovery(&mut host, 0, child.len() as u64);
+        let base = recovery(&mut host, 1 << 20, parent.len() as u64);
+        let pool = [Layer::sparse(&top, "child"), Layer::sparse(&base, "parent")];
+        let chain = Chain::build(pool[0], &pool);
+        assert_eq!(chain.layers.len(), 2);
+        assert_eq!(chain.layers[1].label, "parent");
+        assert_eq!(chain.layers[1].matched_by, CID);
+        let mut guest = vec![0; 4 * GRAIN];
+        chain.read_guest(&mut host, 0, &mut guest).unwrap();
+        let expected = b"Tbcd".map(|fill| [fill; GRAIN]).concat();
+        assert_eq!(guest, expected);
+        let report = chain.report(&mut host).unwrap();
+        assert!(report.notes.is_empty(), "{:?}", report.notes);
     }
 }
