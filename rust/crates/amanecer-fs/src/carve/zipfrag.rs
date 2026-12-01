@@ -323,18 +323,26 @@ impl Search<'_, '_> {
             return Ok(None);
         }
         let (first, last) = (self.start(j1, b, hi), self.start(j1 + 1, b, hi));
-        let mut splits = Vec::new();
-        let mut s = (last - 1) / 512 * 512;
-        while s > first {
-            splits.push(s);
-            s -= 512;
-        }
-        for &s in &splits {
+        // A piece lies inside the stream: the da piece ends by stream.size and the db piece starts
+        // at or after 0, so the splits tried grow with the stream, not with the stated directory
+        // offset.
+        let top = (((last - 1) / 512 * 512) as i64)
+            .min((self.stream.size as i64 - da).div_euclid(512) * 512);
+        let n = if top > first as i64 {
+            (top - first as i64 - 1) as u64 / 512 + 1
+        } else {
+            0
+        };
+        let splits = (0..n).map(|k| top as u64 - 512 * k);
+        for s in splits.clone() {
+            if s as i64 + db < 0 {
+                break;
+            }
             if self.ok(j1, b, hi, &[(0, da), (s, db)])? {
                 return Ok(Some(vec![(s, db)]));
             }
         }
-        for &s1 in &splits {
+        for s1 in splits {
             let cut = s1 as i64 + da;
             let mut starts = ends.to_vec();
             starts.push(cut);

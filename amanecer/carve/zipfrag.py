@@ -196,8 +196,13 @@ def _boundary(stream, members, a, b, da, db, lo, hi, ends, budget):
     if j1 < j2:
         return None
     first, last = start(j1), start(j1 + 1)
-    splits = range((last - 1) // 512 * 512, first, -512)
+    # A piece lies inside the stream: the da piece ends by stream.size and the db piece starts at
+    # or after 0, so the splits tried grow with the stream, not with the stated directory offset.
+    top = min((last - 1) // 512 * 512, (stream.size - da) // 512 * 512)
+    splits = range(top, first, -512)
     for s in splits:
+        if s + db < 0:
+            break
         if ok(j1, [(0, da), (s, db)]):
             return [(s, db)]
     for s1 in splits:
