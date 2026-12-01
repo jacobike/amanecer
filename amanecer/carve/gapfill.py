@@ -26,6 +26,11 @@ Removing runs can move the end of a file whose header states its size: the bytes
 the span are searched for more runs, which are removed as well only when the file still passes
 without them. The search is charged to the file's work budget (carver.Budget): every sector
 looked at, every walk and every check.
+
+Prior work: PhotoRec's brute-force mode for fragmented JPEGs, Garfinkel's Bifragment Gap Carving
+(DFRWS 2007, section 5.2.1) and Scalpel3's JPEG gap search (arXiv 2608.20363, section 6.2). The BMP
+row test is a form of the pixel continuity of Memon and Pal (IEEE Trans. Image Processing 15(2),
+2006) and Pal, Sencar and Memon (DFRWS 2008).
 """
 from __future__ import annotations
 

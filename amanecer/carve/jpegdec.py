@@ -3,6 +3,9 @@ sequential, Huffman coded): used to judge a fragment join and a removed gap. A r
 holds exactly DRI MCUs and ends on a byte boundary padded with 1-bits (F.1.2.3, F.2.2.5), and a
 scan holds exactly the MCUs its frame size gives (A.2); random or foreign data in it almost never
 decodes so. Progressive and arithmetic-coded files are not decoded (None).
+
+Prior work: Huffman decoding as a validator, Garfinkel (DFRWS 2007, section 4.1.3); joins at restart
+markers, Karresand and Shahmehri (EC2ND 2008).
 """
 from __future__ import annotations
 

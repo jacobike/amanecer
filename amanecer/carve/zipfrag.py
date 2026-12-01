@@ -18,6 +18,10 @@ guided by its central directory (PKWARE APPNOTE.TXT 6.3.10, 4.3.7 and 4.3.12).
 
 Nothing is guessed: each boundary is where CRC-32s pass, so an archive missing a fragment, or
 with a member method that cannot be checked here, stays partial.
+
+Prior work: Garfinkel, "Carving contiguous and fragmented files with fast object validation",
+DFRWS 2007, section 4.2 (ZIP validation from the end and central directory records, and offsets
+from self-referential structures).
 """
 from __future__ import annotations
 

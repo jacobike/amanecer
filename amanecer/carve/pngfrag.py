@@ -22,6 +22,10 @@ and the continuation is back-solved from chunk headers found elsewhere:
 
 The whole file is then validated by validators.png. Every boundary is where a CRC-32 passes, so
 nothing is guessed; a file missing a fragment stays partial.
+
+Prior work: the three-piece join by CRC-32 linearity is the method of Scalpel3's PNG carving
+(Waguespack et al., arXiv 2608.20363, 2026, section 6.1); syntactical PNG carving is also described
+by Hilgert, Lambertz, Rybalka and Schell, Digital Investigation 29 (2019) S22-S30.
 """
 from __future__ import annotations
 

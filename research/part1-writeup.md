@@ -50,14 +50,20 @@ Legend: **yes** = documented; **no** = documented as unsupported or failing; **p
 - The test did not cover paid or Professional editions.
 
 **The claim.** The survey found no tool, open or closed, that documents a method for reassembling a fragmented, deleted VHDX/VHD/VMDK from an NTFS host's free space. The nearest:
-- QueTek, a recovery service, rebuilt deleted VHDs from surviving host-side volume metadata. For a lost VMDK (VMFS inside iSCSI files on an Ext4 host), it described a block-scoring method. That method located about 87% of the file, but the result was mostly corrupt. This is the closest documented method.
+- QueTek, a recovery service, rebuilt deleted VHDs from surviving host-side volume metadata. For a lost VMDK (VMFS inside iSCSI files on an Ext4 host), it described a block-scoring method: "A separate program will pick all potential blocks and give each of them points depending on the likelihood of matching", "fine tuned for each project". That method located about 87% of the file, but the result was mostly corrupt. This is the closest documented method.
+- DiskInternals VMFS Recovery 4.12.2 lists a "new recovery algorithm for deleted VMDK files on VMFS volumes" that "works for thick provisioned VMDK files with NTFS and EXT guest file system inside"; the method is undisclosed.
+- Jimenez Haro (2019, TalTech MSc thesis) located VMDK structures in unallocated space for manual carving; it did not address fragmentation.
+- GDATA's VMDK-Dumper ([write-up](https://cyber.wtf/2024/02/29/recovering-data-from-broken-appliance-vmdks/), 2024) rebuilds a damaged stream-optimized VMDK by reading its grains in order: each grain marker gives the grain's LBA, and gaps between LBAs are zero-filled (`vmdk_dump.c`). It reads one file, not fragments in free space.
 - Recoverit claims the capability but does not describe a method.
-- DiskInternals has an undisclosed algorithm for deleted thick-provisioned VMDKs on VMFS volumes.
-- A 2019 thesis located VMDK structures in unallocated space for manual carving; it did not address fragmentation.
+
+Ransomware recovery work on VM disks is close in technique, though it starts from a file still in place:
+- CyberArk's White Phoenix (Apache-2.0) carves unencrypted files out of partly encrypted `vmdk` and `vmem` files by header and footer signatures, without parsing the container.
+- CISA's [ESXiArgs-Recover](https://github.com/cisagov/ESXiArgs-Recover) "works by reconstructing virtual machine metadata from virtual disks that were not encrypted by the malware"; it decrypts nothing.
+- Sophos X-Ops ([seven methods](https://www.sophos.com/en-us/blog/extract-data-from-encrypted-vms)) recommends DMDE for "reconstructing data and volumes from partially encrypted virtual disks".
 
 **The idea is not new; the combination is.** Using known structure to score candidate placements of fragments is established:
 - Cohen (2007, "Advanced carving techniques") is widely described as searching over file-to-image offset mappings and scoring them with format checks. The paper could not be opened (paywalled), so this summary is unverified.
-- Garfinkel (2007) enumerates candidate gap sizes between two fragments and validates each reassembly (per the Scalpel3 paper's summary; the original was not opened).
+- Garfinkel (2007) enumerates candidate gap sizes between two fragments and validates each reassembly (Bifragment Gap Carving, §5.2.1). Its validators check container structures, use self-referential structures in Office and ZIP files to give a structure's offset in the file, and decode JPEG Huffman data (§4.1.2, §4.1.3, §4.2). For an Office file it derives the file's length and where its MSAT must lie, and searches only the splits consistent with both (§5.3).
 - RecuperaBit (Lazzarotto, 2016) infers partition geometry from MFT record numbers (record x at sector y = p + s·x), and by matching $INDEX_ALLOCATION runlists against index records found on disk.
 - RAID recovery practice orders stripe blocks by MFT record-number continuity ([R-Studio](https://www.r-studio.com/finding-raid-parameters.html)).
 - Closed-source tools and labs say they use guest file systems for VMDK recovery on VMFS: DiskInternals (deleted thick VMDKs, method undisclosed), and [Rossmann Group](https://rossmanngroup.com/services/virtual-machine-data-recovery), which states briefly that fragmented thin-provisioned VMDK offsets "must be reconstructed by parsing guest filesystem signatures".
@@ -97,11 +103,12 @@ No published tool or paper found does this. amanecer does not claim the anchor i
 | libpst / readpst ([libpst.c](https://raw.githubusercontent.com/pst-format/libpst/master/src/libpst.c)) | yes (GPL) | yes | **no**: "not a PST file that I know" | no | – | has a 4K code path | – |
 | java-libpst ([repo](https://github.com/rjohnsondev/java-libpst)) | source available; GitHub detects no licence | yes | no: README says it won't "fix or work with broken PST files" | no | no | – | – |
 | XstReader, go-pst, libratom | yes | yes | – (libratom uses libpff) | no | – | – | partial |
+| pstfree ([repo](https://github.com/sp00nznet/pstfree)); OST-PST-Studio is built on it | yes (MIT) | yes | **no**: "no !BDN signature. This is not a PST or OST file." | **yes**: rebuilds the node and block B-trees from surviving pages; libpff reopens the result | – | – | – |
 | Microsoft scanpst ([docs](https://learn.microsoft.com/en-us/troubleshoot/outlook/data-files/how-to-repair-personal-folder-file)) | no (free with Outlook) | yes | – (not documented) | repairs the existing structure | "Lost and Found" | – | – |
 | DataNumen Outlook Repair ([page](https://www.datanumen.com/outlook-repair/)) | no | yes | – | "the entire hierarchy … will be rebuilt" (no method) | yes: "Recovered_Groupxxx" | – | – |
 | Stellar, Kernel, SysTools, Aspose.Email ([corrupted PST docs](https://docs.aspose.com/email/python-net/read-corrupted-pst-ost-files)) | no | yes | marketing: Stellar claims repair at a "severe corruption level"; Aspose "scan[s] and extract[s] undamaged messages", walking folders from the root and skipping what fails | – | – | – | – |
 
-**The claim.** Every open-source reader the survey checked refuses a file without its header: libpff, libpst and Microsoft's outlook-pst all check the signature or CRC first. libpff comes closest. It scans for leftover blocks and pages, but only inside a file whose header it parsed, and it keeps the results in memory. Commercial repairers claim support for severe corruption without saying how. amanecer appears to be the first open-source tool that rebuilds a PST's index from what survives, writes a file standard readers open again, and exports messages without the folder tables. Its RTF decompression and HTML de-encapsulation are not new. They follow Microsoft's [MS-OXRTFCP] and [MS-OXRTFEX], compressed_rtf and outlook-pst's compressed-rtf crate implement the decompression; RTFDE implements the de-encapsulation for .msg bodies; libpff exports RTF bodies. amanecer includes them so its export needs no other tool.
+**The claim.** Every open-source reader the survey checked refuses a file without its header: libpff, libpst and Microsoft's outlook-pst all check the signature or CRC first. libpff comes closest. It scans for leftover blocks and pages, but only inside a file whose header it parsed, and it keeps the results in memory. Commercial repairers claim support for severe corruption without saying how. pstfree ([repo](https://github.com/sp00nznet/pstfree), MIT, 2026) rebuilds the node and block B-trees from surviving pages and writes a file that libpff opens again; OST-PST-Studio is built on it. pstfree needs the header: it refuses a file without the `!BDN` signature at offset 0 (`src/ndb.rs`). amanecer rebuilds the index and writes a new header when the header itself is destroyed, and exports messages without the folder tables. Its RTF decompression and HTML de-encapsulation are not new. They follow Microsoft's [MS-OXRTFCP] and [MS-OXRTFEX], compressed_rtf and outlook-pst's compressed-rtf crate implement the decompression; RTFDE implements the de-encapsulation for .msg bodies; libpff exports RTF bodies. amanecer includes them so its export needs no other tool.
 
 ## How amanecer works
 
@@ -230,7 +237,7 @@ Findings:
 - **PhotoRec never produced a usable VM disk.** It recognised a VMDK header but carved 80 KiB of a 57.8 MiB file.
 - **On discarding drives, PhotoRec beats amanecer** whenever the container's metadata was not stored, for example 51 against 0 on Realistic 1. If amanecer reports that no container header is stored, run a carver.
 - **When the container's metadata is destroyed on the host** (Realistic 2), only carving helps: PhotoRec 94, amanecer 0.
-- **On wrapping drives,** amanecer matched or beat every other tool. Where the host's MFT survived the wrap, The Sleuth Kit matched it.
+- **On wrapping drives, in the two tables above,** amanecer matched or beat every other tool. Where the host's MFT survived the wrap, The Sleuth Kit matched it. Under the validation matrix's wrap model, on another generated Realistic 1 host, the result reverses: PhotoRec recovered 100 files and amanecer 0 ([variant table](comparison.md#counterfeit-drive-and-headerless-variants)).
 
 Caveats:
 - The simple cases' files have random bodies or repeated text, which PhotoRec rejects or ignores. The realistic cases use structurally valid files, and PhotoRec does far better on them.
@@ -292,7 +299,7 @@ A verification pass opened every source it could and checked each claim against 
 
 ### Papers and theses
 - Cohen, M. I. "Advanced carving techniques." *Digital Investigation* 4(3–4):119–128, 2007. doi:10.1016/j.diin.2007.10.001. Not opened (paywalled); summary unverified.
-- Garfinkel, S. L. "Carving contiguous and fragmented files with fast object validation." DFRWS 2007 / *Digital Investigation* 4S:2–12. doi:10.1016/j.diin.2007.06.017. https://apps.dtic.mil/sti/pdfs/ADA576165.pdf (not opened, HTTP 403)
+- Garfinkel, S. L. "Carving contiguous and fragmented files with fast object validation." DFRWS 2007 / *Digital Investigation* 4S:2–12. doi:10.1016/j.diin.2007.06.017. Author's copy: https://simson.net/clips/academic/2007.DFRWS.pdf (read: §3 fragmentation statistics, §4 object validation, §5 carving with validation)
 - Memon, N. & Pal, A. "Automated reassembly of file fragmented images using greedy algorithms." *IEEE Transactions on Image Processing* 15(2):385–393, 2006. https://pubmed.ncbi.nlm.nih.gov/16479808/
 - Pal, A., Sencar, H. T. & Memon, N. "Detecting file fragmentation point using sequential hypothesis testing." DFRWS 2008.
 - Lazzarotto, A. "RecuperaBit: Forensic File System Reconstruction Given Partially Corrupted Metadata." MSc thesis, Ca' Foscari University of Venice, 2016. https://unitesi.unive.it/handle/20.500.14247/19884 (tool: https://github.com/Lazza/RecuperaBit)
@@ -342,6 +349,7 @@ A verification pass opened every source it could and checked each claim against 
 - XstReader: https://github.com/Dijji/XstReader
 - go-pst: https://github.com/mooijtech/go-pst
 - libratom: https://github.com/libratom/libratom
+- pstfree: https://github.com/sp00nznet/pstfree (header check: `src/ndb.rs`); OST-PST-Studio, built on it: https://github.com/wildbondinteractive/OST-PST-Studio
 - compressed_rtf: https://github.com/delimitry/compressed_rtf
 - RTFDE: https://github.com/seamustuohy/RTFDE
 - A SourceForge "Outlook PST Repair" project turned up in searches; its licence and method are unverified.
@@ -387,6 +395,7 @@ From the survey in [Appendix A](#appendix-a-adjacent-gaps-in-open-source), which
 - Registry and event logs: yarp https://github.com/msuhanov/yarp; EVTXtract https://github.com/williballenthin/EVTXtract
 - Ransomware salvage:
   - White Phoenix https://github.com/cyberark/White-Phoenix
+  - CISA ESXiArgs-Recover https://github.com/cisagov/ESXiArgs-Recover
   - VSphereRansomwareRecovery https://github.com/Ki4nb/VSphereRansomwareRecovery
   - recover-vmdk-from-lockbit3.0 https://github.com/enguerr/recover-vmdk-from-lockbit3.0
   - RaTS https://github.com/robo3945/RaTS
@@ -401,7 +410,7 @@ From the survey in [Appendix A](#appendix-a-adjacent-gaps-in-open-source), which
 - **"Open source"** in Appendix A means an OSI-style licence file is present. A repository with no licence file counts as not open source, even if its source is public.
 - **Limits of the survey.** No tool was installed or run for the survey. GitHub search rate limits cut several queries short. GitLab, academic artefacts and closed vendor internals were covered only lightly. A fuller search of GitLab, Codeberg and the DFRWS and DFIR Review papers from 2020–2026 remains open. The RaTS README was not read directly. A "GAP" verdict means that no open-source tool documents the capability. It does not mean that nothing exists anywhere.
 - **Commercial trials.** The trials ran R-Studio and UFS Explorer offline in a throwaway sandbox, on synthetic data only, within each evaluation licence. The trials did not cover the fake-capacity variant.
-- **Fact-check.** A first pass re-opened 9 sources. A second pass, on 27 November 2026, opened every linked source it could and checked each claim attributed to it. The pass could not open Cohen 2007 (paywalled), Garfinkel 2007, the DFRWS 2016 RAID paper, the Forensic Focus pages, the X-Ways mirror or lib.rs; those stay marked. The R-Studio "un-fragmented files" quote comes from its offline help manual and is not online.
+- **Fact-check.** A first pass re-opened 9 sources. A second pass, on 27 November 2026, opened every linked source it could and checked each claim attributed to it. The pass could not open Cohen 2007 (paywalled), the DFRWS 2016 RAID paper, the Forensic Focus pages, the X-Ways mirror or lib.rs; those stay marked. The R-Studio "un-fragmented files" quote comes from its offline help manual and is not online.
 - **Not checked:** paid and Professional editions, and the full EnCase, FTK and AXIOM manuals. Vendors may have undocumented capabilities.
 - **Corrections:** if you know a tool that does any of this, open an issue.
 
@@ -421,7 +430,7 @@ Survey of 25 November 2026. It asked, for sixteen capabilities next to amanecer'
 | C1 | Recover **deleted/purged VSS** snapshots | **COVERED** | vss_carver (MIT, 101★, last push 2023-01), from the Black Hat 2018 talk: "Carves and recreates VSS catalog and store from Windows disk image." Used with a modified libvshadow. |
 | C2 | Rebuild broken **Hyper-V AVHDX chains** | **GAP** | libvhdi reads valid chains only. The GitHub hits are PowerShell merge scripts needing a healthy chain. |
 | C3 | **Storage Spaces** pools from member disks; **Windows Server Backup** catalogs | **GAP** | Nothing found beyond a narrow OS-pool dumper (OsPoolVhdx2Vhdx). |
-| D1 | Repair **OST/PST/MDF/EDB/QBW** files whose head is encrypted but whose body is intact | **GAP** | Only commercial repairers exist, and their "encrypted" means S/MIME or a password. libpst handles healthy files. libpff scans for leftover pages and blocks (for deleted items), but only after it has parsed a valid header. |
+| D1 | Repair **OST/PST/MDF/EDB/QBW** files whose head is encrypted but whose body is intact | **GAP** (header destroyed) | Commercial repairers claim it, and their "encrypted" means S/MIME or a password. libpst handles healthy files. libpff scans for leftover pages and blocks (for deleted items), but only after it has parsed a valid header. pstfree (MIT, 2026) rebuilds a PST's B-trees from surviving pages, but refuses a file without its `!BDN` header signature. |
 | D2 | Entropy triage of a disk image (per-file and per-region % encrypted) | PARTLY COVERED, leaning gap | RaTS (licence unasserted) and the SANS method exist. ScanCrypt is closed source. |
 | D3 | Intermittent-encryption salvage | PARTLY COVERED | White Phoenix (Apache-2.0) covers PDF, Office and zip only. The VMDK scripts are family-specific. |
 | C4 | Data Deduplication chunk store | PARTLY COVERED | WinDedup_Extracter: no licence file, E01-only, last push 2023, carving "Unsupported". |
@@ -532,14 +541,14 @@ Verdicts: **ONLY-CLOSED**: no usable OSS. **OSS-PARTIAL**: OSS reads intact or h
 | 30 | VMware -delta / sesparse | VMware, UFS Explorer, DiskInternals | qemu vmdk.c; philippherkert/qemu-esxi8-sesparse (2026-10, patch for ESXi 8 reserved bits + journal replay, untested); libvmdk | OSS-PARTIAL |
 | 31 | Lotus/HCL NSF | Stellar NSF to PST, Kernel, SysTools | libyal/libnsfdb (2026-11-12, experimental; libyal flags it as such) | OSS-PARTIAL |
 | 32 | Thunderbird mbox / MBOX / EML recovery | many converters | Python `mailbox`, mb2md, PhotoRec carving | OSS-COVERED |
-| 33 | OST → PST conversion | Stellar, Kernel, SysTools, Aspose | libpff / readpst export to mbox/EML; mkorthof/ost2pst is a wrapper around closed Aspose (README); no OSS writes a PST | OSS-PARTIAL (export yes, PST writing no). amanecer's `pst rebuild` writes PST headers and indexes; it does not convert OST to PST |
+| 33 | OST → PST conversion | Stellar, Kernel, SysTools, Aspose | libpff / readpst export to mbox/EML; mkorthof/ost2pst is a wrapper around closed Aspose (README); pstfree (MIT) rebuilds and writes PST files, and OST-PST-Studio is built on it (not checked for OST → PST conversion) | OSS-PARTIAL. amanecer's `pst rebuild` writes PST headers and indexes; it does not convert OST to PST |
 | 34 | VSS on ReFS volumes | Windows; UFS Explorer (unverified) | libvshadow (2026-11-26) handles VSS on NTFS; no ReFS-snapshot reader found | **ONLY-CLOSED** |
 | 35 | Dropbox/OneDrive cache and sync DB recovery | Magnet AXIOM, Belkasoft, X-Ways | SQLite tools, dissect.target plugins, OneDriveExplorer (not checked here) | OSS-PARTIAL (unverified) |
 | 36 | $LogFile / $UsnJrnl recovery | X-Ways, AXIOM, R-Studio | LogFileParser, MFTECmd, dissect.ntfs (2026-11-10) parse them | OSS-COVERED for parsing; **no OSS reconstructs file content from $LogFile redo records** (OSS-PARTIAL for that) |
 | 37 | Ransomware decryptors | No More Ransom (free; mostly closed binaries from AV vendors), Emsisoft, Avast, Kaspersky | some families have OSS decryptors (for example per-family repos); no general framework | OSS-PARTIAL (family by family; not assessed) |
 | 38 | Intermittently encrypted file salvage (LockBit/BlackCat-style) | Stellar/Disk Drill marketing only | amanecer `salvage` and `repair`; White Phoenix for PDF, Office and ZIP (Appendix A, D3). Catalogue of patterns: [intermittent-encryption.md](intermittent-encryption.md) | OSS-PARTIAL |
 | 39 | E01/AFF4 | X-Ways, AXIOM, FTK | libewf, pyaff4 | OSS-COVERED |
-| 40 | Klennet Carver-style fragmented JPEG/video carving | Klennet Carver, Belkasoft | PhotoRec (no fragment reassembly); Scalpel3 (arXiv 2608.20363) | OSS-PARTIAL |
+| 40 | Klennet Carver-style fragmented JPEG/video carving | Klennet Carver, Belkasoft | PhotoRec (brute-force mode for fragmented JPEGs, [docs](https://www.cgsecurity.org/testdisk_doc/photorec.html)); Scalpel3 (arXiv 2608.20363) | OSS-PARTIAL |
 
 ### Notes on the closed-tool survey
 

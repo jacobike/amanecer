@@ -16,6 +16,10 @@ Strategy:
 Counterfeit media that wrap (see core/image.CappedImage) are handled by
 considering every logical alias x + k*R of a physical hit: they read the same
 bytes, but only the true one lies in a host free extent of the right size.
+
+Prior work for the record-number votes: RecuperaBit (Lazzarotto, 2016) groups carved MFT records by
+the position of record 0 they imply and matches index records to infer NTFS geometry; RAID
+recovery orders stripe blocks by MFT record-number continuity (R-Studio, "Finding RAID parameters").
 """
 from __future__ import annotations
 

@@ -28,7 +28,9 @@ the key. amanecer does not guess or brute-force keys.
 
 ## Why it exists
 
-Other tools stop where these three problems start. This is based on their manuals and source code.
+No general tool found documents reassembling a fragmented, deleted VM container across formats;
+open-source PST rebuilders need the file's header; counterfeit-drive tools need the live device.
+This is based on their manuals and source code.
 
 **A deleted virtual disk in fragments.** Open-source readers (libvhdi, libvmdk, qemu-img, The
 Sleuth Kit) open an intact virtual disk. None of them finds a deleted one in free space or
@@ -44,7 +46,8 @@ found works from an image and says which files survived. amanecer does both. For
 that discards writes it can only give a lower bound on the capacity.
 
 **A PST or OST with a destroyed header.** libpff, libpst and Microsoft's outlook-pst check the
-header first and refuse the file. Commercial repair tools claim to handle severe corruption
+header first and refuse the file. pstfree rebuilds a PST's B-trees from surviving pages, but it
+also refuses a file without its `!BDN` header signature. Commercial repair tools claim to handle severe corruption
 and do not say how. amanecer scans for the surviving pages and blocks, rebuilds the index and
 writes a file that standard readers open.
 
@@ -68,6 +71,7 @@ If a tool does one of these things, open an issue.
   <https://github.com/libyal/libpff/blob/main/libpff/libpff_file_header.c>
 - libpst: <https://raw.githubusercontent.com/pst-format/libpst/master/src/libpst.c>
 - Microsoft outlook-pst: <https://github.com/microsoft/outlook-pst-rs>
+- pstfree, header check in `src/ndb.rs`: <https://github.com/sp00nznet/pstfree>
 - Format specifications implemented: [MS-VHDX], the VHD Image Format Specification, the VMware
   Virtual Disk Format 1.1, the QEMU qcow2 specification, [MS-PST].
 

@@ -14,6 +14,9 @@ For each input:
   5. report the surviving fraction, the bytes past the format's end (appended metadata) and the
      encryption pattern.
 Inputs are only read. Outputs are new files in the output directory.
+
+Prior work: CyberArk White Phoenix (Apache-2.0) salvages intermittently encrypted PDF, Office and
+ZIP files.
 """
 from __future__ import annotations
 

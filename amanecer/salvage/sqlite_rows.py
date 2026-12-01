@@ -32,6 +32,9 @@ it implies. Whole cells are also searched at every offset of freeblocks, unalloc
 pages; a reading that another cell starts inside keeps only the values before that start. Rows
 found in several places are reported once, at the strongest place, with the number of copies.
 
+Prior work: bring2lite (Meng and Baier, DFRWS USA 2019), FQLite (Pawlaszczyk, Apache-2.0) and, for
+database files in general, DBCarver (Wagner, Rasin and Grier, DFRWS USA 2015).
+
 Verdicts use the vocabulary of `recover`: `intact (checksums)` only for a cell in a WAL frame whose
 salts and checksum chain hold (the checksum covers the whole page), `complete (unchecked)` for a
 whole cell whose record exactly fills its payload size, `partial` when header bytes, overwritten

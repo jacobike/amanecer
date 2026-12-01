@@ -82,7 +82,7 @@ All notable changes to this project are documented here. The format follows
   with `moov` after `mdat` (chunk offset tables), JPEG restart intervals checked by Huffman
   decoding, a gap equal to another file found inside the break, and three or four pieces for
   PNG, ZIP, FLV and JPEG. Without a file system, joins are searched per sector. DFRWS 2006 / 2007:
-  17 / 13 exact files (PhotoRec 15 / 10).
+  17 / 13 exact files (PhotoRec 15 / 10 without brute force, 17 / 10 with it).
 - Carving: adjacent plain-text runs are merged into one output and runs shorter than 1024 bytes
   are dropped as noise (`--keep-small-text` keeps them). The DFRWS 2006 and 2007 images yielded
   82 and 525 carved files, with 17 and 13 exact matches.

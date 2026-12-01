@@ -16,6 +16,9 @@ files under their original copyrights, public domain or non-commercial distribut
    Scoring the `carved` directory counts recovered files without the run manifests or reports.
 4. PhotoRec, foremost and scalpel offline in `amanecer-carvecmp` (`Dockerfile.carve`):
    `docker run --rm --network none -v IMGDIR:/img:ro -v THISDIR:/tools:ro -v OUT:/out amanecer-carvecmp sh /tools/inside.sh /img/IMAGE /out YEAR`.
+   `inside.sh` runs PhotoRec in paranoid mode without brute force. For the brute-force row, run
+   PhotoRec with `paranoid_bf` in place of `paranoid` in the same `/cmd` option string, under
+   `timeout 3600`, and score its output directory with `score.py`.
 
 Score: a target counts when an output's MD5 equals the published one (`exact`), or when the output
 starts with the whole file and has trailing bytes (`prefix_only`). Fragmented files must be

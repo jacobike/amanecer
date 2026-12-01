@@ -247,11 +247,15 @@ The 2007 denominator includes the 83 targets whose entire file appears in the pu
 | Tool | 2006 exact of 32 | 2006 outputs | 2007 exact of 83 | 2007 outputs |
 |---|---:|---:|---:|---:|
 | amanecer | 17 | 82 | 13 | 525 |
-| PhotoRec 7.1 | 15 | 24 | 10 | 457 |
+| PhotoRec 7.1, brute force off | 15 | 24 | 10 | 457 |
+| PhotoRec 7.1, brute force on | 17 | 28 | 10 | 473 |
 | foremost 1.5.7 | 6 | 25 | 3 | 618 |
 | scalpel 1.60 | 0 | 6589 | 0 | 3397 |
 
-Scalpel's 2007 run stopped at the configured 4 GiB output limit. amanecer's three `intact` labels
+PhotoRec ran in paranoid mode, without and with brute force (`paranoid_bf`, run on 1 December 2026 with a
+60-minute cap per image). The brute-force run finished 2006 in 4 seconds and reached the cap on 2007.
+On 2006 it recovered 3f.jpg and 3j.jpg, which amanecer does not; amanecer recovered 3d.jpg, 4b.html and
+4c.zip, which it does not. Scalpel's 2007 run stopped at the configured 4 GiB output limit. amanecer's three `intact` labels
 on these images all matched. It recovered no exact targets stored in three or more fragments.
 The benchmark sources are the [2006 challenge](https://github.com/dfrws/dfrws2006-challenge) and the
 [2007 challenge](https://github.com/dfrws/dfrws2007-challenge). Run instructions are in
