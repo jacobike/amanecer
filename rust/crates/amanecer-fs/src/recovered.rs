@@ -6,6 +6,7 @@ pub mod paths;
 pub mod report;
 #[cfg(test)]
 pub(crate) mod sparse;
+pub mod times;
 pub mod verdict;
 mod zipcheck;
 

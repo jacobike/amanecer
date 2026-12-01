@@ -342,7 +342,8 @@ class Volume:
                         continue
                     st = sec[0]
                     nl = st[3]
-                    name = b"".join(s[2:32] for s in sec[1:] if s[0] == 0xC1).decode("utf-16-le", "replace")[:nl]
+                    # NameLength counts UTF-16 code units, not characters
+                    name = b"".join(s[2:32] for s in sec[1:] if s[0] == 0xC1)[:2 * nl].decode("utf-16-le", "replace")
                     yield (name, bool(_u("<H", prim, 4) & 0x10), _u("<I", st, 20), _u("<Q", st, 24),
                            bool(st[1] & 0x02))
 

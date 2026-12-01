@@ -250,6 +250,29 @@ fn parse_ntfs_records<'py>(
     }))
 }
 
+/// A timestamp entry: source, field, value, zone, raw, resolution, note.
+type StampRow = (
+    String,
+    String,
+    Option<String>,
+    Option<String>,
+    Option<String>,
+    Option<String>,
+    Option<String>,
+);
+
+fn stamp_row(stamp: recovered::times::Stamp) -> StampRow {
+    (
+        stamp.source,
+        stamp.field,
+        stamp.value,
+        stamp.zone,
+        stamp.raw,
+        stamp.resolution,
+        stamp.note,
+    )
+}
+
 type DeletedFile<'py> = (
     u64,
     String,
@@ -258,6 +281,8 @@ type DeletedFile<'py> = (
     Option<Bound<'py, PyBytes>>,
     Vec<String>,
     bool,
+    Vec<StampRow>,
+    &'static str,
 );
 type DeletedScan<'py> = (
     Vec<DeletedFile<'py>>,
@@ -418,15 +443,16 @@ fn choose_deleted_verdict(
     name: &str,
     size: u64,
     extents: Vec<recovered::Extent>,
-    metadata: (Option<u64>, bool, bool),
+    metadata: (Option<u64>, bool, bool, &str),
     allocation: Option<(u64, u64, &[u8], u64)>,
 ) -> PyResult<Option<DeletedVerdict>> {
-    let (resident_len, assumed, name_only) = metadata;
+    let (resident_len, assumed, name_only, resident_state) = metadata;
     let file = recovered::verdict::DeletedFile {
         name,
         size,
         extents: &extents,
         resident_len,
+        resident_state,
         assumed,
         name_only,
     };
@@ -461,9 +487,12 @@ fn recovery_path_parts(path: &str, separators: &str) -> Vec<String> {
     recovered::paths::safe_parts(path, separators)
 }
 
-type InventoryRow = (
+/// A placed extent: file offset, length, volume offset, first block, block count.
+type ExtentRow = (u64, u64, Option<i128>, Option<i128>, Option<i128>);
+
+type InventoryHead = (
     String,
-    u64,
+    Option<u64>,
     f64,
     f64,
     Vec<String>,
@@ -473,6 +502,9 @@ type InventoryRow = (
     bool,
     Vec<String>,
 );
+
+/// A report row: the verdict fields, then the block size, placement and timestamps.
+type InventoryRow = (InventoryHead, Option<u64>, Vec<ExtentRow>, Vec<StampRow>);
 
 #[pyfunction]
 fn deleted_inventory_json<'py>(
@@ -487,16 +519,21 @@ fn deleted_inventory_json<'py>(
                 rows.into_iter()
                     .map(
                         |(
-                            path,
-                            size,
-                            located,
-                            overwritten,
-                            checks_failed,
-                            status,
-                            source,
-                            ident,
-                            assumed,
-                            notes,
+                            (
+                                path,
+                                size,
+                                located,
+                                overwritten,
+                                checks_failed,
+                                status,
+                                source,
+                                ident,
+                                assumed,
+                                notes,
+                            ),
+                            block_size,
+                            extents,
+                            times,
                         )| {
                             recovered::report::DeletedRow {
                                 path,
@@ -509,6 +546,41 @@ fn deleted_inventory_json<'py>(
                                 ident,
                                 assumed,
                                 notes,
+                                block_size,
+                                extents: extents
+                                    .into_iter()
+                                    .map(
+                                        |(
+                                            file_offset,
+                                            length,
+                                            volume_offset,
+                                            first_block,
+                                            block_count,
+                                        )| {
+                                            recovered::report::PlacedExtent {
+                                                file_offset,
+                                                length,
+                                                volume_offset,
+                                                first_block,
+                                                block_count,
+                                            }
+                                        },
+                                    )
+                                    .collect(),
+                                times: times
+                                    .into_iter()
+                                    .map(|(source, field, value, zone, raw, resolution, note)| {
+                                        recovered::times::Stamp {
+                                            source,
+                                            field,
+                                            value,
+                                            zone,
+                                            raw,
+                                            resolution,
+                                            note,
+                                        }
+                                    })
+                                    .collect(),
                             }
                         },
                     )
@@ -591,6 +663,8 @@ fn discover_ntfs_deleted<'py>(
                     data,
                     file.notes,
                     file.name_only,
+                    file.times.into_iter().map(stamp_row).collect(),
+                    file.resident_state,
                 )
             })
             .collect(),

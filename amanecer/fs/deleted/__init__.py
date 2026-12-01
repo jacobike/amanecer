@@ -12,6 +12,18 @@ file is then `partial` (or `damaged` when a content check fails) and never `inta
 file's own checksums cover every byte and pass (`intact (checksums)`). Placement that is assumed
 rather than recorded (FAT/exFAT contiguous-cluster assumption, a size rebuilt from extent lengths)
 is never `intact` without a whole-content checksum: at best `complete (unchecked)`.
+
+Content stored in the metadata record itself (NTFS resident $DATA, ext4 inline data) is
+`intact (resident)` only when the record passed its own whole-record check and is not allocated
+again: a record whose update sequence (NTFS) or inode checksum (ext4) fails is `damaged`
+("record-check"); one that the $MFT bitmap marks in use again belongs to another file now and is
+`partial` with all of it overwritten; inline data without an inode checksum is
+`complete (unchecked)`.
+
+Each report row also gives the file's placement on the volume (byte offsets from the start of the
+volume, and the same ranges in the file system's address unit: sectors on FAT32 and exFAT,
+blocks on ext and XFS, clusters on NTFS and ReFS) and the timestamps its metadata records
+(fs/deleted/times.py).
 """
 from __future__ import annotations
 
@@ -23,7 +35,7 @@ from dataclasses import dataclass, field
 @dataclass
 class DeletedFile:
     path: str
-    size: int
+    size: int | None                      # None: not recorded (a name whose inode number is cleared)
     extents: list                         # [(file offset, length, volume byte offset or None)]
     resident: bytes | None = None
     source: str = ""                      # where the evidence came from: "mft", "i30-slack", "inode", "journal", ...
@@ -31,6 +43,9 @@ class DeletedFile:
     notes: list = field(default_factory=list)
     assumed: bool = False                 # placement or size assumed, not recorded
     name_only: bool = False               # a name with no located content (index slack, reused record)
+    times: list = field(default_factory=list)   # timestamp entries (times.py)
+    resident_state: str = ""              # resident content: "" record checked, "torn", "reallocated",
+                                          # "unchecked" (no whole-record check exists)
 
 
 class Allocation:
@@ -88,6 +103,36 @@ def _module(kind: str):
             "refs": refs}[kind]
 
 
+def layout(vol) -> tuple[int, int]:
+    """(volume start, address unit in bytes) for the report's block numbers: the unit TSK's istat
+    reports, a sector on FAT32 and exFAT, a block on ext and XFS, a cluster on NTFS and ReFS."""
+    if vol.kind == "ntfs":
+        return vol.base, vol.boot.cluster
+    if vol.kind in ("ext4", "xfs"):
+        return vol.base, vol.bs
+    if vol.kind == "refs":
+        return vol.base, vol.cluster
+    return vol.base, vol.bps                     # the FAT family
+
+
+def placement(f: DeletedFile, base: int, unit: int) -> list[dict]:
+    """The located and unlocated ranges of the file's size, in file order as recorded:
+    volume_offset counts from the volume start; first_block and block_count are in `unit`."""
+    out = []
+    for vb, ln, vh in f.extents:
+        ln = min(ln, f.size - vb)
+        if ln <= 0:
+            continue
+        if vh is None:
+            out.append(dict(file_offset=vb, length=ln, volume_offset=None, first_block=None, block_count=None))
+            continue
+        vo = vh - base
+        first = vo // unit
+        out.append(dict(file_offset=vb, length=ln, volume_offset=vo, first_block=first,
+                        block_count=(vo + ln - 1) // unit - first + 1))
+    return out
+
+
 def scan(vread, offset: int):
     """(volume, [DeletedFile], Allocation) for the file system at `offset` of the byte source."""
     from .. import ntfs, refs
@@ -109,7 +154,7 @@ def scan(vread, offset: int):
 @dataclass
 class DeletedVerdict:
     path: str
-    size: int
+    size: int | None
     located: float          # share of the size with a recorded or assumed location
     overwritten: float      # share whose clusters are now allocated (to another file or metadata)
     checks_failed: list
@@ -118,6 +163,9 @@ class DeletedVerdict:
     ident: str
     assumed: bool
     notes: list
+    block_size: int | None = None
+    extents: list = field(default_factory=list)
+    times: list = field(default_factory=list)
 
 
 def content_checks(vread, name: str, size: int, exts):
@@ -153,7 +201,15 @@ def content_checks(vread, name: str, size: int, exts):
     return fails, head_c, tail_c, whole
 
 
-def verdict(vread, f: DeletedFile, alloc: Allocation | None) -> DeletedVerdict:
+def verdict(vread, f: DeletedFile, alloc: Allocation | None, where: tuple[int, int] | None = None) -> DeletedVerdict:
+    loc, over, fails, st = _verdict(vread, f, alloc)
+    base, unit = where if where is not None else (None, None)
+    return DeletedVerdict(f.path, f.size, loc, over, fails, st, f.source, f.ident, f.assumed, f.notes, unit,
+                          placement(f, base, unit) if where is not None else [], list(f.times))
+
+
+def _verdict(vread, f: DeletedFile, alloc: Allocation | None):
+    """(located share, overwritten share, checks failed, status)."""
     from ..ntfs import rust_selected
     from ..files import ZERO_SLACK
     size = f.size
@@ -162,20 +218,25 @@ def verdict(vread, f: DeletedFile, alloc: Allocation | None) -> DeletedVerdict:
         bitmap = (alloc.origin, alloc.unit, alloc.bm, alloc.n) if alloc is not None else None
         resident_size = len(f.resident) if f.resident is not None else None
         try:
-            result = choose_deleted_verdict(vread, f.path, size, f.extents,
-                                            (resident_size, f.assumed, f.name_only), bitmap)
+            result = choose_deleted_verdict(vread, f.path, size or 0, f.extents,
+                                            (resident_size, f.assumed, f.name_only, f.resident_state), bitmap)
         except Exception:
             result = None
         if result is not None:
             loc, over, fails, status = result
-            return DeletedVerdict(f.path, size, round(loc, 4), round(over, 4), fails, status,
-                                  f.source, f.ident, f.assumed, f.notes)
+            return round(loc, 4), round(over, 4), fails, status
     if f.resident is not None:
-        st = "intact (resident)" if len(f.resident) == size else "partial"
-        return DeletedVerdict(f.path, size, 1.0, 0.0, [], st, f.source, f.ident, f.assumed, f.notes)
+        if len(f.resident) != size:
+            return 1.0, 0.0, [], "partial"
+        if f.resident_state == "torn":
+            return 1.0, 0.0, ["record-check"], "damaged"
+        if f.resident_state == "unchecked":
+            return 1.0, 0.0, [], "complete (unchecked)"
+        if f.resident_state == "reallocated":
+            return 1.0, 1.0, [], "partial"
+        return 1.0, 0.0, [], "intact (resident)"
     if f.name_only or not size and not f.extents:
-        st = "intact" if size == 0 and not f.name_only else "lost"
-        return DeletedVerdict(f.path, size, 0.0, 0.0, [], st, f.source, f.ident, f.assumed, f.notes)
+        return 0.0, 0.0, [], "intact" if size == 0 and not f.name_only else "lost"
     measured = None
     if rust_selected():
         from amanecer_engine import measure_deleted_file
@@ -196,8 +257,7 @@ def verdict(vread, f: DeletedFile, alloc: Allocation | None) -> DeletedVerdict:
     else:
         loc, over = measured
     if size - loc > max(ZERO_SLACK, loc):
-        return DeletedVerdict(f.path, size, round(loc / size, 4), round(over / size, 4), ["size-exceeds-data"],
-                              "partial" if loc else "lost", f.source, f.ident, f.assumed, f.notes)
+        return round(loc / size, 4), round(over / size, 4), ["size-exceeds-data"], "partial" if loc else "lost"
     fails, head_c, tail_c, whole = content_checks(vread, f.path, size, f.extents)
     frac_l = loc / size if size else 1.0
     if loc == 0 and size:
@@ -214,12 +274,11 @@ def verdict(vread, f: DeletedFile, alloc: Allocation | None) -> DeletedVerdict:
         st = "intact"
     else:
         st = "complete (unchecked)"
-    return DeletedVerdict(f.path, size, round(frac_l, 4), round(over / size, 4) if size else 0.0, fails, st,
-                          f.source, f.ident, f.assumed, f.notes)
+    return round(frac_l, 4), round(over / size, 4) if size else 0.0, fails, st
 
 
-def verdicts(vread, files, alloc):
-    return [verdict(vread, f, alloc) for f in files]
+def verdicts(vread, files, alloc, where=None):
+    return [verdict(vread, f, alloc, where) for f in files]
 
 
 def extract(vread, files, vds, outdir: str, include=("intact", "complete", "partial", "damaged")) -> list[dict]:
@@ -253,12 +312,36 @@ def extract(vread, files, vds, outdir: str, include=("intact", "complete", "part
     return out
 
 
+CSV_TIMES = ("created", "modified", "changed", "accessed", "deleted")
+
+
+def csv_placement(extents) -> tuple[str, str]:
+    """(blocks, extents) columns: block ranges "first-last" and "volume_offset:length" pairs,
+    space-separated; an unlocated range is "-:length" and has no blocks."""
+    blocks, spans = [], []
+    for e in extents:
+        if e["first_block"] is None:
+            spans.append(f"-:{e['length']}")
+            continue
+        last = e["first_block"] + e["block_count"] - 1
+        blocks.append(f"{e['first_block']}" if last == e["first_block"] else f"{e['first_block']}-{last}")
+        spans.append(f"{e['volume_offset']}:{e['length']}")
+    return " ".join(blocks), " ".join(spans)
+
+
+def csv_time(times, field: str) -> str:
+    """The value of the first entry for `field` (the file system's primary source), or empty."""
+    t = next((t for t in times if t["field"] == field), None)
+    return t["value"] or "" if t is not None else ""
+
+
 def write_report(path_csv: str, vds) -> None:
     from ..files import write_csv_report
     write_csv_report(
         path_csv,
         ["path", "size", "status", "located", "overwritten", "checks_failed", "source", "id",
-         "placement_assumed", "notes"],
+         "placement_assumed", "notes", "block_size", "blocks", "extents", *CSV_TIMES],
         ([v.path, v.size, v.status, v.located, v.overwritten, ";".join(v.checks_failed), v.source,
-          v.ident, int(v.assumed), "; ".join(v.notes)] for v in vds),
+          v.ident, int(v.assumed), "; ".join(v.notes), "" if v.block_size is None else v.block_size,
+          *csv_placement(v.extents), *(csv_time(v.times, k) for k in CSV_TIMES)] for v in vds),
     )

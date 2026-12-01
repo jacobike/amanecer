@@ -279,7 +279,8 @@ def damaged(root, image):
     struct.pack_into("<III", raw, 24, size, size, 0)
     struct.pack_into("<I", raw, 44, 26)
     put_fixups(raw, sector, 48)
-    case("cut", {26: raw}, "intact (resident)", b"whole")
+    # The $MFT bitmap still marks record 26 in use, so its resident content is not taken as whole.
+    case("cut", {26: raw}, "partial", b"whole")
     far = 1 << 70
     # Mapping pair fields wider than eight bytes: small values, then a length past 64 bits.
     case("wide", {26: deleted("wide", mapping_pair(2, lcn, 9, 9))}, "complete (unchecked)", kept)

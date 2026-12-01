@@ -219,6 +219,10 @@ pub struct DeletedFile<'a> {
     pub size: u64,
     pub extents: &'a [Extent],
     pub resident_len: Option<u64>,
+    /// For resident content: "" when its record passed its own check and is not allocated
+    /// again, "torn" when that check failed, "reallocated" when the record is in use again,
+    /// "unchecked" when the record has no whole-record check.
+    pub resident_state: &'a str,
     pub assumed: bool,
     pub name_only: bool,
 }
@@ -238,15 +242,22 @@ pub fn deleted(
     use Verdict::*;
     let size = file.size;
     if let Some(resident) = file.resident_len {
+        let (overwritten, failed, verdict) = if resident != size {
+            (0.0, Vec::new(), Partial)
+        } else if file.resident_state == "torn" {
+            (0.0, vec!["record-check"], Damaged)
+        } else if file.resident_state == "unchecked" {
+            (0.0, Vec::new(), CompleteUnchecked)
+        } else if file.resident_state == "reallocated" {
+            (1.0, Vec::new(), Partial)
+        } else {
+            (0.0, Vec::new(), IntactResident)
+        };
         return Ok(DeletedResult {
             located: 1.0,
-            overwritten: 0.0,
-            failed: Vec::new(),
-            verdict: if resident == size {
-                IntactResident
-            } else {
-                Partial
-            },
+            overwritten,
+            failed,
+            verdict,
         });
     }
     if file.name_only || (size == 0 && file.extents.is_empty()) {
@@ -369,6 +380,7 @@ mod tests {
             size,
             extents,
             resident_len: None,
+            resident_state: "",
             assumed: false,
             name_only: false,
         }
@@ -395,6 +407,30 @@ mod tests {
         let result = deleted(&mut zeros, file("/x.pdf", 1000, &extents), Some(allocation)).unwrap();
         assert_eq!(result.verdict, Verdict::Damaged);
         assert_eq!(result.failed, ["signature", "end-marker"]);
+    }
+
+    #[test]
+    fn resident_content_is_intact_only_from_a_whole_free_record() {
+        let verdict = |resident_len, resident_state| {
+            let file = DeletedFile {
+                resident_len: Some(resident_len),
+                resident_state,
+                ..file("/alpha.txt", 5, &[])
+            };
+            let result = deleted(&mut zeros, file, None).unwrap();
+            (result.verdict, result.overwritten, result.failed)
+        };
+        assert_eq!(verdict(5, ""), (Verdict::IntactResident, 0.0, vec![]));
+        assert_eq!(
+            verdict(5, "torn"),
+            (Verdict::Damaged, 0.0, vec!["record-check"])
+        );
+        assert_eq!(verdict(5, "reallocated"), (Verdict::Partial, 1.0, vec![]));
+        assert_eq!(
+            verdict(5, "unchecked"),
+            (Verdict::CompleteUnchecked, 0.0, vec![])
+        );
+        assert_eq!(verdict(4, ""), (Verdict::Partial, 0.0, vec![]));
     }
 
     #[test]

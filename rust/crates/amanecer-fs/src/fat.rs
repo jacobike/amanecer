@@ -8,7 +8,7 @@
 pub(crate) mod evidence;
 #[cfg(test)]
 mod tests;
-use crate::recovered::{Extent, GuestFile, Reader};
+use crate::recovered::{times, times::Stamp, Extent, GuestFile, Reader};
 use std::{collections::HashSet, io};
 
 const META_LIMIT: u64 = 256 << 20;
@@ -22,6 +22,7 @@ pub struct Deleted {
     pub notes: Vec<String>,
     pub assumed: bool,
     pub name_only: bool,
+    pub times: Vec<Stamp>,
 }
 
 pub struct Volume {
@@ -34,7 +35,7 @@ pub struct Volume {
     exfat: bool,
     bits: u64,
     root_region: Option<(u64, u64)>,
-    sector: u64,
+    pub sector: u64,
     fat_offset: u64,
     fat_length: u64,
     fat_copies: u8,
@@ -123,6 +124,8 @@ struct Entry {
     size: u64,
     contiguous: bool,
     verified: bool,
+    /// Timestamps of a deleted entry (FAT32 short entry, exFAT file entry).
+    times: Vec<Stamp>,
 }
 
 #[derive(Clone)]
@@ -601,6 +604,7 @@ impl Volume {
             notes: Vec::new(),
             assumed: false,
             name_only: false,
+            times: entry.times,
         };
         if !self.exfat && !entry.verified {
             file.notes
@@ -764,6 +768,11 @@ fn fat_entries(data: &[u8], deleted: bool, high: bool) -> Vec<Entry> {
                     size: le32(row, 28) as u64,
                     contiguous: false,
                     verified,
+                    times: if deleted {
+                        times::fat32(row)
+                    } else {
+                        Vec::new()
+                    },
                 });
             }
         }
@@ -840,10 +849,8 @@ fn exfat_entries(data: &[u8], deleted: bool) -> (Vec<Entry>, BitmapEntry) {
                             .map(|unit| le16(unit, 0))
                     })
                     .collect::<Vec<_>>();
-                let name = String::from_utf16_lossy(&chars)
-                    .chars()
-                    .take(stream[3] as usize)
-                    .collect();
+                // NameLength counts UTF-16 code units, not characters.
+                let name = String::from_utf16_lossy(&chars[..chars.len().min(stream[3].into())]);
                 entries.push(Entry {
                     name,
                     directory: le16(row, 4) & 16 != 0,
@@ -851,6 +858,11 @@ fn exfat_entries(data: &[u8], deleted: bool) -> (Vec<Entry>, BitmapEntry) {
                     size: le64(stream, 24),
                     contiguous: stream[1] & 2 != 0,
                     verified: true,
+                    times: if deleted {
+                        times::exfat(&set[..32])
+                    } else {
+                        Vec::new()
+                    },
                 });
                 pos = end;
                 continue;

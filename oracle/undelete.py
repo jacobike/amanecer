@@ -17,6 +17,7 @@ import time
 import uuid
 
 from ntfs_mft import NAME, ROOT, damaged, file_outputs, fixture, sparse
+from deleted_report import exfat_names, ext2_removed_names, fat32_names, ntfs_resident
 from recovered_content import png_chunk, png_image
 from refs_fixtures import fixture as refs_fixture
 from xfs_fixtures import fixture as xfs_fixture
@@ -203,6 +204,12 @@ def deleted_file(path):
     return inspect
 
 
+def report_rows(output):
+    """For `run`: every row of deleted.json as (path, ident, size, status, block_size, extents, times)."""
+    rows = json.loads((output / "deleted.json").read_bytes())["0x0"]
+    return [(r["path"], r["ident"], r["size"], r["status"], r["block_size"], r["extents"], r["times"]) for r in rows]
+
+
 def run(exe, source, output, flags, inspect=None):
     args = ["undelete", str(source), "--output", str(output), "--json", *flags]
     env = dict(os.environ, AMANECER_IMPL="python", AMANECER_NATIVE="1")
@@ -355,6 +362,18 @@ def main():
                 assert native[0]["lines"] == ["   volume 0x0: no ReFS checkpoint"]
                 assert "deleted-0.csv" not in native[2]
             print(source.name, flags, "recovered files, verdicts, stdout, and deterministic manifest matched")
+        # Names from several scripts, names whose inode number is cleared, placement and timestamps.
+        for build in (ext2_removed_names, fat32_names, exfat_names, ntfs_resident):
+            volume, wanted = build()
+            source = root / f"{build.__name__}.raw"
+            source.write_bytes(volume)
+            flags = ["--no-hash-inputs"]
+            _, reference = run(commands["python"], source, output, flags, report_rows)
+            _, native = run(commands["rust"], source, output, flags, report_rows)
+            assert reference == native, (build.__name__, reference, native)
+            got = {path: (ident, size) for path, ident, size, *_ in native[3]}
+            assert got == {path: want[:2] for path, want in wanted.items()}, (build.__name__, got)
+            print(source.name, "names, placement and timestamps: report, recovered files and manifest matched")
         # One stale or damaged record among the others: both give the same report, and go on.
         for name, (source, path, status, content) in damaged(root, image).items():
             flags = ["--no-hash-inputs"]

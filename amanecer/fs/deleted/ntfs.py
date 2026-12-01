@@ -13,13 +13,21 @@ Evidence used (layout from the NTFS documentation of the Linux-NTFS project and 
     (to another file or to metadata), so those bytes are counted as overwritten.
 Paths follow the $FILE_NAME parent references; a parent whose sequence number no longer matches
 (the directory record was reused) puts the file under "$Orphan/".
+
+Resident content is the record's own bytes, so the record is its evidence: a record whose update
+sequence does not match in every sector was not written whole ("torn"), and a record that the
+$MFT bitmap marks in use again (its in-use flag still clear) is being reused by another file
+("reallocated"). Either keeps the content from `intact (resident)`.
+
+Timestamps: the four of $STANDARD_INFORMATION and the four of the $FILE_NAME the name comes from
+(for index slack, the $FILE_NAME copy in the index entry).
 """
 from __future__ import annotations
 
 import struct
 
 from .. import ntfs as N
-from . import Allocation, DeletedFile
+from . import Allocation, DeletedFile, times as T
 
 FILETIME_MIN, FILETIME_MAX = 119600064000000000, 159725664000000000     # 1980 .. 2107
 
@@ -51,7 +59,7 @@ def _records(vol):
 
 
 def _fn_attrs(r):
-    """[(parent number, parent seq, name, namespace, real size)] from $FILE_NAME."""
+    """[(parent number, parent seq, name, namespace, real size, value)] from $FILE_NAME."""
     out = []
     for a in r.attrs:
         if a.type == N.AT_FILE_NAME and a.resident and len(a.value) >= 66:
@@ -59,8 +67,19 @@ def _fn_attrs(r):
             ref = int.from_bytes(v[0:8], "little")
             nl = v[64]
             out.append((ref & 0xFFFFFFFFFFFF, ref >> 48, v[66:66 + 2 * nl].decode("utf-16-le", "replace"), v[65],
-                        struct.unpack_from("<Q", v, 48)[0]))
+                        struct.unpack_from("<Q", v, 48)[0], v))
     return out
+
+
+def record_times(r, fn) -> list:
+    """$STANDARD_INFORMATION times of record r, then those of its $FILE_NAME fn."""
+    si = next((a for a in r.attrs if a.type == N.AT_STANDARD_INFORMATION and a.resident), None)
+    if si is None:
+        out = [T.absent("$STANDARD_INFORMATION", k, "not recorded: no $STANDARD_INFORMATION attribute")
+               for k in T.NTFS_FIELDS]
+    else:
+        out = T.ntfs("$STANDARD_INFORMATION", si.value, 0)
+    return out + T.ntfs("$FILE_NAME", fn[5], 8)
 
 
 def _pick(fns):
@@ -83,7 +102,7 @@ def _pather(recs, in_use, extra_names=None):
         fn = _pick(_fn_attrs(r))
         if fn is None:
             return "$Orphan"
-        par, pseq, name, _ns, _sz = fn
+        par, pseq, name, _ns, _sz, _v = fn
         p = _parent_path(par, pseq, depth)
         cache[n] = p + "/" + name
         return cache[n]
@@ -129,7 +148,7 @@ def _data_runs(n, r, ext_by_base):
 
 def _i30_slack(vol, n, r):
     """Index entries found past the in-use mark of each INDX block of directory record n:
-    [(mft number, seq, name, real size)]."""
+    [(mft number, seq, name, real size, $FILE_NAME value)]."""
     a = next((x for x in r.attrs if x.type == N.AT_INDEX_ALLOCATION and x.name == "$I30" and not x.resident), None)
     if a is None:
         return []
@@ -154,7 +173,7 @@ def _i30_slack(vol, n, r):
                 if e is None:
                     p += 8
                     continue
-                out.append(e[:4])
+                out.append(e[:4] + e[5:])
                 p += max(8, e[4])
     return out
 
@@ -184,7 +203,11 @@ def _entry(b, p, parent):
     flags = struct.unpack_from("<I", v, 56)[0]
     if flags & 0x10000000:                     # a directory's index entry: not a file
         return None
-    return ref & 0xFFFFFFFFFFFF, ref >> 48, name, struct.unpack_from("<Q", v, 48)[0], (elen + 7) & ~7 if elen >= 82 else 8
+    return (ref & 0xFFFFFFFFFFFF, ref >> 48, name, struct.unpack_from("<Q", v, 48)[0],
+            (elen + 7) & ~7 if elen >= 82 else 8, bytes(v))
+
+
+STAMP_KEYS = ("source", "field", "value", "zone", "raw", "resolution", "note")
 
 
 def scan_native(vol):
@@ -199,8 +222,9 @@ def scan_native(vol):
         alloc = Allocation(vol.base, unit, bitmap, n)
     return [
         DeletedFile(path, size, extents, resident, "i30-slack" if name_only else "mft",
-                    f"mft:{number}", notes, name_only=name_only)
-        for number, path, size, extents, resident, notes, name_only in batch
+                    f"mft:{number}", notes, name_only=name_only,
+                    times=[dict(zip(STAMP_KEYS, t)) for t in stamps], resident_state=state)
+        for number, path, size, extents, resident, notes, name_only, stamps, state in batch
     ], alloc
 
 
@@ -228,16 +252,18 @@ def deleted(vol, alloc=None) -> list[DeletedFile]:
         p = path(n)
         seen.add((n, fn[2]))
         paths.add(p)
+        stamps = record_times(r, fn)
         if res is not None:
-            out.append(DeletedFile(p, size, [], res, "mft", f"mft:{n}", notes))
+            state = "torn" if r.torn else "reallocated" if bm is not None and n in bm else ""
+            out.append(DeletedFile(p, size, [], res, "mft", f"mft:{n}", notes, times=stamps, resident_state=state))
         else:
             out.append(DeletedFile(p, size, N.runs_to_extents(runs, vol.boot.cluster, vol.base), None, "mft",
-                                   f"mft:{n}", notes))
+                                   f"mft:{n}", notes, times=stamps))
     # names only: index slack entries whose record is gone or reused
     for n, (r, _s) in sorted(recs.items()):
         if not r.is_dir:
             continue
-        for ref, rseq, name, size, *_ in _i30_slack(vol, n, r):
+        for ref, rseq, name, size, value in _i30_slack(vol, n, r):
             if (ref, name) in seen or ref >= nrec:
                 continue
             cur = recs.get(ref)
@@ -251,5 +277,6 @@ def deleted(vol, alloc=None) -> list[DeletedFile]:
                 continue                         # an older entry of a deleted file reported above
             paths.add(f"{dirp}/{name}")
             out.append(DeletedFile(f"{dirp}/{name}", size, [], None, "i30-slack", f"mft:{ref}",
-                                   ["name from $I30 index slack; MFT record reused or gone"], name_only=True))
+                                   ["name from $I30 index slack; MFT record reused or gone"], name_only=True,
+                                   times=T.ntfs("$FILE_NAME", value, 8)))
     return out

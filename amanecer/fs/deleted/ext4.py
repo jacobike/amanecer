@@ -14,7 +14,14 @@ Evidence used:
     whose inode has a non-empty block map is used.
   * Directory entries: a deleted entry is merged into the previous entry's rec_len, so its inode
     number, name length and name usually survive in that slack; journal copies of directory blocks
-    hold them intact. These give names and parent directories (".." entries give the tree).
+    hold them intact. These give names and parent directories (".." entries give the tree). Every
+    block of a live directory is read; a block other than the first must hold a whole, consistent
+    record chain. A deleted directory whose inode still has a block map (ext2/3) is read the same
+    way, so names inside it are found too.
+    The ext2 driver clears the inode number of every entry it removes, and ext3/4 clear it for the
+    first entry of a block. Such a name cannot be paired with an inode: it is reported on its own
+    (`lost`, ident inode:0), as are names whose inode is free but holds no block map any more
+    (ext3/4 clear it on unlink); `$Orphan/inode-N` is used only when no name names the inode.
   * Block bitmaps now: blocks of a deleted file that are marked in use again were reallocated.
   * Orphaned indirect blocks (ext2/3 only): the ext4 driver, which also mounts ext2/3, zeroes the
     inode's size and block pointers on unlink but leaves the contents of the freed indirect blocks.
@@ -31,10 +38,12 @@ from __future__ import annotations
 import struct
 
 from ..ext4 import BG_BLOCK_UNINIT, BG_INODE_UNINIT, FL_EXTENTS, INCOMPAT_EXTENTS, FL_INLINE, S_IFDIR, S_IFMT, S_IFREG
-from . import Allocation, DeletedFile
+from . import Allocation, DeletedFile, times as T
 
 JMAGIC = 0xC03B3998
 _REG_HI = bytes(1 if 0x80 <= c <= 0x8F else 0 for c in range(256))
+_DIR_HI = bytes(1 if 0x40 <= c <= 0x4F else 0 for c in range(256))
+DEAD_DIR_BLOCKS = 256                                  # blocks read of one deleted directory
 
 
 def allocation(vol) -> Allocation:
@@ -185,6 +194,21 @@ def _usable(vol, x) -> bool:
     return any(struct.unpack_from("<15I", x, 40))
 
 
+def _dir_usable(x) -> bool:
+    """A free directory inode that still has a size and a block map."""
+    if len(x) < 128 or struct.unpack_from("<H", x, 0)[0] & S_IFMT != S_IFDIR:
+        return False
+    if not struct.unpack_from("<I", x, 4)[0] | struct.unpack_from("<I", x, 108)[0] << 32:
+        return False
+    flags = struct.unpack_from("<I", x, 32)[0]
+    if flags & FL_INLINE:
+        return False
+    if flags & FL_EXTENTS:
+        m, ent, mx, dep = struct.unpack_from("<HHHH", x, 40)
+        return m == 0xF30A and 0 < ent <= mx <= 4 and dep <= 5
+    return any(struct.unpack_from("<15I", x, 40))
+
+
 def _bmap(vol, n, x, journal):
     if struct.unpack_from("<I", x, 32)[0] & FL_EXTENTS:
         return _extent_leaves(vol, n, x, journal)
@@ -270,8 +294,44 @@ class _NoJournal:
 _NOJ = _NoJournal()
 
 
-def _dir_names(vol, b, names, parents):
-    """Entries of one directory block, live and in rec_len slack: names[ino] = (dir ino, name)."""
+def _name(vol, b, q, nl, ft):
+    """The name of a removed entry at q, or None: printable bytes, valid UTF-8, a file type
+    (or a zero high byte of the name length without the filetype feature)."""
+    t = b[q + 7]
+    if ft and not 1 <= t <= 7 or not ft and t:
+        return None
+    nm = bytes(b[q + 8:q + 8 + nl])
+    if not all(c >= 32 and c != 47 for c in nm):
+        return None
+    try:
+        return nm.decode("utf-8")
+    except UnicodeDecodeError:
+        return None
+
+
+def _chain_ok(vol, b) -> bool:
+    """Every record of the block is well formed and the records tile it exactly."""
+    p = 0
+    while p + 8 <= len(b):
+        ino, rl, nl = struct.unpack_from("<IHB", b, p)
+        if rl < 8 or rl % 4 or p + rl > len(b) or 8 + nl > rl or ino > vol.inodes_count:
+            return False
+        p += rl
+    return p == len(b)
+
+
+def _add_zero(zero, d, nm, directory=False):
+    """A cleared entry names a file unless its file type says directory."""
+    if directory:
+        return
+    if (d, nm) not in zero:
+        zero.append((d, nm))
+
+
+def _dir_names(vol, b, names, parents, owner=None, zero=None):
+    """Entries of one directory block, live and in rec_len slack: names[ino] = (dir ino, name);
+    removed entries whose inode number is cleared go to zero as (dir ino, name). A block that does
+    not start with "." belongs to `owner` when its record chain is whole."""
     bs, ft = len(b), vol.incompat & 0x2
     p = 0
     me = None
@@ -282,18 +342,26 @@ def _dir_names(vol, b, names, parents):
             ino2, rl2, nl2 = struct.unpack_from("<IHB", b, rl)
             if nl2 == 2 and b[rl + 8:rl + 10] == b"..":
                 parents[me] = ino2
-    if me is None:
+    if me is not None and owner is not None and me != owner:
         return
-    cur = None
+    if me is None:
+        if owner is None or not _chain_ok(vol, b):
+            return
+        me = owner
     while p + 8 <= bs:
         ino, rl, nl = struct.unpack_from("<IHB", b, p)
         if rl < 8 or p + rl > bs:
             return
+        named = None
         if ino and nl and 8 + nl <= rl:
             nm = b[p + 8:p + 8 + nl]
             if nm not in (b".", b".."):
                 _add(names, ino, me, nm.decode("utf-8", "replace"))
-        real = (8 + nl + 3) & ~3 if ino else 0
+        elif not ino and nl and 8 + nl <= rl and zero is not None:
+            named = _name(vol, b, p, nl, ft)
+            if named is not None:
+                _add_zero(zero, me, named, ft and b[p + 7] == 2)
+        real = (8 + nl + 3) & ~3 if ino or named is not None else 0
         q = p + max(real, 12 if p == 0 else real)
         while q + 8 <= p + rl:                 # slack: deleted entries
             dino, drl, dnl = struct.unpack_from("<IHB", b, q)
@@ -304,9 +372,20 @@ def _dir_names(vol, b, names, parents):
                     _add(names, dino, me, nm.decode("utf-8", "replace"))
                     q += (8 + dnl + 3) & ~3
                     continue
+            if not dino and dnl and zero is not None and drl >= 8 + dnl and not drl % 4 and q + drl <= p + rl:
+                nm = _name(vol, b, q, dnl, ft)
+                if nm is not None:
+                    _add_zero(zero, me, nm, ft and b[q + 7] == 2)
+                    q += (8 + dnl + 3) & ~3
+                    continue
             q += 4
         p += rl
-        cur = p
+
+
+def inode_times(vol, n: int) -> list:
+    """Timestamps of inode n as its slot holds them now."""
+    x = vol.inode(n)
+    return T.ext(x) if x is not None and len(x) >= 128 else []
 
 
 def deleted(vol, alloc=None) -> list[DeletedFile]:
@@ -318,7 +397,7 @@ def deleted(vol, alloc=None) -> list[DeletedFile]:
             live_dirs.append((n, x))
     used = _InodeUse(vol)
     journal = Journal(vol)
-    names, parents = {}, {}
+    names, parents, zero = {}, {}, []
     for n, x in live_dirs:
         if struct.unpack_from("<I", x, 32)[0] & FL_INLINE:
             continue
@@ -326,10 +405,10 @@ def deleted(vol, alloc=None) -> list[DeletedFile]:
             if vo is None:
                 continue
             for k in range(0, ln, vol.bs):
-                _dir_names(vol, vol.read(vo + k, vol.bs), names, parents)
+                _dir_names(vol, vol.read(vo + k, vol.bs), names, parents, n, zero)
     for blk, cs in journal.copies.items():
         for _s, c in cs:
-            _dir_names(vol, c, names, parents)
+            _dir_names(vol, c, names, parents, None, zero)
 
     dir_mtime = {n: _time(x, 16, 0x88) for n, x in live_dirs}
 
@@ -341,8 +420,8 @@ def deleted(vol, alloc=None) -> list[DeletedFile]:
         d, nm = _choose(vol, names[n], x, dir_mtime) if x is not None else names[n][-1]
         return f"{path_of(d, None, depth + 1)}/{nm}" if d != 2 else f"/{nm}"
 
-    # inode table: free slots holding a usable regular-file inode
-    cands, tables = {}, set()
+    # inode table: free slots holding a usable regular-file inode, or a directory with a block map
+    cands, tables, dead_dirs = {}, set(), []
     for g in range(vol.groups):
         d = vol.desc(g)
         if len(d) < 32 or struct.unpack_from("<H", d, 18)[0] & BG_INODE_UNINIT:
@@ -363,6 +442,16 @@ def deleted(vol, alloc=None) -> list[DeletedFile]:
             x = raw[j * vol.isz:(j + 1) * vol.isz]
             if _usable(vol, x) and vol.size_of(x):
                 cands[n] = (x, "inode", [])
+        dh = raw[1::vol.isz].translate(_DIR_HI)
+        i = dh.find(1)
+        while i >= 0:
+            n = g * vol.ipg + i + 1
+            j, i = i, dh.find(1, i + 1)
+            if n < 11 or n in live or used(n):
+                continue
+            x = raw[j * vol.isz:(j + 1) * vol.isz]
+            if _dir_usable(x):
+                dead_dirs.append((n, x))
     # journal copies of inode-table blocks
     import bisect
     per = vol.bs // vol.isz
@@ -385,6 +474,11 @@ def deleted(vol, alloc=None) -> list[DeletedFile]:
                     dir_mtime[n] = max(dir_mtime.get(n, 0), _time(x, 16, 0x88))
                 if _usable(vol, x) and vol.size_of(x):
                     cands[n] = (x, "journal", [f"inode from journal transaction {seq}"])
+    for n, x in dead_dirs:
+        blocks = [vo + k for _fo, ln, vo in vol.extents(vol.block_map(n, x), vol.size_of(x)) if vo is not None
+                  for k in range(0, ln, vol.bs)]
+        for vo in blocks[:DEAD_DIR_BLOCKS]:
+            _dir_names(vol, vol.read(vo, vol.bs), names, parents, n, zero)
     out = []
     claimed = set()
     for n, (x, src, notes) in sorted(cands.items()):
@@ -393,14 +487,42 @@ def deleted(vol, alloc=None) -> list[DeletedFile]:
         size = vol.size_of(x)
         flags = struct.unpack_from("<I", x, 32)[0]
         p = path_of(n, x)
+        stamps = T.ext(x) if src == "inode" else inode_times(vol, n)
+        torn = vol.csum and src == "inode" and not vol.inode_csum_ok(n, x)
         if flags & FL_INLINE:
             if size <= 60:
-                out.append(DeletedFile(p, size, [], x[40:40 + size], src, f"inode:{n}", notes))
+                out.append(DeletedFile(p, size, [], x[40:40 + size], src, f"inode:{n}", notes, times=stamps,
+                                       resident_state="torn" if torn else "" if vol.csum and src == "inode"
+                                       else "unchecked"))
             continue
-        if vol.csum and src == "inode" and not vol.inode_csum_ok(n, x):
+        if torn:
             notes = notes + ["inode checksum does not match"]
         bm = _bmap(vol, n, x, journal)
-        out.append(DeletedFile(p, size, vol.extents(bm, size), None, src, f"inode:{n}", notes))
+        out.append(DeletedFile(p, size, vol.extents(bm, size), None, src, f"inode:{n}", notes, times=stamps))
+    # names whose inode is free but holds no block map, then names with a cleared inode number
+    paths = {f.path for f in out}
+    for n in sorted(names):
+        if n in cands or n in live or n < 11 or used(n):
+            continue
+        x = vol.inode(n)
+        if x is None or len(x) < 128 or struct.unpack_from("<H", x, 0)[0] & S_IFMT == S_IFDIR:
+            continue
+        for d, nm in names[n]:
+            p = f"{path_of(d, None, 1)}/{nm}" if d != 2 else f"/{nm}"
+            if p in paths:
+                continue
+            paths.add(p)
+            out.append(DeletedFile(p, vol.size_of(x), [], None, "dirent", f"inode:{n}",
+                                   ["name from a deleted directory entry; the inode holds no block map"],
+                                   name_only=True, times=T.ext(x)))
+    for d, nm in zero:
+        p = f"{path_of(d, None, 1)}/{nm}" if d != 2 else f"/{nm}"
+        if p in paths:
+            continue
+        paths.add(p)
+        out.append(DeletedFile(p, None, [], None, "dirent", "inode:0",
+                               ["name from a deleted directory entry whose inode number is cleared: "
+                                "size, placement and times not recorded"], name_only=True))
     if alloc is not None and not vol.incompat & INCOMPAT_EXTENTS:   # ext2/3
         out += _orphan_indirect(vol, alloc, claimed)
     return out

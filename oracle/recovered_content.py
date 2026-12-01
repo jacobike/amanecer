@@ -25,7 +25,7 @@ from amanecer.core.signatures import MAGIC, TAIL, TEXT, is_text, signature_check
 from amanecer.core.safepath import safe_parts  # noqa: E402
 from amanecer.fs import files, ntfs  # noqa: E402
 from amanecer.fs.deleted import Allocation, DeletedFile, content_checks, verdict  # noqa: E402
-from amanecer.fs.deleted.cli import write_inventory  # noqa: E402
+from amanecer.fs.deleted.cli import _row, write_inventory  # noqa: E402
 from amanecer_engine import (check_file_extents, choose_deleted_verdict, choose_guest_verdict,
                              copy_file_extents, decode_ntfs_compressed, deleted_inventory_json,
                              measure_deleted_file, recovery_content, recovery_csv,
@@ -221,6 +221,8 @@ def verdict_cases():
                  DeletedFile(f"/hi.{extension}", size, [(0, 4, 0)]),
                  DeletedFile("resident.txt", 4, [], resident=b"test"),
                  DeletedFile("resident.txt", 5, [], resident=b"test"),
+                 DeletedFile("resident.txt", 4, [], resident=b"test", resident_state="torn"),
+                 DeletedFile("resident.txt", 4, [], resident=b"test", resident_state="reallocated"),
                  DeletedFile("name-only.txt", 4, [], name_only=True),
                  DeletedFile("overclaimed.txt", 67 << 20, [(0, 2, 0)]),
                  DeletedFile("empty.txt", 0, []))
@@ -230,7 +232,8 @@ def verdict_cases():
                 bitmap = None if alloc is None else (alloc.origin, alloc.unit, alloc.bm, alloc.n)
                 resident = None if item.resident is None else len(item.resident)
                 located, overwritten, failed, status = choose_deleted_verdict(
-                    read, item.path, item.size, item.extents, (resident, item.assumed, item.name_only), bitmap)
+                    read, item.path, item.size, item.extents,
+                    (resident, item.assumed, item.name_only, item.resident_state), bitmap)
                 assert (round(located, 4), round(overwritten, 4), failed, status) == (
                     expected.located, expected.overwritten, expected.checks_failed, expected.status)
     # Records a damaged volume can hold: content placed at the end of the address space, and
@@ -245,7 +248,7 @@ def verdict_cases():
     for item, alloc in hostile:
         expected = verdict(read, item, alloc)
         bitmap = None if alloc is None else (alloc.origin, alloc.unit, alloc.bm, alloc.n)
-        native = choose_deleted_verdict(read, item.path, item.size, item.extents, (None, False, False), bitmap)
+        native = choose_deleted_verdict(read, item.path, item.size, item.extents, (None, False, False, ""), bitmap)
         assert native is not None, item
         located, overwritten, failed, status = native
         assert (round(located, 4), round(overwritten, 4), failed, status) == (
@@ -273,10 +276,20 @@ def report_cases(root):
         "0x20": [],
         "0x0": [dict(path="/🧩/\r\n\"a\0", size=(1 << 64) - 1, located=0.0001, overwritten=-0.0,
                      checks_failed=["signature"], status="damaged", source="mft", ident="1",
-                     assumed=False, notes=["l'art", "日本語"])],
+                     assumed=False, notes=["l'art", "日本語"], block_size=4096,
+                     extents=[dict(file_offset=0, length=5, volume_offset=-4096, first_block=-1, block_count=1),
+                              dict(file_offset=5, length=(1 << 64) - 6, volume_offset=None, first_block=None,
+                                   block_count=None)],
+                     times=[dict(source="$FILE_NAME", field="created", value="1601-01-01T00:00:00.0000001Z",
+                                 zone="UTC", raw="0100000000000000", resolution="100 ns", note=None),
+                            dict(source="inode", field="created", value=None, zone=None, raw=None,
+                                 resolution=None, note="not recorded: the inode has no creation-time field")]),
+                dict(path="/ledger", size=None, located=0.0, overwritten=0.0, checks_failed=[], status="lost",
+                     source="dirent", ident="inode:0", assumed=False, notes=[], block_size=1024, extents=[],
+                     times=[])],
     }
     expected = json.dumps(inventory, ensure_ascii=False, indent=1).encode()
-    assert deleted_inventory_json([(k, [tuple(v.values()) for v in values])
+    assert deleted_inventory_json([(k, [_row(v) for v in values])
                                    for k, values in inventory.items()]) == expected
     for mode in ("python", "rust"):
         os.environ["AMANECER_IMPL"] = mode

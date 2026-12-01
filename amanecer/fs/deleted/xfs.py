@@ -18,13 +18,15 @@ Evidence used:
     blocks that are allocated again count as overwritten.
 A chunk whose 64 inodes were all freed is removed from the inode B+tree (unless mounted with ikeep)
 and its inodes are not searched.
+Timestamps are those of the inode on disk now (the freed inode keeps them); a file found in the
+log only gives them when its slot still holds an inode core.
 """
 from __future__ import annotations
 
 import struct
 
 from ..xfs import S_IFDIR, S_IFMT, S_IFREG, _u
-from . import Allocation, DeletedFile
+from . import Allocation, DeletedFile, times as T
 
 
 def _clear(bm, a, b):
@@ -92,6 +94,17 @@ def _stale_extents(vol, x):
         out.append((off, cnt, o))
         last = off + cnt - 1
     return out
+
+
+def inode_times(vol, ino: int, x: bytes | None = None) -> list:
+    """Timestamps of inode ino as its slot holds them now."""
+    if x is None:
+        o = vol.ino_off(ino)
+        x = vol.read(o, vol.isz) if o is not None else b""
+    if len(x) < vol.core or x[:2] != b"IN" or vol.v5 and _u(">Q", x, 152) != ino:
+        return [T.absent("inode", k, "not recorded: the inode slot holds no inode core")
+                for k in ("created", "modified", "changed", "accessed")]
+    return T.xfs(x, vol.v5)
 
 
 def _true_length(vol, ext: str, exts, size: int):
@@ -271,7 +284,8 @@ def deleted(vol, alloc=None) -> list[DeletedFile]:
         lsn, mode, size, ext = max(copies, key=lambda t: t[0])
         done.add(ino)
         out.append(DeletedFile(path_of(ino), size, vol.extents(ext, size), None, "log", f"inode:{ino}",
-                               [f"inode and extents from the log (lsn {lsn >> 32}:{lsn & 0xFFFFFFFF})"]))
+                               [f"inode and extents from the log (lsn {lsn >> 32}:{lsn & 0xFFFFFFFF})"],
+                               times=inode_times(vol, ino)))
     for ino in vol.chunk_inodes(vol.inode_chunks()):
         if ino in done:
             continue
@@ -304,7 +318,7 @@ def deleted(vol, alloc=None) -> list[DeletedFile]:
             else:
                 notes.append("size rounded up to whole blocks (inode size cleared)")
         out.append(DeletedFile(path, size, vol.extents(ext, size), None, "inode", f"inode:{ino}", notes,
-                               assumed=assumed))
+                               assumed=assumed, times=inode_times(vol, ino, x)))
     return out
 
 

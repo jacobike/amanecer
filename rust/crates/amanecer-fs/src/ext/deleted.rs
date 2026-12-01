@@ -1,9 +1,17 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
+//! Deleted files on ext2/3/4: free inode slots, journal copies, directory-entry slack.
+//!
+//! Every block of a live directory is read for names; a block other than the first must hold a
+//! whole, consistent record chain. A deleted directory whose inode still has a block map (ext2/3)
+//! is read the same way. The ext2 driver clears the inode number of every entry it removes, and
+//! ext3/4 clear it for the first entry of a block: such a name is reported on its own (ident
+//! inode:0), as are names whose inode is free but holds no block map any more. `$Orphan/inode-N`
+//! is used only when no name names the inode.
 use super::{
     bit, budget, journal::Journal, le16, le32, mode, size, BlockMap, Volume, DIRECTORY, EXTENTS,
     HELD_LIMIT, INLINE, LIMIT, REGULAR,
 };
-use crate::recovered::{self, within_budget, Extent, Reader};
+use crate::recovered::{self, times, times::Stamp, within_budget, Extent, Reader};
 use std::{
     collections::{BTreeMap, HashMap, HashSet},
     io,
@@ -18,13 +26,21 @@ pub struct Deleted {
     pub ident: String,
     pub notes: Vec<String>,
     pub assumed: bool,
+    pub name_only: bool,
+    pub times: Vec<Stamp>,
+    pub resident_state: &'static str,
+    /// False for a name whose inode number is cleared: no size is recorded.
+    pub size_recorded: bool,
 }
 
 type DirectoryList = Vec<(u64, Vec<u8>)>;
 type Live = HashMap<u64, String>;
 type Names = HashMap<u64, Vec<(u64, String)>>;
 type Inodes = BTreeMap<u64, (Vec<u8>, Option<u32>)>;
+type Unpaired = Vec<(u64, String)>;
 const WALK_LIMIT: usize = 2_000_000;
+/// Blocks read of one deleted directory.
+const DEAD_DIRECTORY_BLOCKS: usize = 256;
 
 impl Volume {
     pub fn discover_deleted(&self, read: &mut Reader<'_>) -> io::Result<(Vec<Deleted>, Vec<u8>)> {
@@ -32,23 +48,36 @@ impl Volume {
         let (live, dirs) = self.live_dirs(read)?;
         let journal = Journal::read(self, read)?;
         let mut names = Names::new();
+        let mut unpaired = Unpaired::new();
         let mut mtimes = HashMap::new();
         let mut data = vec![0; self.block_size as usize];
         for (n, x) in dirs {
             mtimes.insert(n, timestamp(&x, 16, 136));
             for address in self.directory_blocks(read, n, &x)? {
                 read(address, &mut data)?;
-                self.slack_names(&data, &mut names);
+                self.slack_names(&data, Some(n), &mut names, &mut unpaired);
             }
         }
         for (_, copies) in &journal.blocks {
             for (_, bytes) in copies {
-                self.slack_names(bytes, &mut names);
+                self.slack_names(bytes, None, &mut names, &mut unpaired);
             }
         }
-        let cands = self.candidates(read, &live, &journal, &mut mtimes)?;
+        let mut used = InodeUse {
+            volume: self,
+            cache: HashMap::new(),
+        };
+        let (cands, dead) = self.candidates(read, &live, &journal, &mut mtimes, &mut used)?;
+        for (n, x) in dead {
+            let blocks = self.directory_blocks(read, n, &x)?;
+            for address in blocks.into_iter().take(DEAD_DIRECTORY_BLOCKS) {
+                read(address, &mut data)?;
+                self.slack_names(&data, Some(n), &mut names, &mut unpaired);
+            }
+        }
         let mut files = Vec::new();
         let mut claimed = HashSet::new();
+        let keys: HashSet<u64> = cands.keys().copied().collect();
         for (n, (inode, seq)) in cands {
             let flags = le32(&inode, 32);
             let size = size(&inode);
@@ -62,13 +91,21 @@ impl Volume {
             let mut notes = seq
                 .map(|seq| vec![format!("inode from journal transaction {seq}")])
                 .unwrap_or_default();
+            let stamps = if seq.is_none() {
+                times::ext(&inode)
+            } else {
+                self.inode(read, n)?
+                    .filter(|x| x.len() >= 128)
+                    .map_or_else(Vec::new, |x| times::ext(&x))
+            };
+            let torn = self.checksum && seq.is_none() && !self.inode_checked(n, &inode);
             let (extents, resident) = if flags & INLINE != 0 {
                 if size > 60 {
                     continue;
                 }
                 (vec![], Some(inode[40..40 + size as usize].to_vec()))
             } else {
-                if self.checksum && seq.is_none() && !self.inode_checked(n, &inode) {
+                if torn {
                     notes.push("inode checksum does not match".into());
                 }
                 if flags & EXTENTS == 0 {
@@ -86,6 +123,13 @@ impl Volume {
                 };
                 (self.extents(map, size), None)
             };
+            // Inline data is checked as a whole only by the inode checksum (metadata_csum).
+            let resident_state = match (resident.is_some(), torn) {
+                (false, _) => "",
+                (true, true) => "torn",
+                (true, false) if self.checksum && seq.is_none() => "",
+                (true, false) => "unchecked",
+            };
             files.push(Deleted {
                 path,
                 size,
@@ -95,6 +139,72 @@ impl Volume {
                 ident: format!("inode:{n}"),
                 notes,
                 assumed: false,
+                name_only: false,
+                times: stamps,
+                resident_state,
+                size_recorded: true,
+            });
+        }
+        // Names whose inode is free but holds no block map, then names with a cleared inode
+        // number.
+        let mut paths: HashSet<String> = files.iter().map(|file| file.path.clone()).collect();
+        let mut numbers: Vec<_> = names.keys().copied().collect();
+        numbers.sort_unstable();
+        for n in numbers {
+            if keys.contains(&n) || live.contains_key(&n) || n < 11 || used.check(read, n)? {
+                continue;
+            }
+            let Some(inode) = self.inode(read, n)?.filter(|x| x.len() >= 128) else {
+                continue;
+            };
+            if mode(&inode) == DIRECTORY {
+                continue;
+            }
+            for (directory, name) in &names[&n] {
+                let path = child_path(*directory, name, &live, &names);
+                if !paths.insert(path.clone()) {
+                    continue;
+                }
+                files.push(Deleted {
+                    path,
+                    size: size(&inode),
+                    extents: Vec::new(),
+                    resident: None,
+                    source: "dirent",
+                    ident: format!("inode:{n}"),
+                    notes: vec![
+                        "name from a deleted directory entry; the inode holds no block map".into(),
+                    ],
+                    assumed: false,
+                    name_only: true,
+                    times: times::ext(&inode),
+                    resident_state: "",
+                    size_recorded: true,
+                });
+            }
+        }
+        for (directory, name) in &unpaired {
+            let path = child_path(*directory, name, &live, &names);
+            if !paths.insert(path.clone()) {
+                continue;
+            }
+            files.push(Deleted {
+                path,
+                size: 0,
+                extents: Vec::new(),
+                resident: None,
+                source: "dirent",
+                ident: "inode:0".into(),
+                notes: vec![concat!(
+                    "name from a deleted directory entry whose inode number is cleared: ",
+                    "size, placement and times not recorded"
+                )
+                .into()],
+                assumed: false,
+                name_only: true,
+                times: Vec::new(),
+                resident_state: "",
+                size_recorded: false,
             });
         }
         if self.incompat & 0x40 == 0 {
@@ -162,16 +272,28 @@ impl Volume {
         Ok((live, directories))
     }
 
-    fn slack_names(&self, bytes: &[u8], names: &mut Names) {
+    /// Entries of one directory block, live and in rec_len slack, into `names` (inode -> (dir,
+    /// name)); removed entries whose inode number is cleared go to `unpaired`. A block that does
+    /// not start with "." belongs to `owner` when its record chain is whole.
+    fn slack_names(
+        &self,
+        bytes: &[u8],
+        owner: Option<u64>,
+        names: &mut Names,
+        unpaired: &mut Unpaired,
+    ) {
         let len = bytes.len();
-        if len < 24
-            || bytes[6] != 1
-            || bytes[8] != b'.'
-            || !(12..=len - 12).contains(&(le16(bytes, 4) as usize))
-        {
-            return;
-        }
-        let parent = le32(bytes, 0) as u64;
+        let dot = len >= 24
+            && bytes[6] == 1
+            && bytes[8] == b'.'
+            && (12..=len - 12).contains(&(le16(bytes, 4) as usize));
+        let parent = match (dot, owner) {
+            (true, Some(owner)) if le32(bytes, 0) as u64 != owner => return,
+            (true, _) => le32(bytes, 0) as u64,
+            (false, Some(owner)) if self.chain_ok(bytes) => owner,
+            (false, _) => return,
+        };
+        let filetype = self.incompat & 2 != 0;
         let mut p = 0;
         while p + 8 <= len {
             let inode = le32(bytes, p) as u64;
@@ -180,13 +302,19 @@ impl Volume {
             if record < 8 || p + record > len {
                 return;
             }
+            let mut named = false;
             if inode != 0 && name_len != 0 && name_len + 8 <= record {
                 let name = &bytes[p + 8..p + 8 + name_len];
                 if !matches!(name, b"." | b"..") {
                     add(names, inode, parent, name);
                 }
+            } else if inode == 0 && name_len != 0 && name_len + 8 <= record {
+                if let Some(name) = removed_name(bytes, p, name_len, filetype) {
+                    add_unpaired(unpaired, parent, name, filetype && bytes[p + 7] == 2);
+                    named = true;
+                }
             }
-            let real = if inode == 0 {
+            let real = if inode == 0 && !named {
                 0
             } else {
                 (8 + name_len).next_multiple_of(4)
@@ -202,11 +330,23 @@ impl Volume {
                     && chars != 0
                     && q + 8 + chars <= end
                     && record >= 8 + chars
-                    && (self.incompat & 2 == 0 || bytes[q + 7] <= 7)
+                    && (!filetype || bytes[q + 7] <= 7)
                 {
                     let name = &bytes[q + 8..q + 8 + chars];
                     if name.iter().all(|b| *b >= 32 && *b != b'/') {
                         add(names, ino, parent, name);
+                        q += (8 + chars).next_multiple_of(4);
+                        continue;
+                    }
+                }
+                if ino == 0
+                    && chars != 0
+                    && record >= 8 + chars
+                    && record.is_multiple_of(4)
+                    && q + record <= end
+                {
+                    if let Some(name) = removed_name(bytes, q, chars, filetype) {
+                        add_unpaired(unpaired, parent, name, filetype && bytes[q + 7] == 2);
                         q += (8 + chars).next_multiple_of(4);
                         continue;
                     }
@@ -217,13 +357,34 @@ impl Volume {
         }
     }
 
+    /// Every record of the block is well formed and the records tile it exactly.
+    fn chain_ok(&self, bytes: &[u8]) -> bool {
+        let mut p = 0;
+        while p + 8 <= bytes.len() {
+            let record = le16(bytes, p + 4) as usize;
+            if record < 8
+                || !record.is_multiple_of(4)
+                || p + record > bytes.len()
+                || 8 + bytes[p + 6] as usize > record
+                || le32(bytes, p) as u64 > self.inodes
+            {
+                return false;
+            }
+            p += record;
+        }
+        p == bytes.len()
+    }
+
+    /// Free inode slots holding a usable regular-file inode (from the table, then from journal
+    /// copies), and free directory inodes that still have a block map.
     fn candidates(
         &self,
         read: &mut Reader<'_>,
         live: &Live,
         journal: &Journal,
         mtimes: &mut HashMap<u64, f64>,
-    ) -> io::Result<Inodes> {
+        used: &mut InodeUse<'_>,
+    ) -> io::Result<(Inodes, DirectoryList)> {
         let size = self.ipg * self.inode_size as u64;
         if size > LIMIT {
             return Err(budget());
@@ -231,10 +392,7 @@ impl Volume {
         let mut table = vec![0; size as usize];
         let mut table_ids = HashSet::new();
         let mut candidates = BTreeMap::new();
-        let mut used = InodeUse {
-            volume: self,
-            cache: HashMap::new(),
-        };
+        let mut dead = DirectoryList::new();
         let mut memory = 0u64;
         for group in 0..self.groups {
             let t = self.table(group);
@@ -261,6 +419,23 @@ impl Volume {
                     return Err(budget());
                 }
                 candidates.insert(number, (inode.to_vec(), None));
+            }
+            for (i, inode) in table
+                .chunks_exact(self.inode_size)
+                .enumerate()
+                .filter(|(_, x)| x[1] & 0xf0 == 0x40)
+            {
+                let number = group * self.ipg + i as u64 + 1;
+                if number < 11 || live.contains_key(&number) || used.check(read, number)? {
+                    continue;
+                }
+                if directory_usable(inode) {
+                    memory += self.inode_size as u64;
+                    if memory > HELD_LIMIT {
+                        return Err(budget());
+                    }
+                    dead.push((number, inode.to_vec()));
+                }
             }
         }
         let per = self.block_size / self.inode_size as u64;
@@ -313,7 +488,7 @@ impl Volume {
                 }
             }
         }
-        Ok(candidates)
+        Ok((candidates, dead))
     }
 
     fn orphans(
@@ -437,6 +612,10 @@ impl Volume {
                 ident: format!("block:{n}"),
                 notes,
                 assumed: true,
+                name_only: false,
+                times: Vec::new(),
+                resident_state: "",
+                size_recorded: true,
             });
         }
         Ok(files)
@@ -470,6 +649,57 @@ impl Volume {
             return None;
         }
         Some(pointers)
+    }
+}
+
+/// A free directory inode that still has a size and a block map.
+fn directory_usable(inode: &[u8]) -> bool {
+    if inode.len() < 128 || mode(inode) != DIRECTORY || size(inode) == 0 {
+        return false;
+    }
+    let flags = le32(inode, 32);
+    if flags & INLINE != 0 {
+        return false;
+    }
+    if flags & EXTENTS != 0 {
+        let entries = le16(inode, 42);
+        let max = le16(inode, 44);
+        return le16(inode, 40) == 0xf30a
+            && entries > 0
+            && entries <= max
+            && max <= 4
+            && le16(inode, 46) <= 5;
+    }
+    inode[40..100].iter().any(|byte| *byte != 0)
+}
+
+/// The name of a removed entry at `at`, if it is one: printable bytes, valid UTF-8, a file type
+/// (or a zero high byte of the name length without the filetype feature).
+fn removed_name(bytes: &[u8], at: usize, len: usize, filetype: bool) -> Option<String> {
+    let kind = bytes[at + 7];
+    if (filetype && !(1..=7).contains(&kind)) || (!filetype && kind != 0) {
+        return None;
+    }
+    let name = &bytes[at + 8..at + 8 + len];
+    if !name.iter().all(|b| *b >= 32 && *b != b'/') {
+        return None;
+    }
+    std::str::from_utf8(name).ok().map(str::to_owned)
+}
+
+/// A cleared entry names a file unless its file type says it was a directory.
+fn add_unpaired(unpaired: &mut Unpaired, directory: u64, name: String, is_directory: bool) {
+    if !is_directory && !unpaired.iter().any(|(d, n)| *d == directory && *n == name) {
+        unpaired.push((directory, name));
+    }
+}
+
+/// The path of `name` in directory `directory`.
+fn child_path(directory: u64, name: &str, live: &Live, names: &Names) -> String {
+    if directory == 2 {
+        format!("/{name}")
+    } else {
+        format!("{}/{name}", path_of(directory, None, live, names, 1))
     }
 }
 

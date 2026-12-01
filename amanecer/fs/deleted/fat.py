@@ -17,13 +17,16 @@ present and has the right length, else contiguity is assumed.
 Deleted subdirectories are searched as well (their clusters assumed contiguous, up to 64). On
 FAT12/16 the root directory is the fixed region before cluster 2, searched like any directory.
 Allocation now: FAT12/16/32 entries != 0; exFAT allocation bitmap.
+
+Timestamps come from the short entry (FAT12/16/32: local time, no offset recorded) or the file directory
+entry (exFAT: local time with a UTC offset that counts only when its valid bit is set).
 """
 from __future__ import annotations
 
 import struct
 
 from ..fat import _u, entry_set_checksum, lfn_checksum
-from . import Allocation, DeletedFile
+from . import Allocation, DeletedFile, times as T
 
 
 def allocation(vol) -> Allocation:
@@ -58,7 +61,7 @@ def _dir_data(vol, first, size, contiguous, max_clusters=1 << 16):
 
 
 def _fat32_deleted(data, first_cluster):
-    """(name, attr, first cluster, size, long name verified) per deleted short entry."""
+    """(name, attr, first cluster, size, long name verified, short entry) per deleted short entry."""
     lfn = []
     for p in range(0, len(data) - 31, 32):
         e = data[p:p + 32]
@@ -91,12 +94,12 @@ def _fat32_deleted(data, first_cluster):
                 ext = ext.lower()
             name = (base + (b"." + ext if ext else b"")).decode("latin-1")
         lfn = []
-        yield name, e[11], first_cluster(e), _u("<I", e, 28), verified
+        yield name, e[11], first_cluster(e), _u("<I", e, 28), verified, e
 
 
 def _exfat_deleted(data):
-    """(name, is_dir, first cluster, size, contiguous) per deleted entry set whose checksum holds
-    with the InUse bits restored."""
+    """(name, is_dir, first cluster, size, contiguous, file entry) per deleted entry set whose
+    checksum holds with the InUse bits restored. NameLength counts UTF-16 code units."""
     p = 0
     while p + 32 <= len(data):
         t = data[p]
@@ -112,8 +115,9 @@ def _exfat_deleted(data):
                     st = raw[32:64]
                     nl = st[3]
                     name = b"".join(raw[32 * k + 2:32 * k + 32] for k in range(2, n + 1)
-                                    if raw[32 * k] == 0xC1).decode("utf-16-le", "replace")[:nl]
-                    yield name, bool(_u("<H", raw, 4) & 0x10), _u("<I", st, 20), _u("<Q", st, 24), bool(st[1] & 2)
+                                    if raw[32 * k] == 0xC1)[:2 * nl].decode("utf-16-le", "replace")
+                    yield (name, bool(_u("<H", raw, 4) & 0x10), _u("<I", st, 20), _u("<Q", st, 24), bool(st[1] & 2),
+                           bytes(raw[:32]))
                     p += 32 * (n + 1)
                     continue
         p += 32
@@ -129,10 +133,10 @@ def deleted(vol, alloc=None) -> list[DeletedFile]:
             continue
         data = _dir_data(vol, fc, sz, cg or was_deleted, 64 if was_deleted else 1 << 16)
         if vol.kind != "exfat":
-            ents = ((n, bool(a & 0x10), c, s, False, v) for n, a, c, s, v in _fat32_deleted(data, vol.first_cluster))
+            ents = ((n, bool(a & 0x10), c, s, False, v, T.fat32(e)) for n, a, c, s, v, e in _fat32_deleted(data, vol.first_cluster))
         else:
-            ents = ((n, d, c, s, g, True) for n, d, c, s, g in _exfat_deleted(data))
-        for name, is_dir, first, size, contig, verified in ents:
+            ents = ((n, d, c, s, g, True, T.exfat(e)) for n, d, c, s, g, e in _exfat_deleted(data))
+        for name, is_dir, first, size, contig, verified, stamps in ents:
             p = f"{path}/{name}"
             if is_dir:
                 if first not in seen and 2 <= first < vol.nclusters + 2:
@@ -145,7 +149,7 @@ def deleted(vol, alloc=None) -> list[DeletedFile]:
             n = -(-size // vol.cluster)
             if not first or not size:
                 out.append(DeletedFile(p, size, [], None, "dirent", f"cluster:{first}",
-                                       notes, name_only=bool(size)))
+                                       notes, name_only=bool(size), times=stamps))
                 continue
             if contig:
                 cl = list(range(first, min(first + n, vol.nclusters + 2)))
@@ -160,5 +164,5 @@ def deleted(vol, alloc=None) -> list[DeletedFile]:
                         assumed = True
                         notes.append("clusters assumed contiguous (FAT chain freed)")
             out.append(DeletedFile(p, size, vol.extents_of(cl, size), None, "dirent", f"cluster:{first}", notes,
-                                   assumed=assumed))
+                                   assumed=assumed, times=stamps))
     return out

@@ -46,7 +46,8 @@ fn csv_field(output: &mut impl Write, field: &str) -> io::Result<()> {
 #[derive(Serialize)]
 pub struct DeletedRow {
     pub path: String,
-    pub size: u64,
+    /// None when the file system records no size for the entry.
+    pub size: Option<u64>,
     pub located: f64,
     pub overwritten: f64,
     pub checks_failed: Vec<String>,
@@ -55,6 +56,84 @@ pub struct DeletedRow {
     pub ident: String,
     pub assumed: bool,
     pub notes: Vec<String>,
+    pub block_size: Option<u64>,
+    pub extents: Vec<PlacedExtent>,
+    pub times: Vec<super::times::Stamp>,
+}
+
+/// One range of a deleted file: where it lies on the volume (bytes from the volume start) and
+/// in the file system's address unit. All four placement fields are null for a range with no
+/// recorded location.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize)]
+pub struct PlacedExtent {
+    pub file_offset: u64,
+    pub length: u64,
+    pub volume_offset: Option<i128>,
+    pub first_block: Option<i128>,
+    pub block_count: Option<i128>,
+}
+
+/// The located and unlocated ranges of a file's size, in file order as recorded.
+pub fn placement(extents: &[super::Extent], size: u64, base: u64, unit: u64) -> Vec<PlacedExtent> {
+    let unit = i128::from(unit.max(1));
+    extents
+        .iter()
+        .filter_map(|&(start, length, source)| {
+            let length = length.min(size.checked_sub(start)?);
+            if length == 0 {
+                return None;
+            }
+            let Some(source) = source else {
+                return Some(PlacedExtent {
+                    file_offset: start,
+                    length,
+                    volume_offset: None,
+                    first_block: None,
+                    block_count: None,
+                });
+            };
+            let offset = i128::from(source) - i128::from(base);
+            let first = offset.div_euclid(unit);
+            Some(PlacedExtent {
+                file_offset: start,
+                length,
+                volume_offset: Some(offset),
+                first_block: Some(first),
+                block_count: Some((offset + i128::from(length) - 1).div_euclid(unit) - first + 1),
+            })
+        })
+        .collect()
+}
+
+/// The CSV's blocks and extents columns: block ranges "first-last" and "volume_offset:length"
+/// pairs, space-separated; an unlocated range is "-:length" and has no blocks.
+pub fn csv_placement(extents: &[PlacedExtent]) -> (String, String) {
+    let mut blocks = Vec::new();
+    let mut spans = Vec::new();
+    for extent in extents {
+        match (extent.volume_offset, extent.first_block, extent.block_count) {
+            (Some(offset), Some(first), Some(count)) => {
+                let last = first + count - 1;
+                blocks.push(if last == first {
+                    first.to_string()
+                } else {
+                    format!("{first}-{last}")
+                });
+                spans.push(format!("{offset}:{}", extent.length));
+            }
+            _ => spans.push(format!("-:{}", extent.length)),
+        }
+    }
+    (blocks.join(" "), spans.join(" "))
+}
+
+/// The value of the first timestamp entry for `field`, or empty.
+pub fn csv_time(times: &[super::times::Stamp], field: &str) -> String {
+    times
+        .iter()
+        .find(|stamp| stamp.field == field)
+        .and_then(|stamp| stamp.value.clone())
+        .unwrap_or_default()
 }
 
 pub fn write_deleted_json(

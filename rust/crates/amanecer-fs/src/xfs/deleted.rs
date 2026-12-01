@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 use super::{be16, be32, be64, invalid, log::Log, mode, Volume, HELD_LIMIT};
-use crate::recovered::{self, Extent, Reader};
+use crate::recovered::{self, times, times::Stamp, Extent, Reader};
 use std::{
     collections::{HashMap, HashSet},
     io,
@@ -14,6 +14,7 @@ pub struct Deleted {
     pub ident: String,
     pub notes: Vec<String>,
     pub assumed: bool,
+    pub times: Vec<Stamp>,
 }
 
 type Paths = HashMap<u64, String>;
@@ -54,6 +55,7 @@ impl Volume {
             if !done.insert(id) {
                 continue;
             }
+            let stamps = self.inode_times(read, id, None)?;
             files.push(Deleted {
                 path: path(id),
                 size,
@@ -66,6 +68,7 @@ impl Volume {
                     lsn as u32
                 )],
                 assumed: false,
+                times: stamps,
             });
         }
         let mut chunks = Vec::new();
@@ -131,6 +134,7 @@ impl Volume {
                     ident: format!("inode:{id}"),
                     notes,
                     assumed,
+                    times: self.inode_times(read, id, Some(&inode))?,
                 });
             }
         }
@@ -193,6 +197,32 @@ impl Volume {
             }
         }
         Ok((paths, names))
+    }
+
+    /// Timestamps of inode `id` as its slot holds them now (the freed inode keeps them).
+    fn inode_times(
+        &self,
+        read: &mut Reader<'_>,
+        id: u64,
+        inode: Option<&[u8]>,
+    ) -> io::Result<Vec<Stamp>> {
+        let slot = match inode {
+            Some(inode) => Some(inode.to_vec()),
+            None => self.inode(read, id)?,
+        };
+        Ok(match slot {
+            Some(inode) => times::xfs(&inode, self.v5),
+            None => ["created", "modified", "changed", "accessed"]
+                .into_iter()
+                .map(|field| {
+                    times::absent(
+                        "inode",
+                        field,
+                        "not recorded: the inode slot holds no inode core",
+                    )
+                })
+                .collect(),
+        })
     }
 
     fn free_names(&self, id: u64, bytes: &[u8], names: &mut Names) {

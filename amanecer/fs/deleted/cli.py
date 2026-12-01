@@ -7,7 +7,7 @@ import json
 import os
 
 from ...core.image import Image, add_image_arg
-from . import extract, scan, verdicts, write_report
+from . import extract, layout, scan, verdicts, write_report
 
 
 def counts(vds):
@@ -25,7 +25,7 @@ def volume_outputs(vread, vo, outdir, do_extract=True, log=print):
     except ValueError as e:
         log(f"   volume {vo:#x}: {e}")
         return []
-    vds = verdicts(vread, files, alloc)
+    vds = verdicts(vread, files, alloc, layout(vol))
     write_report(os.path.join(outdir, f"deleted-{vo:x}.csv"), vds)
     log(f"   volume {vo:#x} ({vol.kind}): {len(vds)} deleted entries {counts(vds)}"
         + ("" if alloc is not None else "; no trustworthy allocation map, overwrites not detected"))
@@ -35,13 +35,18 @@ def volume_outputs(vread, vo, outdir, do_extract=True, log=print):
     return vds
 
 
+def _row(row):
+    *head, block_size, extents, times = row.values()
+    return tuple(head), block_size, [tuple(e.values()) for e in extents], [tuple(t.values()) for t in times]
+
+
 def write_inventory(path, volumes):
     encoded = None
     if os.environ.get("AMANECER_IMPL") == "rust" and os.environ.get("AMANECER_NATIVE") != "0":
         try:
             from amanecer_engine import deleted_inventory_json
             encoded = deleted_inventory_json([
-                (volume, [tuple(row.values()) for row in rows]) for volume, rows in volumes.items()
+                (volume, [_row(row) for row in rows]) for volume, rows in volumes.items()
             ])
         except (ImportError, OverflowError, UnicodeEncodeError):
             pass

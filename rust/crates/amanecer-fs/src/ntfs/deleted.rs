@@ -1,9 +1,16 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 //! Deleted FILE records and names found in NTFS directory index slack.
+//!
+//! Resident content is the record's own bytes, so the record is its evidence: a record whose
+//! update sequence does not match in every sector was not written whole ("torn"), and one that
+//! the $MFT bitmap marks in use again while its in-use flag is clear is being reused by another
+//! file ("reallocated"). Timestamps: the four of $STANDARD_INFORMATION and the four of the
+//! $FILE_NAME the name comes from (for index slack, the copy in the index entry).
 
 use super::{
     fixups, parse_record, u16_at, u32_at, u64_at, utf16_lossy, utf16_units, Attribute, Record,
 };
+use crate::recovered::times::{self, Stamp};
 use std::{
     collections::{BTreeMap, HashMap, HashSet},
     io,
@@ -31,6 +38,8 @@ pub struct Deleted {
     pub resident: Option<Vec<u8>>,
     pub notes: Vec<String>,
     pub name_only: bool,
+    pub times: Vec<Stamp>,
+    pub resident_state: &'static str,
 }
 
 pub fn discover(
@@ -100,6 +109,16 @@ pub fn discover(
             file.notes
                 .push("record torn (update sequence mismatch)".into());
         }
+        file.times = record_times(record, name);
+        if file.resident.is_some() {
+            file.resident_state = if record.torn {
+                "torn"
+            } else if bitmap.is_some_and(|bitmap| super::volume::bit(bitmap, number)) {
+                "reallocated"
+            } else {
+                ""
+            };
+        }
         seen.insert((number, name.text.clone()));
         paths.insert(file.path.clone());
         out.push(file);
@@ -133,7 +152,7 @@ pub fn discover(
                 let mut at = (0x18 + u32_at(&block, 0x1c) as u64).next_multiple_of(8);
                 let end = (0x18 + u64::from(u32_at(&block, 0x20))).min(block.len() as u64);
                 while at + 82 <= end {
-                    let Some((reference, sequence, name, size, consumed)) =
+                    let Some((reference, sequence, name, size, consumed, stamps)) =
                         index_entry(&block, at as usize, number)
                     else {
                         at += 8;
@@ -162,6 +181,8 @@ pub fn discover(
                                 "name from $I30 index slack; MFT record reused or gone".into()
                             ],
                             name_only: true,
+                            times: stamps,
+                            resident_state: "",
                         });
                     }
                 }
@@ -229,6 +250,31 @@ pub(super) struct Name {
     pub sequence: u16,
     pub namespace: u8,
     pub text: String,
+    pub times: Vec<Stamp>,
+}
+
+/// $STANDARD_INFORMATION times of the record, then those of its $FILE_NAME `name`.
+fn record_times(record: &Record, name: &Name) -> Vec<Stamp> {
+    let source = "$STANDARD_INFORMATION";
+    let mut out = match record
+        .attributes
+        .iter()
+        .find(|attr| attr.kind == 0x10 && attr.resident)
+    {
+        Some(attr) => times::ntfs(source, &attr.value, 0),
+        None => times::NTFS_FIELDS
+            .iter()
+            .map(|field| {
+                times::absent(
+                    source,
+                    field,
+                    "not recorded: no $STANDARD_INFORMATION attribute",
+                )
+            })
+            .collect(),
+    };
+    out.extend(name.times.iter().cloned());
+    out
 }
 
 pub(super) fn names(record: &Record) -> Vec<Name> {
@@ -247,6 +293,7 @@ pub(super) fn names(record: &Record) -> Vec<Name> {
                 sequence: (reference >> 48) as u16,
                 namespace: bytes[65],
                 text: utf16_lossy(&bytes[66..end]),
+                times: times::ntfs("$FILE_NAME", bytes, 8),
             })
         })
         .collect()
@@ -312,6 +359,8 @@ fn file_data(number: u64, attrs: &[&Attribute], layout: &Geometry) -> Option<Del
         resident: None,
         notes: Vec::new(),
         name_only: false,
+        times: Vec::new(),
+        resident_state: "",
     };
     let Some(first) = attrs
         .iter()
@@ -356,7 +405,9 @@ fn file_data(number: u64, attrs: &[&Attribute], layout: &Geometry) -> Option<Del
     Some(file)
 }
 
-fn index_entry(block: &[u8], at: usize, parent: u64) -> Option<(u64, u16, String, u64, usize)> {
+type IndexEntry = (u64, u16, String, u64, usize, Vec<Stamp>);
+
+fn index_entry(block: &[u8], at: usize, parent: u64) -> Option<IndexEntry> {
     let key_length = usize::from(u16_at(block, at + 10));
     let key = block.get(at + 16..at + 16 + key_length)?;
     if key.len() < 66 || u64_at(key, 0) & MFT_REF_MASK != parent || key[65] > 3 {
@@ -388,6 +439,7 @@ fn index_entry(block: &[u8], at: usize, parent: u64) -> Option<(u64, u16, String
         name,
         u64_at(key, 48),
         consumed,
+        times::ntfs("$FILE_NAME", key, 8),
     ))
 }
 
@@ -468,6 +520,74 @@ mod tests {
     fn deleted(number: u32, text: &str, pairs: &[u8]) -> (u32, Vec<u8>) {
         let data = nonresident(AT_DATA, "", 0, 8192, pairs, 0, 0);
         (number, record(number, 0, 0, &[name(text), data]))
+    }
+
+    /// A deleted record holding `$STANDARD_INFORMATION`, a name in the root and resident data.
+    fn resident_file(number: u32, text: &str, data: &[u8]) -> (u32, Vec<u8>) {
+        let mut times = Vec::new();
+        for k in 0..4u64 {
+            times.extend((129_650_853_963_898_090 + k).to_le_bytes());
+        }
+        times.extend([0; 16]);
+        let standard = resident(0x10, "", &times);
+        (
+            number,
+            record(
+                number,
+                0,
+                0,
+                &[standard, name(text), resident(AT_DATA, "", data)],
+            ),
+        )
+    }
+
+    #[test]
+    fn resident_records_say_whether_they_were_written_whole_and_are_still_free() {
+        // $MFT's bitmap marks records 0-15 and 17 in use; record 17's own flag is clear.
+        let mft = record(
+            0,
+            1,
+            0,
+            &[mft_data(), resident(AT_BITMAP, "", &[0xff, 0xff, 0x02, 0])],
+        );
+        let mut torn = resident_file(18, "ledger.txt", b"three");
+        torn.1[510] ^= 1;
+        let disk = volume(
+            &boot(2048, 4, 2),
+            &[
+                (0, mft),
+                resident_file(16, "\u{5317}\u{4eac}.txt", b"alpha"),
+                resident_file(17, "\u{20b9f}\u{1f9e9}.txt", b"beta"),
+                torn,
+            ],
+        );
+        let mut read = read(&disk);
+        let opened = Volume::open(&mut read, 0).unwrap();
+        let files = opened.discover_deleted(&mut read).unwrap();
+        let found: Vec<_> = files
+            .iter()
+            .map(|file| (file.path.as_str(), file.resident_state))
+            .collect();
+        assert_eq!(
+            found,
+            [
+                ("/\u{5317}\u{4eac}.txt", ""),
+                ("/\u{20b9f}\u{1f9e9}.txt", "reallocated"),
+                ("/ledger.txt", "torn"),
+            ]
+        );
+        let times = &files[0].times;
+        assert_eq!(times.len(), 8);
+        assert_eq!(
+            (times[1].source.as_str(), times[1].field.as_str()),
+            ("$STANDARD_INFORMATION", "modified")
+        );
+        assert_eq!(
+            times[1].value.as_deref(),
+            Some("2011-11-06T20:36:36.3898091Z")
+        );
+        assert_eq!(times[4].source, "$FILE_NAME");
+        assert_eq!(times[4].note.as_deref(), Some("not set (0)"));
     }
 
     #[test]

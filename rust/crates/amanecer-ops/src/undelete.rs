@@ -7,6 +7,7 @@ use amanecer_fs::{
     recovered::{
         self, paths,
         report::{self, DeletedRow},
+        times::Stamp,
         verdict,
     },
     refs, xfs,
@@ -385,6 +386,9 @@ struct Candidate {
     notes: Vec<String>,
     name_only: bool,
     assumed: bool,
+    times: Vec<Stamp>,
+    resident_state: &'static str,
+    size_recorded: bool,
 }
 
 struct Inventory {
@@ -461,7 +465,9 @@ fn scan(
     image_len: u64,
     read: &mut impl FnMut(u64, &mut [u8]) -> io::Result<()>,
 ) -> io::Result<Inventory> {
-    let (files, bitmap): (Vec<_>, _) = if kind == "ntfs" {
+    // Block numbers count from the volume start in the unit TSK's istat reports: a sector on
+    // FAT32 and exFAT, a block on ext and XFS, a cluster on NTFS and ReFS.
+    let (files, bitmap, (base, unit)): (Vec<_>, _, _) = if kind == "ntfs" {
         let volume = Volume::open(read, offset)?;
         let allocation = volume
             .allocation(read)?
@@ -479,9 +485,12 @@ fn scan(
                 notes: file.notes,
                 name_only: file.name_only,
                 assumed: false,
+                times: file.times,
+                resident_state: file.resident_state,
+                size_recorded: true,
             })
             .collect();
-        (files, allocation)
+        (files, allocation, (offset, volume.layout.cluster))
     } else if kind == "ext4" {
         let volume = ext::Volume::open(read, offset)?;
         let (files, bitmap) = volume.discover_deleted(read)?;
@@ -495,13 +504,17 @@ fn scan(
                 source: file.source,
                 ident: file.ident,
                 notes: file.notes,
-                name_only: false,
+                name_only: file.name_only,
                 assumed: file.assumed,
+                times: file.times,
+                resident_state: file.resident_state,
+                size_recorded: file.size_recorded,
             })
             .collect();
         (
             files,
             Some((offset, volume.block_size, volume.blocks, bitmap)),
+            (offset, volume.block_size),
         )
     } else if kind == "xfs" {
         let volume = xfs::Volume::open(read, offset)?;
@@ -518,11 +531,15 @@ fn scan(
                 notes: file.notes,
                 name_only: false,
                 assumed: file.assumed,
+                times: file.times,
+                resident_state: "",
+                size_recorded: true,
             })
             .collect();
         (
             files,
             Some((volume.base, volume.unit, volume.units, bitmap)),
+            (volume.base, volume.unit),
         )
     } else if kind == "refs" {
         let volume = refs::Volume::open(read, offset, image_len)?;
@@ -539,11 +556,15 @@ fn scan(
                 notes: file.notes,
                 name_only: false,
                 assumed: false,
+                times: Vec::new(),
+                resident_state: "",
+                size_recorded: true,
             })
             .collect();
         (
             files,
             bitmap.map(|bits| (offset, volume.unit, volume.units, bits)),
+            (offset, volume.unit),
         )
     } else {
         let volume = fat::Volume::open(read, offset)?;
@@ -560,6 +581,9 @@ fn scan(
                 notes: file.notes,
                 name_only: file.name_only,
                 assumed: file.assumed,
+                times: file.times,
+                resident_state: "",
+                size_recorded: true,
             })
             .collect();
         (
@@ -570,6 +594,7 @@ fn scan(
                 volume.units.into(),
                 bitmap,
             )),
+            (offset, volume.sector),
         )
     };
     let allocation = bitmap
@@ -589,6 +614,7 @@ fn scan(
                 size: file.size,
                 extents: &file.extents,
                 resident_len: file.resident.as_ref().map(|bytes| bytes.len() as u64),
+                resident_state: file.resident_state,
                 assumed: file.assumed,
                 name_only: file.name_only,
             },
@@ -597,7 +623,7 @@ fn scan(
         let round = |x| format!("{x:.4}").parse().expect("formatted number");
         rows.push(DeletedRow {
             path: file.path.clone(),
-            size: file.size,
+            size: file.size_recorded.then_some(file.size),
             located: round(result.located),
             overwritten: round(result.overwritten),
             checks_failed: result.failed.into_iter().map(str::to_owned).collect(),
@@ -606,6 +632,9 @@ fn scan(
             ident: file.ident.clone(),
             assumed: file.assumed,
             notes: file.notes.clone(),
+            block_size: Some(unit),
+            extents: report::placement(&file.extents, file.size, base, unit),
+            times: file.times.clone(),
         });
     }
     Ok(Inventory {
@@ -629,14 +658,23 @@ fn write_csv(file: File, rows: &[DeletedRow]) -> io::Result<()> {
         "id",
         "placement_assumed",
         "notes",
+        "block_size",
+        "blocks",
+        "extents",
+        "created",
+        "modified",
+        "changed",
+        "accessed",
+        "deleted",
     ];
     report::write_csv(&mut file, [header])?;
     report::write_csv(
         &mut file,
         rows.iter().map(|v| {
+            let (blocks, extents) = report::csv_placement(&v.extents);
             [
                 v.path.clone(),
-                v.size.to_string(),
+                v.size.map_or_else(String::new, |size| size.to_string()),
                 v.status.clone(),
                 json!(v.located).to_string(),
                 json!(v.overwritten).to_string(),
@@ -645,6 +683,15 @@ fn write_csv(file: File, rows: &[DeletedRow]) -> io::Result<()> {
                 v.ident.clone(),
                 u8::from(v.assumed).to_string(),
                 v.notes.join("; "),
+                v.block_size
+                    .map_or_else(String::new, |unit| unit.to_string()),
+                blocks,
+                extents,
+                report::csv_time(&v.times, "created"),
+                report::csv_time(&v.times, "modified"),
+                report::csv_time(&v.times, "changed"),
+                report::csv_time(&v.times, "accessed"),
+                report::csv_time(&v.times, "deleted"),
             ]
         }),
     )?;

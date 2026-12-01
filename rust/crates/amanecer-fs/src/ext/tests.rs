@@ -299,3 +299,127 @@ fn geometry_messages_follow_the_reference() {
         Some("implausible group count")
     );
 }
+
+/// One directory entry: inode, record length, file type (1 file, 2 directory), name.
+fn entry(inode: u32, record: u16, kind: u8, name: &str) -> Vec<u8> {
+    let mut bytes = vec![0u8; usize::from(record)];
+    le32(&mut bytes, 0, inode);
+    le16(&mut bytes, 4, record);
+    bytes[6] = name.len() as u8;
+    bytes[7] = kind;
+    bytes[8..8 + name.len()].copy_from_slice(name.as_bytes());
+    bytes
+}
+
+fn block_map(blocks: &[u32]) -> [u8; 60] {
+    let mut map = [0u8; 60];
+    for (i, block) in blocks.iter().enumerate() {
+        le32(&mut map, 4 * i, *block);
+    }
+    map
+}
+
+fn timed(mode: u16, size: u64, map: &[u8]) -> [u8; 128] {
+    let mut inode = inode(mode, size, 0, map);
+    le32(&mut inode, 8, 915_235_200); // accessed 1999-01-02
+    le32(&mut inode, 12, 1_318_183_979); // changed
+    le32(&mut inode, 16, 951_847_980); // modified
+    le32(&mut inode, 20, 1_318_183_979); // deleted
+    inode
+}
+
+/// An ext2 volume after the ext2 driver removed files: entries merged into the previous
+/// entry's rec_len (inode numbers kept or cleared), a second root block whose only entry has
+/// its inode number cleared, a deleted directory whose block map survives, a free inode with
+/// its block map (named in slack), one with it cleared, and one that no name refers to.
+fn removed_names_disk() -> Sparse {
+    const SIZE: u64 = 4096;
+    let mut disk = disk(2, 1000);
+    let mut descriptor = [0u8; 32];
+    le32(&mut descriptor, 0, 22); // block bitmap
+    le32(&mut descriptor, 4, 21); // inode bitmap
+    le32(&mut descriptor, 8, TABLE as u32);
+    disk.put(SIZE, &descriptor);
+    disk.put(21 * SIZE, &[0xff, 0x0f]); // inodes 1-12 in use
+    disk.put(22 * SIZE, &[0xff; 5]); // blocks 0-39 in use
+    let root_map = block_map(&[30, 31]);
+    put_inode(
+        &mut disk,
+        SIZE,
+        ROOT,
+        &inode(0x41ed, 2 * SIZE, 0, &root_map),
+    );
+    put_inode(&mut disk, SIZE, 12, &inode(0x81a4, 5, 0, &block_map(&[33])));
+    put_inode(&mut disk, SIZE, 13, &timed(0x81a4, 100, &block_map(&[40])));
+    put_inode(&mut disk, SIZE, 14, &timed(0x81a4, 0, &[]));
+    put_inode(&mut disk, SIZE, 15, &timed(0x41ed, SIZE, &block_map(&[50])));
+    put_inode(&mut disk, SIZE, 16, &timed(0x81a4, 50, &block_map(&[60])));
+    let root = [
+        entry(2, 12, 2, "."),
+        entry(2, 12, 2, ".."),
+        entry(12, 16, 1, "keep.txt"),
+        entry(13, 16, 1, "alpha"),
+        entry(14, 16, 1, "ledger"),
+        entry(0, 20, 1, "Gef\u{e4}\u{df}.txt"),
+        entry(0, 20, 1, "\u{5317}\u{4eac}.txt"),
+        entry(0, 16, 2, "Orion"),
+        entry(15, 12, 2, "dead"),
+    ]
+    .concat();
+    let mut block = vec![0u8; SIZE as usize];
+    block[..root.len()].copy_from_slice(&root);
+    le16(&mut block, 28, (SIZE - 24) as u16); // keep.txt spans the rest of the block
+    disk.put(30 * SIZE, &block);
+    disk.put(
+        31 * SIZE,
+        &entry(0, SIZE as u16, 1, "\u{447}\u{430}\u{439}.txt"),
+    );
+    disk.put(33 * SIZE, b"keep\n");
+    let mut dead = [entry(15, 12, 2, "."), entry(2, 12, 2, "..")].concat();
+    dead.extend(entry(0, (SIZE - 24) as u16, 1, "\u{c11c}\u{c6b8}.txt"));
+    disk.put(50 * SIZE, &dead);
+    disk.put(40 * SIZE, &[b'a'; 100]);
+    disk.put(60 * SIZE, &[b'b'; 50]);
+    disk
+}
+
+#[test]
+fn names_are_recovered_from_removed_directory_entries() {
+    let disk = removed_names_disk();
+    let mut read = |offset: u64, out: &mut [u8]| disk.read(offset, out);
+    let volume = Volume::open(&mut read, 0).unwrap();
+    let (files, _) = volume.discover_deleted(&mut read).unwrap();
+    let found: Vec<_> = files
+        .iter()
+        .map(|file| {
+            (
+                file.path.as_str(),
+                file.ident.as_str(),
+                file.size,
+                file.name_only,
+            )
+        })
+        .collect();
+    assert_eq!(
+        found,
+        [
+            ("/alpha", "inode:13", 100, false),
+            ("$Orphan/inode-16", "inode:16", 50, false),
+            ("/ledger", "inode:14", 0, true),
+            ("/Gef\u{e4}\u{df}.txt", "inode:0", 0, true),
+            ("/\u{5317}\u{4eac}.txt", "inode:0", 0, true),
+            ("/\u{447}\u{430}\u{439}.txt", "inode:0", 0, true),
+            ("/dead/\u{c11c}\u{c6b8}.txt", "inode:0", 0, true),
+        ]
+    );
+    assert_eq!(files[0].extents, [(0, 100, Some(40 * 4096))]);
+    let modified = files[2].times.iter().find(|t| t.field == "modified");
+    let modified = modified.unwrap();
+    assert_eq!(modified.value.as_deref(), Some("2000-02-29T18:13:00Z"));
+    assert_eq!(modified.raw.as_deref(), Some("2c0cbc38"));
+    assert_eq!(
+        files[2].times[0].note.as_deref(),
+        Some("not recorded: the inode has no creation-time field")
+    );
+    assert!(files[3].times.is_empty());
+}
