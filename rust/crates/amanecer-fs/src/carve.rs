@@ -2,8 +2,10 @@
 //! Signature carving over a concatenation of disjoint input ranges.
 
 mod movie;
+mod pngfrag;
 mod ranges;
 mod validate;
+mod zipfrag;
 
 use amanecer_io::ByteSource;
 pub use ranges::{guest_unallocated, unallocated, SearchRanges};
@@ -358,6 +360,7 @@ fn embedded(
     Ok(out)
 }
 
+#[allow(clippy::too_many_arguments)]
 fn bifragment(
     stream: &mut Stream<'_>,
     sig: Signature,
@@ -366,6 +369,7 @@ fn bifragment(
     unit: u64,
     max_gap: u64,
     embedded: &[(u64, u64)],
+    blind: bool,
 ) -> io::Result<Option<Join>> {
     let lo = start.saturating_add(verdict.good.max(1)) / unit * unit;
     let hi = start
@@ -414,7 +418,9 @@ fn bifragment(
         .into_iter()
         .chain((1..=aligned_gaps).map(|gap| gap * alignment * unit))
         .flat_map(|gap| aligned_splits.iter().map(move |&split| (split, gap, false)));
-    let mut variants: Box<dyn Iterator<Item = (u64, u64, bool)>> = if unit < 4096 {
+    let mut variants: Box<dyn Iterator<Item = (u64, u64, bool)>> = if !blind {
+        Box::new(embedded)
+    } else if unit < 4096 {
         Box::new(
             embedded
                 .chain(preferred)
@@ -457,6 +463,14 @@ fn bifragment(
         }
     }
     Ok(None)
+}
+
+/// False when the JPEG's header declares no restart interval (T.81 B.2.4.4): it holds no RST
+/// markers, so `jpeg_join` has nothing to confirm a join with.
+fn restarts(stream: &mut Stream<'_>, start: u64) -> io::Result<bool> {
+    let mut head = vec![0; 1 << 18];
+    let n = stream.read(start, &mut head)?;
+    Ok(validate::restart_interval(&head[..n]).is_none_or(|interval| interval != 0))
 }
 
 fn min_gap(stream: &Stream<'_>, start: u64, unit: u64, max_gap: u64) -> u64 {
@@ -575,14 +589,28 @@ pub fn carve(
     let mut out = Vec::new();
     let (mut claimed, mut soft) = (0, false);
     let mut cache = HashMap::new();
+    let mut indexes = Rebuild::default();
+    let mut held = Held::default();
+    // The file holding the claim: family and stream start.
+    let (mut claim_by, mut claim_start) = ("", 0);
     for &(start, i) in &candidates {
-        if start < claimed && !(soft && start % 512 == 0 && claimed - start < 512) {
+        let inside = start < claimed && !(soft && start % 512 == 0 && claimed - start < 512);
+        if inside && !(CUT_BY_NESTED.contains(&claim_by) && start % 512 == 0) {
+            continue;
+        }
+        if held.covers(start) {
             continue;
         }
         let sig = signatures[i];
         let Some(mut verdict) = candidate(&mut stream, sig, start)? else {
             continue;
         };
+        if inside {
+            if !verdict.level.verified() || verdict.length == 0 {
+                continue;
+            }
+            cut(&stream, &mut out, claim_start, start);
+        }
         let offset = stream.origin(start);
         if verdict.level == Level::Handoff {
             out.push(Carved {
@@ -596,8 +624,33 @@ pub fn carve(
             });
             continue;
         }
+        let media = verdict.level == Level::Structure && matches!(sig.name, "qt" | "bmff");
+        let media = media
+            && if let Some((good, fail)) = movie::unplaced(&mut stream, start, verdict.length)? {
+                let mut metadata = std::mem::take(&mut verdict.metadata);
+                metadata.push(("_media", true.into()));
+                verdict = Verdict {
+                    length: 0,
+                    level: Level::Partial,
+                    kind: verdict.kind,
+                    metadata,
+                    good,
+                    fail,
+                };
+                true
+            } else {
+                false
+            };
         let limit = sig.limit.min(stream.size - start);
         let mut mapping = vec![(0, start)];
+        if verdict.level == Level::Partial && fragments && matches!(sig.name, "zip" | "png") {
+            if let Some(join) = rebuilt(&mut stream, start, sig, &mut indexes)? {
+                verdict = join.verdict;
+                mapping = join.pieces;
+                let note = pieces_note(&stream, &mapping);
+                verdict.metadata.push(("fragments", note.into()));
+            }
+        }
         if verdict.level == Level::Partial
             && fragments
             && sig.fragments
@@ -615,20 +668,31 @@ pub fn carve(
             } else {
                 Vec::new()
             };
-            let join = bifragment(&mut stream, sig, start, &verdict, cluster, max_gap, &hints)?;
-            let join = if join.is_none() && matches!(sig.name, "png" | "flv" | "zip" | "jpeg") {
-                multifragment(
-                    &mut stream,
-                    sig,
-                    start,
-                    verdict.good,
-                    verdict.fail,
-                    cluster,
-                    max_gap,
-                )?
-            } else {
-                join
-            };
+            let blind = sig.name != "jpeg" || restarts(&mut stream, start)?;
+            let join = bifragment(
+                &mut stream,
+                sig,
+                start,
+                &verdict,
+                cluster,
+                max_gap,
+                &hints,
+                blind,
+            )?;
+            let join =
+                if join.is_none() && blind && matches!(sig.name, "png" | "flv" | "zip" | "jpeg") {
+                    multifragment(
+                        &mut stream,
+                        sig,
+                        start,
+                        verdict.good,
+                        verdict.fail,
+                        cluster,
+                        max_gap,
+                    )?
+                } else {
+                    join
+                };
             if let Some(join) = join {
                 verdict = join.verdict;
                 mapping = join.pieces;
@@ -636,16 +700,16 @@ pub fn carve(
                     let (split, second) = mapping[1];
                     format!("split at +{split}, gap {} bytes", second - start - split)
                 } else {
-                    mapping
-                        .iter()
-                        .map(|&(at, source)| format!("+{at} at {:#x}", stream.origin(source)))
-                        .collect::<Vec<_>>()
-                        .join("; ")
+                    pieces_note(&stream, &mapping)
                 };
                 verdict.metadata.push(("fragments", note.into()));
             }
         }
-        if verdict.level == Level::Partial && fragments && matches!(sig.name, "qt" | "bmff") {
+        if verdict.level == Level::Partial
+            && fragments
+            && matches!(sig.name, "qt" | "bmff")
+            && !media
+        {
             if let Some(join) = movie::join(&mut stream, start, &verdict, sig, &candidates)? {
                 verdict = join.verdict;
                 mapping = join.pieces;
@@ -662,7 +726,7 @@ pub fn carve(
         if length == 0 {
             continue;
         }
-        let extents = mapping
+        let extents: Vec<(u64, u64)> = mapping
             .iter()
             .enumerate()
             .flat_map(|(i, &(logical, source))| {
@@ -673,6 +737,9 @@ pub fn carve(
         if verdict.level != Level::Partial && mapping.len() == 1 {
             claimed = start + length;
             soft = matches!(sig.name, "html" | "eml" | "mbox");
+            (claim_by, claim_start) = (sig.name, start);
+        } else if verdict.level == Level::Checked {
+            held.add(&stream, &extents);
         }
         out.push(Carved {
             offset,
@@ -688,11 +755,122 @@ pub fn carve(
             fragments: mapping.len(),
         });
     }
+    // A file that starts inside a piece of a file reassembled under its own checksums is part of
+    // that file's content, whichever was met first.
+    out.retain(|file| file.level == Level::Checked || !held.covers_source(file.offset));
     if text {
         out.extend(text_runs(&mut stream, &out, cluster, text_minimum)?);
     }
     out.sort_by_key(|file| file.offset);
     Ok(out)
+}
+
+/// Families whose stated length gives the end and whose body is image samples that hold no other
+/// file: another file validating whole at a sector boundary inside one means the samples stop
+/// there, so the claim is cut to a partial file before it.
+const CUT_BY_NESTED: &[&str] = &["bmp", "gif"];
+
+/// The claiming file (the last one written, at stream offset `claim_start`) becomes partial up to
+/// `start`, or is dropped when less than 4 KiB is left (as any partial file).
+fn cut(stream: &Stream<'_>, out: &mut Vec<Carved>, claim_start: u64, start: u64) {
+    let n = start - claim_start;
+    if n < 4096 {
+        out.pop();
+        return;
+    }
+    let file = out.last_mut().expect("the claiming file");
+    file.length = n;
+    file.level = Level::Partial;
+    file.extents = stream.extents(claim_start, n);
+    file.metadata
+        .push(("cut", format!("another file starts at +{n}").into()));
+}
+
+/// Extents of files reassembled from several pieces and verified by their own checksums: no other
+/// file starts inside them.
+#[derive(Default)]
+struct Held {
+    spans: Vec<(u64, u64)>,
+    source: Vec<(u64, u64)>,
+}
+
+impl Held {
+    fn add(&mut self, stream: &Stream<'_>, extents: &[(u64, u64)]) {
+        for &(at, n) in extents {
+            insert(&mut self.source, (at, at + n));
+            if let Some(run) = stream
+                .runs
+                .iter()
+                .find(|run| (run.source..run.source + run.length).contains(&at))
+            {
+                let base = run.start + at - run.source;
+                insert(&mut self.spans, (base, base + n));
+            }
+        }
+    }
+
+    fn inside(spans: &[(u64, u64)], x: u64) -> bool {
+        let i = spans.partition_point(|span| span.0 <= x);
+        i > 0 && x < spans[i - 1].1
+    }
+
+    fn covers(&self, start: u64) -> bool {
+        Self::inside(&self.spans, start)
+    }
+
+    fn covers_source(&self, offset: u64) -> bool {
+        Self::inside(&self.source, offset)
+    }
+}
+
+fn insert(spans: &mut Vec<(u64, u64)>, span: (u64, u64)) {
+    let at = spans.partition_point(|s| *s <= span);
+    spans.insert(at, span);
+}
+
+fn pieces_note(stream: &Stream<'_>, mapping: &[(u64, u64)]) -> String {
+    mapping
+        .iter()
+        .map(|&(at, source)| format!("+{at} at {:#x}", stream.origin(source)))
+        .collect::<Vec<_>>()
+        .join("; ")
+}
+
+#[derive(Default)]
+struct Rebuild {
+    zip: Option<zipfrag::Indexes>,
+    png: Option<pngfrag::Indexes>,
+}
+
+/// A file reassembled by its own structure (`zipfrag` from the central directory, `pngfrag`
+/// chunk by chunk) and validated whole.
+fn rebuilt(
+    stream: &mut Stream<'_>,
+    start: u64,
+    sig: Signature,
+    indexes: &mut Rebuild,
+) -> io::Result<Option<Join>> {
+    let got = if sig.name == "zip" {
+        let index = indexes.zip.get_or_insert_with(zipfrag::Indexes::new);
+        zipfrag::reassemble(stream, start, sig.limit, index)?
+    } else {
+        let index = indexes.png.get_or_insert_with(pngfrag::Indexes::new);
+        pngfrag::reassemble(stream, start, sig.limit, index)?
+    };
+    let Some((pieces, total)) = got else {
+        return Ok(None);
+    };
+    let verdict = validate(
+        sig.name,
+        &mut View {
+            stream,
+            pieces: &pieces,
+            limit: total,
+        },
+    )?;
+    Ok(verdict
+        .filter(|v| v.level.verified() && v.length == total)
+        .map(|verdict| Join { verdict, pieces }))
 }
 
 struct Text {
@@ -740,7 +918,12 @@ fn text_runs(
                 pieces: &[(0, pos)],
                 limit,
             })?;
-            if length >= 64 {
+            let whole = if length >= 512 {
+                length / 512 * 512
+            } else {
+                length
+            };
+            if length >= 64 && texty(stream, pos, whole)? {
                 let end = (pos + length).div_ceil(unit).saturating_mul(unit);
                 let extents = stream.extents(pos, length);
                 if let Some(last) = runs.last_mut().filter(|last| last.end == pos) {
@@ -774,6 +957,30 @@ fn text_runs(
             fragments: 1,
         })
         .collect())
+}
+
+/// Text rather than binary data that happens to hold no control bytes (image samples, compressed
+/// streams). Text separates words or lines: at least one byte in 80 is a space, tab, CR or LF (a
+/// base64 body with 76-character lines has one in 77; printable bytes at random, one in 95). Text
+/// with no such separators is accepted only as valid UTF-8 whose bytes are mostly above 0x7F (CJK
+/// scripts). A run that is not valid UTF-8 (an incomplete sequence at its very end aside) is a
+/// legacy 8-bit encoding and also has at most 30% of its bytes above 0x7F. The caller passes the
+/// run's whole sectors: the last partial one may hold the slack after a text file's end.
+fn texty(stream: &mut Stream<'_>, pos: u64, length: u64) -> io::Result<bool> {
+    let mut run = vec![0; length as usize];
+    let n = stream.read(pos, &mut run)?;
+    run.truncate(n);
+    let high = run.iter().filter(|&&byte| byte >= 0x80).count();
+    let spaces = run
+        .iter()
+        .filter(|&&byte| matches!(byte, b' ' | b'\t' | b'\r' | b'\n'))
+        .count();
+    let spaced = spaces * 80 >= n;
+    Ok(match std::str::from_utf8(&run) {
+        Ok(_) => spaced || high * 2 >= n,
+        Err(error) if error.error_len().is_none() => spaced || high * 2 >= n,
+        Err(_) => spaced && high * 10 <= n * 3,
+    })
 }
 
 /// Read just enough to establish the true boundary of a supported file, excluding partial and
@@ -905,5 +1112,286 @@ mod tests {
         };
         let found = carve(&mut disk, &[(0, 1 << 16)], &select(None), options).unwrap();
         assert!(found.iter().all(|file| file.offset == 4096));
+    }
+
+    /// A small deterministic generator for filler and member bodies.
+    struct Noise(u64);
+
+    impl Noise {
+        fn bytes(&mut self, n: usize) -> Vec<u8> {
+            (0..n)
+                .map(|_| {
+                    self.0 ^= self.0 << 13;
+                    self.0 ^= self.0 >> 7;
+                    self.0 ^= self.0 << 17;
+                    (self.0 >> 24) as u8
+                })
+                .collect()
+        }
+    }
+
+    fn archive(noise: &mut Noise, members: &[(&str, usize)]) -> Vec<u8> {
+        use std::io::Write;
+        let mut writer = zip::ZipWriter::new(io::Cursor::new(Vec::new()));
+        let options = zip::write::SimpleFileOptions::default()
+            .compression_method(zip::CompressionMethod::Deflated);
+        for &(name, size) in members {
+            writer.start_file(name, options).unwrap();
+            let words = b"alpha ledger column total entry ".repeat(size / 32 + 1);
+            writer.write_all(&words[..size]).unwrap();
+            writer.write_all(&noise.bytes(size)).unwrap();
+        }
+        writer.finish().unwrap().into_inner()
+    }
+
+    fn png(noise: &mut Noise, chunks: usize) -> Vec<u8> {
+        let chunk = |kind: &[u8], body: &[u8]| {
+            let mut crc = crc32fast::Hasher::new();
+            crc.update(kind);
+            crc.update(body);
+            [
+                &(body.len() as u32).to_be_bytes()[..],
+                kind,
+                body,
+                &crc.finalize().to_be_bytes(),
+            ]
+            .concat()
+        };
+        let mut out = b"\x89PNG\r\n\x1a\n".to_vec();
+        out.extend(chunk(b"IHDR", &[0, 0, 0, 64, 0, 0, 0, 64, 8, 2, 0, 0, 0]));
+        for i in 0..chunks {
+            out.extend(chunk(b"IDAT", &noise.bytes(200 + i * 37 % 500)));
+        }
+        out.extend(chunk(b"IEND", b""));
+        out
+    }
+
+    /// The parts written one after another from sector 8, each padded to whole sectors; a
+    /// `None` part skips that many sectors. Returns the image and each part's offset.
+    fn lay(noise: &mut Noise, parts: &[(Option<&[u8]>, u64)]) -> (Disk, Vec<u64>) {
+        let mut disk = noise.bytes(1 << 21);
+        let (mut pos, mut at) = (8 * 512, Vec::new());
+        for &(part, skip) in parts {
+            match part {
+                Some(bytes) => {
+                    disk[pos as usize..pos as usize + bytes.len()].copy_from_slice(bytes);
+                    at.push(pos);
+                    pos += (bytes.len() as u64).div_ceil(512) * 512;
+                }
+                None => pos += skip * 512,
+            }
+        }
+        (Disk(disk), at)
+    }
+
+    fn run(disk: &mut Disk) -> Vec<Carved> {
+        let options = Options {
+            cluster: 512,
+            max_gap: 256,
+            fragments: true,
+            text: false,
+            text_minimum: MIN_TEXT,
+        };
+        let size = disk.len();
+        carve(disk, &[(0, size)], &select(None), options).unwrap()
+    }
+
+    fn joined(disk: &Disk, file: &Carved) -> Vec<u8> {
+        file.extents
+            .iter()
+            .flat_map(|&(at, n)| disk.0[at as usize..(at + n) as usize].to_vec())
+            .collect()
+    }
+
+    #[test]
+    fn a_zip_in_three_fragments_out_of_order_is_placed_by_its_directory() {
+        let mut noise = Noise(11);
+        let data = archive(
+            &mut noise,
+            &[
+                ("alpha.txt", 3000),
+                ("ledger.csv", 5000),
+                ("notes/a.xml", 2500),
+                ("b.bin", 4000),
+            ],
+        );
+        let (a, rest) = data.split_at(5 * 512);
+        let (b, c) = rest.split_at(9 * 512);
+        let (mut disk, at) = lay(
+            &mut noise,
+            &[
+                (Some(c), 0),
+                (None, 3),
+                (Some(a), 0),
+                (None, 40),
+                (Some(b), 0),
+            ],
+        );
+        let found = run(&mut disk);
+        let file = found.iter().find(|file| file.offset == at[1]).unwrap();
+        assert_eq!(joined(&disk, file), data);
+        assert_eq!((file.level, file.fragments), (Level::Checked, 3));
+    }
+
+    #[test]
+    fn a_zip_missing_a_fragment_is_never_complete() {
+        let mut noise = Noise(12);
+        let data = archive(
+            &mut noise,
+            &[("alpha.txt", 3000), ("ledger.csv", 5000), ("c.xml", 2500)],
+        );
+        let (a, rest) = data.split_at(5 * 512);
+        let c = &rest[7 * 512..];
+        let (mut disk, at) = lay(&mut noise, &[(Some(a), 0), (None, 20), (Some(c), 0)]);
+        for file in run(&mut disk).iter().filter(|file| file.offset == at[0]) {
+            assert_eq!(file.level, Level::Partial);
+        }
+    }
+
+    #[test]
+    fn a_png_reversed_far_apart_is_placed_chunk_by_chunk() {
+        let mut noise = Noise(13);
+        let data = png(&mut noise, 120);
+        let (a, b) = data.split_at(70 * 512);
+        let (mut disk, at) = lay(&mut noise, &[(Some(b), 0), (None, 900), (Some(a), 0)]);
+        let found = run(&mut disk);
+        let file = found.iter().find(|file| file.offset == at[1]).unwrap();
+        assert_eq!(joined(&disk, file), data);
+        assert_eq!((file.level, file.fragments), (Level::Checked, 2));
+    }
+
+    #[test]
+    fn a_png_chunk_over_three_fragments_is_joined_by_crc_algebra() {
+        let mut noise = Noise(16);
+        let mut data = png(&mut noise, 0);
+        data.truncate(data.len() - 12);
+        let chunk = |kind: &[u8], body: &[u8]| {
+            let mut crc = crc32fast::Hasher::new();
+            crc.update(kind);
+            crc.update(body);
+            [
+                &(body.len() as u32).to_be_bytes()[..],
+                kind,
+                body,
+                &crc.finalize().to_be_bytes(),
+            ]
+            .concat()
+        };
+        data.extend(chunk(b"IDAT", &noise.bytes(40000)));
+        data.extend(chunk(b"IDAT", &noise.bytes(900)));
+        data.extend(chunk(b"IEND", b""));
+        let (a, rest) = data.split_at(20 * 512);
+        let (b, c) = rest.split_at(41 * 512);
+        type Layout<'a> = [(Option<&'a [u8]>, u64)];
+        let orders: [&Layout<'_>; 2] = [
+            &[
+                (Some(a), 0),
+                (None, 30),
+                (Some(c), 0),
+                (None, 200),
+                (Some(b), 0),
+            ],
+            &[
+                (Some(b), 0),
+                (None, 7),
+                (Some(a), 0),
+                (None, 3),
+                (Some(c), 0),
+            ],
+        ];
+        for (k, order) in orders.iter().enumerate() {
+            let (mut disk, at) = lay(&mut noise, order);
+            let first = at[if k == 0 { 0 } else { 1 }];
+            let found = run(&mut disk);
+            let file = found.iter().find(|file| file.offset == first).unwrap();
+            assert_eq!(joined(&disk, file), data);
+            assert_eq!((file.level, file.fragments), (Level::Checked, 3));
+        }
+    }
+
+    #[test]
+    fn binary_without_control_bytes_is_not_text() {
+        let mut noise = Noise(15);
+        let samples: Vec<u8> = noise
+            .bytes(8192)
+            .into_iter()
+            .map(|byte| {
+                if byte < 0x20 || byte == 0x7f {
+                    byte | 0xa0
+                } else {
+                    byte
+                }
+            })
+            .collect();
+        let words = "alpha ledger caf\u{e9} \u{6570}\u{636e}\n".repeat(300);
+        let words = &words.as_bytes()[..6144];
+        // printable, never a space
+        let tones: Vec<u8> = noise
+            .bytes(4096)
+            .into_iter()
+            .map(|byte| 0x21 + byte % 0x5e)
+            .collect();
+        let hanzi = "\u{6570}\u{636e}\u{8d26}\u{672c}\u{5217}\u{8868}".repeat(400);
+        let hanzi = &hanzi.as_bytes()[..6144];
+        let (mut disk, at) = lay(
+            &mut noise,
+            &[
+                (Some(&samples), 0),
+                (None, 4),
+                (Some(words), 0),
+                (None, 4),
+                (Some(&tones), 0),
+                (None, 4),
+                (Some(hanzi), 0),
+            ],
+        );
+        disk.0.truncate(1 << 16);
+        let options = Options {
+            cluster: 512,
+            max_gap: 256,
+            fragments: true,
+            text: true,
+            text_minimum: MIN_TEXT,
+        };
+        let found = carve(&mut disk, &[(0, 1 << 16)], &select(None), options).unwrap();
+        let text: Vec<u64> = found
+            .iter()
+            .filter(|file| file.kind == "txt")
+            .map(|file| file.offset)
+            .collect();
+        assert!(!text.contains(&at[0]) && text.contains(&at[1]), "{text:?}");
+        assert!(!text.contains(&at[2]) && text.contains(&at[3]), "{text:?}");
+    }
+
+    #[test]
+    fn a_file_inside_a_bitmap_cuts_its_claim() {
+        let mut noise = Noise(14);
+        let pixels = noise.bytes(600 * 200);
+        let mut bitmap = b"BM".to_vec();
+        for value in [54 + pixels.len() as u32, 0, 54, 40, 200, 200] {
+            bitmap.extend(value.to_le_bytes());
+        }
+        bitmap.extend([1, 0, 24, 0]);
+        for value in [0, pixels.len() as u32, 2835, 2835, 0, 0] {
+            bitmap.extend(value.to_le_bytes());
+        }
+        bitmap.extend(&pixels);
+        let inner = png(&mut noise, 40);
+        let (first, rest) = bitmap.split_at(20 * 512);
+        let (mut disk, at) = lay(
+            &mut noise,
+            &[(Some(first), 0), (Some(&inner), 0), (Some(rest), 0)],
+        );
+        let found = run(&mut disk);
+        let nested = found.iter().find(|file| file.offset == at[1]).unwrap();
+        assert_eq!(
+            (joined(&disk, nested), nested.level),
+            (inner, Level::Checked)
+        );
+        let outer = found.iter().find(|file| file.offset == at[0]).unwrap();
+        assert_eq!(
+            (outer.level, outer.length),
+            (Level::Partial, first.len() as u64)
+        );
     }
 }

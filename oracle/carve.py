@@ -17,6 +17,7 @@ import sys
 import tempfile
 import time
 import zipfile
+import zlib
 from pathlib import Path
 
 ROOT = Path(__file__).absolute().parent.parent
@@ -135,6 +136,52 @@ def fixture(path, size):
             f.seek(start)
             f.write(data)
             known[start] = data
+        # out of order, far apart and nested: placed by central directory, chunk CRCs, a cut claim
+        rand = random.Random(91)
+        archive = io.BytesIO()
+        with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as zipout:
+            for name in ("alpha.txt", "ledger.csv", "notes.xml", "column.bin"):
+                zipout.writestr(name, b"ledger alpha " * 300 + rand.randbytes(3000))
+        data = archive.getvalue()
+        first, middle, last = data[:512 * 6], data[512 * 6:512 * 13], data[512 * 13:]
+        f.seek(64 * MIB)
+        f.write(last)
+        f.seek(64 * MIB + 512 * 40)
+        f.write(first)
+        f.seek(64 * MIB + 512 * 47)
+        f.write(middle)
+        known[64 * MIB + 512 * 40] = data
+        picture = png(random.Random(92), 200)
+        f.seek(65 * MIB)
+        f.write(picture[512 * 50:])
+        f.seek(65 * MIB + 512 * 600)
+        f.write(picture[:512 * 50])
+        known[65 * MIB + 512 * 600] = picture
+        pixels = rand.randbytes(600 * 100)
+        bitmap = (b"BM" + struct.pack("<IHHI", 54 + len(pixels), 0, 0, 54)
+                  + struct.pack("<IiiHHIIiiII", 40, 200, 100, 1, 24, 0, len(pixels), 2835, 2835, 0, 0) + pixels)
+        inner = png(random.Random(93), 30)
+        f.seek(66 * MIB)
+        f.write(bitmap[:512 * 20])
+        f.write(inner + bytes(-len(inner) % 512))
+        f.write(bitmap[512 * 20:])
+        known[66 * MIB + 512 * 20] = inner
+        # one chunk over three fragments (middle piece by CRC algebra), and printable samples
+        # with no word separators, which are not text
+        def chunk(kind, body):
+            return struct.pack(">I", len(body)) + kind + body + struct.pack(">I", zlib.crc32(kind + body))
+        rand = random.Random(94)
+        picture = (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", 64, 64, 8, 2, 0, 0, 0))
+                   + chunk(b"IDAT", rand.randbytes(40000)) + chunk(b"IDAT", rand.randbytes(900)) + chunk(b"IEND", b""))
+        f.seek(67 * MIB)
+        f.write(picture[512 * 61:])
+        f.seek(67 * MIB + 512 * 90)
+        f.write(picture[:512 * 20])
+        f.seek(67 * MIB + 512 * 300)
+        f.write(picture[512 * 20:512 * 61])
+        known[67 * MIB + 512 * 90] = picture
+        f.seek(68 * MIB)
+        f.write(bytes(rand.randrange(0x21, 0x7f) for _ in range(8192)))
         archive = io.BytesIO()
         rand = random.Random(78)
         with zipfile.ZipFile(archive, "w", zipfile.ZIP_STORED) as zipout:
@@ -276,12 +323,12 @@ def main():
         root = Path(folder)
         image = root / "raw.img"
         output = root / "recovered"
-        size = 64 * MIB
+        size = 72 * MIB
         expected = fixture(image, size)
         opts = ["--max-gap", "8"]
         reference = run(py, image, output, opts, expected, "0")[1]
         assert run(rust, image, output, opts, expected, "0")[1] == reference
-        print("carve: all supported families, CRC-verified and structural joins, text, and VM handoff agree")
+        print("carve: all supported families, joins, out-of-order and nested reassembly, text, and VM handoff agree")
         fs_image = root / "ntfs.img"
         free, all_space = allocated_fixture(fs_image)
         for flags, expected_bytes in (

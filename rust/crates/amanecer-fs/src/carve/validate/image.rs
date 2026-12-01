@@ -516,6 +516,11 @@ fn interval_ok(context: &Context, data: &[u8]) -> Option<()> {
     (left < 8 && bits.next(left)? == (1 << left) - 1).then_some(())
 }
 
+/// The restart interval a JPEG header declares, when the tables before its first scan parse.
+pub(in crate::carve) fn restart_interval(head: &[u8]) -> Option<u16> {
+    jpeg_table(head).map(|context| context.interval)
+}
+
 pub(in crate::carve) fn jpeg_join(r: &mut impl Reader, split: u64) -> io::Result<bool> {
     let start = split.saturating_sub(1 << 16);
     let pivot = (split - start) as usize;

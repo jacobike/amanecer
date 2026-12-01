@@ -13,6 +13,11 @@
      gap carving (Garfinkel, "Carving contiguous and fragmented files with fast object validation",
      DFRWS 2007) tries every split at a cluster boundary between the last good offset and the
      failure, and every gap of 1..max_gap clusters, and keeps the first join the validator accepts.
+     ZIP and PNG are first placed from their own structure, in any order and at any distance
+     within a window (carve.zipfrag: central directory and member CRCs; carve.pngfrag: chunk
+     CRCs); such a file verified by its checksums holds its extents against every other file.
+  5. A BMP or GIF claim is cut where another whole file starts inside it, and a movie whose chunk
+     offsets do not hold their samples is partial (carve.bmfffrag.unplaced).
 
 Status (never `intact` unless a check over the whole content passed):
   intact               the validator's whole-content check passed ("checked")
@@ -22,11 +27,12 @@ Status (never `intact` unless a check over the whole content passed):
 from __future__ import annotations
 
 import bisect
+import codecs
 import struct
 import time
 from dataclasses import dataclass, field
 
-from . import bmfffrag
+from . import bmfffrag, pngfrag, zipfrag
 from . import validators as VAL
 from .signatures import TABLE, Sig
 
@@ -231,11 +237,13 @@ def multifragment(stream, start, sig, v, cluster, max_gap, max_pieces=4, budget=
     return None
 
 
-def bifragment(stream, start, sig, v, cluster, max_gap, budget=4096, embedded=(), seconds=SEARCH_SECONDS):
+def bifragment(stream, start, sig, v, cluster, max_gap, budget=4096, embedded=(), seconds=SEARCH_SECONDS,
+               blind=True):
     """Garfinkel's bifragment gap carving: (V, split, gap) of the first accepted join, or None.
     embedded: [(split, gap)] where another validated file starts inside this one's range; the gap
     is that file's length (rounded up to sectors), the PhotoRec heuristic for a file interrupted by
-    another one. Those are tried first, with a few sectors of slack."""
+    another one. Those are tried first, with a few sectors of slack. blind=False tries only those
+    (a JPEG with no restart marker before the break gives no other join evidence)."""
     fn = getattr(VAL, sig.validator)
     lo = (start + max(v.good, 1)) // cluster * cluster
     hi = -(-(start + max(v.fail, v.good + 1)) // cluster) * cluster
@@ -251,7 +259,8 @@ def bifragment(stream, start, sig, v, cluster, max_gap, budget=4096, embedded=()
         # with no file system the unit is a sector, but most media still allocate 4 KiB clusters:
         # joins on 4 KiB boundaries are tried first
         rest.sort(key=lambda t: (start + t[0]) % 4096 != 0 or t[1] % 4096 != 0)
-    pairs += rest
+    if blind:
+        pairs += rest
     t_end = time.monotonic() + seconds
     for sp, gap, emb in pairs:
         tries += 1
@@ -268,6 +277,25 @@ def bifragment(stream, start, sig, v, cluster, max_gap, budget=4096, embedded=()
                     or sig.name == "jpeg" and _rst_continues(TwoFragments(stream, start, sp, gap, w.length), sp)):
                 return w, sp, gap
     return None
+
+
+# Families whose stated length gives the end and whose body is image samples that hold no other
+# file: another file validating whole at a sector boundary inside one means the samples stop there
+# (the file is fragmented around it), so the claim is cut to a partial file before it.
+CUT_BY_NESTED = {"bmp", "gif"}
+
+
+def _cut(stream, out, claim_st, st):
+    """The claiming file (the last one written, at stream offset claim_st) becomes partial up to
+    st, or is dropped when less than 4 KiB is left (as any partial file)."""
+    c = out[-1]
+    n = st - claim_st
+    if n < 4096:
+        out.pop()
+        return
+    c.length, c.status, c.level = n, "partial", "partial"
+    c.extents = stream.extents(claim_st, n)
+    c.meta["cut"] = f"another file starts at +{n}"
 
 
 MIN_TEXT_RUN = 1024     # text runs shorter than this are dropped unless asked for (carve --keep-small-text)
@@ -296,6 +324,14 @@ def _embedded(stream, cands, st, sig, v, lim, cache):
         if cache[o]:
             out.append((o - st, cache[o]))
     return out
+
+
+def _restarts(stream, st):
+    """False when the JPEG's header declares no restart interval (T.81 B.2.4.4): it holds no RST
+    markers, so _rst_continues has nothing to confirm a join with."""
+    from . import jpegdec
+    ctx = jpegdec.header(stream.read(st, 1 << 18))
+    return ctx is None or ctx.dri != 0
 
 
 def _rst_continues(r, split):
@@ -342,11 +378,16 @@ def carve(read, size, runs=None, sigs=None, cluster=4096, max_gap=256, find_all=
     sigs = sigs or TABLE
     cands = _search(stream, sigs, find_all)
     out, claimed, soft = [], 0, False
-    seen, cache, starts = set(), {}, None
+    seen, cache, starts, indexes = set(), {}, None, {}
+    held = Held()
+    claim_by, claim_st = None, 0                  # the file holding the claim: family, stream start
     for st, sig in cands:
         # a sector-aligned header in the last partial sector of a claimed file is a new file (a text
         # run's end is not exact)
-        if st < claimed and not (soft and st % 512 == 0 and claimed - st < 512) or (st, sig.name) in seen:
+        inside = st < claimed and not (soft and st % 512 == 0 and claimed - st < 512)
+        if inside and not (claim_by in CUT_BY_NESTED and st % 512 == 0) or (st, sig.name) in seen:
+            continue
+        if held.covers(st):
             continue
         seen.add((st, sig.name))
         fn = getattr(VAL, sig.validator)
@@ -357,32 +398,47 @@ def carve(read, size, runs=None, sigs=None, cluster=4096, max_gap=256, find_all=
             v = None
         if v is None:
             continue
+        if inside:
+            if v.level not in ("checked", "structure") or not v.length:
+                continue
+            _cut(stream, out, claim_st, st)
         if v.level == "handoff":
             out.append(Carved(stream.to_src(st), 0, v.kind, "handoff", "handoff", [], v.meta, 1, sig.name))
             continue
+        if v.level == "structure" and sig.name in ("qt", "bmff"):
+            got = bmfffrag.unplaced(stream, st, v.length)
+            if got is not None:
+                v = VAL.V(None, "partial", v.kind, dict(v.meta, _media=True), *got)
         frags = 1
         exts = None
+        if v.level == "partial" and fragments and sig.name in REBUILD:
+            if sig.name not in indexes:
+                indexes[sig.name] = REBUILD[sig.name].Indexes(stream)
+            got = _rebuilt(stream, st, sig, indexes[sig.name])
+            if got is not None:
+                v, pieces = got
+                frags = len(pieces)
+                exts = _piece_extents(stream, pieces, v.length)
+                v.meta["fragments"] = "; ".join(f"+{lo} at {stream.to_src(so):#x}" for lo, so in pieces)
         # a PDF walk gives a split only with a gap hint (its xref or stated length sits whole sectors
         # further); without one it scanned to the limit and every split is a guess
         if v.level == "partial" and fragments and sig.fragments and (sig.name != "pdf" or "_gap" in v.meta):
             emb = _embedded(stream, cands, st, sig, v, lim, cache) if sig.name in EMBED_JOIN else []
-            got = bifragment(stream, st, sig, v, cluster, max_gap, embedded=emb)
+            blind = sig.name != "jpeg" or _restarts(stream, st)
+            got = bifragment(stream, st, sig, v, cluster, max_gap, embedded=emb, blind=blind)
             if got is not None:
                 w, sp, gap = got
                 v, frags = w, 2
                 exts = stream.extents(st, sp) + stream.extents(st + sp + gap, w.length - sp)
                 v.meta["fragments"] = f"split at +{sp}, gap {gap} bytes"
-            elif sig.name in MULTI:
+            elif sig.name in MULTI and blind:
                 got = multifragment(stream, st, sig, v, cluster, max_gap)
                 if got is not None:
                     v, pieces = got
                     frags = len(pieces)
-                    exts = []
-                    for i, (lo, so) in enumerate(pieces):
-                        hi = pieces[i + 1][0] if i + 1 < len(pieces) else v.length
-                        exts += stream.extents(so, hi - lo)
+                    exts = _piece_extents(stream, pieces, v.length)
                     v.meta["fragments"] = "; ".join(f"+{lo} at {stream.to_src(so):#x}" for lo, so in pieces)
-        if v.level == "partial" and fragments and sig.name in ("qt", "bmff"):
+        if v.level == "partial" and fragments and sig.name in ("qt", "bmff") and "_media" not in v.meta:
             if starts is None:
                 starts = {a for a, _s in cands}
             got = bmfffrag.two_fragments(stream, st, v, v.kind, starts.__contains__, sig.max_size)
@@ -406,11 +462,71 @@ def carve(read, size, runs=None, sigs=None, cluster=4096, max_gap=256, find_all=
         if v.level in ("checked", "structure", "unchecked") and frags == 1:
             claimed = st + length
             soft = sig.name in TEXT_FAMILIES
+            claim_by, claim_st = sig.name, st
+        elif v.level == "checked":
+            held.add(stream, exts)
         if log:
             log(f"{c.offset:#014x} {c.type:6s} {length:12d}  {c.status}")
+    # a file that starts inside a piece of a file reassembled under its own checksums is part of
+    # that file's content, whichever was met first
+    out = [c for c in out if c.level == "checked" or not held.covers_source(c.offset)]
     if text:
         out += _text_runs(stream, out, cluster, min_text)
     return sorted(out, key=lambda c: c.offset)
+
+
+class Held:
+    """Source extents of files reassembled from several pieces and verified by their own
+    checksums: no other file starts inside them."""
+
+    def __init__(self):
+        self.spans, self.source = [], []
+
+    def add(self, stream, exts):
+        for so, n in exts:
+            bisect.insort(self.source, (so, so + n))
+            for (o, ln), base in zip(stream.runs, stream.starts):
+                if o <= so < o + ln:
+                    bisect.insort(self.spans, (base + so - o, base + so - o + n))
+                    break
+
+    @staticmethod
+    def _inside(spans, x):
+        i = bisect.bisect_right(spans, (x, float("inf"))) - 1
+        return i >= 0 and spans[i][0] <= x < spans[i][1]
+
+    def covers(self, st):
+        return self._inside(self.spans, st)
+
+    def covers_source(self, off):
+        return self._inside(self.source, off)
+
+
+def _piece_extents(stream, pieces, length):
+    exts = []
+    for i, (lo, so) in enumerate(pieces):
+        hi = pieces[i + 1][0] if i + 1 < len(pieces) else length
+        exts += stream.extents(so, hi - lo)
+    return exts
+
+
+REBUILD = {"zip": zipfrag, "png": pngfrag}
+
+
+def _rebuilt(stream, st, sig, index):
+    """(V, pieces) of a file reassembled by its own structure (carve.zipfrag from the central
+    directory, carve.pngfrag chunk by chunk) and validated whole, or None."""
+    try:
+        got = REBUILD[sig.name].reassemble(stream, st, sig.max_size, index)
+        if got is None:
+            return None
+        pieces, total = got
+        w = getattr(VAL, sig.validator)(Fragments(stream, pieces, total))
+    except (ValueError, IndexError, struct.error, OverflowError, MemoryError, RecursionError):
+        return None
+    if w is None or w.level not in ("checked", "structure") or w.length != total:
+        return None
+    return w, pieces
 
 
 def _text_runs(stream, carved, unit, min_text=MIN_TEXT_RUN):
@@ -430,7 +546,7 @@ def _text_runs(stream, carved, unit, min_text=MIN_TEXT_RUN):
         b = stream.read(pos, unit)
         if b and b[0] >= 9 and is_text(b[:512]):
             v = VAL.text(VAL.Reader(stream.read, pos, min(64 << 20, stream.size - pos)))
-            if v and v.length >= 64:
+            if v and v.length >= 64 and _texty(stream.read(pos, v.length // 512 * 512 or v.length)):
                 nxt = -(-(pos + v.length) // unit) * unit
                 if out and out[-1][1] == pos:           # starts in the unit after the previous run's end
                     out[-1][1] = nxt
@@ -443,6 +559,29 @@ def _text_runs(stream, carved, unit, min_text=MIN_TEXT_RUN):
         pos += unit
     return [Carved(stream.to_src(a), n, "txt", "complete (unchecked)", "unchecked", ex, {}, 1, "text")
             for a, _e, n, ex in out if n >= min_text]
+
+
+_HIGH = bytes(range(128, 256))
+_SPACE = b" \t\r\n"
+
+
+def _texty(b):
+    """Text rather than binary data that happens to hold no control bytes (image samples,
+    compressed streams). Text separates words or lines: at least one byte in 80 is a space, tab,
+    CR or LF (a base64 body with 76-character lines has one in 77; printable bytes at random, one
+    in 95). Text with no such separators is accepted only as valid UTF-8 whose bytes are mostly
+    above 0x7F (CJK scripts). A run that is not valid UTF-8 (an incomplete sequence at its very
+    end aside) is a legacy 8-bit encoding and also has at most 30% of its bytes above 0x7F. The
+    caller passes the run's whole sectors: the last partial one may hold the slack after a text
+    file's end."""
+    n = len(b)
+    high = n - len(b.translate(None, _HIGH))
+    spaced = (n - len(b.translate(None, _SPACE))) * 80 >= n
+    try:
+        codecs.getincrementaldecoder("utf-8")().decode(b, False)
+    except UnicodeDecodeError:
+        return spaced and high * 10 <= n * 3
+    return spaced or high * 2 >= n
 
 
 def _stream_spans(stream, carved):

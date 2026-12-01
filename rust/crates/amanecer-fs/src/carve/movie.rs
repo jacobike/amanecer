@@ -239,3 +239,75 @@ fn be32(data: &[u8], at: usize) -> u32 {
 fn be64(data: &[u8], at: usize) -> u64 {
     u64::from_be_bytes(data[at..at + 8].try_into().expect("eight atom bytes"))
 }
+
+const MAX_MOVIE: u64 = 64 * MIB;
+
+/// For a movie whose top-level boxes give a consistent end: (good, bad) when a chunk offset
+/// (stco / co64) inside the file does not hold a sample start of its track's format, bad being
+/// the smallest such offset and good the largest offset before it that does (0 if none).
+pub(super) fn unplaced(
+    stream: &mut Stream<'_>,
+    start: u64,
+    length: u64,
+) -> io::Result<Option<(u64, u64)>> {
+    let (mut p, mut movie) = (0u64, None);
+    let mut head = [0; 16];
+    while p + 8 <= length {
+        let got = stream.read(start + p, &mut head)?;
+        if got < 8 {
+            break;
+        }
+        let (mut size, mut header) = (u64::from(be32(&head, 0)), 8);
+        if size == 1 {
+            if got < 16 {
+                break;
+            }
+            (size, header) = (be64(&head, 8), 16);
+        } else if size == 0 {
+            size = length - p;
+        }
+        if size < header || p.checked_add(size).is_none_or(|end| end > length) {
+            break;
+        }
+        if &head[4..8] == b"moov" {
+            if size - header <= MAX_MOVIE {
+                let mut body = vec![0; (size - header) as usize];
+                let n = stream.read(start + p + header, &mut body)?;
+                body.truncate(n);
+                movie = Some(body);
+            }
+            break;
+        }
+        p += size;
+    }
+    let Some(movie) = movie.filter(|m| !m.is_empty()) else {
+        return Ok(None);
+    };
+    let mut tracks = Vec::new();
+    read_tracks(&movie, 0, movie.len(), None, &mut tracks, 0);
+    let (mut ok, mut bad) = (Vec::new(), Vec::new());
+    let mut bytes = [0; 8];
+    for track in tracks {
+        let Some(format) = track.format.filter(|f| sample(*f, &[0; 8]).is_some()) else {
+            continue;
+        };
+        for offset in track.offsets {
+            if !(8..length).contains(&offset) {
+                continue;
+            }
+            let n = stream.read(start + offset, &mut bytes)?;
+            if n == 8 && sample(format, &bytes) == Some(true) {
+                ok.push(offset);
+            } else {
+                bad.push(offset);
+            }
+        }
+    }
+    let Some(&b) = bad.iter().min() else {
+        return Ok(None);
+    };
+    Ok(Some((
+        ok.into_iter().filter(|&o| o < b).max().unwrap_or(0),
+        b,
+    )))
+}

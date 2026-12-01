@@ -147,3 +147,48 @@ def two_fragments(stream, st, v, kind, header_at, max_size):
     exts = stream.extents(st, s) + stream.extents(st + s + gap, length - s)
     meta["fragments"] = f"split at +{s}, gap {gap} bytes"
     return exts, length, meta
+
+
+def unplaced(stream, st, length):
+    """For a movie whose top-level boxes give a consistent end: (good, bad) when a chunk offset
+    (stco / co64) inside the file does not hold a sample start of its track's format, bad being
+    the smallest such offset and good the largest offset before it that does (0 if none); None
+    when every recognisable chunk is in place or nothing can be checked. A movie whose media data
+    is interrupted by another file, or missing a fragment, fails here although its box sizes
+    add up."""
+    p, moov = 0, None
+    while p + 8 <= length:
+        h = stream.read(st + p, 16)
+        if len(h) < 8:
+            break
+        sz, typ = struct.unpack_from(">I4s", h)
+        hdr = 8
+        if sz == 1:
+            if len(h) < 16:
+                break
+            sz, hdr = struct.unpack_from(">Q", h, 8)[0], 16
+        elif sz == 0:
+            sz = length - p
+        if sz < hdr or p + sz > length:
+            break
+        if typ == b"moov":
+            if sz - hdr <= MAX_MOVIE:
+                moov = stream.read(st + p + hdr, sz - hdr)
+            break
+        p += sz
+    if not moov:
+        return None
+    ok, bad = [], []
+    for fmt, chunks in tracks(moov):
+        if _sample_start_ok(fmt, b"\0" * 8) is None:
+            continue
+        for o in chunks:
+            if 8 <= o < length:
+                (ok if _sample_start_ok(fmt, stream.read(st + o, 8)) else bad).append(o)
+    if not bad:
+        return None
+    b = min(bad)
+    return max([o for o in ok if o < b], default=0), b
+
+
+MAX_MOVIE = 64 << 20
