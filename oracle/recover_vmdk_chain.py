@@ -184,7 +184,7 @@ def capture(root, launcher, image, extra, label, expected):
 
 def check_mismatch(root, launcher):
     wrong = root / "unrelated" / "middle.vmdk"
-    wrong.parent.mkdir()
+    wrong.parent.mkdir(exist_ok=True)
     write_sparse(wrong, [b"Q" * GRAIN] * 4, "99887766")
     _, destination, _ = invoke(root, launcher, root / "top.vmdk",
                                ["--image-format", "raw", "--parent", str(wrong)])
@@ -293,7 +293,8 @@ def main():
         print("VMDK damaged supplied grains cause recovery to stop before writing")
         check_partial_child(root, commands["rust"])
         print("VMDK incomplete children withhold parent bytes from unverified allocations")
-        check_mismatch(root, commands["rust"])
+        for command in commands.values():
+            check_mismatch(root, command)
         print("VMDK matching filenames do not override a mismatched parent CID")
     if args.output:
         report = dict(platform=platform.platform(), python=platform.python_version(),

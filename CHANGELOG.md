@@ -24,6 +24,9 @@ All notable changes to this project are documented here. The format follows
   digits, as qemu-img writes a CID with a leading zero, is linked to its parent, as the Python
   reference links it. The child used to be reassembled and listed alone, with the parent's
   grains read as zeros.
+- `recover` (Python reference): a VMDK parent whose CID differs from the delta's `parentCID`
+  is not linked, even when its file name matches the delta's `parentFileNameHint`, as the Rust
+  executable decides.
 
 ## [0.2.0-alpha.1] - 2026-11-30
 

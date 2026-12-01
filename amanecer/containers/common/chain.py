@@ -78,10 +78,17 @@ def parent_match(child, cand) -> str | None:
     p = child.parent
     if not p or cand is child:
         return None
+    contradicted = False
     for k, v in (p.get("match") or {}).items():
-        for x in (v if isinstance(v, list) else [v]):
-            if x and cand.ids.get(k) == x:
-                return k
+        wanted = [x for x in (v if isinstance(v, list) else [v]) if x]
+        if wanted and cand.ids.get(k) in wanted:
+            return k
+        if wanted and k == "vmdk_cid" and cand.ids.get(k):
+            # a VMDK's CID changes on every write, so a parent whose CID differs is not the one
+            # the delta was written against, whatever its name
+            contradicted = True
+    if contradicted:
+        return None
     name = (p.get("name") or "").replace("\\", "/").rsplit("/", 1)[-1].lower()
     if name and name in [n.lower() for n in cand.ids.get("names", [])]:
         return "name"
