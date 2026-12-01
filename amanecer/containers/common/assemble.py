@@ -491,7 +491,11 @@ class Assembler:
                             continue
                         s, n_match, n_miss, start, end = self._score(F, G, base, evid, why.startswith("free-extent-start"),
                                                                      why == "continuation" and last_resort)
-                        if s <= 0 or (best is not None and s <= best[0]):
+                        if s <= 0:
+                            continue
+                        # Of two placements with equal evidence, the one that reaches the end of the gap
+                        # wins: it needs no further fragment between itself and the next known piece.
+                        if best is not None and (s < best[0] or (s == best[0] and not (end == G > best[6]))):
                             continue
                         if (start, base) in banned:
                             continue          # a placement dropped earlier may start inside the gap

@@ -4,6 +4,14 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+- `recover`: when several positions for a surviving piece of a container have equal evidence,
+  the position that reaches the next known piece or the end of the container is chosen. The
+  first position tried used to win, which misplaced the tail of a container whose middle was
+  overwritten and whose tail held only text files.
+
 ## [0.2.0-alpha.1] - 2026-11-30
 
 ### Rust preview

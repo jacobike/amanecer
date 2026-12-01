@@ -167,11 +167,31 @@ inputs each matched.
 
 ### Comparing scores between builds
 
-The generator does not build the same host twice. Three builds of `ext4-vmdk-overwritten` had
-different host SHA-256 values and scored 1,568, 1,569 and 72 of 1,584 files. On each of those
-builds, Python and Rust scored the same. Compare
-implementations on one build. Do not read a difference between two reports' counts as a code
-change.
+The generator does not build the same host twice. The guest kernel and the host allocator place
+data differently on each run, so the 24 MiB written after the deletion destroys a different part
+of the container each time. Six builds of `ext4-vmdk-overwritten` from one seed:
+
+| Build | Container ranges destroyed (MiB) | Header | Best possible | amanecer |
+|---|---|---|---:|---:|
+| 1 | 0 to 24.0 | lost | 0 | 0 |
+| 2 | 54.5 to 78.5 | kept | 1,468 | 1,468 |
+| 3 | 0 to 24.0 | lost | 0 | 0 |
+| 4 | 72.1 to 83.8 | kept | 255 | 255 |
+| 5 | 72.1 to 83.8 | kept | 431 | 431 |
+| 6 | parts of 0 to 1.2, 56.2 to 79.0 | lost | 0 | 0 |
+
+Each count is out of 1,584 files. "Best possible" reads the container through the true layout
+that the generator records before the deletion; no recovery can score higher on that build.
+Python and Rust wrote the same guest disk and file listing on each build.
+
+The score of a build depends on what the overwrite destroyed more than on the recovery. Read a
+score against the best possible score of the same build, and compare implementations on one
+build. Do not read a difference between two reports' counts as a code change.
+
+In build 2 the piece after the destroyed range holds only text files. Text looks plausible at
+any offset, so 100 positions for that piece had equal evidence. Among equal positions, amanecer
+takes the one that reaches the end of the container. The 1,388 files in that piece are reported
+`unconfirmed`.
 
 ### Time and memory
 

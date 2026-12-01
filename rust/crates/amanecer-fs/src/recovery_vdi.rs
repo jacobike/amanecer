@@ -1729,11 +1729,17 @@ impl Selection<'_> {
                     .map_or(span.clone(), |mode| mode.clip(pivot, span, base, self.map)))
             },
         )?;
-        if score.weight <= 0.
-            || best
-                .as_ref()
-                .is_some_and(|(_, _, selected)| score.weight <= selected.weight)
-        {
+        if score.weight <= 0. {
+            return Ok(());
+        }
+        // Of two placements with equal evidence, the one that reaches the end of the gap wins: it
+        // needs no further fragment between itself and the next known piece.
+        let gap_end = Offset::from(self.gap.end);
+        if best.as_ref().is_some_and(|(_, _, selected)| {
+            score.weight < selected.weight
+                || (score.weight == selected.weight
+                    && !(score.range.end == gap_end && selected.range.end < gap_end))
+        }) {
             return Ok(());
         }
         // a placement dropped earlier may start inside the gap, not at its first byte
