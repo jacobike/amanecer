@@ -365,7 +365,7 @@ def register(sp):
     r.add_argument("--only", type=lambda x: int(x, 0), help="only the container whose header is at this host offset")
     r.add_argument("--no-guest", action="store_true", help="do not write guest.raw")
     r.add_argument("--headerless", action="store_true",
-                   help="also assemble guest volumes (NTFS, ext2/3/4, XFS, FAT32, exFAT) directly from free space, "
+                   help="also assemble guest volumes (NTFS, ext2/3/4, XFS, FAT12/16/32, exFAT) directly from free space, "
                         "without a container header "
                         "(done anyway when no container is found)")
     r.add_argument("--no-headerless", action="store_true", help="never assemble guests without a container")

@@ -1,4 +1,4 @@
-"""Check FAT32 and exFAT guest files inside recovered QCOW2 containers."""
+"""Check FAT12, FAT16, FAT32 and exFAT guest files inside recovered QCOW2 containers."""
 
 import argparse
 import json
@@ -17,7 +17,28 @@ from recovered_content import png_image
 from undelete import exfat_fixture, fat32_fixture
 
 
+def small_guest_image(kind, hidden=0):
+    """A FAT12 or FAT16 volume (tests/gen/fatgen.py) holding PHOTO.PNG, a fragmented live ledger and
+    a deleted file with a long name, with a further PNG in a free cluster to carve. `hidden`: the
+    partition start the boot sector records, in sectors."""
+    import fatgen
+    v = fatgen.FatVolume(kind, hidden=hidden)
+    image = png_image()
+    text = fatgen.sample_payloads()
+    v.add("PHOTO.PNG", image, clusters=list(range(120, 120 + -(-len(image) // v.cluster))))
+    n = -(-len(text["ledger"]) // v.cluster)
+    v.add("Quarterly ledger.txt", text["ledger"], clusters=[40 + 2 * i for i in range(n)])
+    v.add("NOTES.TXT", text["notes"], parent=v.mkdir("ALPHA"))
+    v.add("Old ledger.txt", text["alpha"], deleted=True)
+    data = bytearray(v.build())
+    carve_at = v.offset(250)
+    data[carve_at:carve_at + len(image)] = image
+    return bytes(data), "PHOTO.PNG", image, carve_at
+
+
 def guest_image(root, kind):
+    if kind in ("fat12", "fat16"):
+        return small_guest_image(kind, 2048 if kind == "fat16" else 0)     # FAT16: partitioned at 1 MiB (workload)
     if kind == "fat32":
         raw, _ = fat32_fixture(root)
         data = bytearray(raw.read_bytes())
@@ -72,17 +93,18 @@ def guest_image(root, kind):
 def workload(root, kind, fragmented):
     guest, name, image, carve_at = guest_image(root, kind)
     offset = 0
-    if kind == "exfat":
+    if kind in ("exfat", "fat16"):
         offset = MIB
         mbr = bytearray(offset)
         mbr[510:512] = b"\x55\xaa"
-        mbr[450] = 7
+        mbr[450] = 7 if kind == "exfat" else 6
         struct.pack_into("<II", mbr, 454, offset // 512, len(guest) // 512)
         guest = bytes(mbr) + guest
     container = sparse_qcow2(guest)
     host = root / "acquisition.raw"
     flags = ["--extract", "--deleted"]
-    if not fragmented:
+    carve = not fragmented and kind not in ("fat12", "fat16")   # FAT12/16 guests: listing and --deleted only
+    if carve:
         flags.append("--carve")
     if not fragmented:
         first = MIB
@@ -90,7 +112,7 @@ def workload(root, kind, fragmented):
     else:
         raw, volume, *_ = ntfs_fixture(root)
         first, second = 6 * MIB, 1478656
-        cut = (6 if kind == "exfat" else 5) * QCOW2_CLUSTER + 4096
+        cut = (6 if kind in ("exfat", "fat16") else 5) * QCOW2_CLUSTER + 4096
         media = bytearray(raw.read_bytes())
         bitmap = volume.record(6).data_attr().runs[0][1] * volume.cluster
         bit = (first + cut) // volume.cluster
@@ -104,7 +126,7 @@ def workload(root, kind, fragmented):
     label = f"qcow200_{first:x}"
     expected = {f"{label}/guest.raw": guest, f"{label}/recovered.qcow2": bytes(container),
                 f"{label}/files-{offset:x}/{name}": image}
-    if not fragmented:
+    if carve:
         expected[f"{label}/carved-{offset:x}/carved/png/{offset + carve_at:012x}.png"] = image
 
     def recover(command):
@@ -130,7 +152,9 @@ def main():
     rows = []
     with tempfile.TemporaryDirectory(prefix="amanecer-fat-guest-") as folder:
         for name, kind, fragmented in [("fat32", "fat32", False), ("exfat-mbr", "exfat", False),
-                                       ("fat32-fragmented", "fat32", True), ("exfat-fragmented", "exfat", True)]:
+                                       ("fat32-fragmented", "fat32", True), ("exfat-fragmented", "exfat", True),
+                                       ("fat12", "fat12", False), ("fat16-mbr", "fat16", False),
+                                       ("fat12-fragmented", "fat12", True), ("fat16-fragmented", "fat16", True)]:
             root = Path(folder) / name
             root.mkdir()
             host, recover = workload(root, kind, fragmented)

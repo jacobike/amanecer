@@ -92,7 +92,7 @@ fn volume(
                 bitmap: Some(volume.allocation(read)?),
             })
         }
-        "fat32" | "exfat" => {
+        "fat12" | "fat16" | "fat32" | "exfat" => {
             let volume = fat::Volume::open(read, base)?;
             let length = if kind == "exfat" {
                 u128::from(u64::from_le_bytes(boot[72..80].try_into().unwrap())) << boot[108]

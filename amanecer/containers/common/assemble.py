@@ -873,6 +873,7 @@ class Assembler:
                  the primary's UUID); the descriptor table follows each;
           XFS    each AG's superblock copy, with the AGF after it naming the AG (sb UUID must agree);
           FAT32  boot sector (hidden sectors) with FSInfo and the FATs that follow it;
+          FAT12/16  boot sector (hidden sectors);
           exFAT  boot region (PartitionOffset) and its checksum sector.
         Each combination is scored by the anchors the guest volume then confirms; the best per volume
         start is kept."""
@@ -1052,15 +1053,20 @@ class Assembler:
         return cands
 
     def _seed_fat(self, parts):
-        """FAT32 boot sector ("FAT32   " at 82; hidden sectors at 0x1C) and exFAT boot sector ("EXFAT   "
-        at 3; PartitionOffset at 64). Their backups lie in the same container block."""
+        """FAT32 boot sector ("FAT32   " at 82; hidden sectors at 0x1C), exFAT boot sector ("EXFAT   "
+        at 3; PartitionOffset at 64) and FAT12/16 boot sector ("FAT12   " or "FAT16   " at 54, a label
+        the BPB checks and the cluster count must confirm; hidden sectors at 0x1C). FAT32 and exFAT
+        backups lie in the same container block; FAT12/16 have none."""
         from ...fs import fat
         L, cands = self.layout, []
         hits = [(s, "fat32") for s in self._free_hits_at(b"FAT32   ", 82, 512, 5000)]
         hits += [(s, "exfat") for s in self._free_hits(b"\xeb\x76\x90EXFAT   ", 512)][:5000]
+        hits += [(s, "fat1x") for s in self._free_hits_at(b"FAT1", 54, 512, 5000)]
         for s, kind in hits[:4 * self.MAX_SEED_VOLUMES]:
             b = self.img.read(s, 512)
-            if kind == "fat32" and fat.probe_fat32(b):
+            if kind == "fat1x":
+                kind = fat.probe_fat1216(b)
+            if kind in ("fat32", "fat12", "fat16") and (kind != "fat32" or fat.probe_fat32(b)):
                 bps = struct.unpack_from("<H", b, 11)[0]
                 size = (struct.unpack_from("<H", b, 19)[0] or struct.unpack_from("<I", b, 32)[0]) * bps
                 hidden = struct.unpack_from("<I", b, 0x1C)[0] * 512
@@ -1071,8 +1077,10 @@ class Assembler:
                 continue
             vol = fat.Volume(lambda o, n, s=s: self.img.read(s + o, n), 0)
             # the first FAT starts with the media descriptor entry and an end-of-chain entry
-            fat_hits = [h for h in self._free_hits(b"\xf8\xff\xff", 512)
-                        if self.img.read(h + 4, 4) in (b"\xff\xff\xff\x0f", b"\xff\xff\xff\xff")][:4]
+            # (FAT32 entry width; a FAT12/16 FAT is found by continuation from its boot sector)
+            fat_hits = [] if vol.root_region else [
+                h for h in self._free_hits(b"\xf8\xff\xff", 512)
+                if self.img.read(h + 4, 4) in (b"\xff\xff\xff\x0f", b"\xff\xff\xff\xff")][:4]
             root_hits = []
             if kind == "exfat":
                 # the root directory holds the allocation-bitmap entry (type 0x81), whose length follows
@@ -1089,7 +1097,8 @@ class Assembler:
                 if fo is None:
                     continue
                 base = extra + [self._block_range(fo, s) + (f"seed-{kind}-boot",)]
-                fo_f, fo_r = L.file_offset(V + vol.fat_off), L.file_offset(V + vol.coff(vol.root))
+                fo_f = L.file_offset(V + vol.fat_off)
+                fo_r = None if vol.root_region else L.file_offset(V + vol.coff(vol.root))
                 for hf in ([None] + fat_hits if fo_f is not None else [None]):
                     for hr in ([None] + root_hits if fo_r is not None else [None]):
                         sd = list(base)

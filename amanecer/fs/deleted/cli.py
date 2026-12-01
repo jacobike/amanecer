@@ -1,5 +1,5 @@
 """`amanecer undelete IMAGE -o DIR`: deleted files of every supported file system on a disk image
-(whole-disk, MBR or GPT; NTFS, ext2/3/4, XFS, FAT32, exFAT, ReFS 3.x). Also used by `recover --deleted` on
+(whole-disk, MBR or GPT; NTFS, ext2/3/4, XFS, FAT12/16/32, exFAT, ReFS 3.x). Also used by `recover --deleted` on
 reassembled guests (guest_outputs)."""
 from __future__ import annotations
 
@@ -79,7 +79,7 @@ def cmd_undelete(a):
 
 
 def register(sp):
-    p = sp.add_parser("undelete", help="recover deleted files from NTFS, ext2/3/4, XFS, FAT32, exFAT, ReFS on a disk image")
+    p = sp.add_parser("undelete", help="recover deleted files from NTFS, ext2/3/4, XFS, FAT12/16/32, exFAT, ReFS on a disk image")
     add_image_arg(p)
     p.add_argument("-o", "--output", required=True)
     p.add_argument("--volume-offset", type=lambda x: int(x, 0), help="only the volume at this byte offset")

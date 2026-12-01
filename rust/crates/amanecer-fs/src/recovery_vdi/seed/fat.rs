@@ -1,5 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 //! Locate FAT boot sectors, FAT copies, and exFAT root directories.
+//!
+//! A FAT12/16 boot sector is found by the label "FAT12   " or "FAT16   " at offset 54, which the
+//! BPB checks and the cluster count must confirm; its kind is the one the cluster count gives.
 
 use super::{block, mbr_entries, volume_starts, Candidate, PlainLayout};
 use crate::{fat::Geometry, recovered::Reader};
@@ -13,21 +16,16 @@ const SLACK: u64 = 1 << 20;
 enum Kind {
     Fat32,
     Exfat,
+    /// FAT12 or FAT16, as the probe says.
+    Small,
 }
 
-impl Kind {
-    fn name(self) -> &'static str {
-        match self {
-            Self::Fat32 => "fat32",
-            Self::Exfat => "exfat",
-        }
-    }
-
-    fn seed_sources(self) -> [&'static str; 3] {
-        match self {
-            Self::Fat32 => ["seed-fat32-boot", "seed-fat32-fat", "seed-fat32-root"],
-            Self::Exfat => ["seed-exfat-boot", "seed-exfat-fat", "seed-exfat-root"],
-        }
+fn seed_sources(name: &str) -> [&'static str; 3] {
+    match name {
+        "fat12" => ["seed-fat12-boot", "seed-fat12-fat", "seed-fat12-root"],
+        "fat16" => ["seed-fat16-boot", "seed-fat16-fat", "seed-fat16-root"],
+        "fat32" => ["seed-fat32-boot", "seed-fat32-fat", "seed-fat32-root"],
+        _ => ["seed-exfat-boot", "seed-exfat-fat", "seed-exfat-root"],
     }
 }
 
@@ -40,6 +38,7 @@ pub(in crate::recovery_vdi) fn locate(
 ) -> io::Result<Vec<Candidate>> {
     let mut fat32 = Vec::new();
     let mut exfat = Vec::new();
+    let mut small = Vec::new();
     let mut fats = Vec::new();
     let mut mbrs = Vec::new();
     let mut mbr_hits = 0;
@@ -49,6 +48,9 @@ pub(in crate::recovery_vdi) fn locate(
         }
         if exfat.len() < 64 && raw.starts_with(b"\xeb\x76\x90EXFAT   ") {
             exfat.push((host, Kind::Exfat));
+        }
+        if small.len() < 64 && &raw[54..58] == b"FAT1" {
+            small.push((host, Kind::Small));
         }
         if fats.len() < 4
             && raw.starts_with(b"\xf8\xff\xff")
@@ -68,18 +70,21 @@ pub(in crate::recovery_vdi) fn locate(
             .file_offset(guest)
             .and_then(|file| block(layout, file, host, role, ranges, host_limit))
     };
-    for (host, kind) in fat32.into_iter().chain(exfat).take(64) {
+    for (host, kind) in fat32.into_iter().chain(exfat).chain(small).take(64) {
         let mut boot = [0; 4096];
         read(host, &mut boot[..512])?;
         let hidden = match kind {
-            Kind::Fat32 => le32(&boot, 28),
+            Kind::Fat32 | Kind::Small => le32(&boot, 28),
             Kind::Exfat => u64::from_le_bytes(boot[64..72].try_into().expect("partition offset")),
         }
         .checked_mul(SECTOR)
         .filter(|&hidden| hidden != 0);
-        if crate::probe(&boot) != Some(kind.name()) {
-            continue;
-        }
+        let name = match (kind, crate::probe(&boot)) {
+            (Kind::Fat32, Some("fat32")) => "fat32",
+            (Kind::Exfat, Some("exfat")) => "exfat",
+            (Kind::Small, Some(name @ ("fat12" | "fat16"))) => name,
+            _ => continue,
+        };
         let Ok(geometry) = Geometry::parse(&boot) else {
             continue;
         };
@@ -108,12 +113,19 @@ pub(in crate::recovery_vdi) fn locate(
         } else {
             &[]
         };
-        let [boot_source, fat_source, root_source] = kind.seed_sources();
+        let [boot_source, fat_source, root_source] = seed_sources(name);
         for (start, mbr) in starts {
             let Some(boot) = place(start, host, boot_source) else {
                 continue;
             };
-            let fat_seeds = fats
+            // The FAT hits have FAT32-width entries; a FAT12/16 FAT is found by continuation from its
+            // boot sector.
+            let fat_hits = if kind == Kind::Small {
+                &[][..]
+            } else {
+                &fats[..]
+            };
+            let fat_seeds = fat_hits
                 .iter()
                 .filter_map(|&host| place(start.checked_add(fat)?, host, fat_source));
             let root_seeds = roots
@@ -136,7 +148,7 @@ pub(in crate::recovery_vdi) fn locate(
                 }
             }
             candidates.push(Candidate {
-                fs: kind.name(),
+                fs: name,
                 host,
                 volume: start,
                 size,

@@ -11,7 +11,8 @@ GPT_LINUX_TYPES = {uuid.UUID("0FC63DAF-8483-4772-8E79-3D69D8477DE4"),      # Lin
                    uuid.UUID("4F68BCE3-E8CD-4DB1-96E7-FBCAF984B709"),      # Linux x86-64 root
                    uuid.UUID("933AC7E1-2EB4-4F13-B844-0E14E2AEF915")}      # Linux /home
 MBR_NTFS_TYPES = {0x07, 0x27}
-MBR_LINUX_TYPES = {0x83, 0x0B, 0x0C}               # Linux; FAT32 (CHS, LBA); exFAT shares 0x07 with NTFS
+# Linux; FAT32 (CHS, LBA); FAT12; FAT16 (under 32 MiB, CHS, LBA); exFAT shares 0x07 with NTFS
+MBR_LINUX_TYPES = {0x83, 0x0B, 0x0C, 0x01, 0x04, 0x06, 0x0E}
 
 
 def find_ntfs_volumes(vread, vsize: int) -> list[int]:
@@ -20,14 +21,14 @@ def find_ntfs_volumes(vread, vsize: int) -> list[int]:
 
 
 def find_volumes(vread, vsize: int) -> list[int]:
-    """Byte offsets of supported guest volumes (NTFS, ext2/3/4, XFS, FAT32, exFAT): whole-disk, MBR or GPT."""
+    """Byte offsets of supported guest volumes (NTFS, ext2/3/4, XFS, FAT12/16/32, exFAT): whole-disk, MBR or GPT."""
     from .guest import probe
     return [o for o in _candidates(vread, vsize, True) if probe(vread(o, 4096))]
 
 
 def data_partition_starts(vread, vsize: int) -> list[int]:
     """Starts of the partitions whose type says they hold data (GPT basic data and Linux types, MBR
-    NTFS/Linux/FAT32): the volumes a guest's files live in, as opposed to an EFI system, recovery or
+    NTFS/Linux/FAT): the volumes a guest's files live in, as opposed to an EFI system, recovery or
     boot partition. The assembler seeds a guest from host-wide searches when none of these is readable,
     even if another (an EFI system partition) is."""
     return _candidates(vread, vsize, True, data_only=True)

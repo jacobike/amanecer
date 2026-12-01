@@ -109,6 +109,39 @@ def fat32_fixture(root):
     return filename, hashlib.sha256(chart).hexdigest()
 
 
+def fat1216_fixture(root, kind, ptype=None):
+    """A FAT12 or FAT16 volume (tests/gen/fatgen.py), whole-disk or in an MBR partition of type
+    ptype: deleted files with long and short names in the root region, a subdirectory and a deleted
+    subdirectory, a live fragmented file, and a deleted fragmented PNG whose assumed clusters belong
+    to a live file. Returns the image and the SHA-256 of the recoverable deleted files."""
+    import fatgen
+    v = fatgen.FatVolume(kind, hidden=2048 if ptype else 0)
+    text = fatgen.sample_payloads()
+    chart = png_image(png_chunk(b"tEXt", b"note\0" + b"b" * 5000))
+    alpha = v.mkdir("ALPHA")
+    v.add("LEDGER.TXT", text["ledger"], parent=alpha)
+    n = -(-len(text["ledger"]) // v.cluster)
+    v.add("Quarterly ledger.txt", text["ledger"], clusters=[301 + 2 * i for i in range(n)])
+    v.add("Chart of accounts.png", chart, deleted=True)
+    v.add("NOTES.TXT", text["notes"], parent=alpha, deleted=True)
+    old = v.mkdir("Old ledgers", deleted=True)
+    v.add("alpha.txt", text["alpha"], parent=old, deleted=True)
+    m = -(-len(chart) // v.cluster)
+    v.add("Bravo chart.png", chart, clusters=[900] + list(range(940, 940 + m - 1)), deleted=True)
+    v.add("BRAVO.TXT", text["bravo"], clusters=list(range(901, 901 + -(-len(text["bravo"]) // v.cluster))))
+    raw = v.build()
+    name = f"{kind}-deleted.raw"
+    if ptype:
+        raw = fatgen.mbr(raw, ptype=ptype)
+        name = f"{kind}-mbr-{ptype:02x}.raw"
+    filename = root / name
+    filename.write_bytes(raw)
+    digest = hashlib.sha256
+    return filename, {"Chart of accounts.png": digest(chart).hexdigest(),
+                      str(Path("Old ledgers", "alpha.txt")): digest(text["alpha"]).hexdigest(),
+                      str(Path("ALPHA", "_OTES.TXT")): digest(text["notes"]).hexdigest()}
+
+
 def exfat_fixture(root):
     disk = bytearray(4 << 20)
     disk[3:11] = b"EXFAT   "
@@ -214,7 +247,9 @@ def main():
         fat32, chart_hash = fat32_fixture(root)
         mixed = damaged_beside_sound(root, fat32.read_bytes())
         chains, chain_files = exfat_fixture(root)
-        xfs = dict(xfs_fixture(root, version) for version in (4, 5))
+        small = dict(fat1216_fixture(root, kind, ptype) for kind, ptype in
+                     (("fat12", None), ("fat16", None), ("fat12", 0x01), ("fat16", 0x06), ("fat16", 0x0E)))
+        xfs =dict(xfs_fixture(root, version) for version in (4, 5))
         refs, refs_bad, refs_used, refs_unavailable, (refs_64k, refs_64k_hash), refs_hash = refs_fixture(root)
         refs_dir = root / "refs-partition"
         refs_dir.mkdir()
@@ -248,6 +283,8 @@ def main():
             (mixed, ["--no-hash-inputs"]),
             (exfat, []),
             (chains, []),
+            *[(path, []) for path in small],
+            *[(path, ["--list-only", "--no-hash-inputs"]) for path in small],
             *[(path, []) for path in ext_images],
             *[(path, []) for path in xfs],
             (part, ["--no-hash-inputs"]),
@@ -284,7 +321,15 @@ def main():
                 assert {name: native[2][str(Path("deleted-0", name))] for name in chain_files} == {
                     name: hashlib.sha256(data).hexdigest() for name, data in chain_files.items()}
                 assert str(Path("deleted-0", "rejected.bin")) not in native[2]
-            if source in (fat32, exfat):
+            if source in small and "--list-only" not in flags:
+                folder = "deleted-0" if source.name.endswith("-deleted.raw") else "deleted-100000"
+                kind = source.name[:5]
+                # the fragmented PNG read as contiguous fails its checks; only the contiguous one is intact
+                assert native[0]["lines"][0] == (f"   volume 0x{folder[8:]} ({kind}): 4 deleted entries "
+                                                 "{'complete': 2, 'intact (checksums)': 1, 'damaged': 1}"), \
+                    native[0]["lines"]
+                assert {name: native[2].get(str(Path(folder, name))) for name in small[source]} == small[source]
+            if source in (fat32, exfat) or source in small and not flags:
                 fat_expected[source] = reference
             if source in ext_images:
                 ext_expected[source] = reference

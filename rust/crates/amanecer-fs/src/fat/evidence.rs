@@ -13,6 +13,7 @@ pub(crate) struct Anchor {
 
 #[derive(Clone)]
 enum Check {
+    Boot16(Box<[u8; 62]>),
     Boot32(Box<[u8; 90]>),
     BootExfat {
         signature: Box<[u8; 106]>,
@@ -40,6 +41,7 @@ impl Anchor {
 
     pub fn prefix(&self) -> Option<&[u8]> {
         match &self.check {
+            Check::Boot16(signature) => Some(&signature[..36]),
             Check::Boot32(signature) => Some(&signature[..64]),
             Check::BootExfat { signature, .. } => Some(&signature[..80]),
             _ => None,
@@ -48,6 +50,10 @@ impl Anchor {
 
     pub fn matches(&self, bytes: &[u8]) -> Option<bool> {
         Some(match &self.check {
+            // Byte 37 is the FAT12/16 state byte, set by Linux while mounted.
+            Check::Boot16(signature) => {
+                bytes[..37] == signature[..37] && bytes[38..62] == signature[38..62]
+            }
             Check::Boot32(signature) => {
                 bytes[..65] == signature[..65] && bytes[66..90] == signature[66..90]
             }
@@ -123,6 +129,14 @@ impl Volume {
                 if let Some(file) = super::addressable(self.guest_file(dir, entry))? {
                     files.push(file);
                 }
+            } else if let Some((offset, length)) = self.fixed_root(dir.first) {
+                // The fixed root directory region: well-formed entries, weak like other clusters.
+                anchors.push(Anchor::new(
+                    self.base + offset,
+                    length as usize,
+                    0.5,
+                    Check::Directory(false),
+                ));
             } else {
                 let mut clusters = self
                     .directory_runs(dir, true)
@@ -254,6 +268,10 @@ impl Volume {
             };
             anchors.push(Anchor::new(self.base, length, 5., check.clone()));
             anchors.push(Anchor::new(self.base + length as u64, length, 5., check));
+        } else if self.root_region.is_some() {
+            // FAT12/16: no backup boot sector, no FSInfo.
+            let check = Check::Boot16(Box::new(boot[..62].try_into().expect("FAT16 boot prefix")));
+            anchors.push(Anchor::new(self.base, 62, 5., check));
         } else {
             let backup = u64::from(le16(&boot, 50));
             let fsinfo = u64::from(le16(&boot, 48));
@@ -382,6 +400,8 @@ impl Volume {
 
         let sectors = if self.exfat {
             24
+        } else if self.root_region.is_some() {
+            3
         } else {
             let mut boot = [0; 512];
             read(self.base, &mut boot)?;

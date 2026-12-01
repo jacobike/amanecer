@@ -81,7 +81,7 @@ Without `--json`, every command prints its text output.
 
 `amanecer probe IMAGE` reads the input and reports its layers: image format (raw, split, E01,
 AFF4, virtual disk), partition table and partitions (MBR, GPT with type names), encrypted volumes
-(BitLocker, LUKS), file systems (NTFS, ext2/3/4, XFS, FAT32, exFAT; ReFS reported), container
+(BitLocker, LUKS), file systems (NTFS, ext2/3/4, XFS, FAT12/16/32, exFAT; ReFS reported), container
 headers anywhere in the image (VHDX, VHD, VMDK, qcow2, VDI; `--quick` skips this scan), damage
 hints (truncated sizes, a GPT backup header past the end, zeroed volume starts, stored media hashes
 to check, acquisition errors) and the operations that apply next.

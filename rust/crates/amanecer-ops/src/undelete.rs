@@ -361,7 +361,10 @@ fn filesystem(boot: &[u8; 4096]) -> io::Result<Option<&'static str>> {
         return Ok(Some("refs"));
     }
     if let Some(other) = amanecer_fs::probe(boot) {
-        if matches!(other, "fat32" | "exfat" | "ext4" | "xfs") {
+        if matches!(
+            other,
+            "fat12" | "fat16" | "fat32" | "exfat" | "ext4" | "xfs"
+        ) {
             return Ok(Some(other));
         }
         return Err(io::Error::new(

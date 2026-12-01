@@ -1,6 +1,6 @@
-"""Deleted files on FAT32 and exFAT.
+"""Deleted files on FAT12, FAT16, FAT32 and exFAT.
 
-FAT32 (Microsoft FAT specification, 2000): deleting a file sets the first byte of its short entry
+FAT12/16/32 (Microsoft FAT specification, 2000): deleting a file sets the first byte of its short entry
 (and of each long-name entry before it) to 0xE5 and frees its FAT chain (entries zeroed). What
 survives: the rest of the short name, attributes, first cluster (high and low words) and size, and
 the long-name entries. The long name is accepted only when some first character makes the short
@@ -14,8 +14,9 @@ set's checksum, recomputed with the InUse bits restored, proves the set is whole
 with NoFatChain gives exact contiguous placement; otherwise the FAT chain is used when it is still
 present and has the right length, else contiguity is assumed.
 
-Deleted subdirectories are searched as well (their clusters assumed contiguous, up to 64).
-Allocation now: FAT32 entries != 0; exFAT allocation bitmap.
+Deleted subdirectories are searched as well (their clusters assumed contiguous, up to 64). On
+FAT12/16 the root directory is the fixed region before cluster 2, searched like any directory.
+Allocation now: FAT12/16/32 entries != 0; exFAT allocation bitmap.
 """
 from __future__ import annotations
 
@@ -28,10 +29,12 @@ from . import Allocation, DeletedFile
 def allocation(vol) -> Allocation:
     n = vol.nclusters
     bm = bytearray((n + 7) // 8)
-    if vol.kind == "fat32":
-        f = vol.fat()
-        for c in range(2, min(n + 2, len(f) // 4)):
-            if _u("<I", f, 4 * c) & 0x0FFFFFFF:
+    if vol.kind != "exfat":
+        for c in range(2, n + 2):
+            v = vol.entry(c)
+            if v is None:
+                break
+            if v:
                 i = c - 2
                 bm[i >> 3] |= 1 << (i & 7)
     else:
@@ -44,6 +47,8 @@ def allocation(vol) -> Allocation:
 
 
 def _dir_data(vol, first, size, contiguous, max_clusters=1 << 16):
+    if vol.root_region and first == 0:
+        return vol.root_data()
     if contiguous:
         n = -(-size // vol.cluster) if size else 64
         cl = list(range(first, min(first + min(n, max_clusters), vol.nclusters + 2)))
@@ -52,7 +57,7 @@ def _dir_data(vol, first, size, contiguous, max_clusters=1 << 16):
     return b"".join(vol.read(vol.coff(c), k * vol.cluster) for c, k in vol.runs(cl))
 
 
-def _fat32_deleted(data):
+def _fat32_deleted(data, first_cluster):
     """(name, attr, first cluster, size, long name verified) per deleted short entry."""
     lfn = []
     for p in range(0, len(data) - 31, 32):
@@ -86,7 +91,7 @@ def _fat32_deleted(data):
                 ext = ext.lower()
             name = (base + (b"." + ext if ext else b"")).decode("latin-1")
         lfn = []
-        yield name, e[11], (_u("<H", e, 20) << 16) | _u("<H", e, 26), _u("<I", e, 28), verified
+        yield name, e[11], first_cluster(e), _u("<I", e, 28), verified
 
 
 def _exfat_deleted(data):
@@ -120,11 +125,11 @@ def deleted(vol, alloc=None) -> list[DeletedFile]:
     seen = {fc for _p, fc, *_ in dirs}
     while dirs:
         path, fc, sz, cg, was_deleted = dirs.pop()
-        if not 2 <= fc < vol.nclusters + 2:
+        if not 2 <= fc < vol.nclusters + 2 and not (vol.root_region and fc == 0 and not path):
             continue
         data = _dir_data(vol, fc, sz, cg or was_deleted, 64 if was_deleted else 1 << 16)
-        if vol.kind == "fat32":
-            ents = ((n, bool(a & 0x10), c, s, False, v) for n, a, c, s, v in _fat32_deleted(data))
+        if vol.kind != "exfat":
+            ents = ((n, bool(a & 0x10), c, s, False, v) for n, a, c, s, v in _fat32_deleted(data, vol.first_cluster))
         else:
             ents = ((n, d, c, s, g, True) for n, d, c, s, g in _exfat_deleted(data))
         for name, is_dir, first, size, contig, verified in ents:
@@ -135,7 +140,7 @@ def deleted(vol, alloc=None) -> list[DeletedFile]:
                     dirs.append((p, first, size if vol.kind == "exfat" else 0, True, True))
                 continue
             notes, assumed = [], False
-            if vol.kind == "fat32" and not verified:
+            if vol.kind != "exfat" and not verified:
                 notes.append("first character of the name lost (0xE5)")
             n = -(-size // vol.cluster)
             if not first or not size:

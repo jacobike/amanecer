@@ -691,12 +691,12 @@ fn sector_zero_candidates(
             candidates.push((1, host));
             continue;
         }
-        if let Some(partition) = sectors[446..510]
-            .as_chunks::<16>()
-            .0
-            .iter()
-            .find(|row| matches!(row[4], 0x07 | 0x83 | 0x0b | 0x0c | 0xee))
-        {
+        if let Some(partition) = sectors[446..510].as_chunks::<16>().0.iter().find(|row| {
+            matches!(
+                row[4],
+                0x07 | 0x83 | 0x0b | 0x0c | 0x01 | 0x04 | 0x06 | 0x0e | 0xee
+            )
+        }) {
             let start = u64::from(le32(&partition[8..12]));
             let count = u64::from(le32(&partition[12..16]));
             if start != 0 && start + count <= capacity / SECTOR {
@@ -723,7 +723,9 @@ fn sector_zero_candidates(
 }
 
 fn fs_signature(boot: &[u8]) -> bool {
-    matches!(&boot[3..11], b"NTFS    " | b"EXFAT   ") || boot[82..90] == *b"FAT32   "
+    matches!(&boot[3..11], b"NTFS    " | b"EXFAT   ")
+        || boot[82..90] == *b"FAT32   "
+        || crate::fat::Small::parse(boot).is_some()
 }
 
 fn le32(bytes: &[u8]) -> u32 {

@@ -1,7 +1,8 @@
 """The guest file-system interface the assembler and per-file verdicts use.
 
-A guest volume (NTFS, ext2/3/4, XFS, FAT32, exFAT) is opened from a virtual-disk reader and offers:
-  kind              "ntfs" | "ext4" | "xfs" | "fat32" | "exfat"
+A guest volume (NTFS, ext2/3/4, XFS, FAT12, FAT16, FAT32, exFAT) is opened from a virtual-disk reader
+and offers:
+  kind              "ntfs" | "ext4" | "xfs" | "fat12" | "fat16" | "fat32" | "exfat"
   cluster           allocation unit in bytes
   volume_size       bytes
   files()           [GuestFile] for every regular file it can reach
@@ -32,6 +33,9 @@ def probe(buf: bytes) -> str | None:
         return "exfat"
     if fat.probe_fat32(buf):
         return "fat32"
+    kind = fat.probe_fat1216(buf)
+    if kind:
+        return kind
     if xfs.probe(buf):
         return "xfs"
     if ext4.probe(buf):
@@ -43,7 +47,7 @@ def open_volume(vread, offset: int):
     """Open the guest volume at offset; raises ValueError if none is readable there."""
     from . import ext4, fat, ntfs, xfs
     kind = probe(vread(offset, 4096))
-    if kind in ("fat32", "exfat"):
+    if kind in ("fat12", "fat16", "fat32", "exfat"):
         return fat.Volume(vread, offset)
     if kind == "ntfs":
         return ntfs.GuestVolume(vread, offset)

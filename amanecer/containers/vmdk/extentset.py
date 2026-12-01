@@ -28,6 +28,7 @@ import struct
 from ...core.mapping import Extent, FileMap
 from ..common.assemble import Assembler, Result
 from ..common.layout import Layout
+from ...fs.fat import probe_fat1216
 from . import descriptor as dsc
 from . import format as vmdk
 
@@ -200,12 +201,12 @@ def _sector0_candidates(image, vsize: int, host_free, cluster: int, limit: int =
                 continue
             s0 = h - 510
             b = image.read(s0, 512)
-            if b[3:11] in (b"NTFS    ", b"EXFAT   ") or b[82:90] == b"FAT32   ":
+            if b[3:11] in (b"NTFS    ", b"EXFAT   ") or b[82:90] == b"FAT32   " or probe_fat1216(b):
                 out.append((1, s0))
                 continue
             for i in range(4):
                 e = b[446 + 16 * i:462 + 16 * i]
-                if e[4] in (0x07, 0x83, 0x0B, 0x0C, 0xEE):
+                if e[4] in (0x07, 0x83, 0x0B, 0x0C, 0x01, 0x04, 0x06, 0x0E, 0xEE):
                     st, n = struct.unpack_from("<II", e, 8)
                     if 0 < st and st + n <= sectors and _fs_boot(image, s0 + st * 512):
                         out.append((2, s0))
@@ -217,10 +218,10 @@ def _sector0_candidates(image, vsize: int, host_free, cluster: int, limit: int =
 
 
 def _fs_boot(image, off: int) -> bool:
-    """A file system's boot sector or superblock at host offset off (NTFS, exFAT, FAT32, ext, XFS)."""
+    """A file system's boot sector or superblock at host offset off (NTFS, exFAT, FAT12/16/32, ext, XFS)."""
     b = image.read(off, 1536)
     return b[3:11] in (b"NTFS    ", b"EXFAT   ") or b[82:90] == b"FAT32   " or b[1080:1082] == b"\x53\xef" \
-        or b[:4] == b"XFSB"
+        or b[:4] == b"XFSB" or probe_fat1216(b[:512])
 
 
 def _free(host_free, h: int) -> bool:

@@ -1,7 +1,12 @@
-"""Minimal, defensive FAT32 and exFAT parsing for guest anchoring and file mapping.
+"""Minimal, defensive FAT12, FAT16, FAT32 and exFAT parsing for guest anchoring and file mapping.
 
-FAT32 layout from Microsoft's "FAT: General Overview of On-Disk Format" (the FAT32 file system
+FAT12/16/32 layout from Microsoft's "FAT: General Overview of On-Disk Format" (the FAT file system
 specification, 2000); exFAT from Microsoft's "exFAT file system specification" (2019). Used:
+  FAT12/16/32: the FAT type follows from the cluster count alone (under 4085 clusters FAT12, under
+      65525 FAT16, else FAT32), never from the label at offset 54 or 82 or the partition type;
+  FAT12/16: the boot sector (no backup, no FSInfo), FAT entries of 12 bits (two entries in three
+      bytes) or 16 bits, and a root directory in a fixed region between the FATs and cluster 2
+      (BPB_RootEntCnt entries; it has no cluster number, and ".." entries name it as cluster 0);
   FAT32: the boot sector and its backup (sector 6), the FSInfo sector ("RRaA" ... "rrAa", backup at
       sector 7), every FAT copy (copies must agree), directory clusters ("." naming its own first
       cluster, ".." its parent's; long-name entries carry a checksum of their short name);
@@ -18,10 +23,43 @@ import struct
 from .guest import GuestFile
 
 EOC = 0x0FFFFFF8
+FAT12_MAX, FAT16_MAX = 4085, 65525        # cluster counts at which FAT16 and FAT32 begin
+MEDIA = (0xF0, 0xF8, 0xF9, 0xFA, 0xFB, 0xFC, 0xFD, 0xFE, 0xFF)
 
 
 def _u(f, b, o):
     return struct.unpack_from(f, b, o)[0]
+
+
+def fat1216_geometry(b: bytes):
+    """(kind, bytes per sector, sectors per cluster, reserved sectors, FAT copies, root entries,
+    sectors per FAT, total sectors, clusters) of a FAT12 or FAT16 boot sector, or None.
+
+    Every BPB field must hold a value the specification allows (jump instruction, sector size,
+    power-of-two cluster size, media descriptor, a non-empty root directory and FAT), the regions
+    must fit in the volume, and each FAT must be large enough for the cluster count."""
+    if len(b) < 512 or b[510:512] != b"\x55\xaa" or b[0] not in (0xEB, 0xE9):
+        return None
+    bps, spc, reserved, nfats, rootents, tot16, media, fatsz = struct.unpack_from("<HBHBHHBH", b, 11)
+    total = tot16 or _u("<I", b, 32)
+    if (bps not in (512, 1024, 2048, 4096) or not spc or spc & (spc - 1) or bps * spc > 65536
+            or not reserved or nfats not in (1, 2) or not rootents or not fatsz or not total
+            or media not in MEDIA):
+        return None
+    data = reserved + nfats * fatsz + -(-rootents * 32 // bps)
+    if data >= total:
+        return None
+    clusters = (total - data) // spc
+    kind = "fat12" if clusters < FAT12_MAX else "fat16" if clusters < FAT16_MAX else None
+    if not kind or not clusters or fatsz * bps * 8 < (clusters + 2) * (12 if kind == "fat12" else 16):
+        return None
+    return kind, bps, spc, reserved, nfats, rootents, fatsz, total, clusters
+
+
+def probe_fat1216(b: bytes) -> str | None:
+    """"fat12" or "fat16" for a FAT12/16 boot sector, else None."""
+    g = fat1216_geometry(b)
+    return g[0] if g else None
 
 
 def probe_fat32(b: bytes) -> bool:
@@ -70,12 +108,27 @@ def lfn_checksum(short: bytes) -> int:
 
 
 class Volume:
-    """A FAT32 or exFAT volume (kind "fat32" or "exfat")."""
+    """A FAT12, FAT16, FAT32 or exFAT volume (kind "fat12", "fat16", "fat32" or "exfat")."""
 
     def __init__(self, read, base: int = 0):
         self.read, self.base = read, base
         b = read(base, 512)
-        if probe_exfat(b):
+        self.bits = 32                            # width of a FAT entry
+        self.root_region = None                   # FAT12/16: (volume offset, length) of the root directory
+        self.fsinfo = self.backup_boot = 0
+        g = None if probe_exfat(b) or probe_fat32(b) else fat1216_geometry(b)
+        if g:
+            self.kind, self.bps, self.spc, reserved, self.nfats, rootents, fatsz, total, self.nclusters = g
+            self.bits = 12 if self.kind == "fat12" else 16
+            self.fat_off = reserved * self.bps
+            self.fat_len = fatsz * self.bps
+            root_off = (reserved + self.nfats * fatsz) * self.bps
+            self.root_region = (root_off, rootents * 32)
+            self.heap = root_off + -(-rootents * 32 // self.bps) * self.bps
+            self.root = 0
+            self.serial = _u("<I", b, 39)
+            self.size = total * self.bps
+        elif probe_exfat(b):
             self.kind = "exfat"
             self.bps = 1 << b[108]
             self.spc = 1 << b[109]
@@ -105,8 +158,11 @@ class Volume:
             raise ValueError("no FAT32/exFAT boot sector")
         self.boot = b
         self.cluster = self.bps * self.spc
+        # bytes of FAT that describe clusters 0 .. nclusters + 1
+        self.fat_bytes = ((self.nclusters + 2) * self.bits + 7) // 8
         if not (self.fat_len and self.heap < self.size and 0 < self.nclusters < 1 << 28
-                and 2 <= self.root < self.nclusters + 2 and self.fat_off + self.fat_len * self.nfats <= self.heap):
+                and (self.root_region or 2 <= self.root < self.nclusters + 2)
+                and self.fat_off + self.fat_len * self.nfats <= self.heap):
             raise ValueError("implausible FAT geometry")
         self._fat = None
         self.bitmap = self.upcase = None          # exFAT: (first cluster, length, checksum)
@@ -123,7 +179,7 @@ class Volume:
         """The first FAT; where a 4 KiB piece of it reads as zeros (not readable yet) and the second
         copy's does not, that piece of the second copy."""
         if self._fat is None:
-            n = min(self.fat_len, (self.nclusters + 2) * 4)
+            n = min(self.fat_len, self.fat_bytes)
             f = bytearray(self.read(self.base + self.fat_off, n))
             if self.nfats == 2:
                 for k in range(0, n, 4096):
@@ -132,16 +188,44 @@ class Volume:
             self._fat = bytes(f)
         return self._fat
 
+    def entry(self, c: int) -> int | None:
+        """FAT entry of cluster c (end-of-chain and bad-cluster marks keep their width), or None
+        past the end of the FAT read."""
+        f = self.fat()
+        if self.bits == 12:
+            o = c + (c >> 1)
+            if o + 2 > len(f):
+                return None
+            v = f[o] | f[o + 1] << 8
+            return v >> 4 if c & 1 else v & 0xFFF
+        if self.bits == 16:
+            return _u("<H", f, 2 * c) if 2 * c + 2 <= len(f) else None
+        return _u("<I", f, 4 * c) & 0x0FFFFFFF if 4 * c + 4 <= len(f) else None
+
     def chain(self, first: int, limit: int | None = None) -> list[int]:
-        f, out, seen = self.fat(), [], set()
+        out, seen = [], set()
         c = first
-        while 2 <= c < self.nclusters + 2 and c not in seen and 4 * c + 4 <= len(f):
+        while 2 <= c < self.nclusters + 2 and c not in seen:
+            nxt = self.entry(c)
+            if nxt is None:
+                break
             out.append(c)
             seen.add(c)
             if limit is not None and len(out) >= limit:
                 break
-            c = _u("<I", f, 4 * c) & 0x0FFFFFFF
+            c = nxt
         return out
+
+    def root_data(self) -> bytes:
+        """FAT12/16: the bytes of the fixed root directory region."""
+        off, ln = self.root_region
+        return self.read(self.base + off, ln)
+
+    def first_cluster(self, e: bytes) -> int:
+        """First cluster of a short directory entry. FAT12/16 have no high word: offset 20 holds 0,
+        or an OS/2 extended-attribute handle."""
+        lo = _u("<H", e, 26)
+        return lo if self.root_region else (_u("<H", e, 20) << 16) | lo
 
     def runs(self, clusters):
         """[(first cluster, count)] of consecutive clusters."""
@@ -208,7 +292,7 @@ class Volume:
                     ext = ext.lower()
                 name = (base + (b"." + ext if ext else b"")).decode("latin-1")
             lfn = []
-            yield name, e[11], (_u("<H", e, 20) << 16) | _u("<H", e, 26), _u("<I", e, 28)
+            yield name, e[11], self.first_cluster(e), _u("<I", e, 28)
 
     def _exfat_sets(self, data: bytes):
         """(entry offset, primary entry, [secondary entries], checksum ok) per in-use entry set."""
@@ -233,11 +317,14 @@ class Volume:
 
     def dir_entries(self, first: int, size: int | None = None, contiguous: bool = False):
         """(name, is_dir, first cluster, size, contiguous) for every entry of a directory."""
-        cl = self.data_clusters(first, size, contiguous) if size is not None else self.chain(first, 1 << 16)
-        # the whole directory at once: a long name or an entry set may continue into the next cluster
-        data = b"".join(self.read(self.coff(c), n * self.cluster) for c, n in self.runs(cl))
+        if self.root_region and first == 0:
+            data = self.root_data()
+        else:
+            cl = self.data_clusters(first, size, contiguous) if size is not None else self.chain(first, 1 << 16)
+            # the whole directory at once: a long name or an entry set may continue into the next cluster
+            data = b"".join(self.read(self.coff(c), n * self.cluster) for c, n in self.runs(cl))
         if True:
-            if self.kind == "fat32":
+            if self.kind != "exfat":
                 for name, attr, fc, sz in self._fat32_entries(data):
                     if name in (".", ".."):
                         continue
@@ -290,8 +377,12 @@ class Volume:
         A, base, bps = [], self.base, self.bps
         mapped = vmapped or (lambda v, n: True)
         boot = vread(base, 512)
-        sig = boot[:90] if self.kind == "fat32" else boot[:106]
-        if self.kind == "fat32":
+        sig = boot[:62] if self.root_region else boot[:90] if self.kind == "fat32" else boot[:106]
+        if self.root_region:
+            # byte 37 is the FAT12/16 state byte (Linux sets it while mounted); no backup, no FSInfo
+            same = (lambda x, s=sig: x[:37] == s[:37] and x[38:62] == s[38:62])
+            A.append(Anchor(base, 62, same, 5, "boot", search=sig[:36]))
+        elif self.kind == "fat32":
             # byte 65 is a state byte Linux sets in the primary boot sector only while mounted
             same = (lambda x, s=sig: x[:65] == s[:65] and x[66:90] == s[66:90])
             A.append(Anchor(base, 90, same, 5, "boot", search=sig[:64]))
@@ -315,7 +406,7 @@ class Volume:
         chunk = 4096
         if self.nfats == 2:
             f0, f1 = base + self.fat_off, base + self.fat_off + self.fat_len
-            used = min(self.fat_len, (self.nclusters + 2) * 4)
+            used = min(self.fat_len, self.fat_bytes)
             for k in range(0, used, chunk):
                 n = min(chunk, used - k)
                 for src, dst in ((f0, f1), (f1, f0)):
@@ -330,6 +421,12 @@ class Volume:
         nrec = 0
         for path, is_dir, fc, size, cg in self.walk(max_records):
             if is_dir:
+                if self.root_region and not path:
+                    # the fixed root directory region: well-formed entries, weak like other clusters
+                    off, ln = self.root_region
+                    A.append(Anchor(base + off, ln, lambda x, k=self.kind: self._dir_cluster_ok(x, k), 0.5,
+                                    "fat-dir-weak", weak=True))
+                    continue
                 cl = self.data_clusters(fc, size, cg) if size is not None else self.chain(fc, 1 << 16)
                 for i, c in enumerate(cl[:256]):
                     A.append(self._dir_anchor(c, fc, i == 0 and bool(path)))
@@ -345,7 +442,7 @@ class Volume:
     def _dir_anchor(self, c, first, is_first):
         from .anchors import Anchor
         off = self.coff(c)
-        if self.kind == "fat32" and is_first:
+        if self.kind != "exfat" and is_first:
             def chk(x, first=first):
                 return (x[:11] == b".          " and x[11] & 0x10 and ((_u("<H", x, 20) << 16) | _u("<H", x, 26)) == first
                         and x[32:43] == b"..         ")
@@ -360,7 +457,7 @@ class Volume:
 
     def _dir_cluster_ok(self, x: bytes, kind: str):
         good = 0
-        if kind == "fat32":
+        if kind != "exfat":
             if x[0] == 0:
                 return None                            # an empty trailing cluster: no evidence either way
             lfn_ok = 0

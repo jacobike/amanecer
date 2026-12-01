@@ -139,7 +139,9 @@ fn guest_files(view: &mut impl ByteSource, offset: u64) -> io::Result<Vec<GuestF
     view.read_at(offset, &mut boot)?;
     let mut read = |offset, bytes: &mut [u8]| view.read_at(offset, bytes);
     match amanecer_fs::probe(&boot) {
-        Some("fat32" | "exfat") => fat::Volume::open(&mut read, offset)?.guest_files(&mut read),
+        Some("fat12" | "fat16" | "fat32" | "exfat") => {
+            fat::Volume::open(&mut read, offset)?.guest_files(&mut read)
+        }
         Some("ext4") => ext::Volume::open(&mut read, offset)?.guest_files(&mut read),
         Some("xfs") => xfs::Volume::open(&mut read, offset)?.guest_files(&mut read),
         None if Boot::parse(&boot[..512]).is_none() => Err(io::Error::new(

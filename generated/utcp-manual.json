@@ -4347,7 +4347,7 @@
       }
     },
     {
-      "description": "recover deleted files from NTFS, ext2/3/4, XFS, FAT32, exFAT on a disk image. Reads evidence (read-only). Writes into a new or empty output folder. May need a human approval (needs-secret, large-write) given at a terminal. Can be long-running.",
+      "description": "recover deleted files from NTFS, ext2/3/4, XFS, FAT12/16/32, exFAT on a disk image. Reads evidence (read-only). Writes into a new or empty output folder. May need a human approval (needs-secret, large-write) given at a terminal. Can be long-running.",
       "inputs": {
         "additionalProperties": false,
         "properties": {

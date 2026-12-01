@@ -235,7 +235,7 @@ fn partition_starts(
             let kind = entry[4];
             let wanted = matches!(kind, 0x07 | 0x27)
                 || if data_only {
-                    matches!(kind, 0x83 | 0x0b | 0x0c)
+                    matches!(kind, 0x83 | 0x0b | 0x0c | 0x01 | 0x04 | 0x06 | 0x0e)
                 } else {
                     !matches!(kind, 0 | 0x05 | 0x0f | 0x85 | 0xee)
                 };
@@ -302,7 +302,7 @@ impl AnchorSet {
             };
             match crate::probe(&boot) {
                 Some("ntfs") => {}
-                Some(kind @ ("fat32" | "exfat" | "ext4" | "xfs")) => {
+                Some(kind @ ("fat12" | "fat16" | "fat32" | "exfat" | "ext4" | "xfs")) => {
                     let (unit, events) = match guest_events(kind, base, &mut read, &mut is_mapped) {
                         Ok(visit) => visit,
                         Err(error) if super::uninterpretable(&error) => continue,

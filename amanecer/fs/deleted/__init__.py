@@ -84,7 +84,8 @@ class Allocation:
 
 def _module(kind: str):
     from . import ext4, fat, ntfs, refs, xfs
-    return {"ntfs": ntfs, "ext4": ext4, "xfs": xfs, "fat32": fat, "exfat": fat, "refs": refs}[kind]
+    return {"ntfs": ntfs, "ext4": ext4, "xfs": xfs, "fat12": fat, "fat16": fat, "fat32": fat, "exfat": fat,
+            "refs": refs}[kind]
 
 
 def scan(vread, offset: int):

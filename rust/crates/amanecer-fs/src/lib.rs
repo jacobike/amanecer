@@ -183,6 +183,9 @@ pub fn probe(boot: &[u8; 4096]) -> Option<&'static str> {
         {
             return Some("fat32");
         }
+        if let Some(small) = fat::Small::parse(boot) {
+            return Some(small.kind);
+        }
     }
     if boot[..4] == *b"XFSB"
         && (512..=65536).contains(&u32::from_be_bytes(boot[4..8].try_into().unwrap()))

@@ -2,7 +2,7 @@
 
 Layers, outermost first: the image format (raw, split, E01, AFF4, virtual disk), the partition table
 (MBR / GPT) and its partitions, encrypted volumes (BitLocker, LUKS), file systems (NTFS, ext4, XFS,
-FAT32, exFAT; ReFS is reported but not read), container headers anywhere in the image (VHDX, VHD,
+FAT12/16/32, exFAT; ReFS is reported but not read), container headers anywhere in the image (VHDX, VHD,
 VMDK, qcow2, VDI) and damage hints. Each finding says which operations apply next.
 """
 from __future__ import annotations

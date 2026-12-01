@@ -1,5 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-//! FAT32 and exFAT directory evidence and allocation.
+//! FAT12, FAT16, FAT32 and exFAT directory evidence and allocation.
+//!
+//! The FAT type follows from the cluster count alone (under 4085 clusters FAT12, under 65525
+//! FAT16, else FAT32), never from a label or the partition type. FAT12 and FAT16 keep their root
+//! directory in a fixed region between the FATs and cluster 2; it has no cluster number, and is
+//! represented here as cluster 0, the number ".." entries give it.
 pub(crate) mod evidence;
 #[cfg(test)]
 mod tests;
@@ -27,11 +32,88 @@ pub struct Volume {
     pub units: u32,
     root: u32,
     exfat: bool,
+    bits: u64,
+    root_region: Option<(u64, u64)>,
     sector: u64,
     fat_offset: u64,
     fat_length: u64,
     fat_copies: u8,
     fat: Vec<u8>,
+}
+
+/// The geometry of a FAT12 or FAT16 boot sector, in sectors.
+pub(crate) struct Small {
+    pub kind: &'static str,
+    bits: u64,
+    sector: u64,
+    per_cluster: u64,
+    reserved: u64,
+    copies: u8,
+    root_entries: u64,
+    fat_sectors: u64,
+    total: u64,
+    clusters: u64,
+}
+
+impl Small {
+    /// Every BPB field must hold a value the specification allows (jump instruction, sector size,
+    /// power-of-two cluster size, media descriptor, a non-empty root directory and FAT), the
+    /// regions must fit in the volume, and each FAT must be large enough for the cluster count.
+    pub(crate) fn parse(boot: &[u8]) -> Option<Self> {
+        if boot.len() < 512 || boot[510..512] != [0x55, 0xaa] || !matches!(boot[0], 0xeb | 0xe9) {
+            return None;
+        }
+        let sector = u64::from(le16(boot, 11));
+        let per_cluster = u64::from(boot[13]);
+        let reserved = u64::from(le16(boot, 14));
+        let copies = boot[16];
+        let root_entries = u64::from(le16(boot, 17));
+        let short = u64::from(le16(boot, 19));
+        let fat_sectors = u64::from(le16(boot, 22));
+        let total = if short != 0 {
+            short
+        } else {
+            u64::from(le32(boot, 32))
+        };
+        if !matches!(sector, 512 | 1024 | 2048 | 4096)
+            || !per_cluster.is_power_of_two()
+            || sector * per_cluster > 65536
+            || reserved == 0
+            || !matches!(copies, 1 | 2)
+            || root_entries == 0
+            || fat_sectors == 0
+            || total == 0
+            || !matches!(boot[21], 0xf0 | 0xf8..=0xff)
+        {
+            return None;
+        }
+        let data =
+            reserved + u64::from(copies) * fat_sectors + (root_entries * 32).div_ceil(sector);
+        if data >= total {
+            return None;
+        }
+        let clusters = (total - data) / per_cluster;
+        let (kind, bits) = match clusters {
+            1..4085 => ("fat12", 12),
+            4085..65525 => ("fat16", 16),
+            _ => return None,
+        };
+        if fat_sectors * sector * 8 < (clusters + 2) * bits {
+            return None;
+        }
+        Some(Self {
+            kind,
+            bits,
+            sector,
+            per_cluster,
+            reserved,
+            copies,
+            root_entries,
+            fat_sectors,
+            total,
+            clusters,
+        })
+    }
 }
 
 struct Entry {
@@ -58,6 +140,8 @@ fn invalid(reason: &str) -> io::Error {
 
 pub(crate) struct Geometry {
     exfat: bool,
+    bits: u64,
+    root_region: Option<(u64, u64)>,
     sector: u64,
     pub unit: u64,
     pub first: u64,
@@ -74,6 +158,26 @@ impl Geometry {
         let exfat = match crate::probe(boot) {
             Some("exfat") => true,
             Some("fat32") => false,
+            Some("fat12" | "fat16") => {
+                let small = Small::parse(boot).expect("FAT12/16 boot sector");
+                let sector = small.sector;
+                let tables = small.reserved + u64::from(small.copies) * small.fat_sectors;
+                let heap = tables + (small.root_entries * 32).div_ceil(sector);
+                return Ok(Self {
+                    exfat: false,
+                    bits: small.bits,
+                    root_region: Some((tables * sector, small.root_entries * 32)),
+                    sector,
+                    unit: sector * small.per_cluster,
+                    first: small.reserved * sector,
+                    length: small.fat_sectors * sector,
+                    heap: heap * sector,
+                    units: small.clusters,
+                    root: 0,
+                    copies: small.copies,
+                    size: small.total * sector,
+                });
+            }
             _ => return Err(invalid("no FAT32/exFAT boot sector")),
         };
         let (sector, unit, first, length, heap, units, root, copies, size) = if exfat {
@@ -127,6 +231,8 @@ impl Geometry {
         }
         Ok(Self {
             exfat,
+            bits: 32,
+            root_region: None,
             sector,
             unit,
             first,
@@ -140,7 +246,10 @@ impl Geometry {
     }
 
     pub(crate) fn root_offset(&self) -> u64 {
-        self.heap + u64::from(self.root - 2) * self.unit
+        match self.root_region {
+            Some((offset, _)) => offset,
+            None => self.heap + u64::from(self.root - 2) * self.unit,
+        }
     }
 }
 
@@ -150,6 +259,8 @@ impl Volume {
         read(base, &mut boot)?;
         let Geometry {
             exfat,
+            bits,
+            root_region,
             sector,
             unit,
             first,
@@ -168,7 +279,7 @@ impl Volume {
             return Err(invalid("implausible FAT geometry"));
         }
         // At most 2^28 clusters, so at most 1 GiB of table.
-        let count = length.min((units + 2) * 4);
+        let count = length.min(((units + 2) * bits).div_ceil(8));
         let mut fat = vec![0; count as usize];
         read(base + first, &mut fat)?;
         if copies == 2 {
@@ -186,6 +297,8 @@ impl Volume {
             units: units as u32,
             root,
             exfat,
+            bits,
+            root_region,
             sector,
             fat_offset: first,
             fat_length: length,
@@ -204,20 +317,42 @@ impl Volume {
         .ok_or_else(|| invalid("invalid FAT cluster address"))
     }
 
+    /// The FAT entry of `cluster` (end-of-chain and bad-cluster marks keep their width), or
+    /// `None` past the end of the table read.
+    fn entry(&self, cluster: u32) -> Option<u32> {
+        let at = cluster as usize;
+        match self.bits {
+            12 => {
+                let pair = u32::from(le16(self.fat.get(at + at / 2..at + at / 2 + 2)?, 0));
+                Some(if at & 1 == 1 { pair >> 4 } else { pair & 0xfff })
+            }
+            16 => Some(u32::from(le16(self.fat.get(2 * at..2 * at + 2)?, 0))),
+            _ => Some(le32(self.fat.get(4 * at..4 * at + 4)?, 0) & MASK),
+        }
+    }
+
     fn chain(&self, mut cluster: u32, limit: u64) -> Vec<u32> {
         let mut seen = HashSet::new();
         let mut chain = Vec::new();
-        while (2..self.units + 2).contains(&cluster)
-            && (cluster as usize) * 4 + 4 <= self.fat.len()
-            && seen.insert(cluster)
-        {
+        while (2..self.units + 2).contains(&cluster) {
+            let Some(next) = self.entry(cluster) else {
+                break;
+            };
+            if !seen.insert(cluster) {
+                break;
+            }
             chain.push(cluster);
             if chain.len() as u64 >= limit {
                 break;
             }
-            cluster = le32(&self.fat, cluster as usize * 4) & MASK;
+            cluster = next;
         }
         chain
+    }
+
+    /// FAT12/16: the cluster number that stands for the fixed root directory region.
+    fn fixed_root(&self, first: u32) -> Option<(u64, u64)> {
+        self.root_region.filter(|_| first == 0)
     }
 
     pub(crate) fn allocation(&self, read: &mut Reader<'_>) -> io::Result<Vec<u8>> {
@@ -239,17 +374,11 @@ impl Volume {
                 }
             }
         } else {
-            for (i, word) in self
-                .fat
-                .as_chunks::<4>()
-                .0
-                .iter()
-                .skip(2)
-                .take(self.units as usize)
-                .enumerate()
-            {
-                if le32(word, 0) & MASK != 0 {
-                    bitmap[i >> 3] |= 1 << (i & 7);
+            for i in 0..self.units as usize {
+                match self.entry(i as u32 + 2) {
+                    None => break,
+                    Some(0) => {}
+                    Some(_) => bitmap[i >> 3] |= 1 << (i & 7),
                 }
             }
         }
@@ -262,6 +391,11 @@ impl Volume {
         dir: &Directory,
         live_walk: bool,
     ) -> io::Result<Vec<u8>> {
+        if let Some((offset, length)) = self.fixed_root(dir.first) {
+            let mut data = vec![0; length as usize];
+            read(self.base + offset, &mut data)?;
+            return Ok(data);
+        }
         let mut runs = self.directory_runs(dir, live_walk);
         // A directory that claims more than any directory holds is read up to the budget.
         let mut room = META_LIMIT / self.unit;
@@ -426,7 +560,7 @@ impl Volume {
         if self.exfat {
             exfat_entries(data, deleted).0
         } else {
-            fat_entries(data, deleted)
+            fat_entries(data, deleted, self.root_region.is_none())
         }
     }
 
@@ -543,7 +677,9 @@ fn runs(clusters: Vec<u32>) -> Vec<(u32, u64)> {
     runs
 }
 
-fn fat_entries(data: &[u8], deleted: bool) -> Vec<Entry> {
+/// `high`: the first cluster's high word at offset 20 counts (FAT32). FAT12/16 have none: the field
+/// holds 0, or an OS/2 extended-attribute handle.
+fn fat_entries(data: &[u8], deleted: bool, high: bool) -> Vec<Entry> {
     let mut long = Vec::new();
     let mut checksum = None;
     let mut entries = Vec::new();
@@ -620,7 +756,11 @@ fn fat_entries(data: &[u8], deleted: bool) -> Vec<Entry> {
                 entries.push(Entry {
                     name,
                     directory: row[11] & 16 != 0,
-                    first: (le16(row, 20) as u32) << 16 | le16(row, 26) as u32,
+                    first: if high {
+                        (le16(row, 20) as u32) << 16
+                    } else {
+                        0
+                    } | le16(row, 26) as u32,
                     size: le32(row, 28) as u64,
                     contiguous: false,
                     verified,

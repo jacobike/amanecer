@@ -1,4 +1,4 @@
-"""Compare FAT32 and exFAT headerless recovery against reference artifacts."""
+"""Compare FAT12, FAT16, FAT32 and exFAT headerless recovery against reference artifacts."""
 
 import argparse
 import hashlib
@@ -16,7 +16,7 @@ import time
 from uuid import UUID
 
 from ntfs_mft import file_outputs, fixture as ntfs_fixture
-from recover_fat_guest import guest_image
+from recover_fat_guest import guest_image, small_guest_image
 from recover_qcow2 import MIB, ROOT, normalized_outputs
 from recover_qcow2_placement import QCOW2_CLUSTER, sparse_qcow2
 from recovered_content import png_image
@@ -104,6 +104,25 @@ def fixtures(root):
     host = root / "gpt-exfat.raw"
     host.write_bytes(bytes(MIB) + disk + bytes(MIB))
     yield "exFAT data partition placed by GPT", host, "exfat", disk, name, payload, MIB, False
+
+    for kind in ("fat12", "fat16"):
+        small, name, payload, _carve_at = small_guest_image(kind)
+        host = root / f"{kind}.raw"
+        host.write_bytes(bytes(MIB) + small + bytes(MIB))
+        yield (f"{kind.upper()} boot sector located by its label", host, kind, small + bytes(MIB), name, payload,
+               0, False)
+
+    small, name, payload, _carve_at = small_guest_image("fat16")
+    host = root / "split-fat16.raw"
+    cut = 128 << 10                     # after the FAT16 root region and directories, before PHOTO.PNG
+    with host.open("wb") as stream:
+        stream.seek(MIB)
+        stream.write(small[:cut])
+        stream.seek(7 * MIB + cut)
+        stream.write(small[cut:])
+        stream.write(bytes(MIB))
+    yield ("fragmented FAT16 with independently placed file content", host, "fat16", small + bytes(MIB), name,
+           payload, 0, "anchor-vote-weak")
 
 
 def partition_image(size, partitions):

@@ -14,7 +14,7 @@ Status: 0.2.0-alpha.1, an alpha. Read [Limits](#limits) before you rely on it.
 |---|---|
 | `recover` | A virtual disk (VHDX, VHD, VMDK, qcow2, VDI) was deleted from a host drive. Rebuilds the container from the host's free space, including fragmented files and parent/child chains, and extracts the guest's files. |
 | `repair` | A virtual disk file is present but partly encrypted or has damaged headers. |
-| `undelete` | Files were deleted from NTFS, ext2/3/4, XFS, FAT32, exFAT or ReFS. |
+| `undelete` | Files were deleted from NTFS, ext2/3/4, XFS, FAT12/16/32, exFAT or ReFS. |
 | `carve` | No file system is left. Finds files by signature. |
 | `salvage` | A file (JPEG, PNG, ZIP-based, PDF, SQLite, text, PST) is partly encrypted. Recovers the intact parts. |
 | `capacity` | A drive may report more capacity than it has. Detects the real size and whether it discards or wraps writes. |

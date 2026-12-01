@@ -1,4 +1,4 @@
-"""Recover a guest volume (NTFS, ext2/3/4, XFS, FAT32, exFAT) when the container's own block table is unknown.
+"""Recover a guest volume (NTFS, ext2/3/4, XFS, FAT12/16/32, exFAT) when the container's block table is unknown.
 
 Two situations need this:
 * **headerless**: a deleted container whose headers, region tables and block table were overwritten
@@ -15,7 +15,7 @@ the container format would have supplied is replaced by:
   (or a GPT found in free space);
 * the guest's MFT record 0 found in free space, accepted only when its $DATA runlist starts at the
   boot sector's MFT cluster and it is followed by consecutively numbered records;
-* for ext2/3/4, XFS, FAT32 and exFAT guests, the structures that name their own place in the volume
+* for ext2/3/4, XFS, FAT12/16/32 and exFAT guests, the structures that name their own place in the volume
   (superblocks and their backups, AG headers, boot sector, FAT, root directory), found as the
   container assembler seeds a guest whose fragment 0 holds none (locate_fs_guests), and the
   guest's own maps of written blocks for the front-to-back model (fs_allocation);
@@ -442,11 +442,14 @@ def locate_guests(img, free, exclude=()):
     return out
 
 
-FS_NAMES = {"ntfs": "NTFS", "ext4": "ext2/3/4", "xfs": "XFS", "fat32": "FAT32", "exfat": "exFAT"}
+FS_NAMES = {"ntfs": "NTFS", "ext4": "ext2/3/4", "xfs": "XFS", "fat12": "FAT12", "fat16": "FAT16", "fat32": "FAT32",
+            "exfat": "exFAT"}
 # per guest file system: the seed that places its primary structure (Assembler._seed_*), that
 # structure's offset in the volume, and its name
 FS_PRIMARY = {"ext4": ("seed-ext-superblock", 1024, "primary superblock"),
               "xfs": ("seed-xfs-sb0", 0, "AG 0 superblock"),
+              "fat12": ("seed-fat12-boot", 0, "boot sector"),
+              "fat16": ("seed-fat16-boot", 0, "boot sector"),
               "fat32": ("seed-fat32-boot", 0, "boot sector"),
               "exfat": ("seed-exfat-boot", 0, "boot region")}
 _SEED_KIND = {v[0]: k for k, v in FS_PRIMARY.items()}
@@ -476,16 +479,16 @@ def _gpt_partitions(img, free):
 
 
 def locate_fs_guests(img, free, exclude=(), cluster=4096, host_limit=None, log=print):
-    """Guest ext2/3/4, XFS, FAT32 and exFAT volumes whose primary superblock or boot sector lies in
+    """Guest ext2/3/4, XFS, FAT12/16/32 and exFAT volumes whose primary superblock or boot sector lies in
     `free`, as dicts for assemble_guest: kind, the volume's virtual offset V, a virtual disk size, the
     host offset of the volume's first byte, the GPT that places it (if any) and the seeds.
 
     The structures that name their own place in the volume are those the container assembler seeds
     a guest from when fragment 0 holds none (Assembler._seed_ext/_xfs/_fat): the primary superblock
     and backups that carry its UUID and name their group, each XFS AG's superblock with the AGF that
-    names the AG, the FAT32/exFAT boot sector with the first FAT and (exFAT) the root directory. The
+    names the AG, the FAT12/16/32 or exFAT boot sector with the first FAT and (exFAT) the root directory. The
     volume's start on the virtual disk is a GPT partition found in free space that fits its size, the
-    partition start it records (FAT32 hidden sectors, exFAT PartitionOffset), or 0. Of the seed
+    partition start it records (FAT hidden sectors, exFAT PartitionOffset), or 0. Of the seed
     combinations for one volume, the one the guest's own specific anchors confirm best is kept; a
     volume none of whose combinations is confirmed is skipped."""
     from ...fs.guest import open_volume
@@ -630,13 +633,15 @@ def fs_allocation(res, V):
             mark(V, (24 if vol.kind == "exfat" else max(vol.backup_boot, vol.fsinfo) + 3) * bps)
             for k in range(vol.nfats):
                 f0 = V + vol.fat_off + k * vol.fat_len
-                for o in range(0, min(vol.fat_len, (vol.nclusters + 2) * 4), 4096):
+                for o in range(0, min(vol.fat_len, vol.fat_bytes), 4096):
                     if any(vread(f0 + o, 4096)):
                         mark(f0 + o, 4096)
-            if vol.kind == "fat32":
-                f = vol.fat()
-                for c in range(2, min(vol.nclusters + 2, len(f) // 4)):
-                    if struct.unpack_from("<I", f, 4 * c)[0] & 0x0FFFFFFF:
+            if vol.kind != "exfat":
+                for c in range(2, vol.nclusters + 2):
+                    v = vol.entry(c)
+                    if v is None:
+                        break
+                    if v:
                         mark(vol.coff(c), vol.cluster)
             elif vol.bitmap:
                 # exFAT: the allocation bitmap, one bit per cluster from cluster 2 (files stored
@@ -928,7 +933,7 @@ def _net(sc):
 def recover_headerless(img, free, cluster=4096, log=print, host_limit=None, exclude=(), block=None, secrets=()):
     """Reconstructions of every guest volume found in host free space without its container: per
     NTFS volume one per MFT record 0 candidate (an older copy of the same disk gives another one);
-    per ext2/3/4, XFS, FAT32 or exFAT volume one per primary superblock or boot sector whose seeds
+    per ext2/3/4, XFS, FAT12/16/32 or exFAT volume one per primary superblock or boot sector whose seeds
     the guest's anchors confirm (locate_fs_guests). A reconstruction in which no guest volume is
     readable is dropped.
     secrets: keys of an encrypted qcow2; its guest is then also looked for through each

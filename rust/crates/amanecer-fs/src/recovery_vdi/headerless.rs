@@ -173,6 +173,8 @@ impl Layout {
     pub fn kind(&self) -> &'static str {
         match (self.dense, self.fs) {
             (true, _) => "guest-dense",
+            (false, "fat12") => "guest-fat12",
+            (false, "fat16") => "guest-fat16",
             (false, "fat32") => "guest-fat32",
             (false, "exfat") => "guest-exfat",
             (false, "xfs") => "guest-xfs",
@@ -652,6 +654,8 @@ fn fs_metadata(fs: &str) -> (&'static str, &'static str, u64) {
     match fs {
         "ext4" => ("ext2/3/4", "primary superblock", 1024),
         "xfs" => ("XFS", "AG 0 superblock", 0),
+        "fat12" => ("FAT12", "boot sector", 0),
+        "fat16" => ("FAT16", "boot sector", 0),
         "fat32" => ("FAT32", "boot sector", 0),
         "exfat" => ("exFAT", "boot region", 0),
         _ => unreachable!("unsupported headerless guest"),
@@ -1133,7 +1137,7 @@ fn recorded_guest_allocation(
         })
     };
     match result.layout.fs {
-        "fat32" | "exfat" => {
+        "fat12" | "fat16" | "fat32" | "exfat" => {
             let volume = match crate::fat::Volume::open(&mut read, result.layout.volume) {
                 Ok(volume) => volume,
                 Err(error) if error.kind() == io::ErrorKind::InvalidData => return Ok(None),

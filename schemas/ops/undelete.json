@@ -399,5 +399,5 @@
   },
   "result_from": "stdout_lines",
   "steppable": true,
-  "summary": "recover deleted files from NTFS, ext2/3/4, XFS, FAT32, exFAT on a disk image"
+  "summary": "recover deleted files from NTFS, ext2/3/4, XFS, FAT12/16/32, exFAT on a disk image"
 }
