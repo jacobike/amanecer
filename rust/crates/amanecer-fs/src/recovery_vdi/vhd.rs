@@ -68,6 +68,8 @@ pub struct Layout {
     pub(super) parent_locators: Vec<String>,
     metadata_end: u64,
     partial: BTreeMap<u64, Vec<Range<u64>>>,
+    /// The end-of-file footer that stands in for a damaged footer copy at offset 0.
+    alternate: Option<Box<Footer>>,
 }
 
 impl Layout {
@@ -93,6 +95,7 @@ impl Layout {
             parent_locators: Vec::new(),
             metadata_end: MIB,
             partial: BTreeMap::new(),
+            alternate: None,
         })
     }
 
@@ -224,6 +227,7 @@ impl Layout {
             parent_locators,
             metadata_end,
             partial,
+            alternate: alternate.cloned().map(Box::new),
         })
     }
 
@@ -281,6 +285,33 @@ impl PlainLayout for Layout {
     }
     fn warnings(&self) -> &[String] {
         &self.warnings
+    }
+
+    /// A differencing disk's sector bitmaps, read again through the final mapping: those of
+    /// blocks outside fragment 0 were read through the provisional one.
+    fn refresh(&mut self, source: &mut impl ByteSource, map: &[Extent], notes: &mut Vec<String>) {
+        if self.parent_uuid.is_none() {
+            return;
+        }
+        let Ok(reparsed) = Self::parse_dynamic(source, map, self.alternate.as_deref()) else {
+            return;
+        };
+        if reparsed.block_size != self.block_size
+            || reparsed.virtual_size != self.virtual_size
+            || reparsed.file_size > source.len().max(self.file_size)
+        {
+            return;
+        }
+        notes.retain(|note| !self.warnings.contains(note) || reparsed.warnings.contains(note));
+        for warning in &reparsed.warnings {
+            if !notes.contains(warning) {
+                notes.push(warning.clone());
+            }
+        }
+        *self = Self {
+            file_size: self.file_size.max(reparsed.file_size),
+            ..reparsed
+        };
     }
 
     fn file_offset(&self, offset: u64) -> Option<u64> {
@@ -917,6 +948,59 @@ mod tests {
         disk.0.resize(64 * 1024, 0);
         let recovery = recover(&mut disk, 4096).unwrap();
         assert_eq!(recovery.guest_volumes, [4096]);
+    }
+
+    #[test]
+    fn sector_bitmaps_are_read_through_the_final_mapping() {
+        // A differencing disk of two 4 KiB blocks split in two pieces on the host: the second
+        // block's sector bitmap (its first four sectors) lies in the second piece. The bytes
+        // after the first piece read as a full bitmap; the bitmap that counts is the one the
+        // host record places.
+        let mut file = dynamic(&[0; 512], 4096);
+        let end = file.len() - 512;
+        for at in [0, end] {
+            file[at + 60..at + 64].copy_from_slice(&4u32.to_be_bytes());
+            file[at + 64..at + 68].fill(0);
+            let sum: u32 = file[at..at + 512].iter().map(|&byte| u32::from(byte)).sum();
+            file[at + 64..at + 68].copy_from_slice(&(!sum).to_be_bytes());
+        }
+        let header = &mut file[512..1536];
+        header[40..56].copy_from_slice(&[0x11; 16]);
+        header[64..66].copy_from_slice(&u16::from(b'p').to_be_bytes());
+        header[36..40].fill(0);
+        let sum: u32 = header.iter().map(|&byte| u32::from(byte)).sum();
+        header[36..40].copy_from_slice(&(!sum).to_be_bytes());
+        file[2048..2560].fill(0);
+        file[2048] = 0xff;
+        file[6656..7168].fill(0);
+        file[6656] = 0xf0;
+        let (cut, first, second) = (4096usize, 4096usize, 32768usize);
+        let mut disk = Disk(vec![0; 64 * 1024]);
+        disk.0[first..first + cut].copy_from_slice(&file[..cut]);
+        disk.0[first + cut..second].fill(0xff);
+        disk.0[second..second + file.len() - cut].copy_from_slice(&file[cut..]);
+        let hints = [HostHint {
+            name: "child.vhd".into(),
+            size: Some(file.len() as u64),
+            extents: vec![
+                (0, cut as u64, first as u64),
+                (cut as u64, (file.len() - cut) as u64, second as u64),
+            ],
+        }];
+        let options = HostOptions {
+            free: &[],
+            limit: None,
+            hints: &hints,
+            cluster: 4096,
+        };
+        let recovery = reconstruct(&mut disk, first as u64, options).unwrap();
+        assert_eq!(
+            recovery.layout.parent_uuid.as_deref(),
+            Some("11".repeat(16).as_str())
+        );
+        assert_eq!(recovery.layout.mapping_at(0, 8192), (Some(2560), 4096));
+        assert_eq!(recovery.layout.mapping_at(4096, 8192), (Some(7168), 6144));
+        assert_eq!(recovery.layout.mapping_at(6144, 8192), (None, 8192));
     }
 
     #[test]

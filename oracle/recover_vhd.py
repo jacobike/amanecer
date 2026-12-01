@@ -108,6 +108,9 @@ def fixtures(root):
                    zero_tail, partial, 0)
     yield Workload("missing parent", embedded("missing", partial), embedded_at, [], zero_tail, partial, 0,
                    merged=zero_tail, absent=512)
+    # the sector bitmaps of every block after the first lie in the second piece
+    yield Workload("fragmented differencing", embedded("fragmented-partial", partial, cut=4096 + 24576),
+                   embedded_at, [], zero_tail, partial, 0, merged=zero_tail, absent=512)
 
     base = root / "base café.vhd"
     base_guest = guest[:-512] + b"P" * 512
