@@ -20,6 +20,11 @@
       "operation": "salvage"
     },
     {
+      "damage": "deleted",
+      "format": "file/sqlite",
+      "operation": "salvage"
+    },
+    {
       "damage": "intermittent-encryption",
       "format": "file/jpeg",
       "operation": "salvage"

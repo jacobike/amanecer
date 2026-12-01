@@ -47,7 +47,9 @@ def register(sp):
                       description="For files encrypted only in some regions (head, stripes, spread chunks, "
                                   "...): keep every part the format verifies (ZIP/OOXML/ODF members by CRC, "
                                   "PDF objects, PNG chunks by CRC, JPEG scan prefix, SQLite pages, PST via "
-                                  "rebuild, text) and write valid new files. Inputs are never modified.")
+                                  "rebuild, text) and write valid new files. For SQLite, also list the deleted "
+                                  "rows and older row versions that the database, its -journal and its -wal "
+                                  "still hold, in NAME.recovered-rows.json and .csv. Inputs are never modified.")
     p.add_argument("inputs", nargs="+", help="files or directories")
     p.add_argument("-o", "--output", required=True, help="output directory (new files only)")
     p.add_argument("--format", default="auto",

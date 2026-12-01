@@ -7,7 +7,8 @@ For each input:
   3. run that format's salvage, which keeps only content its own checks verify, and writes a new,
      valid file: ZIP/OOXML/ODF (member CRC-32), PDF (object syntax, Flate streams), PNG (chunk
      CRC-32), JPEG (marker rules), SQLite (b-tree page layout), PST/OST (block and page CRCs, via
-     `pst rebuild`), plain text (text plausibility);
+     `pst rebuild`), plain text (text plausibility); for SQLite also list the rows the database,
+     its rollback journal and its WAL still hold but the current state does not (sqlite_rows.py);
   4. for ZIP and PNG, try keystream-reuse decryption (keystream.py) and keep it only where more
      content passes the CRCs;
   5. report the surviving fraction, the bytes past the format's end (appended metadata) and the
@@ -21,7 +22,7 @@ import shutil
 
 from ..core.safepath import create_new, inside, open_new, refuse_overlap, safe_component, safe_parts
 from ..fs.ntfs import rust_selected
-from . import families, images, keystream, pdf, regions, sqlite, zipfmt
+from . import families, images, keystream, pdf, regions, sqlite, sqlite_rows, zipfmt
 
 ZIP_EXT = {"zip", "docx", "xlsx", "pptx", "docm", "xlsm", "pptm", "odt", "ods", "odp", "odg", "epub", "jar", "apk"}
 TEXT_EXT = {"txt", "csv", "log", "md", "xml", "json", "html", "htm", "ini", "cfg", "conf", "tsv", "sql", "yaml",
@@ -192,9 +193,24 @@ def salvage_file(path: str, outdir: str, fmt: str = "auto", fill: str = "marker"
         return rep
     if out is not None:
         rep["output"] = create_new(out_path, out)
+        if kind == "sqlite":
+            rep["recovered_rows"] = _sqlite_rows(path, data, pre, os.path.join(outdir, *parts[:-1]), base)
     elif kind != "pst":
         rep["output"] = None
     return rep
+
+
+def _sqlite_rows(path: str, data: bytes, base: int, folder: str, stem: str) -> dict:
+    """Deleted and superseded rows of a SQLite input (with its -journal and -wal files) into
+    <stem>.recovered-rows.json and .csv beside the salvaged database."""
+    doc, why = sqlite_rows.recover(path, data, base)
+    if doc is None:
+        return dict(skipped=why)
+    text, table = sqlite_rows.render(doc)
+    out = {}
+    for ext, body in (("json", text), ("csv", table)):
+        out[ext] = create_new(os.path.join(folder, safe_component(f"{stem}.recovered-rows.{ext}")), body.encode())
+    return dict(rows=doc["summary"]["rows"], states=doc["summary"]["states"], json=out["json"], csv=out["csv"])
 
 
 def salvage_paths(paths, outdir, **kw):

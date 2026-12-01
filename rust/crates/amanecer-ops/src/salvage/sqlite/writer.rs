@@ -251,6 +251,10 @@ pub fn rebuild(
         .map_err(failed)?;
     db.set_db_config(DbConfig::SQLITE_DBCONFIG_DEFENSIVE, true)
         .map_err(failed)?;
+    // recovered rows keep their values even when a referenced row or table did not survive;
+    // the bundled library enforces foreign keys by default, Python's sqlite3 does not
+    db.set_db_config(DbConfig::SQLITE_DBCONFIG_ENABLE_FKEY, false)
+        .map_err(failed)?;
     let mut created = Vec::new();
     let mut errors = Vec::new();
     for entry in schema

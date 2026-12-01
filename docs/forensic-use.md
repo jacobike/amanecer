@@ -52,7 +52,8 @@ Inputs are hashed before the command runs, by streaming reads of the file opened
 | `report.json` (recover, repair) | SHA-256 of `recovered.<format>`, `guest.raw`, replayed container |
 | `files-<offset>.csv` | per guest file: status, mapped/stored/unconfirmed shares; with `--extract` also `extracted_as`, `extracted_size`, `sha256` |
 | `files-<offset>-extracted.json` (`--extract`) | per written file: status, size, SHA-256, and the extents (file offset, length, virtual-disk offset) it was read from |
-| `salvage-report.json` | per input: format, damaged runs and bytes, survived fraction, what verified it, `output`, `output_size`, `output_sha256` |
+| `salvage-report.json` | per input: format, damaged runs and bytes, survived fraction, what verified it, `output`, `output_size`, `output_sha256`; for SQLite, `recovered_rows` (count, states, the two files below) |
+| `NAME.recovered-rows.json`, `.csv` (salvage, SQLite) | size and SHA-256 of the database, `-journal` and `-wal` read; per row not in the current state: table, rowid, state, status, file, byte offset, page, journal record or WAL frame, how it was found, values |
 | `match-report.csv` | per encrypted file: confidence, `restored_as`, `restored_sha256` |
 | `export-index.csv` (pst export) | every exported file: message folder, size, SHA-256 |
 | `shadows.json` | per shadow image: size, shadow copy IDs and creation time |
@@ -86,6 +87,26 @@ Per guest file (`files-*.csv`):
 - `unconfirmed`: some bytes are placed only by inference, without anchor evidence.
 - `partial` and `damaged`: some bytes are missing, or a content check failed.
 - `lost`: nothing usable.
+
+Per recovered SQLite row (`*.recovered-rows.json` and `.csv`):
+
+- `state`: `deleted` (no live row has its rowid in its table), `superseded` (the live row with its
+  rowid holds other values: this is an older version), `not live` (rowid unknown, and no live row
+  holds these values), `uncommitted` (only in WAL frames after the last commit).
+- `status`: `intact (checksums)` only for a cell in a WAL frame whose salts and checksum chain
+  hold, since that checksum covers the whole page; `complete (unchecked)` for a whole cell whose
+  record exactly fills its payload size (journal pages, database pages, carved cells); `partial`
+  when bytes are lost: a freed cell whose first 4 bytes the freeblock header overwrote (its payload
+  size and rowid, and for short cells its record header length, are gone), values overwritten by a
+  newer cell, or an overflow chain that does not end where the payload does. Lost values are
+  `null` with the type `lost`.
+- `copies`: how many places held the same row; `file`, `offset`, `page` and `record` give the
+  strongest one (a checksum-verified WAL frame, then a cell reached through a page's cell pointers,
+  then the database before the journal and the WAL).
+
+A row's rowid is reported only when the bytes give it. A freed cell's rowid is in the 4 bytes the
+freeblock header overwrites, so such a row has no rowid unless an intact copy exists elsewhere (a
+journal page, a WAL frame, a free page, or the unallocated space of a page).
 
 Only `intact*` results are verified content. Report the others as reconstructions, along with the
 fraction the CSV gives. In `match-report.csv`, only `name+size` with a single candidate is a safe

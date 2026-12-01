@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 mod records;
+pub mod rows;
 mod writer;
 
 use amanecer_model::Error;

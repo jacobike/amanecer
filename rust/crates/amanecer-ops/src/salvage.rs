@@ -72,6 +72,8 @@ struct Report {
     #[serde(skip_serializing_if = "Option::is_none")]
     output: Option<Option<PathBuf>>,
     #[serde(skip_serializing_if = "Option::is_none")]
+    recovered_rows: Option<RowsSummary>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     output_size: Option<usize>,
     #[serde(skip_serializing_if = "Option::is_none")]
     output_sha256: Option<String>,
@@ -115,6 +117,94 @@ struct TextFindings {
     verified_by: &'static str,
     #[serde(skip_serializing_if = "Option::is_none")]
     fill: Option<String>,
+}
+
+/// Where the deleted and superseded rows of a SQLite input went, or why there are none.
+#[derive(Serialize)]
+#[serde(untagged)]
+enum RowsSummary {
+    Skipped {
+        skipped: &'static str,
+    },
+    Written {
+        rows: usize,
+        states: Counts,
+        json: PathBuf,
+        csv: PathBuf,
+    },
+}
+
+struct Counts(Vec<(String, usize)>);
+
+impl Serialize for Counts {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeMap;
+        let mut map = serializer.serialize_map(Some(self.0.len()))?;
+        for (name, count) in &self.0 {
+            map.serialize_entry(name, count)?;
+        }
+        map.end()
+    }
+}
+
+/// Write `<stem>.recovered-rows.json` and `.csv` for a SQLite input beside its salvaged copy.
+fn sqlite_rows(
+    source: &Path,
+    data: &[u8],
+    base: usize,
+    parent: &Path,
+    stem: &str,
+) -> Result<RowsSummary, Error> {
+    let normalize = |path: &Path| evidence::normalize(path).unwrap_or_else(|_| path.to_path_buf());
+    let document = match sqlite::rows::recover(source, data, base, &normalize) {
+        Ok(document) => document,
+        Err(skipped) => return Ok(RowsSummary::Skipped { skipped }),
+    };
+    let (text, table) = document.render();
+    let json = create_numbered(
+        parent,
+        &format!("{stem}.recovered-rows.json"),
+        text.as_bytes(),
+    )?;
+    let csv = create_numbered(parent, &format!("{stem}.recovered-rows.csv"), &table)?;
+    Ok(RowsSummary::Written {
+        rows: document.count,
+        states: Counts(document.states.clone()),
+        json,
+        csv,
+    })
+}
+
+/// Create a new file in `parent`, adding " (2)", " (3)" ... before the extension on a clash.
+fn create_numbered(parent: &Path, name: &str, bytes: &[u8]) -> Result<PathBuf, Error> {
+    let name = paths::safe_parts(name, "").remove(0);
+    for index in 1..=10000 {
+        let destination = parent.join(if index == 1 {
+            name.clone()
+        } else {
+            suffixed(&name, &format!(" ({index})"))
+        });
+        match File::create_new(&destination) {
+            Ok(mut file) => {
+                file.write_all(bytes).map_err(failed)?;
+                return Ok(destination);
+            }
+            Err(error)
+                if matches!(
+                    error.kind(),
+                    io::ErrorKind::AlreadyExists | io::ErrorKind::IsADirectory
+                ) => {}
+            Err(error) => return Err(failed(error)),
+        }
+    }
+    Err(Error::usage("too many colliding salvage output names"))
+}
+
+fn stem(name: &str) -> &str {
+    match name.rfind('.') {
+        Some(dot) if name[..dot].bytes().any(|byte| byte != b'.') => &name[..dot],
+        _ => name,
+    }
 }
 
 #[derive(Serialize)]
@@ -454,6 +544,7 @@ fn recover(
         pattern,
         identified: info.identified,
         output: Some(None),
+        recovered_rows: None,
         output_size: None,
         output_sha256: None,
         input_size: source.path.metadata().map_err(failed)?.len(),
@@ -485,6 +576,7 @@ fn recover(
             match File::create_new(&destination) {
                 Ok(mut file) => {
                     file.write_all(&bytes).map_err(failed)?;
+                    drop(file);
                     if kind == "pst" {
                         result.pst_output = Some(destination);
                         result.output = None;
@@ -493,6 +585,11 @@ fn recover(
                     }
                     result.output_size = Some(bytes.len());
                     result.output_sha256 = Some(digest(&bytes));
+                    if kind == "sqlite" {
+                        let base = raw.len() - body.len();
+                        result.recovered_rows =
+                            Some(sqlite_rows(&source.path, data, base, &parent, stem(&leaf))?);
+                    }
                     return Ok(result);
                 }
                 Err(error)

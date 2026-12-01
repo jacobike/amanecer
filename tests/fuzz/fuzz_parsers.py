@@ -416,6 +416,36 @@ def _decomp_run(which):
     return run
 
 
+_SQLITE_ROWS = {}
+
+
+def _sqlite_rows_seed(mode, part):
+    """A database in journal `mode` after deletes and updates; the fuzzed input is the file `part`
+    ("" for the database, "-journal" or "-wal") and the other files stay as built."""
+    if mode not in _SQLITE_ROWS:
+        from test_sqlite_rows import build
+        with tempfile.TemporaryDirectory() as d:
+            path = build(d, mode, overflow=True, page_size=1024, n=150)[0]
+            _SQLITE_ROWS[mode] = {s: open(path + s, "rb").read() for s in ("", "-journal", "-wal")
+                                  if os.path.exists(path + s)}
+    return _SQLITE_ROWS[mode][part]
+
+
+def _sqlite_rows_run(mode, part):
+    def run(data):
+        from amanecer.salvage import sqlite_rows
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, "ledger.db")
+            for suffix, body in _SQLITE_ROWS[mode].items():
+                with open(path + suffix, "wb") as f:
+                    f.write(data if suffix == part else body)
+            with open(path, "rb") as f:
+                doc, _why = sqlite_rows.recover(path, f.read())
+            if doc is not None:
+                sqlite_rows.render(doc)
+    return run
+
+
 def targets():
     """name -> (seed loader, runner, mutator, allowed exception types)"""
     from amanecer.mail.pst.reader import PstError
@@ -447,6 +477,9 @@ def targets():
     for kind, ext in (("zip", ".zip"), ("odt", ".odt"), ("png", ".png"), ("jpeg", ".jpg"), ("pdf", ".pdf"),
                       ("sqlite", ".sqlite"), ("txt", ".txt")):
         T[f"salvage:{kind}"] = (lambda kind=kind: _salvage_seed(kind), _salvage_run(ext), mutate_bytes, (ValueError,))
+    for mode, part in (("PERSIST", ""), ("PERSIST", "-journal"), ("WAL", ""), ("WAL", "-wal"), ("DELETE", "")):
+        T[f"sqlite-rows:{mode.lower()}{part or '-db'}"] = (lambda mode=mode, part=part: _sqlite_rows_seed(mode, part),
+                                                           _sqlite_rows_run(mode, part), mutate_bytes, ())
     T["decompress:snappy"] = (lambda: b"\x40\xf0\x3fhello" + b"x" * 60, _decomp_run("snappy"), mutate_bytes,
                               (ValueError,))
     T["decompress:lz4"] = (lambda: b"\x5f\x01\x02\x03\x04\x05\x06\x07\x08\x09\x0a\x0b\x0c\x0d\x0e\x0f\x10"
