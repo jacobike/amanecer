@@ -55,8 +55,9 @@ pub fn write_manifest(
     let hash = digest(&canonical);
     let doc = json!({"amanecer_run_manifest": 1, "deterministic": deterministic,
                      "deterministic_sha256": hash, "timing": timing});
-    serde_json::to_writer_pretty(&mut *file, &doc).map_err(io::Error::other)?;
-    file.write_all(b"\n")?;
+    let mut encoded = serde_json::to_vec_pretty(&doc).map_err(io::Error::other)?;
+    encoded.push(b'\n');
+    file.write_all(&encoded)?;
     Ok(hash)
 }
 

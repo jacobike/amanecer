@@ -304,7 +304,9 @@ impl UndeleteOptions {
                 .replace('\n', "\r\n");
             file.write_all(encoded.as_bytes()).map_err(failed)?;
         } else {
-            report::write_deleted_json(&mut file, &inventories).map_err(failed)?;
+            let mut buffered = BufWriter::new(file);
+            report::write_deleted_json(&mut buffered, &inventories).map_err(failed)?;
+            buffered.flush().map_err(failed)?;
         }
         Ok(lines)
     }
