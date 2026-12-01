@@ -11,6 +11,12 @@ All notable changes to this project are documented here. The format follows
   boundaries: files inside other files, unaligned archive members, memory and swap images. Such
   a file is kept only when it validates whole, and never inside a file already carved.
   `--aligned-only` restricts the search to sector boundaries.
+- `carve`: a JPEG, PNG, GIF, BMP, TIFF or HEIF file cut into sector-aligned fragments with text
+  or one repeated byte between them is carved without that data, in up to four pieces, when the
+  file then passes a check of its format that it fails with the data in place (JPEG scan
+  decoding to its MCU count, GIF LZW pixel count, TIFF strip tables and tag values, HEIF NAL
+  chains, BMP row padding or row continuity). A file that passes with the sectors in place is
+  never cut.
 
 ### Fixed
 - `carve`: the fragment search is bounded by work (`--search-budget`, MiB charged for the

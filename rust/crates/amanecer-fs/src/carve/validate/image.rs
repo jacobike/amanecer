@@ -2,7 +2,7 @@
 use super::{be16, be32, latin1, le16, le32, Reader, Verdict};
 use serde_json::Value;
 use std::{
-    collections::{BTreeMap, BTreeSet, HashMap},
+    collections::{btree_map::Entry, BTreeMap, BTreeSet, HashMap},
     io,
 };
 
@@ -353,6 +353,10 @@ struct Context {
     ac: [Option<Huffman>; 16],
     blocks: Vec<(usize, usize)>,
     interval: u16,
+    /// Offset of the first scan's entropy-coded data.
+    start: usize,
+    /// MCUs in the first scan; 0 when the frame gives no size.
+    mcus: u64,
 }
 
 fn huffman(count: &[u8], values: &[u8]) -> Option<Huffman> {
@@ -375,8 +379,12 @@ fn jpeg_table(bytes: &[u8]) -> Option<Context> {
         ac: std::array::from_fn(|_| None),
         blocks: Vec::new(),
         interval: 0,
+        start: 0,
+        mcus: 0,
     };
     let mut components = BTreeMap::<u8, usize>::new();
+    let mut sampling = BTreeMap::<u8, (u64, u64)>::new();
+    let (mut width, mut height) = (0u64, 0u64);
     let mut p = 2;
     while let Some(prefix) = bytes.get(p..p + 4) {
         if prefix[0] != 255 {
@@ -394,10 +402,13 @@ fn jpeg_table(bytes: &[u8]) -> Option<Context> {
         let body = bytes.get(p + 4..p + 2 + length)?;
         match marker {
             0xc0 | 0xc1 => {
+                height = u64::from(be16(body.get(1..3)?, 0));
+                width = u64::from(be16(body.get(3..5)?, 0));
                 for i in 0..usize::from(*body.get(5)?) {
                     let c = *body.get(6 + i * 3)?;
                     let blocks = *body.get(7 + i * 3)?;
                     components.insert(c, usize::from((blocks >> 4) * (blocks & 15)));
+                    sampling.insert(c, (u64::from(blocks >> 4), u64::from(blocks & 15)));
                 }
             }
             0xc2 | 0xc3 | 0xc5 | 0xc6 | 0xc7 | 0xc9 | 0xca | 0xcb | 0xcd | 0xce | 0xcf => {
@@ -424,8 +435,10 @@ fn jpeg_table(bytes: &[u8]) -> Option<Context> {
                 if components.is_empty() {
                     return None;
                 }
+                let mut ids = Vec::new();
                 for i in 0..len {
-                    let count = *components.get(body.get(1 + i * 2)?)?;
+                    let id = *body.get(1 + i * 2)?;
+                    let count = *components.get(&id)?;
                     let select = *body.get(2 + 2 * i)?;
                     let (dc, ac) = (usize::from(select >> 4), usize::from(select & 15));
                     let count = if len > 1 { count } else { 1 };
@@ -433,7 +446,10 @@ fn jpeg_table(bytes: &[u8]) -> Option<Context> {
                         return None;
                     }
                     context.blocks.extend(std::iter::repeat_n((dc, ac), count));
+                    ids.push(id);
                 }
+                context.start = p + 2 + length;
+                context.mcus = mcu_count(&sampling, width, height, &ids);
                 return Some(context);
             }
             _ => {}
@@ -441,6 +457,203 @@ fn jpeg_table(bytes: &[u8]) -> Option<Context> {
         p += 2 + length;
     }
     None
+}
+
+/// MCUs in a scan of components `ids` (T.81 A.2.2 non-interleaved: one block each; A.2.3
+/// interleaved); 0 when the frame gives no size (a DNL marker sets the height later).
+fn mcu_count(sampling: &BTreeMap<u8, (u64, u64)>, width: u64, height: u64, ids: &[u8]) -> u64 {
+    let hmax = sampling.values().map(|s| s.0).max().unwrap_or(0);
+    let vmax = sampling.values().map(|s| s.1).max().unwrap_or(0);
+    if width == 0 || height == 0 || hmax == 0 || vmax == 0 {
+        return 0;
+    }
+    if ids.len() > 1 {
+        return width.div_ceil(8 * hmax) * height.div_ceil(8 * vmax);
+    }
+    let (h, v) = sampling[&ids[0]];
+    (width * h).div_ceil(hmax).div_ceil(8) * (height * v).div_ceil(vmax).div_ceil(8)
+}
+
+/// The offset of a JPEG's first scan data, when the tables before it parse and the frame gives
+/// a size.
+pub(in crate::carve) fn scan_start(head: &[u8]) -> Option<u64> {
+    jpeg_table(head)
+        .filter(|context| context.mcus != 0)
+        .map(|context| context.start as u64)
+}
+
+/// True when the first scan of the JPEG read through `r` (`length` bytes) decodes to exactly the
+/// MCU count of its frame: every restart interval holds DRI MCUs (the last one the rest) and ends
+/// with 1-bit padding at RST0..7 in cyclic order, the last one at another marker. None when the
+/// tables cannot be decoded here.
+pub(in crate::carve) fn scan_whole(r: &mut impl Reader, length: u64) -> io::Result<Option<bool>> {
+    let Some(context) = jpeg_table(&r.bytes(0, 1 << 18)?).filter(|context| context.mcus != 0)
+    else {
+        return Ok(None);
+    };
+    let start = context.start as u64;
+    let data = r.bytes(start, length.saturating_sub(start) as usize)?;
+    Ok(scan_ok(&context, &data))
+}
+
+/// 65536 entries: code length << 8 | symbol for every 16-bit prefix that starts with a code of
+/// the table, 0 for none. None when a code is longer than its length allows (C.2).
+fn lookup(table: &Huffman) -> Option<Vec<u16>> {
+    let mut out = vec![0u16; 1 << 16];
+    for (&(length, code), &symbol) in table {
+        if code >= 1 << length {
+            return None;
+        }
+        let k = 1usize << (16 - length);
+        let at = code as usize * k;
+        out[at..at + k].fill(u16::from(length) << 8 | u16::from(symbol));
+    }
+    Some(out)
+}
+
+fn scan_ok(context: &Context, data: &[u8]) -> Option<bool> {
+    let mut dc = BTreeMap::new();
+    let mut ac = BTreeMap::new();
+    for &(d, a) in &context.blocks {
+        if let Entry::Vacant(slot) = dc.entry(d) {
+            slot.insert(lookup(context.dc[d].as_ref()?)?);
+        }
+        if let Entry::Vacant(slot) = ac.entry(a) {
+            slot.insert(lookup(context.ac[a].as_ref()?)?);
+        }
+    }
+    let blocks: Vec<(&[u16], &[u16])> = context
+        .blocks
+        .iter()
+        .map(|(d, a)| (dc[d].as_slice(), ac[a].as_slice()))
+        .collect();
+    let (total, dri) = (context.mcus, u64::from(context.interval));
+    let n = data.len();
+    let (mut pos, mut done) = (0usize, 0u64);
+    let mut segment = Vec::new();
+    loop {
+        // The next marker: 0xFF not followed by a stuffed zero.
+        let mut m = pos;
+        loop {
+            match data
+                .get(m..)
+                .and_then(|rest| rest.iter().position(|&b| b == 0xff))
+            {
+                Some(i) if m + i + 1 < n && data[m + i + 1] == 0 => m += i + 2,
+                Some(i) if m + i + 1 < n => {
+                    m += i;
+                    break;
+                }
+                _ => return Some(false),
+            }
+        }
+        let want = if dri != 0 {
+            dri.min(total - done)
+        } else {
+            total - done
+        };
+        segment.clear();
+        let mut k = pos;
+        while k < m {
+            segment.push(data[k]);
+            k += if data[k] == 0xff { 2 } else { 1 };
+        }
+        if !mcus(&segment, &blocks, want) {
+            return Some(false);
+        }
+        // Fill bytes before a marker (B.1.1.2).
+        while m + 1 < n && data[m + 1] == 0xff {
+            m += 1;
+        }
+        if m + 1 >= n {
+            return Some(false);
+        }
+        if done + want == total {
+            return Some(true);
+        }
+        if u64::from(data[m + 1]) != 0xd0 + (done / dri) % 8 {
+            return Some(false);
+        }
+        done += want;
+        pos = m + 2;
+    }
+}
+
+/// True when `segment` (stuffing removed) holds exactly `count` MCUs of `blocks` and less than a
+/// byte of 1-bits after them.
+fn mcus(segment: &[u8], blocks: &[(&[u16], &[u16])], count: u64) -> bool {
+    let n = segment.len();
+    let nbits = n as u64 * 8;
+    // Lookahead past the end reads 1-bits.
+    let byte = |i: usize| segment.get(i).copied().unwrap_or(0xff);
+    let (mut acc, mut have, mut i, mut used) = (0u64, 0u32, 0usize, 0u64);
+    macro_rules! refill {
+        () => {
+            if have < 32 {
+                // Past the lookahead: more bits than the segment holds.
+                if i > n + 4 {
+                    return false;
+                }
+                let next = [byte(i), byte(i + 1), byte(i + 2), byte(i + 3)];
+                acc = (acc & ((1u64 << have) - 1)) << 32 | u64::from(u32::from_be_bytes(next));
+                i += 4;
+                have += 32;
+            }
+        };
+    }
+    for _ in 0..count {
+        for &(dc, ac) in blocks {
+            refill!();
+            let e = dc[((acc >> (have - 16)) & 0xffff) as usize];
+            if e == 0 {
+                return false;
+            }
+            let s = u32::from(e & 255);
+            if s > 11 {
+                return false;
+            }
+            have -= u32::from(e >> 8) + s;
+            used += u64::from(u32::from(e >> 8) + s);
+            let mut k = 1;
+            while k < 64 {
+                refill!();
+                let e = ac[((acc >> (have - 16)) & 0xffff) as usize];
+                if e == 0 {
+                    return false;
+                }
+                let rs = e & 255;
+                let s = u32::from(rs & 15);
+                have -= u32::from(e >> 8) + s;
+                used += u64::from(u32::from(e >> 8) + s);
+                if s == 0 {
+                    if rs != 0xf0 {
+                        break;
+                    }
+                    k += 16;
+                } else {
+                    k += rs >> 4;
+                    if k > 63 {
+                        return false;
+                    }
+                    k += 1;
+                }
+            }
+            if k > 64 {
+                return false;
+            }
+        }
+        if used > nbits {
+            return false;
+        }
+    }
+    if used > nbits {
+        return false;
+    }
+    let left = nbits - used;
+    if left >= 8 {
+        return false;
+    }
+    left == 0 || u64::from(segment[n - 1]) & ((1 << left) - 1) == (1 << left) - 1
 }
 
 struct Bits {

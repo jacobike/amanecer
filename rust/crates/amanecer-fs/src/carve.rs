@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 //! Signature carving over a concatenation of disjoint input ranges.
 
+mod gapfill;
 mod movie;
 mod pngfrag;
 mod ranges;
@@ -388,6 +389,10 @@ impl Budget {
         let walked = verdict.map_or(split, |v| split.max(v.good).max(v.fail).max(v.length));
         self.0 = self.0.saturating_sub(JOIN_COST.saturating_add(walked));
     }
+
+    fn charge(&mut self, bytes: u64) {
+        self.0 = self.0.saturating_sub(bytes);
+    }
 }
 
 /// Disjoint half-open stream ranges, merged as they are added.
@@ -717,7 +722,31 @@ pub fn carve(
             continue;
         }
         let sig = signatures[i];
-        let Some(mut verdict) = candidate(&mut stream, sig, start)? else {
+        let verdict = candidate(&mut stream, sig, start)?;
+        // Foreign sectors removed from the run: a header that parses only without them (a TIFF
+        // whose IFD lies past the gaps), then a file whose walk passes with them inside.
+        let excised = if fragments
+            && !off_sector
+            && gapfill::FAMILIES.contains(&sig.name)
+            && verdict.as_ref().is_none_or(|v| v.level == Level::Structure)
+        {
+            let limit = sig.limit.min(stream.size - start);
+            gapfill::excise(
+                &mut stream,
+                sig,
+                start,
+                verdict.as_ref(),
+                limit,
+                &mut Budget(search_budget),
+            )?
+        } else {
+            None
+        };
+        let (verdict, excised) = match excised {
+            Some(join) => (Some(join.verdict), Some(join.pieces)),
+            None => (verdict, None),
+        };
+        let Some(mut verdict) = verdict else {
             continue;
         };
         if inside {
@@ -742,7 +771,9 @@ pub fn carve(
             });
             continue;
         }
-        let media = verdict.level == Level::Structure && matches!(sig.name, "qt" | "bmff");
+        let media = verdict.level == Level::Structure
+            && matches!(sig.name, "qt" | "bmff")
+            && excised.is_none();
         let media = media
             && if let Some((good, fail)) = movie::unplaced(&mut stream, start, verdict.length)? {
                 let mut metadata = std::mem::take(&mut verdict.metadata);
@@ -761,6 +792,11 @@ pub fn carve(
             };
         let limit = sig.limit.min(stream.size - start);
         let mut mapping = vec![(0, start)];
+        if let Some(pieces) = excised {
+            mapping = pieces;
+            let note = pieces_note(&stream, &mapping);
+            verdict.metadata.push(("fragments", note.into()));
+        }
         // A header off a sector boundary is joined only when its walk verified bytes past the header.
         let joins = fragments && (!off_sector || verdict.good > 0);
         if verdict.level == Level::Partial && joins && matches!(sig.name, "zip" | "png") {
@@ -831,6 +867,25 @@ pub fn carve(
             if let Some(join) = movie::join(&mut stream, start, &verdict, sig, &candidates)? {
                 verdict = join.verdict;
                 mapping = join.pieces;
+            }
+        }
+        if verdict.level == Level::Partial
+            && fragments
+            && !off_sector
+            && gapfill::FAMILIES.contains(&sig.name)
+        {
+            if let Some(join) = gapfill::excise(
+                &mut stream,
+                sig,
+                start,
+                Some(&verdict),
+                limit,
+                &mut Budget(search_budget),
+            )? {
+                verdict = join.verdict;
+                mapping = join.pieces;
+                let note = pieces_note(&stream, &mapping);
+                verdict.metadata.push(("fragments", note.into()));
             }
         }
         // Off a sector boundary only a whole file is kept; the bytes its walk verified still
@@ -1643,5 +1698,196 @@ mod tests {
         assert!(!budget.spent());
         budget.spend(None, 9 * JOIN_COST);
         assert!(budget.spent());
+    }
+
+    const FILL: &[u8] = b"=== filler line of plain text, not part of any file ===\n";
+
+    /// Bits packed into bytes, most or least significant first, the last byte padded with ones.
+    fn pack(bits: &[u8], msb: bool) -> Vec<u8> {
+        bits.chunks(8)
+            .map(|chunk| {
+                (0..8).fold(0u8, |byte, k| {
+                    let bit = chunk.get(k).copied().unwrap_or(1);
+                    byte | bit << if msb { 7 - k } else { k }
+                })
+            })
+            .collect()
+    }
+
+    /// A grayscale baseline JPEG whose two one-bit Huffman tables code DC sizes 0 and 1 and the
+    /// AC symbols EOB and (run 0, size 1): every block is random coefficients that decode.
+    fn gapfill_jpeg(noise: &mut Noise, side: u16) -> Vec<u8> {
+        let mut out =
+            b"\xff\xd8\xff\xe0\x00\x10JFIF\x00\x01\x01\x00\x00\x01\x00\x01\x00\x00".to_vec();
+        out.extend(b"\xff\xc0\x00\x0b\x08");
+        out.extend(side.to_be_bytes());
+        out.extend(side.to_be_bytes());
+        out.extend(b"\x01\x01\x11\x00\xff\xc4\x00\x28");
+        for class in [0x00, 0x10] {
+            out.extend([class, 2]);
+            out.extend([0; 15]);
+            out.extend([0, 1]);
+        }
+        out.extend(b"\xff\xda\x00\x08\x01\x01\x00\x00\x3f\x00");
+        let mut bits = Vec::new();
+        let blocks = usize::from(side).div_ceil(8).pow(2);
+        let random = noise.bytes(blocks * 66);
+        for block in random.chunks(66) {
+            let size = block[0] & 1;
+            bits.push(size);
+            if size == 1 {
+                bits.push(block[1] & 1);
+            }
+            let count = usize::from(block[2] % 64);
+            for &byte in &block[3..3 + count] {
+                bits.extend([1, byte & 1]);
+            }
+            if count < 63 {
+                bits.push(0);
+            }
+        }
+        for byte in pack(&bits, true) {
+            out.push(byte);
+            if byte == 0xff {
+                out.push(0);
+            }
+        }
+        out.extend(b"\xff\xd9");
+        out
+    }
+
+    /// An 8-bit GIF of random pixels coded with 9-bit LZW codes: a clear code every 254 pixels
+    /// keeps the table below 512 entries.
+    fn gapfill_gif(noise: &mut Noise, w: u16, h: u16) -> Vec<u8> {
+        let mut codes = Vec::new();
+        let pixels = noise.bytes(usize::from(w) * usize::from(h));
+        for run in pixels.chunks(254) {
+            codes.push(256u16);
+            codes.extend(run.iter().map(|&p| u16::from(p)));
+        }
+        codes.push(257);
+        let bits: Vec<u8> = codes
+            .iter()
+            .flat_map(|&code| (0..9).map(move |i| (code >> i & 1) as u8))
+            .collect();
+        let lzw = pack(&bits, false);
+        let mut out = b"GIF89a".to_vec();
+        out.extend(w.to_le_bytes());
+        out.extend(h.to_le_bytes());
+        out.extend([0xf7, 0, 0]);
+        out.extend(noise.bytes(768));
+        out.push(b',');
+        out.extend([0, 0, 0, 0]);
+        out.extend(w.to_le_bytes());
+        out.extend(h.to_le_bytes());
+        out.extend([0, 8]);
+        for block in lzw.chunks(255) {
+            out.push(block.len() as u8);
+            out.extend(block);
+        }
+        out.extend([0, b';']);
+        out
+    }
+
+    /// A 24-bit BMP of a noisy diagonal gradient, or of one byte everywhere.
+    fn gapfill_bmp(noise: &mut Noise, w: u32, h: u32, uniform: Option<u8>) -> Vec<u8> {
+        let stride = (w * 3 + 3) & !3;
+        let mut pixels = vec![0u8; (stride * h) as usize];
+        for y in 0..h {
+            let jitter = noise.bytes((w * 3) as usize);
+            for x in 0..w * 3 {
+                pixels[(y * stride + x) as usize] =
+                    uniform.unwrap_or(((x + 2 * y) as u8).wrapping_add(jitter[x as usize] % 4));
+            }
+        }
+        let mut out = b"BM".to_vec();
+        out.extend((54 + pixels.len() as u32).to_le_bytes());
+        out.extend([0, 0, 0, 0, 54, 0, 0, 0, 40, 0, 0, 0]);
+        out.extend(w.to_le_bytes());
+        out.extend(h.to_le_bytes());
+        out.extend([1, 0, 24, 0, 0, 0, 0, 0]);
+        out.extend((pixels.len() as u32).to_le_bytes());
+        out.extend([0; 16]);
+        out.extend(pixels);
+        out
+    }
+
+    /// An image holding `data` at `at`, cut at the sector offsets `splits`, with `gaps` sectors of
+    /// text after each piece but the last; random bytes elsewhere.
+    fn gapfill_image(data: &[u8], splits: &[usize], gaps: &[usize], at: usize) -> Vec<u8> {
+        let total = at + data.len() + gaps.iter().sum::<usize>() * 512 + 8192;
+        let mut image = Noise(0x5eed ^ data.len() as u64).bytes(total);
+        let (mut pos, mut prev) = (at, 0);
+        let ends = splits.iter().copied().chain([data.len()]);
+        for (cut, gap) in ends.zip(gaps.iter().copied().chain([0])) {
+            image[pos..pos + cut - prev].copy_from_slice(&data[prev..cut]);
+            pos += cut - prev;
+            for (i, byte) in image[pos..pos + gap * 512].iter_mut().enumerate() {
+                *byte = FILL[i % FILL.len()];
+            }
+            pos += gap * 512;
+            prev = cut;
+        }
+        image
+    }
+
+    fn gapfill_carve(image: Vec<u8>, at: u64) -> Vec<(usize, Vec<u8>)> {
+        let size = image.len() as u64;
+        let mut disk = Disk(image);
+        let options = Options {
+            cluster: 512,
+            max_gap: 256,
+            fragments: true,
+            text: true,
+            text_minimum: MIN_TEXT,
+            unaligned: true,
+            search_budget: SEARCH_BUDGET,
+        };
+        let found = carve(&mut disk, &[(0, size)], &select(None), options).unwrap();
+        found
+            .iter()
+            .filter(|file| file.offset == at)
+            .map(|file| {
+                let bytes = file.extents.iter().flat_map(|&(offset, n)| {
+                    disk.0[offset as usize..(offset + n) as usize].to_vec()
+                });
+                (file.fragments, bytes.collect())
+            })
+            .collect()
+    }
+
+    #[test]
+    fn gapfill_cases() {
+        let mut noise = Noise(0x9e37_79b9_7f4a_7c15);
+        let samples = [
+            gapfill_jpeg(&mut noise, 768),
+            gapfill_gif(&mut noise, 300, 200),
+            gapfill_bmp(&mut noise, 300, 200, None),
+            gapfill_bmp(&mut noise, 301, 200, None),
+        ];
+        for data in &samples {
+            let n = data.len() / 512;
+            let layouts: [(Vec<usize>, Vec<usize>); 2] = [
+                (vec![n / 2 * 512], vec![7]),
+                (
+                    vec![n / 5 * 512, n / 2 * 512, n * 4 / 5 * 512],
+                    vec![12, 3, 2],
+                ),
+            ];
+            for (splits, gaps) in layouts {
+                let image = gapfill_image(data, &splits, &gaps, 64 * 512);
+                let found = gapfill_carve(image, 64 * 512);
+                assert_eq!(
+                    found,
+                    vec![(splits.len() + 1, data.clone())],
+                    "{:?}",
+                    &data[..4]
+                );
+            }
+        }
+        // Image samples that are one printable byte everywhere are the file's own.
+        let uniform = gapfill_bmp(&mut noise, 400, 100, Some(0x2a));
+        let found = gapfill_carve(gapfill_image(&uniform, &[], &[], 64 * 512), 64 * 512);
+        assert_eq!(found, vec![(1, uniform)]);
     }
 }

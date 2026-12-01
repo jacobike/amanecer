@@ -29,6 +29,7 @@ from carve_samples import samples
 from sparse import unpack
 from test_carve_containers import asf, au, mp3_cut, mpeg, pcx, tar_v7, wav_whole_size, wim
 from test_carve_fragments import flv, pdf, png, qt
+from test_carve_gapfill import bmp as gap_bmp, fragmented, gif as gap_gif, jpeg as gap_jpeg
 
 SAMPLES = (
     "chart.png", "anim.gif", "scan.bmp", "sound.wav", "pic.webp", "archive.7z", "archive.rar",
@@ -182,6 +183,15 @@ def fixture(path, size):
         known[67 * MIB + 512 * 90] = picture
         f.seek(68 * MIB)
         f.write(bytes(rand.randrange(0x21, 0x7f) for _ in range(8192)))
+        # text between sector-aligned fragments, removed on the file's own check
+        for i, data in enumerate((gap_jpeg(random.Random(95)), gap_gif(random.Random(96)),
+                                  gap_bmp(random.Random(97))), 69):
+            n = len(data) // 512
+            layout = fragmented(random.Random(i), data, [n // 5 * 512, n // 2 * 512, n * 4 // 5 * 512],
+                                [12, 3, 2], 0)
+            f.seek(i * MIB)
+            f.write(layout[:len(layout) - 8192])
+            known[i * MIB] = data
         archive = io.BytesIO()
         rand = random.Random(78)
         with zipfile.ZipFile(archive, "w", zipfile.ZIP_STORED) as zipout:

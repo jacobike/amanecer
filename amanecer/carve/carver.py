@@ -27,6 +27,9 @@
      ZIP and PNG are first placed from their own structure, in any order and at any distance
      within a window (carve.zipfrag: central directory and member CRCs; carve.pngfrag: chunk
      CRCs); such a file verified by its checksums holds its extents against every other file.
+     A JPEG, PNG, GIF, BMP, TIFF or HEIF file whose span holds whole sectors of text or of one
+     repeated byte is walked again without them, and kept so only when it then passes a check of
+     its format that it fails with them in place (carve.gapfill).
   5. A BMP or GIF claim is cut where another whole file starts inside it, and a movie whose chunk
      offsets do not hold their samples is partial (carve.bmfffrag.unplaced).
 
@@ -42,7 +45,7 @@ import codecs
 import struct
 from dataclasses import dataclass, field
 
-from . import bmfffrag, pngfrag, zipfrag
+from . import bmfffrag, gapfill, pngfrag, zipfrag
 from . import validators as VAL
 from .signatures import TABLE, Sig
 
@@ -197,6 +200,9 @@ class Budget:
 
     def spend(self, w, split):
         self.left -= JOIN_COST + (split if w is None else max(split, w.good, w.fail, w.length or 0))
+
+    def charge(self, n):
+        self.left -= n
 
     @property
     def spent(self):
@@ -446,6 +452,14 @@ def carve(read, size, runs=None, sigs=None, cluster=4096, max_gap=256, find_all=
             v = fn(VAL.Reader(stream.read, st, lim))
         except (ValueError, IndexError, struct.error, OverflowError, MemoryError, RecursionError):
             v = None
+        # foreign sectors removed from the run: a header that parses only without them (a TIFF
+        # whose IFD lies past the gaps), then a file whose walk passes with them inside
+        excised = None
+        if fragments and not off_sector and sig.name in gapfill.FAMILIES and (
+                v is None or v.level == "structure"):
+            excised = gapfill.excise(stream, st, sig, v, lim, Budget(search_budget))
+            if excised is not None:
+                v = excised[0]
         if v is None:
             continue
         if inside:
@@ -456,12 +470,16 @@ def carve(read, size, runs=None, sigs=None, cluster=4096, max_gap=256, find_all=
             if not off_sector:
                 out.append(Carved(stream.to_src(st), 0, v.kind, "handoff", "handoff", [], v.meta, 1, sig.name))
             continue
-        if v.level == "structure" and sig.name in ("qt", "bmff"):
+        if v.level == "structure" and sig.name in ("qt", "bmff") and excised is None:
             got = bmfffrag.unplaced(stream, st, v.length)
             if got is not None:
                 v = VAL.V(None, "partial", v.kind, dict(v.meta, _media=True), *got)
         frags = 1
         exts = None
+        if excised is not None:
+            frags = len(excised[1])
+            exts = _piece_extents(stream, excised[1], v.length)
+            v.meta["fragments"] = "; ".join(f"+{lo} at {stream.to_src(so):#x}" for lo, so in excised[1])
         # a header off a sector boundary is joined only when its walk verified bytes past the header
         joins = fragments and (not off_sector or v.good > 0)
         if v.level == "partial" and joins and sig.name in REBUILD:
@@ -498,6 +516,13 @@ def carve(read, size, runs=None, sigs=None, cluster=4096, max_gap=256, find_all=
             if got is not None:
                 exts, n, meta = got
                 v, frags = VAL.V(n, "structure", v.kind, meta), 2
+        if v.level == "partial" and fragments and not off_sector and sig.name in gapfill.FAMILIES:
+            got = gapfill.excise(stream, st, sig, v, lim, Budget(search_budget))
+            if got is not None:
+                v, pieces = got
+                frags = len(pieces)
+                exts = _piece_extents(stream, pieces, v.length)
+                v.meta["fragments"] = "; ".join(f"+{lo} at {stream.to_src(so):#x}" for lo, so in pieces)
         if off_sector and v.level not in ("checked", "structure"):
             # off a sector boundary only a whole file is kept; the bytes its walk verified still
             # belong to it (an Exif TIFF inside a broken JPEG is no file of its own)
