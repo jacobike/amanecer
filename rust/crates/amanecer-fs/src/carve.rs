@@ -11,9 +11,8 @@ use amanecer_io::ByteSource;
 pub use ranges::{guest_unallocated, unallocated, SearchRanges};
 use serde_json::Value;
 use std::{
-    collections::{BTreeSet, HashMap},
+    collections::{BTreeMap, BTreeSet, HashMap},
     io,
-    time::{Duration, Instant},
 };
 use validate::{validate, Reader, Verdict};
 
@@ -21,6 +20,10 @@ const MIB: u64 = 1 << 20;
 const GIB: u64 = 1 << 30;
 const WINDOW: u64 = 16 << 20;
 pub const MIN_TEXT: u64 = 1024;
+/// Bytes each fragment search may charge for one broken file (`carve --search-budget`).
+pub const SEARCH_BUDGET: u64 = GIB;
+/// Charged for every join tried: the window a validator reads at the least.
+const JOIN_COST: u64 = MIB;
 
 #[derive(Clone, Copy)]
 pub struct Signature {
@@ -31,70 +34,73 @@ pub struct Signature {
     fragments: bool,
     /// Test of one sector for a header that has no fixed bytes.
     probe: Option<fn(&[u8]) -> bool>,
+    /// Required alignment of the file start in the source: 512 (a sector), or 1 for the binary
+    /// families also searched at any byte offset (`Stream::candidates`).
+    align: u64,
 }
 
 macro_rules! signature {
-    ($family:literal, $extension:literal, $limit:expr, $fragments:literal; $(($offset:literal, $bytes:expr)),+ $(,)?) => {
-        Signature { name: $family, extension: $extension, offsets: &[$(($offset, $bytes)),+], limit: $limit, fragments: $fragments, probe: None }
+    ($family:literal, $extension:literal, $limit:expr, $fragments:literal, $align:literal; $(($offset:literal, $bytes:expr)),+ $(,)?) => {
+        Signature { name: $family, extension: $extension, offsets: &[$(($offset, $bytes)),+], limit: $limit, fragments: $fragments, probe: None, align: $align }
     };
 }
 
 const SIGNATURES: &[Signature] = &[
-    signature!("jpeg", "jpg", 64*MIB, true; (0,b"\xff\xd8\xff\xe0"), (0,b"\xff\xd8\xff\xe1"),
+    signature!("jpeg", "jpg", 64*MIB, true, 1; (0,b"\xff\xd8\xff\xe0"), (0,b"\xff\xd8\xff\xe1"),
         (0,b"\xff\xd8\xff\xdb"), (0,b"\xff\xd8\xff\xee"), (0,b"\xff\xd8\xff\xc0"), (0,b"\xff\xd8\xff\xe2")),
-    signature!("png", "png", 256*MIB, true; (0, b"\x89PNG\r\n\x1a\n")),
-    signature!("gif", "gif", 64*MIB, false; (0, b"GIF87a"), (0, b"GIF89a")),
-    signature!("bmp", "bmp", 256*MIB, false; (0, b"BM")),
-    signature!("tiff", "tif", 512*MIB, false; (0,b"II*\0"), (0,b"MM\0*")),
-    signature!("pcx", "pcx", 256*MIB, false;
+    signature!("png", "png", 256*MIB, true, 1; (0, b"\x89PNG\r\n\x1a\n")),
+    signature!("gif", "gif", 64*MIB, false, 1; (0, b"GIF87a"), (0, b"GIF89a")),
+    signature!("bmp", "bmp", 256*MIB, false, 1; (0, b"BM")),
+    signature!("tiff", "tif", 512*MIB, false, 1; (0,b"II*\0"), (0,b"MM\0*")),
+    signature!("pcx", "pcx", 256*MIB, false, 1;
         (0,b"\x0a\x00\x01\x01"), (0,b"\x0a\x00\x01\x02"), (0,b"\x0a\x00\x01\x04"), (0,b"\x0a\x00\x01\x08"),
         (0,b"\x0a\x02\x01\x01"), (0,b"\x0a\x02\x01\x02"), (0,b"\x0a\x02\x01\x04"), (0,b"\x0a\x02\x01\x08"),
         (0,b"\x0a\x03\x01\x01"), (0,b"\x0a\x03\x01\x02"), (0,b"\x0a\x03\x01\x04"), (0,b"\x0a\x03\x01\x08"),
         (0,b"\x0a\x04\x01\x01"), (0,b"\x0a\x04\x01\x02"), (0,b"\x0a\x04\x01\x04"), (0,b"\x0a\x04\x01\x08"),
         (0,b"\x0a\x05\x01\x01"), (0,b"\x0a\x05\x01\x02"), (0,b"\x0a\x05\x01\x04"), (0,b"\x0a\x05\x01\x08")),
-    signature!("riff", "riff", 4*GIB, false; (0, b"RIFF")),
-    signature!("bmff", "mp4", 16*GIB, false; (4,b"ftyp")),
-    signature!("qt", "mov", 16*GIB, false; (4,b"mdat"), (4,b"moov"), (4,b"wide"), (4,b"pnot"), (4,b"free"), (4,b"skip")),
-    signature!("flv", "flv", 4*GIB, true; (0, b"FLV\x01")),
-    signature!("ebml", "mkv", 16*GIB, false; (0,b"\x1a\x45\xdf\xa3")),
-    signature!("asf", "asf", 16*GIB, false;
+    signature!("riff", "riff", 4*GIB, false, 1; (0, b"RIFF")),
+    signature!("bmff", "mp4", 16*GIB, false, 1; (4,b"ftyp")),
+    signature!("qt", "mov", 16*GIB, false, 1; (4,b"mdat"), (4,b"moov"), (4,b"wide"), (4,b"pnot"), (4,b"free"), (4,b"skip")),
+    signature!("flv", "flv", 4*GIB, true, 1; (0, b"FLV\x01")),
+    signature!("ebml", "mkv", 16*GIB, false, 1; (0,b"\x1a\x45\xdf\xa3")),
+    signature!("asf", "asf", 16*GIB, false, 1;
         (0,b"\x30\x26\xb2\x75\x8e\x66\xcf\x11\xa6\xd9\x00\xaa\x00\x62\xce\x6c")),
-    signature!("mpegps", "mpg", 16*GIB, false; (0,b"\0\0\x01\xba")),
-    signature!("mp3", "mp3", 512*MIB, false; (0,b"ID3")),
-    signature!("flac", "flac", 2*GIB, false; (0,b"fLaC")),
-    signature!("au", "au", 4*GIB, false; (0,b".snd")),
-    signature!("zip", "zip", 4*GIB, true; (0, b"PK\x03\x04")),
-    signature!("7z", "7z", 16*GIB, false; (0, b"7z\xbc\xaf\x27\x1c")),
-    signature!("rar", "rar", 16*GIB, false; (0, b"Rar!\x1a\x07\0"), (0, b"Rar!\x1a\x07\x01\0")),
-    signature!("gzip", "gz", 4*GIB, true; (0, b"\x1f\x8b\x08")),
-    signature!("bzip2", "bz2", 4*GIB, false; (0, b"BZh")),
-    signature!("xz", "xz", 4*GIB, false; (0,b"\xfd7zXZ\0")),
+    signature!("mpegps", "mpg", 16*GIB, false, 1; (0,b"\0\0\x01\xba")),
+    signature!("mp3", "mp3", 512*MIB, false, 1; (0,b"ID3")),
+    signature!("flac", "flac", 2*GIB, false, 1; (0,b"fLaC")),
+    signature!("au", "au", 4*GIB, false, 1; (0,b".snd")),
+    signature!("zip", "zip", 4*GIB, true, 1; (0, b"PK\x03\x04")),
+    signature!("7z", "7z", 16*GIB, false, 1; (0, b"7z\xbc\xaf\x27\x1c")),
+    signature!("rar", "rar", 16*GIB, false, 1; (0, b"Rar!\x1a\x07\0"), (0, b"Rar!\x1a\x07\x01\0")),
+    signature!("gzip", "gz", 4*GIB, true, 1; (0, b"\x1f\x8b\x08")),
+    signature!("bzip2", "bz2", 4*GIB, false, 1; (0, b"BZh")),
+    signature!("xz", "xz", 4*GIB, false, 1; (0,b"\xfd7zXZ\0")),
     // The probe finds V7 headers, which have no magic.
     Signature {
         probe: Some(validate::tar_v7),
-        ..signature!("tar", "tar", 16*GIB, false; (257, b"ustar"))
+        ..signature!("tar", "tar", 16*GIB, false, 1; (257, b"ustar"))
     },
-    signature!("wim", "wim", 64*GIB, false; (0,b"MSWIM\0\0\0")),
-    signature!("ole", "ole", 2*GIB, false; (0,b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1")),
-    signature!("pdf", "pdf", 2*GIB, true; (0,b"%PDF-")),
-    signature!("pst", "pst", 64*GIB, false; (0, b"!BDN")),
-    signature!("eml", "eml", 256*MIB, false; (0,b"Return-Path: "), (0,b"Received: "), (0,b"Delivered-To: "),
+    signature!("wim", "wim", 64*GIB, false, 1; (0,b"MSWIM\0\0\0")),
+    signature!("ole", "ole", 2*GIB, false, 1; (0,b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1")),
+    signature!("pdf", "pdf", 2*GIB, true, 1; (0,b"%PDF-")),
+    signature!("pst", "pst", 64*GIB, false, 512; (0, b"!BDN")),
+    signature!("eml", "eml", 256*MIB, false, 512; (0,b"Return-Path: "), (0,b"Received: "), (0,b"Delivered-To: "),
         (0,b"Message-ID: "), (0,b"MIME-Version: "), (0,b"From: ")),
-    signature!("mbox", "mbox", 4*GIB, false; (0,b"From ")),
-    signature!("sqlite", "sqlite", 64*GIB, false; (0, b"SQLite format 3\0")),
-    signature!("pe", "exe", 2*GIB, false; (0,b"MZ")),
-    signature!("elf", "elf", 2*GIB, false; (0,b"\x7fELF")),
-    signature!("macho", "macho", 2*GIB, false; (0,b"\xcf\xfa\xed\xfe"), (0,b"\xce\xfa\xed\xfe"),
+    signature!("mbox", "mbox", 4*GIB, false, 512; (0,b"From ")),
+    signature!("sqlite", "sqlite", 64*GIB, false, 1; (0, b"SQLite format 3\0")),
+    signature!("pe", "exe", 2*GIB, false, 1; (0,b"MZ")),
+    signature!("elf", "elf", 2*GIB, false, 1; (0,b"\x7fELF")),
+    signature!("macho", "macho", 2*GIB, false, 1; (0,b"\xcf\xfa\xed\xfe"), (0,b"\xce\xfa\xed\xfe"),
         (0,b"\xfe\xed\xfa\xcf"), (0,b"\xfe\xed\xfa\xce"), (0,b"\xca\xfe\xba\xbe")),
-    signature!("html", "html", 64*MIB, false;
+    signature!("html", "html", 64*MIB, false, 512;
         (0,b"<!DOCTYPE html"), (0,b"<!doctype html"), (0,b"<!DOCTYPE HTML"), (0,b"<html"), (0,b"<HTML"),
         (0,b"\n<!DOCTYPE html"), (0,b"\n<!doctype html"), (0,b"\n<!DOCTYPE HTML"), (0,b"\n<html"), (0,b"\n<HTML"),
         (0,b"\r\n<!DOCTYPE html"), (0,b"\r\n<!doctype html"), (0,b"\r\n<!DOCTYPE HTML"), (0,b"\r\n<html"), (0,b"\r\n<HTML")),
-    signature!("xml", "xml", 64*MIB, false; (0,b"<?xml")),
-    signature!("json", "json", 64*MIB, false; (0,b"{\""), (0,b"{\n"), (0,b"{\r\n"), (0,b"[{"), (0,b"[\n")),
-    signature!("pem", "pem", MIB, false; (0,b"-----BEGIN ")),
-    signature!("der", "cer", MIB, false; (0,b"\x30\x82")),
-    signature!("vm", "vm", 4096, false; (0,b"conectix"), (0,b"vhdxfile"), (0,b"KDMV"), (0,b"QFI\xfb"), (64,b"\x7f\x10\xda\xbe")),
+    signature!("xml", "xml", 64*MIB, false, 512; (0,b"<?xml")),
+    signature!("json", "json", 64*MIB, false, 512; (0,b"{\""), (0,b"{\n"), (0,b"{\r\n"), (0,b"[{"), (0,b"[\n")),
+    signature!("pem", "pem", MIB, false, 512; (0,b"-----BEGIN ")),
+    signature!("der", "cer", MIB, false, 512; (0,b"\x30\x82")),
+    signature!("vm", "vm", 4096, false, 512; (0,b"conectix"), (0,b"vhdxfile"), (0,b"KDMV"), (0,b"QFI\xfb"), (64,b"\x7f\x10\xda\xbe")),
 ];
 
 pub fn select(types: Option<&str>) -> Vec<Signature> {
@@ -202,6 +208,16 @@ impl<'a> Stream<'a> {
         run.source + at - run.start
     }
 
+    /// The stream offset of a source offset, or None outside every run.
+    fn at_origin(&self, source: u64) -> Option<u64> {
+        let i = self
+            .runs
+            .partition_point(|run| run.source <= source)
+            .checked_sub(1)?;
+        let run = self.runs[i];
+        (source < run.source + run.length).then(|| run.start + source - run.source)
+    }
+
     fn extents(&self, mut offset: u64, length: u64) -> Vec<(u64, u64)> {
         let end = offset.saturating_add(length).min(self.size);
         let mut out: Vec<(u64, u64)> = Vec::new();
@@ -234,9 +250,25 @@ impl<'a> Stream<'a> {
         Ok(count)
     }
 
-    fn candidates(&mut self, signatures: &[Signature]) -> io::Result<Vec<(u64, usize)>> {
+    /// Sorted (stream offset, signature index) of every header at a sector boundary of the source
+    /// and, with `unaligned`, of the headers of families whose `align` is 1 at any other offset.
+    fn candidates(
+        &mut self,
+        signatures: &[Signature],
+        unaligned: bool,
+    ) -> io::Result<Vec<(u64, usize)>> {
         let mut hits = BTreeSet::new();
         let mut window = Vec::new();
+        // Patterns searched at any offset, by their first byte.
+        let mut loose: Vec<Vec<(usize, u64, &[u8])>> = vec![Vec::new(); 256];
+        for (i, sig) in signatures.iter().enumerate() {
+            if unaligned && sig.align == 1 {
+                for &(shift, pattern) in sig.offsets {
+                    loose[usize::from(pattern[0])].push((i, shift, pattern));
+                }
+            }
+        }
+        let any_loose = loose.iter().any(|patterns| !patterns.is_empty());
         for run in &self.runs {
             let end = run.source + run.length;
             let mut offset = run.source;
@@ -260,6 +292,22 @@ impl<'a> Stream<'a> {
                         }) {
                             let stream = run.start + offset - run.source + start;
                             hits.insert((stream, sig.name, i));
+                        }
+                    }
+                }
+                if any_loose {
+                    for (at, &byte) in window.iter().enumerate() {
+                        for &(i, shift, pattern) in &loose[usize::from(byte)] {
+                            let Some(start) = (at as u64).checked_sub(shift) else {
+                                continue;
+                            };
+                            if start < advance
+                                && !(offset + start).is_multiple_of(512)
+                                && window[at..].starts_with(pattern)
+                            {
+                                let stream = run.start + offset - run.source + start;
+                                hits.insert((stream, signatures[i].name, i));
+                            }
                         }
                     }
                 }
@@ -323,6 +371,54 @@ struct Join {
     pieces: Vec<(u64, u64)>,
 }
 
+/// Work left for one fragment search (two pieces; three and four pieces) of one broken file: a
+/// bound on the search, not a result.
+/// Each join the validator is run on is charged `JOIN_COST` plus the bytes its walk covers (the
+/// furthest of the split, the last good offset, the failure and the accepted length). Both
+/// implementations try the same joins in the same order and charge them the same, so a search
+/// stops at the same join on any machine and under any load.
+struct Budget(u64);
+
+impl Budget {
+    fn spent(&self) -> bool {
+        self.0 == 0
+    }
+
+    fn spend(&mut self, verdict: Option<&Verdict>, split: u64) {
+        let walked = verdict.map_or(split, |v| split.max(v.good).max(v.fail).max(v.length));
+        self.0 = self.0.saturating_sub(JOIN_COST.saturating_add(walked));
+    }
+}
+
+/// Disjoint half-open stream ranges, merged as they are added.
+#[derive(Default)]
+struct Spans(BTreeMap<u64, u64>);
+
+impl Spans {
+    fn add(&mut self, mut start: u64, mut end: u64) {
+        let touching = self
+            .0
+            .range(..=end)
+            .rev()
+            .take_while(|&(_, &e)| e >= start)
+            .map(|(&s, &e)| (s, e))
+            .collect::<Vec<_>>();
+        for (s, e) in touching {
+            self.0.remove(&s);
+            start = start.min(s);
+            end = end.max(e);
+        }
+        self.0.insert(start, end);
+    }
+
+    fn contains(&self, at: u64) -> bool {
+        self.0
+            .range(..=at)
+            .next_back()
+            .is_some_and(|(_, &end)| at < end)
+    }
+}
+
 fn embedded(
     stream: &mut Stream<'_>,
     candidates: &[(u64, usize)],
@@ -370,6 +466,7 @@ fn bifragment(
     max_gap: u64,
     embedded: &[(u64, u64)],
     blind: bool,
+    work: &mut Budget,
 ) -> io::Result<Option<Join>> {
     let lo = start.saturating_add(verdict.good.max(1)) / unit * unit;
     let hi = start
@@ -429,9 +526,8 @@ fn bifragment(
     } else {
         Box::new(embedded.chain(normal()))
     };
-    let clock = Instant::now();
     for (split, gap, embedded) in variants.by_ref().take(4096) {
-        if clock.elapsed() > Duration::from_secs(8) {
+        if work.spent() {
             break;
         }
         let limit = sig
@@ -446,9 +542,9 @@ fn bifragment(
             pieces: &pieces,
             limit,
         };
-        if let Some(verdict) =
-            validate(sig.name, &mut reader)?.filter(|v| v.length > split && v.level.verified())
-        {
+        let result = validate(sig.name, &mut reader)?;
+        work.spend(result.as_ref(), split);
+        if let Some(verdict) = result.filter(|v| v.length > split && v.level.verified()) {
             reader.limit = verdict.length.min(limit);
             if sig.name == "pdf" && !validate::pdf_join(&mut reader, verdict.length)? {
                 continue;
@@ -484,6 +580,7 @@ fn descending(lo: u64, hi: u64, unit: u64) -> impl Iterator<Item = u64> {
         .map(move |index| lo + index * unit)
 }
 
+#[allow(clippy::too_many_arguments)]
 fn multifragment(
     stream: &mut Stream<'_>,
     sig: Signature,
@@ -492,16 +589,20 @@ fn multifragment(
     mut fail: u64,
     unit: u64,
     max_gap: u64,
+    work: &mut Budget,
 ) -> io::Result<Option<Join>> {
     let mut pieces = vec![(0, start)];
-    let clock = Instant::now();
     let mut tries = 0;
     while pieces.len() < 4 {
         let (lo, source) = *pieces.last().expect("a first fragment");
-        let begin = good.max(lo + 1) / unit * unit;
-        let end = fail.max(good + 1).div_ceil(unit).saturating_mul(unit);
+        // Splits fall on cluster boundaries of the stream: logical 0 of this piece is at `base`.
+        let base = source - lo;
+        let begin = (good.max(lo + 1) + base) / unit * unit;
+        let end = (fail.max(good + 1) + base)
+            .div_ceil(unit)
+            .saturating_mul(unit);
         let splits = descending(begin, end, unit)
-            .filter(|&split| split > lo)
+            .filter_map(|bound| bound.checked_sub(base).filter(|&split| split > lo))
             .take(32)
             .collect::<Vec<_>>();
         if splits.is_empty() {
@@ -511,7 +612,7 @@ fn multifragment(
         'pairs: for gap in 1..=min_gap(stream, source, unit, max_gap) {
             for &split in &splits {
                 tries += 1;
-                if tries > 6000 || clock.elapsed() > Duration::from_secs(8) {
+                if tries > 6000 || work.spent() {
                     return Ok(None);
                 }
                 let at = source.saturating_add(split - lo).saturating_add(gap * unit);
@@ -526,6 +627,7 @@ fn multifragment(
                     limit,
                 };
                 let result = validate(sig.name, &mut reader)?;
+                work.spend(result.as_ref(), split);
                 if let Some(v) = result {
                     let continues = sig.name != "jpeg" || validate::jpeg_join(&mut reader, split)?;
                     if (v.level == Level::Checked
@@ -562,6 +664,10 @@ pub struct Options {
     pub fragments: bool,
     pub text: bool,
     pub text_minimum: u64,
+    /// Also take headers off sector boundaries for the families whose `align` is 1.
+    pub unaligned: bool,
+    /// Bytes each fragment search may charge for one broken file (`Budget`).
+    pub search_budget: u64,
 }
 
 pub fn carve(
@@ -576,6 +682,8 @@ pub fn carve(
         fragments,
         text,
         text_minimum,
+        unaligned,
+        search_budget,
     } = options;
     // The largest cluster of a supported file system is exFAT's 32 MiB.
     if cluster == 0 || cluster > 32 * MIB {
@@ -585,12 +693,13 @@ pub fn carve(
         ));
     }
     let mut stream = Stream::new(source, ranges)?;
-    let candidates = stream.candidates(signatures)?;
+    let candidates = stream.candidates(signatures, unaligned)?;
     let mut out = Vec::new();
     let (mut claimed, mut soft) = (0, false);
     let mut cache = HashMap::new();
     let mut indexes = Rebuild::default();
     let mut held = Held::default();
+    let mut covered = Spans::default();
     // The file holding the claim: family and stream start.
     let (mut claim_by, mut claim_start) = ("", 0);
     for &(start, i) in &candidates {
@@ -599,6 +708,12 @@ pub fn carve(
             continue;
         }
         if held.covers(start) {
+            continue;
+        }
+        // A header off a sector boundary inside an earlier output is part of it (a thumbnail, a
+        // member of an archive whose end was not found).
+        let off_sector = !stream.origin(start).is_multiple_of(512);
+        if off_sector && covered.contains(start) {
             continue;
         }
         let sig = signatures[i];
@@ -613,6 +728,9 @@ pub fn carve(
         }
         let offset = stream.origin(start);
         if verdict.level == Level::Handoff {
+            if off_sector {
+                continue;
+            }
             out.push(Carved {
                 offset,
                 length: 0,
@@ -643,7 +761,9 @@ pub fn carve(
             };
         let limit = sig.limit.min(stream.size - start);
         let mut mapping = vec![(0, start)];
-        if verdict.level == Level::Partial && fragments && matches!(sig.name, "zip" | "png") {
+        // A header off a sector boundary is joined only when its walk verified bytes past the header.
+        let joins = fragments && (!off_sector || verdict.good > 0);
+        if verdict.level == Level::Partial && joins && matches!(sig.name, "zip" | "png") {
             if let Some(join) = rebuilt(&mut stream, start, sig, &mut indexes)? {
                 verdict = join.verdict;
                 mapping = join.pieces;
@@ -652,7 +772,7 @@ pub fn carve(
             }
         }
         if verdict.level == Level::Partial
-            && fragments
+            && joins
             && sig.fragments
             && (sig.name != "pdf" || verdict.gap().is_some())
         {
@@ -678,6 +798,7 @@ pub fn carve(
                 max_gap,
                 &hints,
                 blind,
+                &mut Budget(search_budget),
             )?;
             let join =
                 if join.is_none() && blind && matches!(sig.name, "png" | "flv" | "zip" | "jpeg") {
@@ -689,6 +810,7 @@ pub fn carve(
                         verdict.fail,
                         cluster,
                         max_gap,
+                        &mut Budget(search_budget),
                     )?
                 } else {
                     join
@@ -705,15 +827,19 @@ pub fn carve(
                 verdict.metadata.push(("fragments", note.into()));
             }
         }
-        if verdict.level == Level::Partial
-            && fragments
-            && matches!(sig.name, "qt" | "bmff")
-            && !media
-        {
+        if verdict.level == Level::Partial && joins && matches!(sig.name, "qt" | "bmff") && !media {
             if let Some(join) = movie::join(&mut stream, start, &verdict, sig, &candidates)? {
                 verdict = join.verdict;
                 mapping = join.pieces;
             }
+        }
+        // Off a sector boundary only a whole file is kept; the bytes its walk verified still
+        // belong to it (an Exif TIFF inside a broken JPEG is no file of its own).
+        if off_sector && !verdict.level.verified() {
+            if verdict.level == Level::Partial && verdict.good > 0 {
+                covered.add(start, start + verdict.good.min(limit));
+            }
+            continue;
         }
         let length = if verdict.level == Level::Partial {
             if verdict.good < 4096 {
@@ -734,6 +860,11 @@ pub fn carve(
                 stream.extents(source, end - logical)
             })
             .collect();
+        for &(source, n) in &extents {
+            if let Some(at) = stream.at_origin(source) {
+                covered.add(at, at + n);
+            }
+        }
         if verdict.level != Level::Partial && mapping.len() == 1 {
             claimed = start + length;
             soft = matches!(sig.name, "html" | "eml" | "mbox");
@@ -1109,6 +1240,8 @@ mod tests {
             fragments: true,
             text: true,
             text_minimum: MIN_TEXT,
+            unaligned: true,
+            search_budget: SEARCH_BUDGET,
         };
         let found = carve(&mut disk, &[(0, 1 << 16)], &select(None), options).unwrap();
         assert!(found.iter().all(|file| file.offset == 4096));
@@ -1191,6 +1324,8 @@ mod tests {
             fragments: true,
             text: false,
             text_minimum: MIN_TEXT,
+            unaligned: true,
+            search_budget: SEARCH_BUDGET,
         };
         let size = disk.len();
         carve(disk, &[(0, size)], &select(None), options).unwrap()
@@ -1352,6 +1487,8 @@ mod tests {
             fragments: true,
             text: true,
             text_minimum: MIN_TEXT,
+            unaligned: true,
+            search_budget: SEARCH_BUDGET,
         };
         let found = carve(&mut disk, &[(0, 1 << 16)], &select(None), options).unwrap();
         let text: Vec<u64> = found
@@ -1393,5 +1530,118 @@ mod tests {
             (outer.level, outer.length),
             (Level::Partial, first.len() as u64)
         );
+    }
+
+    fn carve_with(disk: &mut Disk, unaligned: bool, search_budget: u64) -> Vec<Carved> {
+        let options = Options {
+            cluster: 512,
+            max_gap: 256,
+            fragments: true,
+            text: false,
+            text_minimum: MIN_TEXT,
+            unaligned,
+            search_budget,
+        };
+        let size = disk.len();
+        carve(disk, &[(0, size)], &select(None), options).unwrap()
+    }
+
+    #[test]
+    fn a_file_off_a_sector_boundary_is_found_whole() {
+        let mut noise = Noise(21);
+        let alpha = png(&mut noise, 30);
+        let mut disk = Disk(noise.bytes(1 << 20));
+        let start = 8192 + 77;
+        disk.0[start..start + alpha.len()].copy_from_slice(&alpha);
+        let found = carve_with(&mut disk, true, SEARCH_BUDGET);
+        let file = found
+            .iter()
+            .find(|file| file.offset == start as u64)
+            .unwrap();
+        assert_eq!(joined(&disk, file), alpha);
+        assert_eq!(file.level, Level::Checked);
+        let aligned = carve_with(&mut disk, false, SEARCH_BUDGET);
+        assert!(aligned.iter().all(|file| file.offset != start as u64));
+    }
+
+    #[test]
+    fn a_broken_file_off_a_sector_boundary_is_not_kept_nor_what_it_holds() {
+        let mut noise = Noise(22);
+        let inner = png(&mut noise, 2);
+        // The second chunk of the outer PNG holds the inner one; its CRC still passes.
+        let mut alpha = png(&mut noise, 80);
+        let mut body = noise.bytes(37);
+        body.extend(&inner);
+        let mut crc = crc32fast::Hasher::new();
+        crc.update(b"tEXt");
+        crc.update(&body);
+        let chunk = [
+            &(body.len() as u32).to_be_bytes()[..],
+            b"tEXt",
+            &body,
+            &crc.finalize().to_be_bytes(),
+        ]
+        .concat();
+        alpha.splice(33..33, chunk);
+        let mut disk = Disk(noise.bytes(1 << 20));
+        let start = 8192 + 61;
+        disk.0[start..start + 9000].copy_from_slice(&alpha[..9000]);
+        let found = carve_with(&mut disk, true, SEARCH_BUDGET);
+        assert!(found
+            .iter()
+            .all(|file| !(start as u64..start as u64 + 9000).contains(&file.offset)));
+    }
+
+    /// A PNG whose first byte is off a sector boundary, in two or three pieces that break and
+    /// resume on sector boundaries of the image.
+    fn pieces_from_an_odd_offset(cuts: &[usize]) -> (Disk, Vec<u8>, usize) {
+        let mut noise = Noise(25);
+        let alpha = png(&mut noise, 60);
+        let mut disk = Disk(noise.bytes(1 << 20));
+        let start = 8192 + 141;
+        let (mut at, mut from) = (start, 0);
+        for &cut in cuts.iter().chain([alpha.len()].iter()) {
+            disk.0[at..at + cut - from].copy_from_slice(&alpha[from..cut]);
+            at += cut - from + 1536;
+            from = cut;
+        }
+        (disk, alpha, start)
+    }
+
+    #[test]
+    fn fragments_of_a_file_that_starts_off_a_sector_boundary_are_joined() {
+        for cuts in [vec![512 * 10 - 141], vec![512 * 10 - 141, 512 * 26 - 141]] {
+            let (mut disk, alpha, start) = pieces_from_an_odd_offset(&cuts);
+            let found = carve_with(&mut disk, true, SEARCH_BUDGET);
+            let file = found
+                .iter()
+                .find(|file| file.offset == start as u64)
+                .unwrap();
+            assert_eq!(joined(&disk, file), alpha);
+            assert_eq!(
+                (file.level, file.fragments),
+                (Level::Checked, cuts.len() + 1)
+            );
+        }
+    }
+
+    #[test]
+    fn the_fragment_search_stops_on_work_not_time() {
+        let (mut disk, _, start) = pieces_from_an_odd_offset(&[512 * 10 - 141]);
+        let starved = carve_with(&mut disk, true, JOIN_COST);
+        assert!(starved.iter().all(|file| file.offset != start as u64));
+        let mut budget = Budget(10 * JOIN_COST);
+        budget.spend(None, 4096);
+        assert_eq!(budget.0, 9 * JOIN_COST - 4096);
+        let walked = Verdict {
+            good: 100,
+            fail: 9000,
+            ..Verdict::structure(0, "x")
+        };
+        budget.spend(Some(&walked), 4096);
+        assert_eq!(budget.0, 8 * JOIN_COST - 4096 - 9000);
+        assert!(!budget.spent());
+        budget.spend(None, 9 * JOIN_COST);
+        assert!(budget.spent());
     }
 }

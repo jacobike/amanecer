@@ -25,6 +25,9 @@ pub struct CarveOptions {
     pub types: Option<String>,
     pub cluster: Option<i64>,
     pub max_gap: Option<i64>,
+    /// MiB; see `carve::SEARCH_BUDGET`.
+    pub search_budget: Option<i64>,
+    pub aligned_only: bool,
     pub all_space: bool,
     pub no_fragments: bool,
     pub no_text: bool,
@@ -325,10 +328,16 @@ pub(crate) fn counts(files: &[carve::Carved]) -> String {
 }
 
 impl CarveOptions {
+    fn search_budget_mib(&self) -> i64 {
+        self.search_budget
+            .unwrap_or((carve::SEARCH_BUDGET >> 20) as i64)
+    }
+
     fn arguments(&self, json_mode: bool, image_format: &str) -> Value {
         let mut options = json!({
             "cmd":"carve","image":self.image,"image_format":image_format,"output":self.output,
             "cluster":self.cluster,"all_space":self.all_space,"types":self.types,"max_gap":self.max_gap.unwrap_or(256),
+            "search_budget":self.search_budget_mib(),"aligned_only":self.aligned_only,
             "no_fragments":self.no_fragments,"keep_small_text":self.keep_small_text,"no_text":self.no_text,
             "engine":self.engine.as_deref().unwrap_or("amanecer"),"log":self.log,"json":json_mode,"debug":false,
             "extra_hashes":self.extra_hashes,"no_hash_inputs":self.no_hash_inputs,"no_run_summary":self.no_run_summary,
@@ -450,6 +459,8 @@ impl CarveOptions {
                 } else {
                     carve::MIN_TEXT
                 },
+                unaligned: !self.aligned_only,
+                search_budget: (self.search_budget_mib().max(0) as u64).saturating_mul(1 << 20),
             };
             let files =
                 carve::carve(&mut image, &ranges.runs, &signatures, options).map_err(failed)?;

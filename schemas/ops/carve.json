@@ -13,6 +13,10 @@
   ],
   "cli": {
     "options": {
+      "aligned_only": {
+        "flag": "--aligned-only",
+        "kind": "bool"
+      },
       "all_space": {
         "flag": "--all-space",
         "kind": "bool"
@@ -93,6 +97,10 @@
         "flag": "--scan",
         "kind": "bool"
       },
+      "search_budget": {
+        "flag": "--search-budget",
+        "kind": "value"
+      },
       "strict": {
         "flag": "--strict",
         "kind": "bool"
@@ -140,6 +148,10 @@
   "input": {
     "additionalProperties": false,
     "properties": {
+      "aligned_only": {
+        "description": "take file headers at sector boundaries only (default: also at any byte offset for binary formats, outside the files already carved)",
+        "type": "boolean"
+      },
       "all_space": {
         "description": "carve allocated space too",
         "type": "boolean"
@@ -244,6 +256,11 @@
       "scan": {
         "description": "scan every output with ClamAV (clamscan/clamdscan, if installed) and record the result in output-safety.json",
         "type": "boolean"
+      },
+      "search_budget": {
+        "default": 1024,
+        "description": "work bound of each fragment search for one broken file: MiB charged for the joins it tries (default 1024); the same input and options give the same output on any machine",
+        "type": "integer"
       },
       "strict": {
         "description": "refuse (instead of warning) when the output is on the same file system or disk as an input",

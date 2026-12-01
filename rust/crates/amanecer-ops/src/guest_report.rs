@@ -202,6 +202,8 @@ pub fn write_carved(
             fragments: true,
             text: true,
             text_minimum: carve::MIN_TEXT,
+            unaligned: true,
+            search_budget: carve::SEARCH_BUDGET,
         },
     )?;
     let destination = output.join(format!("carved-{volume_offset:x}"));

@@ -109,6 +109,13 @@ fn parse(args: &[String]) -> Result<CarveOptions, Error> {
                         .map_err(|_| Error::usage("invalid max gap"))?,
                 )
             }
+            "--search-budget" => {
+                options.search_budget = Some(
+                    value()?
+                        .parse()
+                        .map_err(|_| Error::usage("invalid search budget"))?,
+                )
+            }
             "--engine" => options.engine = Some(value()?.into()),
             "--log" => options.log = Some(value()?.into()),
             _ if inline.is_some() => return Err(Error::usage(format!("unsupported option {arg}"))),
@@ -116,6 +123,7 @@ fn parse(args: &[String]) -> Result<CarveOptions, Error> {
             "--json" => {}
             "--all-space" => options.all_space = true,
             "--no-fragments" => options.no_fragments = true,
+            "--aligned-only" => options.aligned_only = true,
             "--no-text" => options.no_text = true,
             "--keep-small-text" => options.keep_small_text = true,
             "--extra-hashes" => options.extra_hashes = true,

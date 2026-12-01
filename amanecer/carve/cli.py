@@ -105,7 +105,8 @@ def cmd_carve(a):
         fa = img.find_all if hasattr(img, "find_all") else None
         got = carver.carve(img.read, img.size, runs, select(a.types), cluster=a.cluster or cl, max_gap=a.max_gap,
                            find_all=fa, fragments=not a.no_fragments, text=not a.no_text,
-                           min_text=0 if a.keep_small_text else carver.MIN_TEXT_RUN)
+                           min_text=0 if a.keep_small_text else carver.MIN_TEXT_RUN,
+                           unaligned=not a.aligned_only, search_budget=a.search_budget << 20)
         rows = carver.write(img.read, got, a.output)
         c = {}
         for g in got:
@@ -149,6 +150,13 @@ def register(sp):
     p.add_argument("--cluster", type=int, help="fragment granularity for gap carving (default: the volume's cluster, or 4096)")
     p.add_argument("--max-gap", type=int, default=256, help="largest gap, in clusters, bifragment carving tries")
     p.add_argument("--no-fragments", action="store_true", help="no bifragment gap carving")
+    p.add_argument("--search-budget", type=int, default=carver.SEARCH_BUDGET >> 20, metavar="MIB",
+                   help="work bound of each fragment search for one broken file: MiB charged for the joins "
+                        f"it tries (default {carver.SEARCH_BUDGET >> 20}); the same input and options give "
+                        "the same output on any machine")
+    p.add_argument("--aligned-only", action="store_true",
+                   help="take file headers at sector boundaries only (default: also at any byte offset for "
+                        "binary formats, outside the files already carved)")
     p.add_argument("--keep-small-text", action="store_true",
                    help=f"keep plain-text runs shorter than {carver.MIN_TEXT_RUN} bytes (dropped by default as noise)")
     p.add_argument("--no-text", action="store_true", help="do not carve plain-text runs that no signature claims")

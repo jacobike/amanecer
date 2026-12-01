@@ -6,7 +6,16 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+- `carve`: headers of binary formats are found at any byte offset, not only at sector
+  boundaries: files inside other files, unaligned archive members, memory and swap images. Such
+  a file is kept only when it validates whole, and never inside a file already carved.
+  `--aligned-only` restricts the search to sector boundaries.
+
 ### Fixed
+- `carve`: the fragment search is bounded by work (`--search-budget`, MiB charged for the
+  joins tried; default 1024) instead of 8 seconds of wall-clock time, so the same image and
+  options give the same files on any machine and under any load.
 - `recover`: when several positions for a surviving piece of a container have equal evidence,
   the position that reaches the next known piece or the end of the container is chosen. The
   first position tried used to win, which misplaced the tail of a container whose middle was

@@ -198,6 +198,39 @@ def fixture(path, size):
     return known
 
 
+def unaligned_fixture(path):
+    """Files whose first byte is off a sector boundary: whole, in two and three pieces that break
+    and resume on sector boundaries, and a PNG written over the middle of a broken FLV."""
+    rand = random.Random(91)
+    disk = bytearray(rand.randbytes(8 * MIB))
+    expected = samples(732)
+    known = {}
+    for i, name in enumerate(("chart.png", "anim.gif", "scan.bmp", "photo.jpg", "page.tif", "bundle.zip",
+                              "summary.pdf", "archive.7z", "notes.txt.gz"), 1):
+        start = i * 256 * 1024 + 37 * i
+        disk[start:start + len(expected[name])] = expected[name]
+        known[start] = expected[name]
+    for k, (data, cuts) in enumerate(((flv(random.Random(92), 120), (512 * 20,)),
+                                      (png(random.Random(93), 60), (512 * 10, 512 * 26)),
+                                      (jpeg_restarts(), (4096,))), 1):
+        start = (3 + k) * MIB + 141 * k
+        at, prev = start, 0
+        for cut in cuts:
+            piece = data[prev:cut - start % 512]            # each piece ends on a sector boundary
+            disk[at:at + len(piece)] = piece
+            at += len(piece) + 512 * (3 + k)
+            prev = cut - start % 512
+        disk[at:at + len(data) - prev] = data[prev:]
+        known[start] = data
+    inner = png(random.Random(94), 2)
+    outer = flv(random.Random(95), 60)
+    broken = 7 * MIB + 61                                  # an FLV whose tag chain breaks, holding a PNG
+    disk[broken:broken + 6000] = outer[:6000]
+    disk[broken + 3000:broken + 3000 + len(inner)] = inner
+    path.write_bytes(disk)
+    return known
+
+
 def allocated_fixture(path):
     seed = ROOT / "tests" / "fuzz" / "corpus" / "ntfs.raw.seed"
     size, pieces = unpack(seed.read_bytes())
@@ -338,6 +371,12 @@ def main():
             oracle = run(py, fs_image, output, flags, expected_bytes, "0")[1]
             assert run(rust, fs_image, output, flags, expected_bytes, "0")[1] == oracle
         print("carve: NTFS unallocated and all-space runs match")
+        odd = root / "unaligned.img"
+        known = unaligned_fixture(odd)
+        for flags, expected_bytes in (([], known), (["--aligned-only"], {}), (["--search-budget", "1"], {})):
+            oracle = run(py, odd, output, flags, expected_bytes, "0")[1]
+            assert run(rust, odd, output, flags, expected_bytes, "0")[1] == oracle, flags
+        print("carve: files off sector boundaries, their fragment joins and the work budget match")
         blank = root / "blank.img"
         blank.write_bytes(bytes(4096))
         flags = ["--types", "png", "--no-text"]

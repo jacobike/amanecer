@@ -5,14 +5,25 @@
      contiguous in this stream even though it is fragmented on disk, which is how allocated-space
      exclusion and fragmentation help each other.
   2. Every header pattern of the signature table is searched (core.native find_all when the source
-     is an mmap-able image and the extension is built; bytes.find in windows otherwise). A family
-     whose header has no fixed bytes names a probe that is run over every sector instead.
+     is an mmap-able image and the extension is built; bytes.find in windows otherwise). Headers
+     are taken at sector boundaries of the source and, for the families whose `align` is 1, at any
+     other byte offset too (files inside other files, unaligned archive members, memory and swap
+     images). A family whose header has no fixed bytes names a probe that is run over every
+     sector instead.
   3. Candidates are validated in order; a file accepted as `checked` or `structure` claims its
-     range, and later candidates inside it are skipped (embedded thumbnails, archive members).
+     range, and later candidates inside it are skipped (embedded thumbnails, archive members). A
+     header off a sector boundary is also skipped inside any earlier output, partial and
+     fragmented files included.
   4. When a fragment-capable validator breaks (a CRC fails, JPEG restart markers jump), bifragment
      gap carving (Garfinkel, "Carving contiguous and fragmented files with fast object validation",
      DFRWS 2007) tries every split at a cluster boundary between the last good offset and the
      failure, and every gap of 1..max_gap clusters, and keeps the first join the validator accepts.
+     Splits and gaps are whole clusters of the stream, so a file whose first byte is off a sector
+     boundary still breaks and resumes on cluster boundaries. The search for one broken file stops
+     when its work budget is spent (Budget: a charge per join tried plus the bytes its walk
+     covers), never on time, so the same input and options give the same output on any machine.
+     A header off a sector boundary is searched only when its walk verified bytes past the header,
+     and kept only as a whole file (`checked` or `structure`).
      ZIP and PNG are first placed from their own structure, in any order and at any distance
      within a window (carve.zipfrag: central directory and member CRCs; carve.pngfrag: chunk
      CRCs); such a file verified by its checksums holds its extents against every other file.
@@ -29,7 +40,6 @@ from __future__ import annotations
 import bisect
 import codecs
 import struct
-import time
 from dataclasses import dataclass, field
 
 from . import bmfffrag, pngfrag, zipfrag
@@ -63,6 +73,13 @@ class Stream:
     def to_src(self, off):
         i = bisect.bisect_right(self.starts, off) - 1
         return self.runs[i][0] + off - self.starts[i]
+
+    def from_src(self, so):
+        """Stream offset of source offset so, or None outside every run."""
+        i = bisect.bisect_right(self.runs, (so, float("inf"))) - 1
+        if i >= 0 and so < self.runs[i][0] + self.runs[i][1]:
+            return self.starts[i] + so - self.runs[i][0]
+        return None
 
     def extents(self, off, n):
         """[(source offset, length)] backing stream [off, off+n)."""
@@ -101,9 +118,10 @@ STATUS = {"checked": "intact", "structure": "complete (unchecked)", "unchecked":
           "partial": "partial", "handoff": "handoff"}
 
 
-def _search(stream, sigs, find_all=None, log=None):
-    """Sorted [(stream offset, Sig)] candidates."""
+def _search(stream, sigs, find_all=None, log=None, unaligned=True):
+    """Sorted [(stream offset, Sig)] candidates. unaligned=False keeps sector-aligned headers only."""
     pats = [(s, po, pat) for s in sigs for po, pat in s.heads]
+    align = {s.name: s.align if unaligned else max(s.align, 512) for s in sigs}
     out = []
     W = 16 << 20
     if find_all is not None:
@@ -111,7 +129,7 @@ def _search(stream, sigs, find_all=None, log=None):
             for s, po, pat in pats:
                 for h in find_all(pat, 1, o + po, o + n):
                     st = h - po
-                    if st >= o and st % s.align == 0:
+                    if st >= o and st % align[s.name] == 0:
                         out.append((base + st - o, s))
     else:
         k = max(len(p) + po for _s, po, p in pats)
@@ -124,7 +142,7 @@ def _search(stream, sigs, find_all=None, log=None):
                     i = buf.find(pat)
                     while 0 <= i < m + po:
                         st = pos + i - po
-                        if st >= o and st < pos + m and st % s.align == 0:
+                        if st >= o and st < pos + m and st % align[s.name] == 0:
                             out.append((base + st - o, s))
                         i = buf.find(pat, i + 1)
                 pos += m
@@ -162,7 +180,27 @@ class TwoFragments:
         return self.stream.read(self.start + off, a) + self.stream.read(self.start + self.split + self.gap, n - a)
 
 
-SEARCH_SECONDS = 8.0        # per broken candidate: a bound on the fragment search, not a result
+SEARCH_BUDGET = 1 << 30     # bytes each fragment search may charge for one broken file (carve --search-budget)
+JOIN_COST = 1 << 20         # charged for every join tried: the window a validator reads at the least
+
+
+class Budget:
+    """Work left for one fragment search (two pieces; three and four pieces) of one broken file: a
+    bound on the search, not a result.
+    Each join the validator is run on is charged JOIN_COST plus the bytes its walk covers (the
+    furthest of the split, the last good offset, the failure and the accepted length). Both
+    implementations try the same joins in the same order and charge them the same, so a search
+    stops at the same join on any machine and under any load."""
+
+    def __init__(self, total):
+        self.left = total
+
+    def spend(self, w, split):
+        self.left -= JOIN_COST + (split if w is None else max(split, w.good, w.fail, w.length or 0))
+
+    @property
+    def spent(self):
+        return self.left <= 0
 
 
 class Fragments:
@@ -190,26 +228,29 @@ class Fragments:
 MULTI = {"png", "zip", "flv", "jpeg"}       # a partial walk's last good offset is evidence a join held
 
 
-def multifragment(stream, start, sig, v, cluster, max_gap, max_pieces=4, budget=6000, seconds=SEARCH_SECONDS):
+def multifragment(stream, start, sig, v, cluster, max_gap, max_pieces=4, budget=6000, work=None):
     """Files in three or more pieces (Garfinkel's bifragment search generalised, one join at a
-    time): at each break, every split between the last good offset and the failure and every gap of
-    1..max_gap clusters is tried; a join that walks on past the split (the next PNG chunk CRC, ZIP
-    member CRC, FLV tag chain or, for JPEG, a restart interval that decodes) is kept and the search
-    continues from its next break. The file is accepted only when the whole walk passes as for two
-    fragments. (V, pieces) or None."""
+    time): at each break, every split on a cluster boundary of the stream between the last good
+    offset and the failure and every gap of 1..max_gap clusters is tried; a join that walks on past
+    the split (the next PNG chunk CRC, ZIP member CRC, FLV tag chain or, for JPEG, a restart
+    interval that decodes) is kept and the search continues from its next break. The file is
+    accepted only when the whole walk passes as for two fragments. work: the Budget of this search.
+    (V, pieces) or None."""
     fn = getattr(VAL, sig.validator)
+    work = work or Budget(SEARCH_BUDGET)
     pieces, cur, tries = [(0, start)], v, 0
-    t_end = time.monotonic() + seconds
     while len(pieces) < max_pieces:
-        lo_l = pieces[-1][0]
-        lo = max(cur.good, lo_l + 1)
-        hi = max(cur.fail, cur.good + 1)
-        splits = [b for b in range(-(-hi // cluster) * cluster, lo // cluster * cluster - 1, -cluster) if b > lo_l][:32]
+        lo_l, so_l = pieces[-1]
+        base = so_l - lo_l                          # stream offset of logical 0 in this piece
+        lo = max(cur.good, lo_l + 1) + base
+        hi = max(cur.fail, cur.good + 1) + base
+        splits = [b - base for b in range(-(-hi // cluster) * cluster, lo // cluster * cluster - 1, -cluster)
+                  if b - base > lo_l][:32]
         nxt = None
-        for gap in range(cluster, max_gap * cluster + 1, cluster):
+        for gap in range(cluster, min(max_gap, (stream.size - so_l) // cluster) * cluster + 1, cluster):
             for sp in splits:
                 tries += 1
-                if tries > budget or time.monotonic() > t_end:
+                if tries > budget or work.spent:
                     return None
                 ls, so = pieces[-1]
                 cand = pieces + [(sp, so + (sp - ls) + gap)]
@@ -217,6 +258,7 @@ def multifragment(stream, start, sig, v, cluster, max_gap, max_pieces=4, budget=
                 if lim <= sp:
                     continue
                 w = fn(Fragments(stream, cand, lim))
+                work.spend(w, sp)
                 if w is None:
                     continue
                 ok_join = sig.name != "jpeg" or _rst_continues(Fragments(stream, cand, lim), sp)
@@ -237,20 +279,20 @@ def multifragment(stream, start, sig, v, cluster, max_gap, max_pieces=4, budget=
     return None
 
 
-def bifragment(stream, start, sig, v, cluster, max_gap, budget=4096, embedded=(), seconds=SEARCH_SECONDS,
-               blind=True):
+def bifragment(stream, start, sig, v, cluster, max_gap, budget=4096, embedded=(), work=None, blind=True):
     """Garfinkel's bifragment gap carving: (V, split, gap) of the first accepted join, or None.
     embedded: [(split, gap)] where another validated file starts inside this one's range; the gap
     is that file's length (rounded up to sectors), the PhotoRec heuristic for a file interrupted by
     another one. Those are tried first, with a few sectors of slack. blind=False tries only those
-    (a JPEG with no restart marker before the break gives no other join evidence)."""
+    (a JPEG with no restart marker before the break gives no other join evidence). work: the
+    Budget of this search."""
     fn = getattr(VAL, sig.validator)
     lo = (start + max(v.good, 1)) // cluster * cluster
     hi = -(-(start + max(v.fail, v.good + 1)) // cluster) * cluster
     splits = [b - start for b in range(hi, lo - 1, -cluster) if b - start > 0][:32]
     tries = 0
     hint = v.meta.get("_gap")
-    gaps = [hint] if hint else [g * cluster for g in range(1, max_gap + 1)]
+    gaps = [hint] if hint else [g * cluster for g in range(1, min(max_gap, (stream.size - start) // cluster) + 1)]
     if hint:
         splits = [b - start for b in range(hi, lo - 1, -512) if b - start > 0][:4096]
     pairs = [(sp, gap + k * 512, True) for sp, gap in embedded for k in range(9)]
@@ -261,15 +303,16 @@ def bifragment(stream, start, sig, v, cluster, max_gap, budget=4096, embedded=()
         rest.sort(key=lambda t: (start + t[0]) % 4096 != 0 or t[1] % 4096 != 0)
     if blind:
         pairs += rest
-    t_end = time.monotonic() + seconds
+    work = work or Budget(SEARCH_BUDGET)
     for sp, gap, emb in pairs:
         tries += 1
-        if tries > budget or time.monotonic() > t_end:
+        if tries > budget or work.spent:
             return None
         lim = min(sig.max_size, stream.size - start - gap)
         if lim <= sp:
             continue
         w = fn(TwoFragments(stream, start, sp, gap, lim))
+        work.spend(w, sp)
         if w is not None and w.level in ("checked", "structure") and w.length and w.length > sp:
             if sig.name == "pdf" and not VAL.pdf_join_ok(TwoFragments(stream, start, sp, gap, w.length), w.length, sp):
                 continue
@@ -370,16 +413,18 @@ def _rst_continues(r, split):
 
 
 def carve(read, size, runs=None, sigs=None, cluster=4096, max_gap=256, find_all=None, fragments=True,
-          text=False, log=None, min_text=MIN_TEXT_RUN):
+          text=False, log=None, min_text=MIN_TEXT_RUN, unaligned=True, search_budget=SEARCH_BUDGET):
     """Carve `read` (size bytes). runs: [(offset, length)] to search (default: everything).
     text: also carve plain-text runs that no signature claims (adjacent runs are merged and runs
-    shorter than `min_text` bytes dropped; min_text=0 keeps every run). Returns [Carved]."""
+    shorter than `min_text` bytes dropped; min_text=0 keeps every run). unaligned: also take the
+    headers off sector boundaries of the families whose `align` is 1. search_budget: bytes each
+    fragment search may charge for one broken file (Budget). Returns [Carved]."""
     stream = Stream(read, runs if runs is not None else [(0, size)])
     sigs = sigs or TABLE
-    cands = _search(stream, sigs, find_all)
+    cands = _search(stream, sigs, find_all, unaligned=unaligned)
     out, claimed, soft = [], 0, False
     seen, cache, starts, indexes = set(), {}, None, {}
-    held = Held()
+    held, covered = Held(), Spans()
     claim_by, claim_st = None, 0                  # the file holding the claim: family, stream start
     for st, sig in cands:
         # a sector-aligned header in the last partial sector of a claimed file is a new file (a text
@@ -388,6 +433,11 @@ def carve(read, size, runs=None, sigs=None, cluster=4096, max_gap=256, find_all=
         if inside and not (claim_by in CUT_BY_NESTED and st % 512 == 0) or (st, sig.name) in seen:
             continue
         if held.covers(st):
+            continue
+        # a header off a sector boundary inside an earlier output is part of it (a thumbnail, a
+        # member of an archive whose end was not found)
+        off_sector = stream.to_src(st) % 512 != 0
+        if off_sector and st in covered:
             continue
         seen.add((st, sig.name))
         fn = getattr(VAL, sig.validator)
@@ -403,7 +453,8 @@ def carve(read, size, runs=None, sigs=None, cluster=4096, max_gap=256, find_all=
                 continue
             _cut(stream, out, claim_st, st)
         if v.level == "handoff":
-            out.append(Carved(stream.to_src(st), 0, v.kind, "handoff", "handoff", [], v.meta, 1, sig.name))
+            if not off_sector:
+                out.append(Carved(stream.to_src(st), 0, v.kind, "handoff", "handoff", [], v.meta, 1, sig.name))
             continue
         if v.level == "structure" and sig.name in ("qt", "bmff"):
             got = bmfffrag.unplaced(stream, st, v.length)
@@ -411,7 +462,9 @@ def carve(read, size, runs=None, sigs=None, cluster=4096, max_gap=256, find_all=
                 v = VAL.V(None, "partial", v.kind, dict(v.meta, _media=True), *got)
         frags = 1
         exts = None
-        if v.level == "partial" and fragments and sig.name in REBUILD:
+        # a header off a sector boundary is joined only when its walk verified bytes past the header
+        joins = fragments and (not off_sector or v.good > 0)
+        if v.level == "partial" and joins and sig.name in REBUILD:
             if sig.name not in indexes:
                 indexes[sig.name] = REBUILD[sig.name].Indexes(stream)
             got = _rebuilt(stream, st, sig, indexes[sig.name])
@@ -422,29 +475,35 @@ def carve(read, size, runs=None, sigs=None, cluster=4096, max_gap=256, find_all=
                 v.meta["fragments"] = "; ".join(f"+{lo} at {stream.to_src(so):#x}" for lo, so in pieces)
         # a PDF walk gives a split only with a gap hint (its xref or stated length sits whole sectors
         # further); without one it scanned to the limit and every split is a guess
-        if v.level == "partial" and fragments and sig.fragments and (sig.name != "pdf" or "_gap" in v.meta):
+        if v.level == "partial" and joins and sig.fragments and (sig.name != "pdf" or "_gap" in v.meta):
             emb = _embedded(stream, cands, st, sig, v, lim, cache) if sig.name in EMBED_JOIN else []
             blind = sig.name != "jpeg" or _restarts(stream, st)
-            got = bifragment(stream, st, sig, v, cluster, max_gap, embedded=emb, blind=blind)
+            got = bifragment(stream, st, sig, v, cluster, max_gap, embedded=emb, work=Budget(search_budget), blind=blind)
             if got is not None:
                 w, sp, gap = got
                 v, frags = w, 2
                 exts = stream.extents(st, sp) + stream.extents(st + sp + gap, w.length - sp)
                 v.meta["fragments"] = f"split at +{sp}, gap {gap} bytes"
             elif sig.name in MULTI and blind:
-                got = multifragment(stream, st, sig, v, cluster, max_gap)
+                got = multifragment(stream, st, sig, v, cluster, max_gap, work=Budget(search_budget))
                 if got is not None:
                     v, pieces = got
                     frags = len(pieces)
                     exts = _piece_extents(stream, pieces, v.length)
                     v.meta["fragments"] = "; ".join(f"+{lo} at {stream.to_src(so):#x}" for lo, so in pieces)
-        if v.level == "partial" and fragments and sig.name in ("qt", "bmff") and "_media" not in v.meta:
+        if v.level == "partial" and joins and sig.name in ("qt", "bmff") and "_media" not in v.meta:
             if starts is None:
                 starts = {a for a, _s in cands}
             got = bmfffrag.two_fragments(stream, st, v, v.kind, starts.__contains__, sig.max_size)
             if got is not None:
                 exts, n, meta = got
                 v, frags = VAL.V(n, "structure", v.kind, meta), 2
+        if off_sector and v.level not in ("checked", "structure"):
+            # off a sector boundary only a whole file is kept; the bytes its walk verified still
+            # belong to it (an Exif TIFF inside a broken JPEG is no file of its own)
+            if v.level == "partial" and v.good > 0:
+                covered.add(st, st + min(v.good, lim))
+            continue
         if v.level == "partial":
             n = max(v.good, 0)
             if n < 4096:
@@ -459,6 +518,10 @@ def carve(read, size, runs=None, sigs=None, cluster=4096, max_gap=256, find_all=
         meta = {k: x for k, x in v.meta.items() if not k.startswith("_")}
         c = Carved(stream.to_src(st), length, v.kind, STATUS[v.level], v.level, exts, meta, frags, sig.name)
         out.append(c)
+        for so, n in exts:
+            a = stream.from_src(so)
+            if a is not None:
+                covered.add(a, a + n)
         if v.level in ("checked", "structure", "unchecked") and frags == 1:
             claimed = st + length
             soft = sig.name in TEXT_FAMILIES
@@ -473,6 +536,24 @@ def carve(read, size, runs=None, sigs=None, cluster=4096, max_gap=256, find_all=
     if text:
         out += _text_runs(stream, out, cluster, min_text)
     return sorted(out, key=lambda c: c.offset)
+
+
+class Spans:
+    """Disjoint half-open stream ranges, merged as they are added."""
+
+    def __init__(self):
+        self.a, self.b = [], []
+
+    def add(self, a, b):
+        i = bisect.bisect_left(self.b, a)
+        j = bisect.bisect_right(self.a, b)
+        if i < j:
+            a, b = min(a, self.a[i]), max(b, self.b[j - 1])
+        self.a[i:j], self.b[i:j] = [a], [b]
+
+    def __contains__(self, x):
+        i = bisect.bisect_right(self.a, x) - 1
+        return i >= 0 and x < self.b[i]
 
 
 class Held:
