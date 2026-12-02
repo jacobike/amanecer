@@ -29,7 +29,9 @@
      CRCs); such a file verified by its checksums holds its extents against every other file.
      A JPEG, PNG, GIF, BMP, TIFF or HEIF file whose span holds whole sectors of text or of one
      repeated byte is walked again without them, and kept so only when it then passes a check of
-     its format that it fails with them in place (carve.gapfill).
+     its format that it fails with them in place (carve.gapfill). When there is none, a JPEG, GIF,
+     BMP or TIFF file is joined where its own format breaks and resumes, whatever lies between
+     (carve.gapsearch), under the same rule.
   5. A BMP or GIF claim is cut where another whole file starts inside it, and a movie whose chunk
      offsets do not hold their samples is partial (carve.bmfffrag.unplaced).
 
@@ -45,7 +47,7 @@ import codecs
 import struct
 from dataclasses import dataclass, field
 
-from . import bmfffrag, gapfill, pngfrag, zipfrag
+from . import bmfffrag, gapfill, gapsearch, pngfrag, zipfrag
 from . import validators as VAL
 from .signatures import TABLE, Sig
 
@@ -458,6 +460,8 @@ def carve(read, size, runs=None, sigs=None, cluster=4096, max_gap=256, find_all=
         if fragments and not off_sector and sig.name in gapfill.FAMILIES and (
                 v is None or v.level == "structure"):
             excised = gapfill.excise(stream, st, sig, v, lim, Budget(search_budget))
+            if excised is None and sig.name in gapsearch.FAMILIES:
+                excised = gapsearch.search(stream, st, sig, v, lim, cluster, max_gap, Budget(search_budget))
             if excised is not None:
                 v = excised[0]
         if v is None:
@@ -518,6 +522,8 @@ def carve(read, size, runs=None, sigs=None, cluster=4096, max_gap=256, find_all=
                 v, frags = VAL.V(n, "structure", v.kind, meta), 2
         if v.level == "partial" and fragments and not off_sector and sig.name in gapfill.FAMILIES:
             got = gapfill.excise(stream, st, sig, v, lim, Budget(search_budget))
+            if got is None and sig.name in gapsearch.FAMILIES:
+                got = gapsearch.search(stream, st, sig, v, lim, cluster, max_gap, Budget(search_budget))
             if got is not None:
                 v, pieces = got
                 frags = len(pieces)

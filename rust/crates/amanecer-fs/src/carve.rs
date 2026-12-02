@@ -2,6 +2,7 @@
 //! Signature carving over a concatenation of disjoint input ranges.
 
 mod gapfill;
+mod gapsearch;
 mod movie;
 mod pngfrag;
 mod ranges;
@@ -731,14 +732,26 @@ pub fn carve(
             && verdict.as_ref().is_none_or(|v| v.level == Level::Structure)
         {
             let limit = sig.limit.min(stream.size - start);
-            gapfill::excise(
+            match gapfill::excise(
                 &mut stream,
                 sig,
                 start,
                 verdict.as_ref(),
                 limit,
                 &mut Budget(search_budget),
-            )?
+            )? {
+                None if gapsearch::FAMILIES.contains(&sig.name) => gapsearch::search(
+                    &mut stream,
+                    sig,
+                    start,
+                    verdict.as_ref(),
+                    limit,
+                    cluster,
+                    max_gap,
+                    &mut Budget(search_budget),
+                )?,
+                join => join,
+            }
         } else {
             None
         };
@@ -874,7 +887,7 @@ pub fn carve(
             && !off_sector
             && gapfill::FAMILIES.contains(&sig.name)
         {
-            if let Some(join) = gapfill::excise(
+            let join = match gapfill::excise(
                 &mut stream,
                 sig,
                 start,
@@ -882,6 +895,19 @@ pub fn carve(
                 limit,
                 &mut Budget(search_budget),
             )? {
+                None if gapsearch::FAMILIES.contains(&sig.name) => gapsearch::search(
+                    &mut stream,
+                    sig,
+                    start,
+                    Some(&verdict),
+                    limit,
+                    cluster,
+                    max_gap,
+                    &mut Budget(search_budget),
+                )?,
+                join => join,
+            };
+            if let Some(join) = join {
                 verdict = join.verdict;
                 mapping = join.pieces;
                 let note = pieces_note(&stream, &mapping);
@@ -1889,5 +1915,352 @@ mod tests {
         let uniform = gapfill_bmp(&mut noise, 400, 100, Some(0x2a));
         let found = gapfill_carve(gapfill_image(&uniform, &[], &[], 64 * 512), 64 * 512);
         assert_eq!(found, vec![(1, uniform)]);
+    }
+
+    /// Canonical Huffman codes (T.81 C.2) by value: (length, code).
+    fn huffman_codes(bits: &[u8; 16], values: &[u8]) -> HashMap<u8, (u32, u32)> {
+        let mut out = HashMap::new();
+        let (mut code, mut k) = (0u32, 0usize);
+        for (n, &count) in bits.iter().enumerate() {
+            for _ in 0..count {
+                out.insert(values[k], (n as u32 + 1, code));
+                code += 1;
+                k += 1;
+            }
+            code <<= 1;
+        }
+        out
+    }
+
+    const DC_BITS: [u8; 16] = [0, 1, 5, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0];
+    const AC_BITS: [u8; 16] = [0, 2, 1, 3, 3, 2, 4, 3, 5, 5, 4, 4, 0, 0, 1, 125];
+
+    fn ac_values() -> Vec<u8> {
+        let mut values = vec![0x01, 0x02, 0x03, 0x00];
+        for run in 0..16u8 {
+            for size in 1..11u8 {
+                if !(run == 0 && size <= 3) {
+                    values.push(run << 4 | size);
+                }
+            }
+        }
+        values.push(0xf0);
+        values
+    }
+
+    /// A grayscale baseline JPEG whose Huffman tables have the code lengths of T.81 Annex K:
+    /// smooth DC and a few low-frequency AC coefficients per block.
+    fn gapsearch_jpeg(noise: &mut Noise, side: u16) -> Vec<u8> {
+        let ac_vals = ac_values();
+        let dc_vals: Vec<u8> = (0..12).collect();
+        let dc = huffman_codes(&DC_BITS, &dc_vals);
+        let ac = huffman_codes(&AC_BITS, &ac_vals);
+        let mut bits: Vec<u8> = Vec::new();
+        let put = |bits: &mut Vec<u8>, value: u32, n: u32| {
+            bits.extend((0..n).map(|i| ((value >> (n - 1 - i)) & 1) as u8));
+        };
+        let coef = |v: i32| {
+            let size = 32 - v.unsigned_abs().leading_zeros();
+            let extra = if v > 0 {
+                v as u32
+            } else {
+                (v + (1 << size) - 1) as u32
+            };
+            (size, extra)
+        };
+        for _ in 0..(u32::from(side) / 8).pow(2) {
+            let r = noise.bytes(16);
+            let (size, extra) = coef(i32::from(r[0] % 25) - 12);
+            let (n, code) = dc[&(size as u8)];
+            put(&mut bits, code, n);
+            put(&mut bits, extra, size);
+            let mut k = 0;
+            for i in 0..usize::from(r[1] % 6 + 1) {
+                let run = u32::from(r[2 + 2 * i] % 4);
+                if k + run + 1 > 63 {
+                    break;
+                }
+                k += run + 1;
+                let magnitude = i32::from(r[3 + 2 * i] % 39 + 1);
+                let value = if r[3 + 2 * i] & 0x80 != 0 {
+                    -magnitude
+                } else {
+                    magnitude
+                };
+                let (size, extra) = coef(value);
+                let (n, code) = ac[&((run << 4 | size) as u8)];
+                put(&mut bits, code, n);
+                put(&mut bits, extra, size);
+            }
+            if k < 63 {
+                let (n, code) = ac[&0];
+                put(&mut bits, code, n);
+            }
+        }
+        while !bits.len().is_multiple_of(8) {
+            bits.push(1);
+        }
+        let mut scan = Vec::new();
+        for byte in bits
+            .chunks(8)
+            .map(|b| b.iter().fold(0u8, |acc, &bit| acc << 1 | bit))
+        {
+            scan.push(byte);
+            if byte == 0xff {
+                scan.push(0);
+            }
+        }
+        let mut dht = vec![0x00];
+        dht.extend(DC_BITS);
+        dht.extend(&dc_vals);
+        dht.push(0x10);
+        dht.extend(AC_BITS);
+        dht.extend(&ac_vals);
+        let mut out =
+            b"\xff\xd8\xff\xe0\x00\x10JFIF\x00\x01\x01\x00\x00\x01\x00\x01\x00\x00".to_vec();
+        out.extend([0xff, 0xc0, 0, 11, 8]);
+        out.extend(side.to_be_bytes());
+        out.extend(side.to_be_bytes());
+        out.extend([1, 1, 0x11, 0]);
+        out.extend([0xff, 0xc4]);
+        out.extend((2 + dht.len() as u16).to_be_bytes());
+        out.extend(dht);
+        out.extend([0xff, 0xda, 0, 8, 1, 1, 0, 0, 0x3f, 0]);
+        out.extend(scan);
+        out.extend([0xff, 0xd9]);
+        out
+    }
+
+    /// Smooth RGB samples with a little noise, row after row; `scene` picks the picture.
+    fn gapsearch_pixels(noise: &mut Noise, w: usize, h: usize, scene: u32) -> Vec<u8> {
+        let (fx, fy) = (23.0 + 9.0 * f64::from(scene), 17.0 + 5.0 * f64::from(scene));
+        let jitter = noise.bytes(w * h * 3);
+        let mut out = Vec::with_capacity(w * h * 3);
+        for y in 0..h {
+            for x in 0..w {
+                for c in 0..3 {
+                    let v = 128.0
+                        + 60.0 * (x as f64 / fx + c as f64 + f64::from(scene)).sin()
+                        + 50.0 * (y as f64 / fy - c as f64).cos()
+                        + f64::from(jitter[(y * w + x) * 3 + c] % 7)
+                        - 3.0;
+                    out.push(v.clamp(0.0, 255.0) as u8);
+                }
+            }
+        }
+        out
+    }
+
+    /// A 24-bit bottom-up BMP, its rows padded to 4 bytes.
+    fn gapsearch_bmp(noise: &mut Noise, w: usize, h: usize, scene: u32) -> Vec<u8> {
+        let stride = (w * 3).div_ceil(4) * 4;
+        let rows = gapsearch_pixels(noise, w, h, scene);
+        let mut px = vec![0u8; stride * h];
+        for y in 0..h {
+            px[y * stride..y * stride + w * 3].copy_from_slice(&rows[y * w * 3..(y + 1) * w * 3]);
+        }
+        let mut out = b"BM".to_vec();
+        out.extend((54 + px.len() as u32).to_le_bytes());
+        out.extend([0; 4]);
+        out.extend(54u32.to_le_bytes());
+        out.extend(40u32.to_le_bytes());
+        out.extend((w as i32).to_le_bytes());
+        out.extend((h as i32).to_le_bytes());
+        out.extend(1u16.to_le_bytes());
+        out.extend(24u16.to_le_bytes());
+        out.extend(0u32.to_le_bytes());
+        out.extend((px.len() as u32).to_le_bytes());
+        out.extend([0x13, 0x0b, 0, 0, 0x13, 0x0b, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]);
+        out.extend(px);
+        out
+    }
+
+    /// An RGB TIFF: Deflate strips of 16 rows with IFD0 after the image data (as Pillow writes
+    /// one), or one uncompressed strip after IFD0.
+    fn gapsearch_tiff(noise: &mut Noise, w: u32, h: u32, compressed: bool, scene: u32) -> Vec<u8> {
+        use std::io::Write;
+        let stride = w as usize * 3;
+        let px = gapsearch_pixels(noise, w as usize, h as usize, scene);
+        let rows = if compressed { 16 } else { h };
+        let strips: Vec<Vec<u8>> = px
+            .chunks(rows as usize * stride)
+            .map(|strip| {
+                if compressed {
+                    let mut z =
+                        flate2::write::ZlibEncoder::new(Vec::new(), flate2::Compression::new(6));
+                    z.write_all(strip).unwrap();
+                    z.finish().unwrap()
+                } else {
+                    strip.to_vec()
+                }
+            })
+            .collect();
+        let n = strips.len() as u32;
+        let ifd_size = 2 + 12 * 10 + 4;
+        let body: u32 = strips.iter().map(|s| s.len() as u32).sum();
+        let (ifd_at, extra_at) = if compressed {
+            let at = (8 + body).next_multiple_of(2);
+            (at, at + ifd_size)
+        } else {
+            (8, 8 + ifd_size)
+        };
+        let (offs_at, counts_at, bps_at) = (extra_at, extra_at + 4 * n, extra_at + 8 * n);
+        let mut offsets = Vec::new();
+        let mut pos = if compressed { 8 } else { bps_at + 6 };
+        for s in &strips {
+            offsets.push(pos);
+            pos += s.len() as u32;
+        }
+        let counts: Vec<u32> = strips.iter().map(|s| s.len() as u32).collect();
+        let entry = |tag: u16, kind: u16, count: u32, value: [u8; 4]| {
+            let mut e = tag.to_le_bytes().to_vec();
+            e.extend(kind.to_le_bytes());
+            e.extend(count.to_le_bytes());
+            e.extend(value);
+            e
+        };
+        let short = |v: u16| {
+            let b = v.to_le_bytes();
+            [b[0], b[1], 0, 0]
+        };
+        let long_or_at = |values: &[u32], at: u32| {
+            if values.len() == 1 {
+                values[0].to_le_bytes()
+            } else {
+                at.to_le_bytes()
+            }
+        };
+        let mut ifd = 10u16.to_le_bytes().to_vec();
+        for e in [
+            entry(256, 4, 1, w.to_le_bytes()),
+            entry(257, 4, 1, h.to_le_bytes()),
+            entry(258, 3, 3, bps_at.to_le_bytes()),
+            entry(259, 3, 1, short(if compressed { 8 } else { 1 })),
+            entry(262, 3, 1, short(2)),
+            entry(273, 4, n, long_or_at(&offsets, offs_at)),
+            entry(277, 3, 1, short(3)),
+            entry(278, 4, 1, rows.to_le_bytes()),
+            entry(279, 4, n, long_or_at(&counts, counts_at)),
+            entry(284, 3, 1, short(1)),
+        ] {
+            ifd.extend(e);
+        }
+        ifd.extend([0; 4]);
+        let mut extra = Vec::new();
+        if n > 1 {
+            offsets.iter().for_each(|o| extra.extend(o.to_le_bytes()));
+            counts.iter().for_each(|c| extra.extend(c.to_le_bytes()));
+        } else {
+            extra.extend([0; 8]);
+        }
+        extra.extend([8, 0, 8, 0, 8, 0]);
+        let mut out = b"II*\0".to_vec();
+        out.extend(ifd_at.to_le_bytes());
+        if compressed {
+            strips.iter().for_each(|s| out.extend(s));
+            out.resize(ifd_at as usize, 0);
+            out.extend(ifd);
+            out.extend(extra);
+        } else {
+            out.extend(ifd);
+            out.extend(extra);
+            strips.iter().for_each(|s| out.extend(s));
+        }
+        out
+    }
+
+    /// The layout of `gapfill_image` with `fill` repeated in the gaps.
+    fn gapsearch_image(
+        data: &[u8],
+        splits: &[usize],
+        gaps: &[usize],
+        at: usize,
+        fill: &[u8],
+    ) -> Vec<u8> {
+        let mut image = gapfill_image(data, splits, gaps, at);
+        let (mut pos, mut prev) = (at, 0);
+        for (&cut, &gap) in splits.iter().zip(gaps) {
+            pos += cut - prev;
+            for (i, byte) in image[pos..pos + gap * 512].iter_mut().enumerate() {
+                *byte = fill[i % fill.len()];
+            }
+            pos += gap * 512;
+            prev = cut;
+        }
+        image
+    }
+
+    #[test]
+    fn gapsearch_cases() {
+        let mut noise = Noise(0x2545_f491_4f6c_dd1d);
+        // JPEG scan data of the same encoder with the same tables decodes as the file's own: the
+        // other file in a JPEG's gaps is a GIF.
+        let kinds = [
+            (
+                "jpeg",
+                gapsearch_jpeg(&mut noise, 512),
+                gapfill_gif(&mut noise, 400, 300),
+            ),
+            (
+                "gif",
+                gapfill_gif(&mut noise, 400, 300),
+                gapfill_gif(&mut noise, 400, 300),
+            ),
+            (
+                "bmp",
+                gapsearch_bmp(&mut noise, 320, 240, 0),
+                gapsearch_bmp(&mut noise, 320, 240, 1),
+            ),
+            ("png", png(&mut noise, 120), png(&mut noise, 120)),
+            (
+                "tiff deflate",
+                gapsearch_tiff(&mut noise, 200, 200, true, 0),
+                gapsearch_tiff(&mut noise, 200, 200, true, 1),
+            ),
+            (
+                "tiff",
+                gapsearch_tiff(&mut noise, 200, 200, false, 0),
+                gapsearch_tiff(&mut noise, 200, 200, false, 1),
+            ),
+        ];
+        let random = Noise(0x7f4a_7c15).bytes(1 << 16);
+        for (name, data, other) in &kinds {
+            let n = data.len() / 512;
+            let middle = other[other.len() / 4..].to_vec();
+            for (gap, fill) in [("random", &random), ("other file", &middle)] {
+                let layouts: [(Vec<usize>, Vec<usize>); 2] = [
+                    (vec![n / 2 * 512], vec![9]),
+                    (
+                        vec![n / 5 * 512, n / 2 * 512, n * 4 / 5 * 512],
+                        vec![21, 3, 40],
+                    ),
+                ];
+                for (splits, gaps) in layouts {
+                    let image = gapsearch_image(data, &splits, &gaps, 64 * 512, fill);
+                    let found = gapfill_carve(image, 64 * 512);
+                    let pieces = splits.len() + 1;
+                    assert!(
+                        found == vec![(pieces, data.clone())],
+                        "{name} with {gap} gaps in {pieces} pieces"
+                    );
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn gapsearch_leaves_whole_files_alone() {
+        let mut noise = Noise(0x0123_4567_89ab_cdef);
+        for data in [
+            gapsearch_jpeg(&mut noise, 256),
+            gapfill_gif(&mut noise, 300, 200),
+            gapsearch_bmp(&mut noise, 320, 240, 0),
+            gapsearch_bmp(&mut noise, 301, 200, 0),
+            gapsearch_tiff(&mut noise, 200, 200, true, 0),
+            gapsearch_tiff(&mut noise, 200, 200, false, 0),
+        ] {
+            let found = gapfill_carve(gapfill_image(&data, &[], &[], 64 * 512), 64 * 512);
+            assert!(found == vec![(1, data)]);
+        }
     }
 }

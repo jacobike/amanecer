@@ -16,7 +16,9 @@ mod media;
 pub(super) mod xml_extent;
 mod zip;
 pub(super) use document::pdf_join;
-pub(super) use image::{jpeg_join, restart_interval, scan_start, scan_whole};
+pub(super) use image::{
+    jpeg_join, restart_interval, scan_start, scan_tables, scan_whole, ScanTables,
+};
 
 pub(super) trait Reader {
     fn limit(&self) -> u64;

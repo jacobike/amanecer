@@ -39,7 +39,7 @@ const MAX_ROUNDS: usize = 8;
 const SECTOR: u64 = 512;
 
 #[derive(Clone, Copy, PartialEq, Eq)]
-enum Evidence {
+pub(super) enum Evidence {
     Pass,
     Fail,
     /// No check applies.
@@ -127,7 +127,7 @@ fn pieces(start: u64, cut: &[(u64, u64)]) -> Vec<(u64, u64)> {
     out
 }
 
-fn to_stream(pieces: &[(u64, u64)], at: u64) -> u64 {
+pub(super) fn to_stream(pieces: &[(u64, u64)], at: u64) -> u64 {
     let i = pieces.partition_point(|&(logical, _)| logical <= at) - 1;
     pieces[i].1 + at - pieces[i].0
 }
@@ -376,7 +376,7 @@ fn attempt(
     Ok(best)
 }
 
-fn evidence(family: &str, r: &mut impl Reader, v: &Verdict) -> io::Result<Evidence> {
+pub(super) fn evidence(family: &str, r: &mut impl Reader, v: &Verdict) -> io::Result<Evidence> {
     Ok(match family {
         "jpeg" => validate::scan_whole(r, v.length)?.into(),
         "png" => (v.level == Level::Checked).into(),
@@ -507,7 +507,10 @@ fn lzw_count(data: &[u8], mcs: u8, want: usize) -> bool {
 
 /// (pixel offset, stride, rows, bytes per row) of an uncompressed BMP whose pixel array lies in
 /// the file.
-fn bmp_rows(r: &mut impl Reader, length: u64) -> io::Result<Option<(u64, u64, u64, u64)>> {
+pub(super) fn bmp_rows(
+    r: &mut impl Reader,
+    length: u64,
+) -> io::Result<Option<(u64, u64, u64, u64)>> {
     let h = r.bytes(0, 54)?;
     if h.len() < 54 {
         return Ok(None);
@@ -531,7 +534,7 @@ fn bmp_rows(r: &mut impl Reader, length: u64) -> io::Result<Option<(u64, u64, u6
     Ok(Some((off, stride, rows, bits.div_ceil(8))))
 }
 
-fn bmp_whole(r: &mut impl Reader, length: u64) -> io::Result<Evidence> {
+pub(super) fn bmp_whole(r: &mut impl Reader, length: u64) -> io::Result<Evidence> {
     let Some((off, stride, rows, used)) = bmp_rows(r, length)? else {
         return Ok(Evidence::Unknown);
     };

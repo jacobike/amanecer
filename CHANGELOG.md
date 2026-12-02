@@ -17,6 +17,15 @@ All notable changes to this project are documented here. The format follows
   decoding to its MCU count, GIF LZW pixel count, TIFF strip tables and tag values, HEIF NAL
   chains, BMP row padding or row continuity). A file that passes with the sectors in place is
   never cut.
+- `carve`: a JPEG, GIF, BMP or TIFF file cut into sector-aligned fragments with binary data
+  between them (random bytes, compressed streams, part of another file) is carved without it, in
+  up to four pieces. The format locates each break (JPEG Huffman decoding, GIF LZW and sub-block
+  chain, TIFF strips that inflate or LZW-decode to their rows, BMP and uncompressed TIFF row
+  continuity) and the gap is searched at sector granularity from there, as in Garfinkel's
+  bifragment gap carving; a TIFF whose IFD0 follows the image data is found whole sectors past
+  its stated offset. The file is kept only when it then passes the check of its format that it
+  fails as one run. On a development set of fragmented pictures with binary gaps, exact
+  recoveries went from 94 to 188 of 208.
 
 ### Fixed
 - `carve`: the fragment search is bounded by work (`--search-budget`, MiB charged for the

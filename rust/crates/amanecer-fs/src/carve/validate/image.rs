@@ -474,6 +474,41 @@ fn mcu_count(sampling: &BTreeMap<u8, (u64, u64)>, width: u64, height: u64, ids: 
     (width * h).div_ceil(hmax).div_ceil(8) * (height * v).div_ceil(vmax).div_ceil(8)
 }
 
+/// The first scan of a JPEG as `carve::gapsearch` decodes it: where its entropy-coded data
+/// starts, its MCU count, the restart interval and, per block of an MCU, the DC and AC lookup
+/// tables (`lookup`).
+pub(in crate::carve) struct ScanTables {
+    pub start: u64,
+    pub mcus: u64,
+    pub interval: u64,
+    pub blocks: Vec<(Vec<u16>, Vec<u16>)>,
+}
+
+/// None when the markers before the first scan do not parse; `Some(None)` when they hold nothing
+/// this decoder reads (no frame size, a code longer than its length allows).
+pub(in crate::carve) fn scan_tables(head: &[u8]) -> Option<Option<ScanTables>> {
+    let context = jpeg_table(head)?;
+    if context.mcus == 0 {
+        return Some(None);
+    }
+    let mut blocks = Vec::new();
+    for &(d, a) in &context.blocks {
+        let (Some(dc), Some(ac)) = (context.dc[d].as_ref(), context.ac[a].as_ref()) else {
+            return Some(None);
+        };
+        let (Some(dc), Some(ac)) = (lookup(dc), lookup(ac)) else {
+            return Some(None);
+        };
+        blocks.push((dc, ac));
+    }
+    Some(Some(ScanTables {
+        start: context.start as u64,
+        mcus: context.mcus,
+        interval: u64::from(context.interval),
+        blocks,
+    }))
+}
+
 /// The offset of a JPEG's first scan data, when the tables before it parse and the frame gives
 /// a size.
 pub(in crate::carve) fn scan_start(head: &[u8]) -> Option<u64> {
