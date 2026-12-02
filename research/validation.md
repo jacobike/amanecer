@@ -1,6 +1,7 @@
 # Validation: what was tested, on which data, and the results
 
-This document holds every test result for amanecer 0.2.0-alpha.1 except the head-to-head runs
+This document holds every test result for amanecer 0.2.0-alpha.1 and the unreleased changes
+after it, except the head-to-head runs
 against other tools, which are in [comparison.md](comparison.md), and the timing benchmarks, which
 are in [rust-preview-benchmarks.md](rust-preview-benchmarks.md).
 
@@ -9,7 +10,9 @@ are in [rust-preview-benchmarks.md](rust-preview-benchmarks.md).
 | [Synthetic recovery matrix](#synthetic-recovery-matrix) | 50 generated cases, 228 recovery variants, 72 repair runs | qemu-img, mkntfs, mkfs and the project's generators | 28 November 2026 |
 | [Python reference and Rust on the matrix](#python-reference-and-rust-on-the-matrix) | The same 50 cases, 200 variants, both implementations | as above | 29 November 2026 |
 | [Local tests](#local-tests) | Unit suites, fuzz smoke tests, forensic images, wheels | the project's generators, libewf, pyaff4 | 28 November 2026 |
-| [Public carving challenges](#public-carving-challenges) | DFRWS 2006 and 2007 images | DFRWS | 28 November 2026 |
+| [Held-out fragmented pictures](#held-out-fragmented-pictures) | 80 images, 416 pictures split by gaps of eight kinds | the project's set builder, public pictures | 2 December 2026 |
+| [Public carving challenges](#public-carving-challenges) | DFRWS 2006 and 2007 images | DFRWS | 2 December 2026 (amanecer), 28 November and 1 December 2026 (other tools) |
+| [NIST CFTT 2023 carving images](#nist-cftt-2023-carving-images) | 16 of the 18 images | NIST | 1 and 2 December 2026 |
 | [Tool comparisons](#tool-comparisons) | Plain-volume undelete, PST, salvage | the project's generators | 28 November 2026 |
 | [Disks written by Windows](#disks-written-by-windows) | Virtual disks on NTFS, ReFS and Dev Drive hosts; a shadow copy; BitLocker | Windows 11 under emulation | three captures; the third on 29 November 2026 |
 | [Hyper-V host](#hyper-v-host) | `New-VHD` disks and one checkpoint on an aged NTFS host | Windows Server with Hyper-V | 30 November 2026 (date of the record file) |
@@ -238,6 +241,58 @@ The Ex01 file matched its stored hashes and raw-input recovery under amanecer. T
 libewf 20240506 `ewfverify` reported a hash mismatch. See `tests/forensic/run_forensic.py` for the
 known discrepancy in this reference check.
 
+## Held-out fragmented pictures
+
+This is the headline carving result: the pictures and gap data were not used while the gap
+search was written. Two sets were built with the same generator and different seeds, with no
+picture in common. The development set was used to write and tune `carve/gapfill` and
+`carve/gapsearch`. The held-out set was scored once, after that work was committed.
+
+Each set has 40 images: 5 picture types (JPEG, PNG, GIF, BMP, TIFF) times 7 gap kinds, plus one
+image per type with every picture stored whole. Each image holds 5 or 6 pictures, each cut into 2
+or 4 sector-aligned fragments with gaps of 1 to 64 sectors, in the layout of the NIST CFTT 2023
+`frag` images. Gap kinds: random bytes, zeros, scan data of other JPEGs, Deflate streams, PDF
+content streams, a mix of those five, and ASCII text. The slack after a picture's last byte holds
+the same kind. Each set has 26 pictures (6 JPEG, 5 of each other type), 208 picture placements in
+all.
+
+Pictures: JPEGs from the DFRWS 2006 and 2007 challenges and NIST CFReDS; PNGs and GIFs from
+CFReDS and the Scalpel3 repository's test files (which Scalpel3's authors may have tuned on); one
+BMP and one TIFF from CFReDS. Real BMP, TIFF, PNG and GIF files are too few to fill the sets, so
+the rest were converted from NPS-2009 Canon camera JPEGs with Pillow: real pixels in files written
+by Pillow, not by a camera. Converted pictures are easier: Pillow writes uncompressed BMP and
+regular strips. HEIF is not covered. The sets are not distributed: they contain third-party
+pictures.
+
+Exact MD5 matches on the held-out set, 26 pictures per gap kind:
+
+| Tool | random | zeros | other JPEG | Deflate | PDF stream | mixed | text | whole | Total of 208 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| amanecer | 23 | 25 | 20 | 22 | 21 | 20 | 25 | 25 | 181 |
+| Scalpel3 3.58.0, 600 s cap | 4 | 5 | 3 | 2 | 3 | 3 | 2 | 5 | 27 |
+| PhotoRec 7.1, brute force on | 2 | 0 | 0 | 1 | 1 | 1 | 0 | 20 | 25 |
+| PhotoRec 7.1, brute force off | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | 20 |
+| foremost 1.5.7 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 10 | 10 |
+| Scalpel 1.60 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 |
+
+amanecer by picture source, held-out set, pictures split by a gap:
+
+| | Original files | Converted by Pillow |
+|---|---:|---:|
+| amanecer | 63 of 84 | 93 of 98 |
+
+The original-file figure is the one to quote. By type over all 208: JPEG 36 of 48, PNG 40 of 40,
+GIF 35 of 40, BMP 36 of 40, TIFF 34 of 40. The misses: the only original TIFF is not joined across
+any binary gap; the only original CFReDS GIF is joined in one of six binary-gap images; a CMYK
+Photoshop JPEG is not carved even when stored whole (PhotoRec recovers it). Nine outputs that do
+not match are labelled `complete (unchecked)`; none is labelled `intact`. On the development set
+amanecer recovers 188 of 208.
+
+Scalpel3 ran four images at a time beside the other tools and reached the 600-second cap on every
+held-out image, so its row is a lower bound; run alone on development-set JPEG images with a
+900-second cap it recovered 18 of 24. PhotoRec ran in paranoid mode, `paranoid_bf` for brute force,
+with an 1800-second cap. amanecer took at most 5 seconds per image (Rust build).
+
 ## Public carving challenges
 
 The image MD5s matched the published values. The 2006 answer-key archive also matched its published
@@ -246,7 +301,7 @@ The 2007 denominator includes the 83 targets whose entire file appears in the pu
 
 | Tool | 2006 exact of 32 | 2006 outputs | 2007 exact of 83 | 2007 outputs |
 |---|---:|---:|---:|---:|
-| amanecer | 17 | 82 | 13 | 525 |
+| amanecer | 20 | 86 | 11 | 324 |
 | PhotoRec 7.1, brute force off | 15 | 24 | 10 | 457 |
 | PhotoRec 7.1, brute force on | 17 | 28 | 10 | 473 |
 | foremost 1.5.7 | 6 | 25 | 3 | 618 |
@@ -254,12 +309,39 @@ The 2007 denominator includes the 83 targets whose entire file appears in the pu
 
 PhotoRec ran in paranoid mode, without and with brute force (`paranoid_bf`, run on 1 December 2026 with a
 60-minute cap per image). The brute-force run finished 2006 in 4 seconds and reached the cap on 2007.
-On 2006 it recovered 3f.jpg and 3j.jpg, which amanecer does not; amanecer recovered 3d.jpg, 4b.html and
-4c.zip, which it does not. Scalpel's 2007 run stopped at the configured 4 GiB output limit. amanecer's three `intact` labels
-on these images all matched. It recovered no exact targets stored in three or more fragments.
+On 2006 it recovered 2d.doc, which amanecer does not; amanecer recovered 3d.jpg, 3h2.jpg, 4b.html and
+4c.zip, which it does not. On 2007 it recovered 1.flv and 14.pdf, which amanecer does not; amanecer
+recovered 1.mpg, 2.jpg and 3.mov, which it does not. Scalpel's 2007 run stopped at the configured 4 GiB
+output limit. The amanecer row is the Rust build of 2 December 2026; the targets amanecer adds on 2006
+(3f.jpg, 3h2.jpg, 3j.jpg) are two-fragment JPEGs joined by `carve/gapsearch`. Every amanecer output
+labelled `intact` on these images is a target or a PNG inside another file whose CRCs all match. It
+recovered no exact targets stored in three or more fragments.
 The benchmark sources are the [2006 challenge](https://github.com/dfrws/dfrws2006-challenge) and the
 [2007 challenge](https://github.com/dfrws/dfrws2007-challenge). Run instructions are in
 [`tests/compare/dfrws`](../tests/compare/dfrws/README.md).
+
+## NIST CFTT 2023 carving images
+
+NIST's 2023 file carving set has 18 images: for each of BMP, GIF, HEIF, JPEG, PNG and TIFF, one
+image with 6 pictures stored whole (`contig`), one with them in fragments (`frag`) and one with them
+in fragments separated by ASCII text (`non`). Two PNG images (`frag-png`, `non-png`) are damaged in
+both copies of the archive obtained and were left out: 16 images, 96 pictures. Gaps here are text or the sectors
+of other pictures, and `carve/gapfill` was written while looking at these images, so this is an
+in-sample result. The [held-out set](#held-out-fragmented-pictures) is the measure of what carries
+over.
+
+| Tool | Exact of 96 | AutoDFBench F1 |
+|---|---:|---:|
+| amanecer | 96 | 1.00 |
+| Scalpel3 3.58.0, better of default and `-E` per image | 84 | 0.84 |
+| PhotoRec 7.1 | 27 | 0.52 |
+| foremost 1.5.7 | 20 | 0.37 |
+| Scalpel 1.60 | 2 | 0.30 |
+
+amanecer wrote no output scored as a false positive (F1 measured on the 1 December build; the
+2 December build recovers the same 96). Scalpel3's row takes, for each image, the
+better of its default run and its `-E` run (headers at any offset), with a 900-second cap; with
+`-E` it reached the cap on `non-bmp` and `non-tiff`.
 
 ## Tool comparisons
 

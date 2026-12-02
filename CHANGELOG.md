@@ -24,8 +24,9 @@ All notable changes to this project are documented here. The format follows
   continuity) and the gap is searched at sector granularity from there, as in Garfinkel's
   bifragment gap carving; a TIFF whose IFD0 follows the image data is found whole sectors past
   its stated offset. The file is kept only when it then passes the check of its format that it
-  fails as one run. On a development set of fragmented pictures with binary gaps, exact
-  recoveries went from 94 to 188 of 208.
+  fails as one run. On a held-out set of 208 fragmented pictures not used in development, exact
+  recoveries went from 104 to 181; on the 84 pictures in it that are original files split by a
+  gap, from 41 to 63 ([validation](research/validation.md#held-out-fragmented-pictures)).
 
 ### Fixed
 - `carve`: the fragment search is bounded by work (`--search-budget`, MiB charged for the
